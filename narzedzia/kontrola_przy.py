@@ -55,4 +55,21 @@ for i, el in grupy.items():
         print(f"scena {i + 1}: {tekst[:40]:40} przy „{p}” → {kontekst}  {' · '.join(uwaga)}")
         if k is not None:
             poprz = k
-print("OK" if not bledy else f"{bledy} problem(ów) – popraw `przy`")
+# Napisy w hooku: włączają się od słowa `hook.napisy_od` (dokładne dopasowanie w scenie 1, jak w wideo.html).
+# Powinno to być pierwsze słowo zdania, które NIE stoi na ekranie jako duży tekst hooka – inaczej lektor mówi bez napisów.
+od = norm(G["hook"].get("napisy_od", ""))
+sl0 = SC[0]["slowa"]
+k = next((j for j, x in enumerate(sl0) if x["n"] == od), None)
+if k is None:
+    bledy += 1
+    print(f"scena 1: napisy od „{od}” → BRAK SŁOWA (napisy od 0 s, pod tekstem hooka)")
+else:
+    # pierwsze słowo po końcu 1. zdania lektora
+    zd1 = len(re.split(r"[.!?]", G["lektor"][0])[0].split())
+    oczek = sl0[zd1]["n"] if zd1 < len(sl0) else None
+    luka = sl0[k]["s"] - (sl0[zd1]["s"] if oczek else sl0[k]["s"])
+    uw = f"  ⚠ NAPISY RUSZAJĄ {luka:.1f} s PO POCZĄTKU 2. ZDANIA („{oczek}”)" if oczek and luka > 0.6 else ""
+    if uw:
+        bledy += 1
+    print(f"scena 1: napisy od „{od}” → {sl0[k]['s']:.2f} s{uw}")
+print("OK" if not bledy else f"{bledy} problem(ów) – popraw `przy` / `napisy_od`")

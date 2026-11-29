@@ -20,6 +20,8 @@
 - **Przed renderem filmu zawsze `python3 narzedzia/kontrola_przy.py <g>`** (po `os_czasu.py`): pokazuje, przy którym słowie
   wejdzie każdy punkt/kafelek. Szablon dopasowuje najpierw dokładne słowo, potem prefiks – unikaj krótkich `przy`
   („nie”, „je”, „w”), jeśli to samo słowo pada wcześniej w scenie; przy powtórzonych liczbach bierz słowo, które się nie powtarza.
+- **Napisy w hooku (`hook.napisy_od`)**: pierwsze słowo zdania lektora, które NIE stoi na ekranie jako duży tekst hooka
+  (zwykle pierwsze słowo 2. zdania). Za późne `napisy_od` = lektor mówi bez napisów; `kontrola_przy.py` to sprawdza.
 - **Nazwa gatunku pada dopiero w scenie 2 („To <gatunek>”)**. W hooku (scena 1) mów „ta ryba”, nigdy nazwy gatunku
   ani jej odmiany (np. „sumy”, „leszcz”), żeby odsłonięcie nazwy miało sens.
 - **Rodzaj gatunku**: w `data/gatunki/<g>.json` pole `rodzaj` (`"z"` dla ryby żeńskiej, np. sieja, troć, płoć; `"m"` dla męskiej).
