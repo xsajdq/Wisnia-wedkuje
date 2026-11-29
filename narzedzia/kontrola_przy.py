@@ -72,4 +72,10 @@ else:
     if uw:
         bledy += 1
     print(f"scena 1: napisy od „{od}” → {sl0[k]['s']:.2f} s{uw}")
+# Nazwa gatunku (też w odmianie, np. „kiełbie”) nie może paść w hooku – dopiero w scenie 2 („To <gatunek>”).
+rdzen = norm(G["nazwa"].split()[0])[:max(4, len(norm(G["nazwa"].split()[0])) - 2)]
+w_hooku = [x["n"] for x in sl0 if x["n"].startswith(rdzen)]
+if w_hooku:
+    bledy += 1
+    print(f"scena 1: ⚠ NAZWA GATUNKU W HOOKU: {', '.join(w_hooku)} – zamień na „ta ryba” / „te ryby”")
 print("OK" if not bledy else f"{bledy} problem(ów) – popraw `przy` / `napisy_od`")

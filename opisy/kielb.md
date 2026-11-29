@@ -4,7 +4,7 @@ Skopiuj tekst poniżej linii do opisu rolki.
 
 ---
 
-Ta mała ryba potrafi piszczeć 🔊 Naukowcy uważają, że kiełbie w ten sposób się porozumiewają.
+Ta mała ryba potrafi piszczeć 🔊 Naukowcy uważają, że te ryby w ten sposób się porozumiewają.
 
 🐟 ATLAS RYB POLSKI 36 – KIEŁB (Gobio gobio)
 
