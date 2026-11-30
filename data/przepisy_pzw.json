@@ -369,6 +369,16 @@
     "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
     "rok": 2026,
     "cytat": "„sielawa do 18 cm”"
+   },
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
    }
   },
   "Katowice": {
@@ -468,7 +478,17 @@
     "rok": 2026,
     "cytat": "„sielawa do 18 cm” · „sielawa 1 października do 31 grudnia”"
    },
-   "sielawa_okres": "1.10–31.12"
+   "sielawa_okres": "1.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
+   }
   },
   "Radom": {
    "rok": 2026,
@@ -723,7 +743,17 @@
     "rok": 2025,
     "cytat": "tabela: Sielawa Coregonus albula L. 18 cm, od 15 października do 31 grudnia"
    },
-   "sielawa_okres": "15.10–31.12"
+   "sielawa_okres": "15.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Sapa Abramis sapa 25 cm, od 1 kwietnia do 31 maja"
+   }
   },
   "Wałbrzych": {
    "rok": 2025,
@@ -1284,7 +1314,17 @@
     "rok": null,
     "cytat": "„sielawa do 18 cm” · „sielawa od 15 października do 31 grudnia”"
    },
-   "sielawa_okres": "15.10–31.12"
+   "sielawa_okres": "15.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
+   }
   },
   "Nowy Sącz": {
    "rok": 2026,
@@ -1561,7 +1601,17 @@
     "rok": 2026,
     "cytat": "„sielawa do 18 cm” · „sielawa 15 października do 31 grudnia”"
    },
-   "sielawa_okres": "15.10–31.12"
+   "sielawa_okres": "15.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
+   }
   },
   "Mazowiecki (Warszawa)": {
    "rok": null,

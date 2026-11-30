@@ -2622,5 +2622,69 @@
   "autor": "Tylwyth Eldar",
   "licencja": "CC BY-SA 4.0",
   "zrodlo": "https://commons.wikimedia.org/wiki/File:Oniria_-_Goujon_(cropped).jpg"
+ },
+ "sap_akwarium": {
+  "plik": "ryby/sap_akwarium.jpg",
+  "wycinek": "ryby/sap_akwarium.png",
+  "oryginal": "photos/sap_akwarium.jpg",
+  "w": 1280,
+  "h": 746,
+  "bbox": [
+   116,
+   220,
+   1270,
+   712
+  ],
+  "autor": "Ákos Harka",
+  "licencja": "CC BY 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Ballerus-sapa.jpg"
+ },
+ "sap_pojemnik": {
+  "plik": "ryby/sap_pojemnik.jpg",
+  "wycinek": "ryby/sap_pojemnik.png",
+  "oryginal": "photos/sap_pojemnik.jpg",
+  "w": 1024,
+  "h": 604,
+  "bbox": [
+   89,
+   31,
+   995,
+   499
+  ],
+  "autor": "jelle_wissink (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/409514574"
+ },
+ "sap_piasek": {
+  "plik": "ryby/sap_piasek.jpg",
+  "wycinek": "ryby/sap_piasek.png",
+  "oryginal": "photos/sap_piasek.jpg",
+  "w": 1024,
+  "h": 577,
+  "bbox": [
+   58,
+   168,
+   911,
+   428
+  ],
+  "autor": "valentinagubareva (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/389981515"
+ },
+ "sap_niebieska": {
+  "plik": "ryby/sap_niebieska.jpg",
+  "wycinek": "ryby/sap_niebieska.png",
+  "oryginal": "photos/sap_niebieska.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   203,
+   297,
+   751,
+   479
+  ],
+  "autor": "andriy_miskov (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/120307932"
  }
 }

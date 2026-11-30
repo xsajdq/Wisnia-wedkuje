@@ -246,3 +246,7 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - kie_kamien.jpg – Gilles San Martin, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Gobio_gobio2_(cropped).jpg
 - kie_piasek.jpg – Lorenz Seebauer, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:LS_09776a_gruendling_(cropped).jpg
 - kie_zwir.jpg – Tylwyth Eldar, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Oniria_-_Goujon_(cropped).jpg
+- sap_akwarium.jpg – Ákos Harka, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Ballerus-sapa.jpg
+- sap_pojemnik.jpg – jelle_wissink (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/409514574
+- sap_piasek.jpg – valentinagubareva (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/389981515
+- sap_niebieska.jpg – andriy_miskov (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/120307932
