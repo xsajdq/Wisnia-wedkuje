@@ -2686,5 +2686,69 @@
   "autor": "andriy_miskov (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/120307932"
+ },
+ "sty_piasek": {
+  "plik": "ryby/sty_piasek.jpg",
+  "wycinek": "ryby/sty_piasek.png",
+  "oryginal": "photos/sty_piasek.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   24,
+   236,
+   991,
+   528
+  ],
+  "autor": "Stepan Markin (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/300091381"
+ },
+ "sty_czarne": {
+  "plik": "ryby/sty_czarne.jpg",
+  "wycinek": "ryby/sty_czarne.png",
+  "oryginal": "photos/sty_czarne.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   46,
+   278,
+   942,
+   453
+  ],
+  "autor": "Hans Hillewaert (iNaturalist)",
+  "licencja": "CC BY-NC-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/331558212"
+ },
+ "sty_lod": {
+  "plik": "ryby/sty_lod.jpg",
+  "wycinek": "ryby/sty_lod.png",
+  "oryginal": "photos/sty_lod.jpg",
+  "w": 1024,
+  "h": 664,
+  "bbox": [
+   128,
+   222,
+   969,
+   453
+  ],
+  "autor": "Pentti Ketola (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/109274277"
+ },
+ "sty_snieg": {
+  "plik": "ryby/sty_snieg.jpg",
+  "wycinek": "ryby/sty_snieg.png",
+  "oryginal": "photos/sty_snieg.jpg",
+  "w": 1024,
+  "h": 684,
+  "bbox": [
+   52,
+   225,
+   941,
+   438
+  ],
+  "autor": "Irina Butorina (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/150931405"
  }
 }

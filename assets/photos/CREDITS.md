@@ -250,3 +250,7 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - sap_pojemnik.jpg – jelle_wissink (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/409514574
 - sap_piasek.jpg – valentinagubareva (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/389981515
 - sap_niebieska.jpg – andriy_miskov (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/120307932
+- sty_piasek.jpg – Stepan Markin (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/300091381
+- sty_czarne.jpg – Hans Hillewaert (iNaturalist), CC BY-NC-SA (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/331558212
+- sty_lod.jpg – Pentti Ketola (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/109274277
+- sty_snieg.jpg – Irina Butorina (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/150931405
