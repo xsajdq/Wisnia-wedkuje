@@ -34,11 +34,27 @@ Oznaczenia: **[fakt]** – źródło urzędowe, regulamin lub nauka; **[por.]** 
 - [por.] Prowadzenie: przynęta do dna, unoszenie z drobnym drżeniem, pauza, opad. Zmiana tempa pomaga przy słabych braniach. Branie widać na kiwoku jako szarpnięcie, zatrzymanie drgań albo uniesienie kiwoka.
 - [por.] W mętnej wodzie jaskrawsze przynęty, w czystej naturalne; przy słabych braniach mniejsza przynęta.
 
+## 4a. Uzupełnienia v2 (uwagi użytkownika, 12.2026) – w rolce jako rada [por.]
+- [por.] Okoń zimą nie zawsze bierze przy dnie: zaczynaj przy dnie, potem stopniowo wyżej, sprawdzaj kolejne warstwy wody i zapamiętaj głębokość brania.
+- [por.] Brak brań: zmieniaj po kolei – najpierw głębokość, potem tempo prowadzenia, na końcu przynętę lub otwór (nie wszystko naraz).
+- [por.] Po złowieniu okonia nie zmieniaj od razu miejsca – stado może być pod tobą albo przesuwać się wzdłuż spadu.
+- [por.] Przynęty: oprócz mormyszki z ochotką małe błystki podlodowe i małe gumy; nie ma jednej przynęty na każde łowisko.
+- [por.] Zacięcie krótkie, nie przesadnie mocne; w holu napięta żyłka; kontrola przy wyjmowaniu ryby przez otwór.
+- [por.] Czerpak (łyżka do lodu) do wybierania śryżu z przerębli; zamiennik – kuchenny cedzak.
+- [fakt] Wymiar okonia na wodach PZW różni się między okręgami: w `data/przepisy_pzw.json` od 18 cm (Zielona Góra, Gdańsk, Mazowiecki) do 25 cm (Lublin),
+  najczęściej 20 cm – w rolce zakres „od 18 do 25 cm” i „zależy od łowiska”, bez jednej liczby.
+- [fakt] Grubość 10 cm to minimum, nie gwarancja: liczy się jakość lodu (mętny, pod śniegiem – słabszy), prądy, ujścia, mosty, trzciny, pomosty (gov.pl, Wody Polskie).
+  W rolce tylko krótko (nie sam, kolce, kamizelka) + odesłanie do osobnego filmu o bezpieczeństwie na lodzie na profilu.
+- [por.] Telefon w wodoodpornym etui i gwizdek – przydatne, w rolce pominięte (jest osobny film).
+
 ## 5. Celowo pominięte
 - **Konkretne głębokości (3–6 m, 6–12 m)**: tylko jedno źródło poradnikowe, zależne od łowiska. W rolce: „na pierwszym lodzie płycej, w środku zimy głębiej” jako rada.
 - **„Wysokie ciśnienie = lepsze brania”**: brak dowodu (por. research szczupaka: wpływ ciśnienia niepotwierdzony).
 - **Zanęcanie ochotką**: przepisy okręgów bywają różne, a ochotka jako zanęta budzi spory – pomijamy, zostaje ochotka jako przynęta.
 - **Wędkowanie nocą**: zakazane spod lodu (RAPR 5.3), więc bez sceny nocnej.
+- **Pora żerowania jako reguła**: aktywność rano i przed zmrokiem podajemy jako „często”, nie jako zasadę (zależy od łowiska, warunków, pokarmu).
+- **Nazwiska badaczy w lektorze**: Eckmann i Imbrock tylko w źródłach, nie w rolce.
+- **Szczegółowe parametry regulaminu (20 cm otwór, 1 m, 10 m)**: widać je w świecie (rozstaw otworów), ale lektor ich nie wylicza – za dużo na rolkę.
 - **Tabela RCB 5–7 cm dla jednej osoby**: zbyt ryzykowna wartość; podajemy 10 cm.
 
 ## Źródła

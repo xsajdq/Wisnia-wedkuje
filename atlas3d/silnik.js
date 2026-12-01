@@ -435,7 +435,8 @@ function lodJeziora(o = {}) {
   // wierzch
   const gw = new THREE.PlaneGeometry(S, S, N, N).rotateX(-Math.PI / 2), pw = gw.attributes.position, kw = [];
   const cS = C('#f4f8fc'), cZ = C('#e2eaf2'), cL = C('#c4dce6'), cLc = C('#9cbfcf');
-  for (let i = 0; i < pw.count; i++) { const x = pw.getX(i), z = pw.getZ(i), l = plat(x, z), zs = zaspa(x, z); pw.setY(i, .012 * zs * (1 - l));   // zaspy minimalnie wyżej
+  const wysLodu = (x, z) => yG + .012 * zaspa(x, z) * (1 - plat(x, z));   // wierzch śniegu na lodzie (zaspy minimalnie wyżej)
+  for (let i = 0; i < pw.count; i++) { const x = pw.getX(i), z = pw.getZ(i), l = plat(x, z), zs = zaspa(x, z); pw.setY(i, .012 * zs * (1 - l));
     const c = cS.clone().lerp(cZ, .5 * (1 - zs)).lerp(cL.clone().lerp(cLc, sm((l - .6) / .4)), l * .8); kw.push(c.r, c.g, c.b); }
   gw.setAttribute('color', new THREE.Float32BufferAttribute(kw, 3)); gw.computeVertexNormals();
   const wierzch = new THREE.Mesh(gw, tnij(wytnijPrzereble(toon('#ffffff', { map: ft, vertexColors: true })))); wierzch.receiveShadow = true; add(wierzch, 0, yG, 0); wierzch.userData.lodWierzch = true;
@@ -451,30 +452,59 @@ function lodJeziora(o = {}) {
   gs.setAttribute('color', new THREE.Float32BufferAttribute(ks, 3));
   const spod = new THREE.Mesh(gs, tnij(wytnijPrzereble(new THREE.MeshBasicMaterial({ map: kt, vertexColors: true })))); add(spod, 0, yD, 0); spod.userData.lodSpod = true; spod.userData.bezZanurzenia = true;   // spód lodu: nie „zanurzony” obiekt (zachowuje otwory i kolejność)
   // przeręble
-  const rantM = tnij(toon('#b4dbe8', { side: THREE.DoubleSide })), wodaM = tnij(new THREE.MeshBasicMaterial({ color: '#2b5466', transparent: true, opacity: .9 })),
-    wodaSlupM = tnij(new THREE.MeshBasicMaterial({ color: '#3c7487', transparent: true, opacity: .55, side: THREE.BackSide, depthWrite: false })),
-    wiorM = tnij(toon('#f1f6fa')), wiorM2 = tnij(toon('#d6e6ee')), kopiecM = tnij(toon('#ffffff', { vertexColors: true }));
-  const mokryM = tnij(new THREE.MeshBasicMaterial({ color: '#9fb9c8', transparent: true, opacity: .45, depthWrite: false }));
+  const wodaM = tnij(new THREE.MeshBasicMaterial({ color: '#2b5466', transparent: true, opacity: .9 })),
+    wodaSlupM = tnij(new THREE.MeshBasicMaterial({ color: '#3c7487', transparent: true, opacity: .55, side: THREE.BackSide, depthWrite: false }));
   const swiatloT = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(235,250,255,.95)'); gr.addColorStop(1, 'rgba(235,250,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
     const g2 = g.createLinearGradient(0, 0, 64, 0); g2.addColorStop(0, 'rgba(0,0,0,1)'); g2.addColorStop(.5, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = g2; g.fillRect(0, 0, 64, 256); return new THREE.CanvasTexture(c); })();
   const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), V = (x, y, z) => new THREE.Vector3(x, y, z);
-  for (const [x, z, r = .1] of przereble) {
-    const ksz = a => 1 + .05 * Math.sin(a * 5 + x * 3) + .025 * Math.sin(a * 11 + z);   // świder zostawia prawie okrągły, lekko nierówny otwór
-    const rg = new THREE.CylinderGeometry(r, r * 1.03, GR, 26, 2, true), rp = rg.attributes.position; for (let i = 0; i < rp.count; i++) { const a = Math.atan2(rp.getZ(i), rp.getX(i)), k = ksz(a); rp.setX(i, rp.getX(i) * k); rp.setZ(i, rp.getZ(i) * k); }
-    rg.computeVertexNormals(); add(new THREE.Mesh(rg, rantM), x, (yG + yD) / 2, z);
+  // tekstura wiórów: drobne ziarna lodu i śniegu (biel, szarość mokrego śniegu, niebieskawe okruchy lodu)
+  const wc = document.createElement('canvas'); wc.width = wc.height = 256; const wg = wc.getContext('2d'); wg.fillStyle = '#ffffff'; wg.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2400; i++) { const t = R(), v = t < .5 ? `rgba(${190 + R() * 45 | 0},${203 + R() * 40 | 0},${215 + R() * 35 | 0},.6)` : t < .8 ? 'rgba(255,255,255,.95)' : 'rgba(170,205,222,.6)';
+    wg.fillStyle = v; wg.beginPath(); wg.ellipse(R() * 256, R() * 256, .7 + R() * 2.2, .5 + R() * 1.4, R() * 3, 0, 7); wg.fill(); }
+  const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.wrapS = wt.wrapT = THREE.RepeatWrapping;
+  const usypM = tnij(toon('#ffffff', { vertexColors: true, map: wt })), grudM = tnij(toon('#ffffff')), sryzM = tnij(toon('#eef5f8')), brejaM = tnij(toon('#ffffff', { vertexColors: true, map: wt })), rantKM = tnij(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));   // ścianka otworu: lód prześwituje (bez cieniowania – nie bieleje od słońca)
+  const cSn = C('#f3f7fa'), cMok = C('#a3b8c5'), cWior = C('#eaf1f5'), cLodR = C('#6a9fb3'), cLodD = C('#2f6074');
+  // przerębel: [x, z, r, { czysta, kier }] – czysta: wędkarz wybrał śryż czerpakiem (czysta woda, obok kupka wybranej brei); kier – strona, na którą świder odrzucał wióry
+  for (const [x, z, r = .1, op = {}] of przereble) {
+    const fa = op.kier ?? R() * 6.28, ksz = a => 1 + .04 * Math.sin(a * 5 + x * 3) + .02 * Math.sin(a * 11 + z);   // świder zostawia prawie okrągły, lekko nierówny otwór
+    // ścianka otworu: u góry przecięta warstwa śniegu (2–3 cm), niżej lód – ciemniejszy w głębi
+    const rg = new THREE.CylinderGeometry(r, r * 1.02, GR, 28, 8, true), rp = rg.attributes.position, rk = [];
+    for (let i = 0; i < rp.count; i++) { const a = Math.atan2(rp.getZ(i), rp.getX(i)), k = ksz(a), yy = rp.getY(i) + GR / 2; rp.setX(i, rp.getX(i) * k); rp.setZ(i, rp.getZ(i) * k);
+      const c = yy > GR - .016 ? cSn : cLodR.clone().lerp(cLodD, 1 - yy / GR); rk.push(c.r, c.g, c.b); }
+    rg.setAttribute('color', new THREE.Float32BufferAttribute(rk, 3)); rg.computeVertexNormals(); add(new THREE.Mesh(rg, rantKM), x, (yG + yD) / 2, z);
     const wsl = new THREE.Mesh(new THREE.CylinderGeometry(r * .99, r * .99, -.015 - yD, 26, 1, true), wodaSlupM); wsl.layers.set(NOINK); add(wsl, x, (yD - .015) / 2, z);   // słup wody w otworze (widać go w przekroju lodu)
-    const w = new THREE.Mesh(new THREE.CircleGeometry(r * 1.04, 26).rotateX(-Math.PI / 2), wodaM); w.layers.set(NOINK); add(w, x, -.015, z);   // woda stoi w otworze ok. 7 cm pod wierzchem lodu
-    // kopiec wiórów po świdrze: nieregularny wał rozmoczonego śniegu i lodu dookoła otworu (bielszy na grzbiecie, szary i mokry przy otworze)
-    const kg2 = new THREE.RingGeometry(r * 1.08, r * 3.2, 40, 6).rotateX(-Math.PI / 2), kp = kg2.attributes.position, kk = [], fa = R() * 6, cB = C('#f6f9fc'), cM = C('#b9ccd8');
-    for (let i = 0; i < kp.count; i++) { const px = kp.getX(i), pz = kp.getZ(i), d = Math.hypot(px, pz), a = Math.atan2(pz, px), u = (d - r * 1.08) / (r * 2.12);
-      const h = .028 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, u) * 1.15))) ** 1.4 * (.55 + .45 * Math.sin(a * 2 + fa)) * (.8 + .2 * Math.sin(a * 9 + fa * 2)) * (1 + .4 * sm((Math.cos(a - fa) - .2) / .8));   // więcej wiórów po jednej stronie (tam odrzuca świder)
-      kp.setY(i, h * (u < 1 ? 1 : 0)); const c = cM.clone().lerp(cB, sm(u * 1.6)); kk.push(c.r, c.g, c.b); }
-    kg2.setAttribute('color', new THREE.Float32BufferAttribute(kk, 3)); kg2.computeVertexNormals();
-    const kop = new THREE.Mesh(kg2, kopiecM); kop.receiveShadow = true; kop.layers.set(NOINK); add(kop, x, yG + .002, z);   // bez tuszu: miękki, śnieżny wał
-    const ms = new THREE.Mesh(new THREE.RingGeometry(r * 1.04, r * 1.5, 26).rotateX(-Math.PI / 2), mokryM); ms.layers.set(NOINK); add(ms, x, yG + .004, z);   // mokra obwódka przy samym otworze
-    const n = 18, wi = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), R() < .5 ? wiorM : wiorM2, n);
-    for (let k = 0; k < n; k++) { const a = R() * 6.28, d = r * (1.3 + R() * 2.2), s = .004 + R() * .009; q.setFromEuler(new THREE.Euler(R() * 3, R() * 3, R() * 3)); M4.compose(V(x + Math.cos(a) * d, yG + .02 * (1 - Math.abs(d / r - 2.2) / 1.2), z + Math.sin(a) * d), q, V(s * 1.5, s * .6, s)); wi.setMatrixAt(k, M4); }
-    wi.layers.set(NOINK); scene.add(wi);   // pojedyncze grudki lodu na kopcu (bez tuszu – drobne)
+    const w = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(-Math.PI / 2), wodaM); w.layers.set(NOINK); add(w, x, -.015, z);   // woda stoi w otworze ok. 7 cm pod wierzchem lodu
+    // USYP po świdrze: wióry lodu wyniesione spiralą świdra leżą wokół otworu – najwyżej tuż przy krawędzi (3–4 cm), opadają na zewnątrz,
+    // więcej po stronie odrzutu; nieregularny zewnętrzny brzeg; przy otworze mokre i szare (wylana woda), dalej białe ziarna na śniegu
+    const ROUT = a => r * (2.6 + .5 * Math.sin(a * 3 + fa) + .35 * Math.sin(a * 7 - x) + 1.6 * Math.max(0, Math.cos(a - fa)) ** 2);
+    const hU = (u, a) => .034 * (1 - u) ** 1.6 * (.25 + .75 * sm(u / .16)) * (.75 + .25 * Math.sin(a * 4 + fa * 3)) * (1 + .5 * Math.max(0, Math.cos(a - fa)) ** 2);
+    const NA = 48, NR = 10, pos = [], kol = [], uv = [], idx = [];
+    for (let ia = 0; ia <= NA; ia++) { const a = ia / NA * Math.PI * 2;
+      for (let ir = 0; ir <= NR; ir++) { const u = ir / NR, d = r * 1.03 * ksz(a) + (ROUT(a) - r * 1.03) * u, px = Math.cos(a) * d, pz = Math.sin(a) * d;
+        const h = ir === NR ? 0 : hU(u, a) + .003 * Math.sin(px * 140 + pz * 90) * (1 - u);
+        pos.push(px, h + wysLodu(x + px, z + pz) - yG, pz); uv.push((x + px) * 5, (z + pz) * 5);
+        const c = cMok.clone().lerp(cWior, sm((u - .02) / .25) * (.8 + .2 * Math.sin(a * 6 + fa))).lerp(cSn, sm((u - .6) / .4)); kol.push(c.r, c.g, c.b); } }
+    for (let ia = 0; ia < NA; ia++) for (let ir = 0; ir < NR; ir++) { const a0 = ia * (NR + 1) + ir, a1 = a0 + NR + 1; idx.push(a0, a1, a0 + 1, a0 + 1, a1, a1 + 1); }   /* ściany do góry */
+    const ug = new THREE.BufferGeometry(); ug.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ug.setAttribute('color', new THREE.Float32BufferAttribute(kol, 3));
+    ug.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); ug.setIndex(idx); ug.computeVertexNormals();
+    const usyp = new THREE.Mesh(ug, usypM); usyp.receiveShadow = true; add(usyp, x, yG + .0015, z);
+    // grudki i płatki lodu na usypie (z wierzchniej warstwy lodu – większe płaskie okruchy; z głębi – drobne ziarna)
+    const n = 420, gr = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), grudM, n), kc = new THREE.Color();
+    for (let k = 0; k < n; k++) { const a = fa + (R() - .5) * (R() < .6 ? 2.6 : 6.28), u = Math.pow(R(), 1.8) * .9, d = r * 1.03 + (ROUT(a) - r * 1.03) * u, duzy = R() < .06;
+      const s = duzy ? .004 + R() * .003 : .0015 + R() * .002; q.setFromEuler(new THREE.Euler((R() - .5) * .8, R() * 6.28, (R() - .5) * .8));
+      M4.compose(V(x + Math.cos(a) * d, wysLodu(x + Math.cos(a) * d, z + Math.sin(a) * d) + .0015 + hU(u, a) + s * .15, z + Math.sin(a) * d), q, V(s * 1.4, s * (duzy ? .3 : .5), s)); gr.setMatrixAt(k, M4);
+      kc.set(R() < .55 ? '#f4f8fb' : R() < .6 ? '#cfe3ec' : '#b9cbd6'); gr.setColorAt(k, kc); }
+    gr.layers.set(NOINK); gr.receiveShadow = true; scene.add(gr);
+    if (op.czysta) {   // wybrany czerpakiem śryż: mokra, szara kupka brei z boku otworu
+      const ka = fa + Math.PI * .6, kd = r * 3.2;
+      for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 8), brejaM), bp = b.geometry.attributes.position, bk = [];
+        for (let i = 0; i < bp.count; i++) { const c = C('#bccbd5').lerp(C('#e6eef3'), Math.max(0, bp.getY(i))); bk.push(c.r, c.g, c.b); }
+        b.geometry.setAttribute('color', new THREE.Float32BufferAttribute(bk, 3)); const s = .02 + R() * .014;
+        b.scale.set(s * 1.4, s * .4, s); b.rotation.y = R() * 3; b.layers.set(NOINK); const bx = x + Math.cos(ka) * kd + (R() - .5) * .06, bz = z + Math.sin(ka) * kd + (R() - .5) * .06; add(b, bx, wysLodu(bx, bz) + .003, bz); } }
+    else {   // świeży otwór: na wodzie pływa śryż (drobne kawałki lodu po wierceniu)
+      const ns = 46, sr = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 6).rotateX(-Math.PI / 2), sryzM, ns);
+      for (let k = 0; k < ns; k++) { const a = R() * 6.28, d = Math.sqrt(R()) * r * .92, s = .004 + R() * .01; q.setFromEuler(new THREE.Euler(0, R() * 6, 0)); M4.compose(V(x + Math.cos(a) * d, -.013, z + Math.sin(a) * d), q, V(s, 1, s * (.6 + R() * .4))); sr.setMatrixAt(k, M4); }
+      sr.layers.set(NOINK); scene.add(sr); }
     const sw = new THREE.Mesh(new THREE.ConeGeometry(r * 7, 4.5, 20, 1, true), new THREE.MeshBasicMaterial({ map: swiatloT, transparent: true, opacity: .17, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     sw.layers.set(NOINK); add(sw, x, yD - 2.25, z);   // smuga światła pod przeręblą: wierzchołek w otworze, rozszerza się ku dnu
     const pw2 = new THREE.Mesh(new THREE.CircleGeometry(r * 3, 24).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: POSWIATA(), transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
@@ -486,7 +516,7 @@ function lodJeziora(o = {}) {
   for (const sc of o.sciezki || []) { let lewa = 1;
     for (let i = 0; i < sc.length - 1; i++) { const [x0, z0] = sc[i], [x1, z1] = sc[i + 1], L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(x1 - x0, z1 - z0);
       for (let d = 0; d < L; d += .38) { const x = x0 + (x1 - x0) * d / L + Math.cos(a) * .11 * lewa, z = z0 + (z1 - z0) * d / L - Math.sin(a) * .11 * lewa; lewa = -lewa;
-        if (TEREN(x, z) > yG + .02 || przereble.some(([px, pz, pr = .1]) => Math.hypot(x - px, z - pz) < pr * 3.4)) continue;
+        if (TEREN(x, z) > yG + .02 || przereble.some(([px, pz, pr = .1]) => Math.hypot(x - px, z - pz) < pr * 5)) continue;
         const m = new THREE.Mesh(new THREE.PlaneGeometry(.13, .28).rotateX(-Math.PI / 2), slM); m.rotation.y = a + (R() - .5) * .15; m.layers.set(NOINK); add(m, x, yG + .016, z); } } }
   // ściana przekroju (widoczna tylko przy aktywnym przekroju): warstwa śniegu, czysty lód z pęcherzykami i smugami, niżej lód szklisty
   const pc = document.createElement('canvas'); pc.width = 1024; pc.height = 128; const pg = pc.getContext('2d');
@@ -536,7 +566,7 @@ function swiatJezioro(o = {}) {
     grzybienie(-18, 3, 10, 3); grzybienie(-14, -6, 8, 2.5);
     for (const [x, z] of [[-19, 2], [-17, 6], [-15.5, 4], [-21, -1], [-13.5, 8], [-18.5, 9]]) roslinaWodna(x, z, 1.1 + R() * .3);
   }
-  for (let i = 0; i < 14; i++) { const x = -14 + R() * 26, z = -10 + R() * 22; if (Math.abs(x + 4) < 3 && z > 4) continue; if (g && Math.hypot(x - g.x, z - g.z) < g.r) continue; kamien(x, z, .5 + R() * .9); }
+  for (let i = 0; i < 14; i++) { const x = -14 + R() * 26, z = -10 + R() * 22; if (Math.abs(x + 4) < 3 && z > 4) continue; if (g && Math.hypot(x - g.x, z - g.z) < g.r) continue; if (o.lodNowy && TEREN(x, z) > -1.2) continue; kamien(x, z, .5 + R() * .9); }
   if (!o.bezKonarow) { konar(5, 0, 6, .6); konar(-11, -4, 4, -.4); }
   chmura(-40, 34, -160, 7); chmura(50, 40, -200, 9); chmura(0, 46, -260, 10);
 }

@@ -1,47 +1,67 @@
-# Okoń spod lodu – rolka TikTok/Reels (Atlas 3D, scenariusz v1 do akceptacji)
+# Okoń spod lodu – rolka TikTok/Reels (Atlas 3D, scenariusz v2 do akceptacji)
 
-- **Format:** pion 1080×1920, ok. **70 s**. Jedno ciągłe zimowe ujęcie na zamarzniętym jeziorze (`ZIMA` + lód), przeloty kamery bez cięć, pod lód wchodzimy ujęciem pół na pół przez przerębel.
-- **Lektor:** „JA Paweł”, eleven_v4, jedna generacja po akceptacji makiety. Liczby słownie, tempo ×1,1. Tekst niżej ma ok. **190 słów**.
-- **Postacie i assety:** wędkarz 3D w stroju zimowym (siedzi na skrzynce, wędka podlodowa w prawej ręce, lewa kręci kołowrotkiem), okoń 3D i ławica, mormyszka, blaszka, balanser, kiwok, świder, pierzchnia, kolce, kamizelka. **Nowe modele z Twojego komputera** podmienimy, gdy trafią na GitHub.
-- **Zasady:** każdy atak kończy się przynętą w pysku, ruch w czasie rzeczywistym, napisy wchodzą przy pierwszym słowie swojej frazy, muted-first (napisy niosą całą treść bez dźwięku).
+- **Format:** pion 1080×1920, ok. **70–75 s**. Jedno ciągłe zimowe ujęcie na zamarzniętym jeziorze (`atlas3d/swiat_lod.js`), przeloty kamery bez cięć,
+  pod lód wchodzimy przekrojem lodu przez przerębel (pół na pół). Ujęcia czynności wędkarza z bliska (POV) przeplatane widokiem spod lodu.
+- **Lektor:** „JA Paweł”, eleven_v4, jedna generacja po akceptacji makiety. Liczby słownie, tempo ×1,1. Tekst niżej: ok. **210 słów**.
+- **Główna idea:** widz ma wiedzieć, **jak znaleźć ryby i co zrobić, żeby je złowić** – praktycznie, bez przeładowania.
+- **v2 (uwagi użytkownika):** warstwy wody zamiast samego dna, co po pierwszym okoniu, kolejność zmian przy braku brań, małe gumy i błystki,
+  krótki hol, bezpieczeństwo skrócone z odesłaniem do osobnego filmu, przepisy bez listy parametrów, czerpak / cedzak do śryżu.
+- **Postacie i assety:** wędkarz 3D zimą (skrzynka, wędka podlodowa w prawej ręce, lewa kręci kołowrotkiem), okoń 3D i ławica, mormyszka z ochotką,
+  błystka podlodowa, mała guma, kiwok, świder, czerpak, kolce, kamizelka. **Nowe modele z Twojego komputera** podmienimy, gdy trafią na GitHub.
+- **Zasady:** każdy atak kończy się przynętą w pysku, ruch w czasie rzeczywistym, napisy wchodzą przy pierwszym słowie swojej frazy, muted-first.
 - Oznaczenie **por.** = rada z praktyki wędkarskiej (patrz `okon_lod_research.md`).
 
-## Hook – warianty (skill hook-writer)
-- **A (błąd, wybrany):** „Siedzisz nad jedną dziurą i nic? Pod lodem ta ryba nie czeka – chodzi stadem.” Napis: **JEDNA DZIURA = ZERO BRAŃ?**
-- B (ciekawość): „Pod lodem ta ryba wędruje. Jedna przerębel to za mało – pokażę ci, jak ją znaleźć.”
-- C (stawka): „Zanim wejdziesz na lód po tę rybę, sprawdź jedną liczbę.”
+## Hook
+- **A (wybrany, v2):** „Siedzisz nad jedną dziurą i nic? A kilka metrów dalej może przepływać cała ławica.” Napis: **JEDNA DZIURA = ZERO BRAŃ?**
+  Precyzyjniej niż v1 („chodzi stadem”): nie każdy okoń, zwłaszcza duży, pływa w zwartej ławicy. Gatunek pada dopiero w scenie 2 (zasada projektu).
+- B: „Pod lodem ta ryba wędruje. Jedna przerębel to za mało – pokażę ci, jak ją znaleźć.”
+- C: „Zanim wejdziesz na lód po tę rybę, sprawdź jedną liczbę.” (odpada – bezpieczeństwo jest teraz krótkie)
 
-A wygrywa: konkretny błąd, który zna każdy początkujący, i obraz, który od razu go pokazuje (pusta przerębel, a obok przepływa ławica). Treść spłaca obietnicę w scenie 5.
+Obraz hooka: wędkarz nad jedną przeręblą na płyciźnie (`MIEJSCA.samotna`), kiwok nieruchomy; przekrój lodu – kilka metrów dalej pod lodem przepływa ławica.
+Ostatnie ujęcie (scena 11) pokazuje z góry rząd otworów na spadzie – pętla do początku.
 
 ## Sceny
 
 | # | Czas | Obraz | Napis | Lektor | Źródło |
 |---|---|---|---|---|---|
-| 1 | 0–4 s | Pół na pół przez przerębel: nad lodem wędkarz nad jedną dziurą, kiwok nieruchomy. Pod lodem tuż obok przepływa ławica. | JEDNA DZIURA = ZERO BRAŃ? | Siedzisz nad jedną dziurą i nic? Pod lodem ta ryba nie czeka – chodzi stadem. | Wikipedia pl (stadny), por. |
-| 2 | 4–8 s | Okoń 3D pod lodem płynie przez kadr, z góry przebija światło przez lód. | OKOŃ SPOD LODU · wszystko w minutę | To okoń. Pokażę ci wszystko, żeby złowić go spod lodu. | Wikipedia pl („łowiony spod lodu”) |
-| 3 | 8–17 s | Wędkarz uderza pierzchnią, w otworze miarka z kreską 10 cm. Ikony: kolce na szyi, kamizelka, drugi wędkarz w oddali. Trzciny i ujście z czerwonym ✗. | min. 10 cm lodu · kolce · kamizelka · nie sam | Najpierw lód: wchodź dopiero na co najmniej dziesięć centymetrów czystego lodu. Nie sam, z kolcami i w kamizelce. Omijaj trzciny i ujścia. | gov.pl (PSP, policja), WOPR, Wody Polskie |
-| 4 | 17–24 s | Przelot pod lodem nad dnem: spad, górka, resztki roślin, ławica przy dnie. Strzałki „płycej → głębiej”. | spady · górki · resztki roślin | Szukaj go na spadach, górkach i przy resztkach roślin. Na pierwszym lodzie zwykle płycej, w środku zimy głębiej. | por.; Eckmann i Imbrock 1996 (zimą głębiej) |
-| 5 | 24–32 s | Widok z góry: rząd otworów, kreska trasy wędkarza. Przy jednym otworze branie, wokół szybko powstają kolejne. | kilka otworów · brak brań → dalej | Wywierć kilka otworów. Nie ma brań po kilku minutach? Idź dalej. Jest branie? Wierć wokół, bo stado jest blisko. | por. |
-| 6 | 32–40 s | Zbliżenia sprzętu po kolei: krótka wędka z kiwokiem, cienka żyłka, mormyszka, blaszka, balanser. | krótka wędka + kiwok · cienka żyłka · małe przynęty | Sprzęt: krótka wędka z kiwokiem, cienka żyłka i małe przynęty: mormyszka, blaszka albo balanser. | por.; Decathlon (kiwok) |
-| 7 | 40–45 s | Mormyszka z nadzianą ochotką, obok mniejsza mormyszka. | ochotka · przy słabych braniach mniejsza | Na mormyszkę nadziej ochotkę, a przy słabych braniach weź mniejszą przynętę. | por. |
-| 8 | 45–55 s | Pod lodem: mormyszka opada do dna, unosi się z drobnym drżeniem, pauza. Okoń podpływa, atakuje w pauzie – mormyszka w pysku. Nad lodem kiwok się prostuje, zacięcie. Licznik: „dno · drżenie · pauza”. | dno → drżenie → PAUZA | Opuść przynętę do dna, unieś ją drobnym drżeniem i zrób pauzę. Branie często widać jako uniesienie albo zatrzymanie kiwoka. | por. |
-| 9 | 55–59 s | Słońce nisko nad lodem, potem zmierzch i ikona księżyca z ✗. | rano i przed zmrokiem · nocą zakaz | Łów rano i przed zmrokiem. Nocą spod lodu łowić nie wolno. | Wikipedia pl, FishBase (świt i zmierzch); RAPR 5.3 |
-| 10 | 59–68 s | Karta przepisów na lodzie: otwór ≤ 20 cm, ≥ 1 m między otworami, 10 m od innych, wymiar okonia. | otwór do 20 cm · 1 m odstępu · 10 m od innych · państwowo brak wymiaru · PZW najczęściej 20 cm | Otwór do dwudziestu centymetrów, metr odstępu i dziesięć metrów od innych. Według przepisów państwowych okoń nie ma wymiaru, ale na wodach PZW najczęściej dwadzieścia centymetrów. Zawsze sprawdź swoje zezwolenie. | RAPR 5.2, 5.5; Dz.U. 2023 poz. 1373; pzw_typowy |
-| 11 | 68–72 s | Okoń wyjęty z przerębli, kamera odjeżdża w górę: na lodzie rząd otworów (kontrast z jedną dziurą z hooka – pętla do początku). | ZAPISZ przed wyjazdem na lód | Zapisz przed wyjazdem na lód i obserwuj Wiśnia Wędkuje. | — |
+| 1 | 0–4 s | Pół na pół (przekrój lodu): wędkarz nad jedną dziurą, kiwok stoi. Kilka metrów dalej pod lodem przepływa ławica. | JEDNA DZIURA = ZERO BRAŃ? | Siedzisz nad jedną dziurą i nic? A kilka metrów dalej może przepływać cała ławica. | Wikipedia pl (stadny), por. |
+| 2 | 4–9 s | Kamera schodzi pod lód za ławicą; okoń 3D płynie wzdłuż spadu, z góry światło z przerębli. | OKOŃ SPOD LODU | To okoń. Zimą często chodzi stadami wzdłuż spadów – pokażę ci, jak go znaleźć i złowić. | Wikipedia pl; Eckmann i Imbrock 1996 |
+| 3 | 9–15 s | Kamera wraca nad lód: wędkarz w kamizelce, kolce na szyi, druga osoba w oddali. Ikony: kolce, kamizelka, druga osoba. | Bezpieczeństwo na lodzie – zobacz też osobny film na moim profilu | Pamiętaj, że bezpieczeństwo na lodzie to podstawa: nie wchodź sam, weź kolce i kamizelkę. Więcej w moim osobnym filmie. | gov.pl (PSP), WOPR |
+| 4 | 15–22 s | Przelot pod lodem: półka, spad, górka, resztki roślin, ławica przy krawędzi. Strzałki „płycej → głębiej”. | spady · górki · resztki roślin | Szukaj go na spadach, podwodnych górkach i przy resztkach roślin. Na pierwszym lodzie zwykle płycej, w środku zimy głębiej. | por.; Eckmann i Imbrock 1996 (zimą głębiej) |
+| 5 | 22–30 s | Z góry: rząd otworów na spadzie, trasa wędkarza. Licznik zmian: **1 głębokość → 2 tempo → 3 przynęta / otwór**. | kilka otworów · zmieniaj po kolei | Wywierć kilka otworów i chodź między nimi. Nie ma brań? Najpierw zmień głębokość, potem tempo, a dopiero na końcu przynętę albo otwór. | por. |
+| 6 | 30–38 s | POV: krótka wędka z kiwokiem, cienka żyłka; wędkarz wybiera śryż z otworu czerpakiem i odkłada go na kupkę obok. Wstawka: cedzak z kuchni. | krótka wędka + kiwok · cienka żyłka · czerpak (albo cedzak 😉) | Sprzęt: krótka wędka z kiwokiem i cienka żyłka. Do wybierania śryżu przyda się czerpak, a jak go nie masz – pożycz od mamy albo żony cedzak z kuchni. | por. |
+| 7 | 38–42 s | Zbliżenia: mormyszka z ochotką, mała błystka podlodowa, mała guma. | mormyszka + ochotka · błystka · mała guma | Przynęty: mormyszka z ochotką, mała błystka podlodowa albo mała guma. | por. |
+| 8 | 42–50 s | Pod lodem: mormyszka przy dnie → unoszenie z drżeniem → pauza, warstwy wody zaznaczone liniami; przy jednej warstwie znacznik „branie tu”. | dno → drżenie → pauza · sprawdzaj warstwy | Zacznij przy dnie, unoś przynętę drobnym drżeniem i rób pauzy. Sprawdzaj kolejne warstwy wody i zapamiętaj, gdzie było branie. | por. |
+| 9 | 50–58 s | Okoń atakuje w pauzie – mormyszka w pysku. Nad lodem kiwok staje / unosi się, krótkie zacięcie, hol na napiętej żyłce, okoń wyjęty przez otwór. Pod lodem: obok kolejne okonie. | krótkie zacięcie · napięta żyłka · zostań w miejscu | Kiwok stanął albo się uniósł? Zatnij krótko i trzymaj napiętą żyłkę. Złowiłeś jednego? Łów dalej w tym samym miejscu – stado może być tuż obok. | por. |
+| 10 | 58–68 s | Niskie słońce nad lodem, potem karta przepisów na lodzie. | Przepisy zależą od łowiska i okręgu · nocą zakaz · bez ryby jako przynęty · liczba wędek · wymiar okonia na wodach PZW od 18 do 25 cm | Często żeruje rano i przed zmrokiem, ale nocą spod lodu łowić nie wolno. Liczba wędek, przynęty i wymiar zależą od łowiska. Zawsze sprawdź regulamin i zezwolenie na konkretną wodę. | Wikipedia pl, FishBase; RAPR 5.1, 5.3, 5.6; `data/przepisy_pzw.json` |
+| 11 | 68–72 s | Okoń w dłoniach, kamera odjeżdża w górę: na lodzie rząd otworów (kontrast z jedną dziurą z hooka – pętla). | ZAPISZ przed wyjazdem na lód | Zapisz przed wyjazdem na lód i obserwuj Wiśnia Wędkuje. | — |
+
+Scena 9 może się zlać z ujęciem prowadzenia (scena 8) w jedno ciągłe ujęcie pod lodem.
+
+## Pełny tekst lektora (do przeczytania)
+Siedzisz nad jedną dziurą i nic? A kilka metrów dalej może przepływać cała ławica.
+To okoń. Zimą często chodzi stadami wzdłuż spadów – pokażę ci, jak go znaleźć i złowić.
+Pamiętaj, że bezpieczeństwo na lodzie to podstawa: nie wchodź sam, weź kolce i kamizelkę. Więcej w moim osobnym filmie.
+Szukaj go na spadach, podwodnych górkach i przy resztkach roślin. Na pierwszym lodzie zwykle płycej, w środku zimy głębiej.
+Wywierć kilka otworów i chodź między nimi. Nie ma brań? Najpierw zmień głębokość, potem tempo, a dopiero na końcu przynętę albo otwór.
+Sprzęt: krótka wędka z kiwokiem i cienka żyłka. Do wybierania śryżu przyda się czerpak, a jak go nie masz – pożycz od mamy albo żony cedzak z kuchni.
+Przynęty: mormyszka z ochotką, mała błystka podlodowa albo mała guma.
+Zacznij przy dnie, unoś przynętę drobnym drżeniem i rób pauzy. Sprawdzaj kolejne warstwy wody i zapamiętaj, gdzie było branie.
+Kiwok stanął albo się uniósł? Zatnij krótko i trzymaj napiętą żyłkę. Złowiłeś jednego? Łów dalej w tym samym miejscu – stado może być tuż obok.
+Często żeruje rano i przed zmrokiem, ale nocą spod lodu łowić nie wolno. Liczba wędek, przynęty i wymiar zależą od łowiska. Zawsze sprawdź regulamin i zezwolenie na konkretną wodę.
+Zapisz przed wyjazdem na lód i obserwuj Wiśnia Wędkuje.
 
 ## Opis posta (szkic, do dopracowania skillami caption-writer + hashtag-strategy + instagram-seo)
-ATLAS 3D – OKOŃ SPOD LODU. Jak złowić okonia zimą: bezpieczny lód, gdzie szukać, sprzęt, mormyszka i przepisy w minutę. Zapisz przed wyjazdem na lód.
+ATLAS 3D – OKOŃ SPOD LODU. Jak znaleźć i złowić okonia zimą: gdzie szukać, jak prowadzić mormyszkę, co zmieniać przy braku brań i co robić po pierwszej rybie. Zapisz przed wyjazdem na lód.
 #okoń #wędkarstwopodlodowe #mormyszka #wędkarstwo #okonie
 
-## Co trzeba dorobić w 3D przed makietą
-- Świat zimowy: zamarznięte jezioro (`ZIMA`, `lod`), śnieg na lodzie, przeręble jako otwory w tafli z widokiem pod lód, ślady na śniegu.
-- Wędkarz 3D zimą: kurtka i czapka zimowa, siedzi na skrzynce; wędka podlodowa z kiwokiem i małym kołowrotkiem (kręcenie lewą ręką jak w modelu letnim).
-- Narzędzia: świder, pierzchnia, kolce asekuracyjne na sznurku, kamizelka.
-- Przynęty: mormyszka z ochotką (jest `mormyszka`), blaszka podlodowa, balanser.
-- Miarka grubości lodu w otworze.
-- **Nowe modele z Twojego komputera**: po wrzuceniu na GitHub podmienię nimi te z repozytorium.
+## Świat 3D (stan)
+- Gotowe: zamarznięte jezioro (`lodJeziora`), przeręble 15 cm z usypem wiórów po świdrze (wyżej przy otworze, więcej po stronie odrzutu, mokre i szare
+  przy krawędzi), śryż na wodzie w świeżych otworach, czysta woda i kupka brei obok otworu wybranego czerpakiem, ścianka otworu z przeciętą warstwą śniegu,
+  ślady butów, suche trzciny w lodzie, spód lodu ze światłem z przerębli, przekrój lodu do ujęć pół na pół.
+- Do zrobienia: wędkarz zimą, druga osoba, świder, czerpak, cedzak, kiwok, błystka podlodowa, mała guma, kolce, kamizelka – **z Twoich nowych modeli**, gdy trafią na GitHub.
 
 ## Do decyzji
-1. Hook A czy inny?
-2. Długość ok. 70 s – zostawić, czy ciąć do ok. 50 s (bez sceny 7 i krótsza scena 6)?
-3. Wymiar okonia (scena 10) – zostawić oba poziomy, jak w poprzednich odcinkach?
+1. Hook A v2 – OK?
+2. Długość ok. 72 s – OK?
+3. Zakończenie przepisów „Zawsze sprawdź regulamin i zezwolenie na konkretną wodę.” – stosować też w kolejnych filmach (zamiast „Zawsze sprawdź swoje zezwolenie.”)?

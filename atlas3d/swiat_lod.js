@@ -15,7 +15,7 @@ export const MIEJSCA = {};
 export const GORKA = { x: 4, z: 6, r: 4, top: -2.6 };
 
 export const ZIMA_LOD = { ...ZIMA, niebo: ['#6f8fb3', '#a9bfd3', '#e9eef2'], mgla: '#e3e9ee', slonceP: [-35, 22, 12], slonceK: '#fff1dc', slonceI: 1.5, hemiI: 1.25,
-  wodaC: '#4f8aa0', wodaG: '#173f55', wodaK: .07 };
+  wodaC: '#4f8aa0', wodaG: '#173f55', wodaK: .13 };
 
 export function ZIMOWE_JEZIORO(pora = ZIMA_LOD, o = {}) {
   nowaScena({ ...pora, seed: 23 });
@@ -29,7 +29,9 @@ export function ZIMOWE_JEZIORO(pora = ZIMA_LOD, o = {}) {
     MIEJSCA.samotna = [-21, -1.5];               // hook: jedna dziura na płyciźnie, daleko od ławicy
     MIEJSCA.druga = [spad(14, -3) + 2, 14];      // druga ekipa (≥ 10 m od wędkarza – RAPR 5.5)
     MIEJSCA.trzciny = [];
-    for (const [r, x, z] of [...rzad.map(([x, z]) => [.1, x, z]), [.1, ...MIEJSCA.samotna], [.1, ...MIEJSCA.druga], [.1, MIEJSCA.druga[0] - 1.6, 14.6]]) przereble.push([x, z, r]);
+    // średnica 15 cm (typowy świder 130–150 mm; przepisy: do 20 cm); przy głównej przerębli wędkarz wybrał śryż czerpakiem
+    rzad.forEach(([x, z], i) => przereble.push([x, z, .075, { czysta: i === 2, kier: Math.PI * .85 }]));
+    przereble.push([...MIEJSCA.samotna, .075, { czysta: true, kier: 2.4 }], [...MIEJSCA.druga, .075, { czysta: true }], [MIEJSCA.druga[0] - 1.6, 14.6, .075]);
     if (o.przereble) przereble.push(...o.przereble);
     // ślady: od brzegu (zachód) do samotnej przerębli, potem wzdłuż rzędu; druga ścieżka do drugiej ekipy
     const [sx, sz] = MIEJSCA.samotna, [gx, gz] = MIEJSCA.glowna;

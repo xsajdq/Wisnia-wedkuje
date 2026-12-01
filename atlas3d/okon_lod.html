@@ -24,7 +24,7 @@ const SC = {
   // 2. na lodzie przy rzędzie przerębli (wysokość oczu siedzącego wędkarza)
   2: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx - 2.6, 1.1, gz + 3.4], [gx, .05, gz], { fov: 50, najazd: [0, .04], orbita: .05 }); snieg(); return H1('przeręble na spadzie'); },
   // 3. zbliżenie przerębli: rant lodu, woda, wióry, rozmoczony śnieg
-  3: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx - .55, .55, gz + .6], [gx, -.02, gz], { fov: 44, najazd: [0, .03], orbita: .04 }); return H1('przerębel – zbliżenie'); },
+  3: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx - .42, .42, gz + .45], [gx, .0, gz], { fov: 42, najazd: [0, .03], orbita: .04 }); return H1('przerębel – zbliżenie'); },
   // 4. pod lodem patrząc w górę: sufit lodu, smugi światła z przerębli
   4: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx + 2.2, -1.6, gz + 3], [gx, -.3, gz], { fov: 56, najazd: [0, .04], orbita: .04 }); pod(gx, gz); return H1('pod lodem – sufit'); },
   // 5. pod lodem: spad, resztki roślin, kamienie, światło z przerębli
