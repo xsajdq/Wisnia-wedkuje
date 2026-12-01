@@ -14,10 +14,20 @@ function kotwiczka(g, x, y, r = 34, kat = 0) {          // kotwica z kółkiem: 
   const stal = '#9aa3ad';
   g.beginPath(); g.arc(0, 0, r * .22, 0, 7); obrys(g, 5); obrys(g, 2.5, stal);
   const hak = s => { g.beginPath(); g.moveTo(0, r * .2); g.lineTo(0, r * 1.25); g.quadraticCurveTo(0, r * 1.75, s * r * .55, r * 1.6); g.quadraticCurveTo(s * r * .82, r * 1.45, s * r * .78, r * 1.05); };
-  for (const s of [-1, 1]) { hak(s); obrys(g, 7); hak(s); obrys(g, 3.5, stal);
-    g.beginPath(); g.moveTo(s * r * .78, r * 1.05); g.lineTo(s * r * .62, r * 1.25); obrys(g, 4); }   // zadziory
+  for (const s of [-1, 1]) { hak(s); obrys(g, 7); hak(s); obrys(g, 3.5, stal); ostrze(g, s * r * .78, r * 1.05, s * r * .82, r * 1.45, 0, r * 1.2, 3.4, stal); }   // ostre groty z zadziorami
   g.beginPath(); g.moveTo(0, r * .2); g.lineTo(0, r * 1.7); obrys(g, 7); obrys(g, 3.5, stal);
   g.restore();
+}
+// OSTRZE HAKA: zaostrzony grot (trójkąt w kierunku końca drutu) i zadzior od wewnętrznej strony (w stronę trzonka).
+// (x, y) – koniec drutu, (cx, cy) – poprzedni punkt kontrolny krzywej (kierunek), (sx, sy) – punkt na trzonku (strona zadziora), w – grubość drutu
+function ostrze(g, x, y, cx, cy, sx, sy, w = 3.5, stal = '#b8c0c8') {
+  let dx = x - cx, dy = y - cy; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+  let nx = -dy, ny = dx; if (nx * (sx - x) + ny * (sy - y) < 0) { nx = -nx; ny = -ny; }   // n – w stronę trzonka
+  const L = w * 3.4, T = [x + dx * L, y + dy * L];
+  g.beginPath(); g.moveTo(x - nx * w * .62, y - ny * w * .62); g.lineTo(...T); g.lineTo(x + nx * w * .62, y + ny * w * .62); g.closePath();
+  wypelnij(g, stal); g.lineWidth = Math.max(1.6, w * .55); g.strokeStyle = INK; g.stroke();                                  // grot
+  g.beginPath(); g.moveTo(x + dx * L * .35 + nx * w * .4, y + dy * L * .35 + ny * w * .4); g.lineTo(x - dx * L * .45 + nx * w * 1.9, y - dy * L * .45 + ny * w * 1.9);
+  g.lineTo(x - dx * L * .05 + nx * w * .4, y - dy * L * .05 + ny * w * .4); g.closePath(); wypelnij(g, stal); g.stroke();                // zadzior
 }
 function kolko(g, x, y, r = 12) { g.beginPath(); g.ellipse(x, y, r, r * .8, 0, 0, 7); obrys(g, 6); obrys(g, 3, '#b8c0c8'); }
 function blik(g, x, y, rx, ry, a = .7) { g.beginPath(); g.ellipse(x, y, rx, ry, -.2, 0, 7); wypelnij(g, `rgba(255,255,255,${a})`); }
@@ -296,7 +306,7 @@ const STAL = '#b8c0c8';
 function hakMaly(g, x, y, dl = 60, s = 1, sz = 7) {   // pojedynczy haczyk: trzonek w dół od (x, y), kolanko i ostrze w górę (s = strona ostrza)
   const k = () => { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + dl); g.quadraticCurveTo(x, y + dl + dl * .42, x + s * dl * .3, y + dl + dl * .36); g.quadraticCurveTo(x + s * dl * .46, y + dl + dl * .28, x + s * dl * .44, y + dl * .72); };
   k(); obrys(g, sz + 1); k(); obrys(g, sz * .45, STAL);
-  g.beginPath(); g.moveTo(x + s * dl * .44, y + dl * .72); g.lineTo(x + s * dl * .36, y + dl * .86); obrys(g, sz * .5);   // zadzior
+  ostrze(g, x + s * dl * .44, y + dl * .72, x + s * dl * .46, y + dl * 1.28, x, y + dl * .8, sz * .5);   // grot z zadziorem
   return [x + s * dl * .44, y + dl * .74];   // grot (do nadziewania ochotki)
 }
 function koralik(g, x, y, r, kol) { g.beginPath(); g.arc(x, y, r, 0, 7); wypelnij(g, lg(g, x - r, y - r, x + r, y + r, [[0, '#ffffff'], [.3, kol], [1, '#3a1010']])); obrys(g, 3.5); blik(g, x - r * .3, y - r * .35, r * .3, r * .2, .9); }
@@ -321,10 +331,11 @@ function ochotki(s, O, grot, n, kb) {
 // wygina się nad korpus, grot skierowany w dół-do przodu. Ochotka nadziana na haczyk (przebita za pierwszy segment i zsunięta na kolanko),
 // zwisa z kolanka haczyka.
 function hakMormyszki(g, x0, y0) {   // od wyjścia z korpusu (x0, y0): w tył i w górę, kolanko nad korpusem, ostrze w dół; zwraca [grot, kolanko]
-  const k = () => { g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(x0 - 30, y0 - 10, x0 - 40, y0 - 52, x0 - 14, y0 - 70); g.bezierCurveTo(x0 + 8, y0 - 84, x0 + 40, y0 - 74, x0 + 48, y0 - 54); };
+  // krótki haczyk (nr 16–18): kolanko tuż nad tylną częścią korpusu, ostrze sięga do połowy korpusu
+  const k = () => { g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(x0 - 20, y0 - 6, x0 - 26, y0 - 36, x0 - 8, y0 - 46); g.bezierCurveTo(x0 + 6, y0 - 54, x0 + 26, y0 - 50, x0 + 30, y0 - 36); };
   k(); obrys(g, 8.5); k(); obrys(g, 3.8, STAL);
-  g.beginPath(); g.moveTo(x0 + 48, y0 - 54); g.lineTo(x0 + 38, y0 - 62); obrys(g, 3.5);   // zadzior
-  return [[x0 + 47, y0 - 57], [x0 + 4, y0 - 78]];
+  ostrze(g, x0 + 30, y0 - 36, x0 + 26, y0 - 50, x0 - 16, y0 - 26, 3.6);   // grot w dół z zadziorem od strony trzonka
+  return [[x0 + 31, y0 - 30], [x0 + 2, y0 - 51]];
 }
 function otwor(g, x, y) { g.beginPath(); g.ellipse(x, y, 5, 3.6, 0, 0, 7); wypelnij(g, '#2a2024'); obrys(g, 1.8, 'rgba(0,0,0,.5)'); }   // przewiercony otwór na żyłkę
 // ---------- MORMYSZKA: wolframowa kropla (poziomo, hakiem do góry), otwór w główce, koralik na wyjściu haka; opcjonalnie z ochotką ----------
@@ -373,8 +384,8 @@ export function stworzDiabelka({ dl = .03, kolor = '#2b2b30', koraliki = ['#e245
     // kotwiczka wlutowana w ostrze korpusu: wspólny trzonek w dół, trzy kolanka, groty w górę (dwa w bok, trzeci do widza – w skrócie)
     const hak = sx => { g.beginPath(); g.moveTo(120, 176); g.lineTo(120, 232); g.bezierCurveTo(120, 252, 120 + sx * 18, 260, 120 + sx * 30, 250); g.bezierCurveTo(120 + sx * 40, 242, 120 + sx * 40, 228, 120 + sx * 36, 212); };
     const przod = () => { g.beginPath(); g.moveTo(120, 232); g.bezierCurveTo(118, 250, 126, 260, 134, 252); g.lineTo(138, 236); };
-    for (const sx of [-1, 1]) { hak(sx); obrys(g, 7.5); hak(sx); obrys(g, 3.4, STAL); g.beginPath(); g.moveTo(120 + sx * 36, 212); g.lineTo(120 + sx * 28, 222); obrys(g, 3); }   // zadziory do środka
-    przod(); obrys(g, 7); przod(); obrys(g, 3.2, STAL); g.beginPath(); g.moveTo(138, 236); g.lineTo(131, 242); obrys(g, 2.6);
+    for (const sx of [-1, 1]) { hak(sx); obrys(g, 7.5); hak(sx); obrys(g, 3.4, STAL); ostrze(g, 120 + sx * 36, 212, 120 + sx * 40, 228, 120, 215, 3.3); }   // ostre groty, zadziory do środka
+    przod(); obrys(g, 7); przod(); obrys(g, 3.2, STAL); ostrze(g, 138, 236, 134, 252, 120, 236, 3);
     koralik(g, 120, 198, 8, koraliki[0]); koralik(g, 120, 214, 7, koraliki[1]);                                                 // koraliki na trzonku
     g.beginPath(); g.moveTo(120, 30); g.bezierCurveTo(152, 60, 150, 128, 120, 184); g.bezierCurveTo(90, 128, 88, 60, 120, 30); g.closePath();          // wrzeciono
     wypelnij(g, lg(g, 92, 0, 150, 0, [[0, '#9aa0aa'], [.3, kolor], [.55, '#6a6e78'], [1, '#141418']])); obrys(g, 7);
@@ -396,7 +407,7 @@ export function stworzPoziomke({ dl = .05, grzbiet = '#3f7a3a', bok = '#c9d86a',
     const hN = () => { g.beginPath(); g.moveTo(340, 112); g.lineTo(392, 112); g.quadraticCurveTo(414, 112, 410, 92); g.quadraticCurveTo(406, 76, 390, 80); };
     const hO = () => { g.beginPath(); g.moveTo(80, 112); g.lineTo(28, 112); g.quadraticCurveTo(6, 112, 10, 92); g.quadraticCurveTo(14, 76, 30, 80); };
     for (const h of [hN, hO]) { h(); obrys(g, 8); h(); obrys(g, 3.5, STAL); }
-    g.beginPath(); g.moveTo(390, 80); g.lineTo(398, 90); obrys(g, 3); g.beginPath(); g.moveTo(30, 80); g.lineTo(22, 90); obrys(g, 3);
+    ostrze(g, 390, 80, 406, 76, 395, 112, 3.5); ostrze(g, 30, 80, 14, 76, 28, 112, 3.5);   // ostre groty z zadziorami
     // ogonek-sterownik (przezroczysty plastik)
     g.beginPath(); g.moveTo(112, 104); g.lineTo(56, 62); g.quadraticCurveTo(46, 110, 56, 158); g.lineTo(112, 118); g.closePath(); wypelnij(g, 'rgba(226,69,42,.55)'); obrys(g, 5);
     for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(108, 111); g.lineTo(60, 74 + k * 24); obrys(g, 1.5, 'rgba(255,255,255,.5)'); }
