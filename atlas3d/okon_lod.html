@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Okoń spod lodu (świat 3D)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl3d.css">
+<style>.chip.miejsce { top: 150px; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<script type="module">
+// ŚWIAT do filmu „Okoń spod lodu” (scenariusz: atlas3d/scenariusze/okon_lod.md). Na razie ujęcia przeglądowe świata (do akceptacji),
+// sceny filmu dojdą po akceptacji świata i hooka.
+import { kam, babelki, mul, promienie, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu } from './silnik.js';
+import { ZIMOWE_JEZIORO, MIEJSCA, LOD_D } from './swiat_lod.js';
+window.MIEJSCA = MIEJSCA;
+const H1 = t => `<div class="chip miejsce" data-od=".1">📍 ${t}</div>`;
+const pod = (x, z, n = 40) => { ustawObszar(x, z); ustawSufit(LOD_D); babelki(n, LOD_D); mul(); };
+const SC = {
+  // 1. dron: całe zamarznięte jezioro, ślady od brzegu, rząd przerębli na spadzie, druga ekipa w oddali
+  1: () => { ZIMOWE_JEZIORO(); kam([-2, 58, 44], [-10, 0, 0], { fov: 50, najazd: [0, .06], orbita: .04 }); return H1('zamarznięte jezioro – z góry'); },
+  // 2. na lodzie przy rzędzie przerębli (wysokość oczu siedzącego wędkarza)
+  2: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx - 2.6, 1.1, gz + 3.4], [gx, .05, gz], { fov: 50, najazd: [0, .04], orbita: .05 }); snieg(); return H1('przeręble na spadzie'); },
+  // 3. zbliżenie przerębli: rant lodu, woda, wióry, rozmoczony śnieg
+  3: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx - .55, .55, gz + .6], [gx, -.02, gz], { fov: 44, najazd: [0, .03], orbita: .04 }); return H1('przerębel – zbliżenie'); },
+  // 4. pod lodem patrząc w górę: sufit lodu, smugi światła z przerębli
+  4: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx + 2.2, -1.6, gz + 3], [gx, -.3, gz], { fov: 56, najazd: [0, .04], orbita: .04 }); pod(gx, gz); return H1('pod lodem – sufit'); },
+  // 5. pod lodem: spad, resztki roślin, kamienie, światło z przerębli
+  5: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx + 5, -2.4, gz + 3.2], [gx - 1, -1.7, gz - .5], { fov: 56, najazd: [0, .05], orbita: .05 }); pod(gx, gz); promienie(3, .12); return H1('pod lodem – spad'); },
+  // 6. pół na pół przez lód: przekrój przez przerębel – na górze śnieg i las, pas lodu, pod spodem woda i spad
+  6: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna, k = -.9; kam([gx + Math.sin(k) * 1.1, .22, gz + Math.cos(k) * 1.1], [gx, .02, gz], { fov: 56, najazd: [0, .02], orbita: 0 });
+    przekrojLodu({ x: gx, z: gz, kier: k }); pod(gx, gz); return H1('pół na pół – przekrój lodu'); },
+  // 7. przy brzegu: suche trzciny w lodzie, ślady od brzegu
+  7: () => { ZIMOWE_JEZIORO(); const [tx, tz] = MIEJSCA.trzciny[2]; kam([tx + 6, 1.7, tz + 4.5], [tx, .4, tz], { fov: 50, najazd: [0, .04], orbita: .05 }); return H1('trzciny w lodzie'); },
+  // 8. samotna przerębel na płyciźnie (hook)
+  8: () => { ZIMOWE_JEZIORO(); const [sx, sz] = MIEJSCA.samotna; kam([sx + 2.4, 1.4, sz + 2.6], [sx, .05, sz], { fov: 48, najazd: [0, .04], orbita: .04 }); return H1('samotna przerębel'); },
+  // 9. pod przeręblą: patrząc w górę na otwór (światło, poświata w lodzie)
+  9: () => { ZIMOWE_JEZIORO(); const [gx, gz] = MIEJSCA.glowna; kam([gx + 1, -1.1, gz + 1], [gx, -.1, gz], { fov: 56, najazd: [0, .03], orbita: .04 }); pod(gx, gz); return H1('pod przeręblą'); },
+};
+uruchom({ sceny: SC, liczba: 9, tytul: 'OKOŃ SPOD LODU <b>ŚWIAT</b>', dlugosc: () => 4 });
+</script>
+</body>
+</html>

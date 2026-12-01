@@ -237,8 +237,8 @@ export function rdest({ pedy = 5, rozrzut = 1.5, glebia = 1.2, klosy = 3 } = {})
   g.userData = { kolysz, kolizja: [] }; return g;
 }
 // rdestnica przeszyta (Potamogeton perfoliatus): zanurzone łodygi od dna, jajowate falujące liście obejmujące łodygę (naprzemiennie)
-export function rdestnica({ n = 7, h = 1.6, rozrzut = .5 } = {}) {
-  const g = new THREE.Group(), zielona = toon('#5a9a30'), lisc = toon('#ffffff', { map: tekLiscRdestu(), side: THREE.DoubleSide, transparent: true, opacity: .92 }), kolysz = [];
+export function rdestnica({ n = 7, h = 1.6, rozrzut = .5, zima = false } = {}) {   // zima: obumarłe resztki – brunatne łodygi i liście
+  const g = new THREE.Group(), zielona = toon(zima ? '#6e5c34' : '#5a9a30'), lisc = zima ? toon('#8a7444', { side: THREE.DoubleSide }) : toon('#ffffff', { map: tekLiscRdestu(), side: THREE.DoubleSide, transparent: true, opacity: .92 }), kolysz = [];
   const geoL = new THREE.PlaneGeometry(.26, .16, 8, 4), p = geoL.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), u = (x + .13) / .26, szer = Math.sin(Math.PI * Math.min(1, u * .95 + .05)) ** .7;   // jajowaty, sercowata nasada obejmuje łodygę
     p.setXYZ(i, x + .13, y * szer, .014 * Math.sin(u * 12) * Math.abs(y) / .08); }                                                                  // falisty brzeg
@@ -251,8 +251,8 @@ export function rdestnica({ n = 7, h = 1.6, rozrzut = .5 } = {}) {
   g.userData = { kolysz, kolizja: [{ x: 0, z: 0, r: rozrzut + .2, top: h * .5 }] }; return g;
 }
 // rogatek: gęste okółki cienkich widlastych liści na łodydze („lisi ogon”), ciemnozielony
-export function rogatek({ n = 4, h = 1.2, rozrzut = .4 } = {}) {
-  const g = new THREE.Group(), zielona = toon('#2f6a26'), jasna = toon('#3f7d2c'), kolysz = [];
+export function rogatek({ n = 4, h = 1.2, rozrzut = .4, zima = false } = {}) {   // zima: rogatek zimuje zielony, ale ciemniejszy, oliwkowy i przyprószony mułem
+  const g = new THREE.Group(), zielona = toon(zima ? '#3f4f24' : '#2f6a26'), jasna = toon(zima ? '#58652f' : '#3f7d2c'), kolysz = [];
   const igla = new THREE.CylinderGeometry(.004, .006, .16, 3);
   for (let i = 0; i < n; i++) { const pl = new THREE.Group(), hh = h * (.7 + R() * .5), f = R() * 6, pts = [];
     for (let j = 0; j <= 6; j++) { const u = j / 6; pts.push(V(Math.sin(u * 2.5 + f) * .12 * u, u * hh, Math.cos(u * 2 + f) * .08 * u)); }
@@ -290,9 +290,10 @@ function liscLukowy(dl, szer, mat, kat0 = .5, luk = 1.4, n = 12) {
 }
 // trzcina pospolita (Phragmites australis): sztywne źdźbła (2–3 m), liście szerokie (2–4 cm), długie, łukowato odstające na całej wysokości,
 // na szczycie wiecha – gęsta, pierzasta, fioletowobrązowa, przewieszona na jedną stronę (tę samą w całej kępie – wiatr)
-export function trzcina({ n = 16, h = 2.6, rozrzut = .8 } = {}) {   // liście szersze i jaśniejsze – z daleka kępa nie zlewa się w czarne kreski
-  const g = new THREE.Group(), zielona = toon('#a6c45e'), lisc = toon('#86b444', { side: THREE.DoubleSide }), lisc2 = toon('#a3c95a', { side: THREE.DoubleSide }), sucha = toon('#c2b073', { side: THREE.DoubleSide }),
-    wiecha = toon('#7d5a6a'), wiecha2 = toon('#a8848a'), wiecha3 = toon('#c4a98a'), kolysz = [], wiatr = R() * 6;
+export function trzcina({ n = 16, h = 2.6, rozrzut = .8, zima = false } = {}) {   // liście szersze i jaśniejsze – z daleka kępa nie zlewa się w czarne kreski
+  // zima: trzcina zaschnięta (słomkowa, liście poskręcane i jaśniejsze, wiechy wypłowiałe, szarobeżowe)
+  const g = new THREE.Group(), zielona = toon(zima ? '#cdb47c' : '#a6c45e'), lisc = toon(zima ? '#c9ad72' : '#86b444', { side: THREE.DoubleSide }), lisc2 = toon(zima ? '#dcc690' : '#a3c95a', { side: THREE.DoubleSide }), sucha = toon(zima ? '#b29660' : '#c2b073', { side: THREE.DoubleSide }),
+    wiecha = toon(zima ? '#9d8a78' : '#7d5a6a'), wiecha2 = toon(zima ? '#bfae9a' : '#a8848a'), wiecha3 = toon(zima ? '#d8cbb6' : '#c4a98a'), kolysz = [], wiatr = R() * 6;
   for (let i = 0; i < n; i++) { const pl = new THREE.Group(), hh = h * (.75 + R() * .4); pl.add(walec(V(0, 0, 0), V(0, hh, 0), .026, .014, zielona));
     for (let j = 0; j < 9; j++) { const u = .12 + j * .085, m = j < 2 ? sucha : j % 2 ? lisc : lisc2, w = liscLukowy(.55 + R() * .25 - u * .15, .11, m, .45 + R() * .35, 1.1 + R() * .7);
       w.position.y = hh * u; w.rotation.y = j * 2.4 + R() * .6; pl.add(w); }                         // liście naprzemianległe, dookoła źdźbła
