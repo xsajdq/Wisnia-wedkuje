@@ -1,0 +1,55 @@
+# Okoń spod lodu – research (1.12.2026)
+
+Oznaczenia: **[fakt]** – źródło urzędowe, regulamin lub nauka; **[por.]** – praktyka wędkarska (poradniki), w rolce podawana jako rada.
+
+## 1. Bezpieczeństwo na lodzie
+- [fakt] Minimalna grubość lodu, na który można wejść: **10 cm**. Do wędkowania zalecane **10–12 cm** czystego, litego lodu. Tabela RCB podaje 5–7 cm dla jednej osoby, ale z ryzykiem zarwania, więc w rolce przyjmujemy 10 cm.
+- [fakt] Lód mętny (mlecznobiały) i lód pod śniegiem jest słabszy. Lód bywa cieńszy przy trzcinach, tamach i ujściach, a na środku zbiornika często cieńszy niż przy brzegu.
+- [fakt] Grubość sprawdzaj kilkoma otworami (świdrem lub pierzchnią), bliżej i dalej od brzegu. Gdy lód trzeszczy, wracaj na brzeg.
+- [fakt] Sprzęt: kamizelka asekuracyjna (najlepiej pod kurtką, chroni też przed wychłodzeniem) i kolce lodowe. Na lód co najmniej dwie osoby, w odstępie, w zasięgu wzroku.
+- Źródła: gov.pl (KPPSP Mogilno, KPPSP Łosice, KWPSP Warszawa), Wody Polskie, materiały policji (Zegrze, Siemiatycze), WOPR.
+
+## 2. Przepisy (PZW – Regulamin Amatorskiego Połowu Ryb, „Metoda podlodowa”, tekst z RAPR PZW Gorzów 2024)
+- [fakt] **5.1**: spod lodu na przynętę sztuczną inną niż mormyszka – **jedna wędka**; na przynętę naturalną lub mormyszkę – **dwie wędki**. Mormyszka = jednolity korpus **do 15 mm** z wtopionym lub wlutowanym **pojedynczym** haczykiem.
+- [fakt] **5.2**: otwory w lodzie o średnicy **nie większej niż 20 cm**, między nimi **co najmniej 1 m**.
+- [fakt] **5.3**: zakaz połowu **w porze nocnej** (od zmierzchu do świtu).
+- [fakt] **5.4**: ryby do zabrania uśmiercić od razu po złowieniu i przechowywać w pojemnikach.
+- [fakt] **5.5**: co najmniej **10 m** od innych wędkujących.
+- [fakt] **5.6**: zakaz martwej i żywej ryby jako przynęty.
+- [fakt] Uzbrojenie przy połowie spod lodu: jeden haczyk z przynętą (do 3 ostrzy, mieszczą się w kole 20 mm) albo przynęta sztuczna z najwyżej 2 haczykami (każdy do 3 ostrzy, koło 20 mm).
+- [fakt] Wymiar okonia: państwowo **brak** (Dz.U. 2023 poz. 1373). Na wodach PZW najczęściej **20 cm** (`python3 narzedzia/pzw_typowy.py okon`: 11 okręgów, zakres 18–25 cm).
+- Uwaga: okręgi mogą mieć własne odmiany (np. tylko jedna wędka spod lodu) – stąd w rolce zakończenie „Zawsze sprawdź swoje zezwolenie.”
+
+## 3. Okoń zimą (biologia)
+- [fakt] Okonia łowi się spod lodu (Wikipedia pl, Okoń pospolity). Żeruje głównie o wschodzie i zachodzie słońca (Wikipedia pl; FishBase: „preys mainly during sunrise and sunset”).
+- [fakt] Pod lodem najzimniejsza woda jest tuż pod taflą, a przy dnie ok. 4 °C (anomalia gęstości wody).
+- [fakt] Jezioro Bodeńskie (Eckmann i Imbrock 1996): jesienią okonie schodzą z litoralu na głębszą wodę na zimę; zimą w dzień leżą przy dnie, nocą podnoszą się w toń. Żerowanie przy dnie trwa przez zimę, żerowanie na planktonie ogranicza słabe światło.
+- [fakt] Okoń jest stadny: młode w ławicach, starsze w małych grupach (Wikipedia pl).
+
+## 4. Praktyka (poradniki) – w rolce jako rada
+- [por.] Szukaj przy spadach, górkach i resztkach roślin. Na początku sezonu płycej (ok. 3–6 m), w środku zimy głębiej (ok. 6–12 m), pod koniec znów płycej (fishingworldguide). Wartości zależą od łowiska – w rolce bez konkretnych metrów, tylko kierunek.
+- [por.] Ławica się przemieszcza: wierć kilka otworów, po braniu wierć wokół (poradniki rosyjskie i polskie).
+- [por.] Zestaw: krótka wędka podlodowa, kiwok (sygnalizator), cienka żyłka, małe przynęty: mormyszka (z ochotką lub bez), blaszka/błystka podlodowa, balanser (poziomka).
+- [por.] Kiwok dobrany tak, żeby pod ciężarem przynęty uginał się ok. 30–45° (Decathlon).
+- [por.] Prowadzenie: przynęta do dna, unoszenie z drobnym drżeniem, pauza, opad. Zmiana tempa pomaga przy słabych braniach. Branie widać na kiwoku jako szarpnięcie, zatrzymanie drgań albo uniesienie kiwoka.
+- [por.] W mętnej wodzie jaskrawsze przynęty, w czystej naturalne; przy słabych braniach mniejsza przynęta.
+
+## 5. Celowo pominięte
+- **Konkretne głębokości (3–6 m, 6–12 m)**: tylko jedno źródło poradnikowe, zależne od łowiska. W rolce: „na pierwszym lodzie płycej, w środku zimy głębiej” jako rada.
+- **„Wysokie ciśnienie = lepsze brania”**: brak dowodu (por. research szczupaka: wpływ ciśnienia niepotwierdzony).
+- **Zanęcanie ochotką**: przepisy okręgów bywają różne, a ochotka jako zanęta budzi spory – pomijamy, zostaje ochotka jako przynęta.
+- **Wędkowanie nocą**: zakazane spod lodu (RAPR 5.3), więc bez sceny nocnej.
+- **Tabela RCB 5–7 cm dla jednej osoby**: zbyt ryzykowna wartość; podajemy 10 cm.
+
+## Źródła
+- PZW Gorzów, Szczegółowe zasady / RAPR 2024 (rozdział „Metoda podlodowa” 5.1–5.6): https://pzw.gorzow.pl/zezwolenia/dane/2024/RAPR_PZW_Gorzow_2024.pdf
+- PZW ZG, RAPR 2020/2021: https://pzw.org.pl/pliki/prezentacje/3236/wiadomosci/199867/pliki/rapr_2020.pdf
+- KPPSP Mogilno, „Bezpieczeństwo na lodzie”: https://www.gov.pl/web/kppsp-mogilno/bezpieczenstwo-na-lodzie
+- KPPSP Łosice, „Bezpieczeństwo na zamarzniętych akwenach”: https://www.gov.pl/web/kppsp-losice/bezpieczenstwo-na-zamarznietych-akwenach
+- KWPSP Warszawa: https://www.gov.pl/web/kwpsp-warszawa/bezpieczenstwo-na-zamarznietych-akwenach
+- Wody Polskie, „Zima – wybieraj rozsądek”: https://www.gov.pl/web/wody-polskie/zima-wybieraj-rozsadek-zamarzniete-akweny-moga-byc-niebezpieczne--pamietaj-o-podstawowych-zasadach-bezpieczenstwa
+- Eckmann R., Imbrock F. (1996), zimowe migracje okonia w Jeziorze Bodeńskim (repozytorium Uniwersytetu w Konstancji): https://kops.uni-konstanz.de/entities/publication/6f8460b7-6505-4c70-ba5e-4451408b456e
+- Wikipedia pl, Okoń pospolity: https://pl.wikipedia.org/wiki/Okoń_pospolity
+- FishBase, Perca fluviatilis: https://www.fishbase.se/summary/Perca-fluviatilis.html
+- Decathlon, „Jak łowić na mormyszkę”: https://www.decathlon.pl/c/disc/jak-lowic-na-mormyszke-techniki-polowu-w-wedkarstwie_3ed7a6fa-85b7-4243-9ce9-4e7244e00a04
+- Fishing World Guide, „Wędkowanie podlodowe”: https://www.fishingworldguide.com/pl/blog/wedkowanie-podlodowe
