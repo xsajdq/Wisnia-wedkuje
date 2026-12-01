@@ -39,6 +39,10 @@ def main():
     ap.add_argument("--tlo-punkt", type=para, action="append", default=[], help="punkt NIE na rybie (np. dłoń, twarz)")
     ap.add_argument("--rozmycie", type=int, default=40)
     ap.add_argument("--rozszerz", type=int, default=9, help="poszerzenie maski w px (nieparzyste) – ratuje cienkie płetwy")
+    ap.add_argument("--szerzej", type=float, default=3, help="o ile px wycinek wychodzi poza rybę (nowa krawędź)")
+    ap.add_argument("--pioro", type=float, default=5, help="szerokość miękkiego przejścia krawędzi w px (nowa krawędź)")
+    ap.add_argument("--bez-koloru", action="store_true", help="nie mieszaj koloru brzegu ryby w paśmie poszerzenia")
+    ap.add_argument("--stara-krawedz", action="store_true", help="dawna krawędź (MaxFilter + blur, bez zapasu bbox)")
     ap.add_argument("--wygladz", type=int, default=None, help="promień zaokrąglenia konturu w px (domyślnie ~1/250 boku zdjęcia, 0 = wyłącz)")
     ap.add_argument("--nie-wypelniaj", action="store_true", help="nie wypełniaj dziur w masce (ryba wygięta w pętlę, np. węgorz)")
     ap.add_argument("--dodaj-wielokat", type=para, action="append", default=[],
@@ -98,8 +102,31 @@ def main():
         raise SystemExit("Pusta maska – popraw ramkę/punkty")
     bbox = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
 
-    # miękka krawędź maski
-    miekka = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(a.rozszerz | 1)).filter(ImageFilter.GaussianBlur(3))
+    if a.stara_krawedz:
+        # dawna krawędź: kwadratowe poszerzenie + rozmycie (ucinana na bbox maski)
+        miekka = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(a.rozszerz | 1)).filter(ImageFilter.GaussianBlur(3))
+    else:
+        # nowa krawędź: (1) wygładzenie schodków po skalowaniu maski z SAM (rozmycie + próg 0,5 = gładki kontur),
+        # (2) równe poszerzenie o `--szerzej` px po okręgu (odległość od konturu, nie kwadrat),
+        # (3) miękkie przejście (pióro) szerokości `--pioro` px wokół nowej krawędzi.
+        gl = ndimage.gaussian_filter(m.astype(float), sigma=max(2.0, max(W, H) / 450)) > 0.5
+        if gl.any():
+            m = gl
+        d_out, idx = ndimage.distance_transform_edt(~m, return_indices=True)  # odległość na zewnątrz + najbliższy piksel ryby
+        d_in = ndimage.distance_transform_edt(m)            # odległość do środka
+        sd = np.where(m, -d_in + 0.5, d_out - 0.5)          # odległość ze znakiem (+ na zewnątrz)
+        # płynne przejście (smoothstep) od `szerzej - pioro` do `szerzej + pioro` px od konturu: 50% krycia po `szerzej` px
+        t = np.clip((sd - (a.szerzej - a.pioro)) / max(2 * a.pioro, 0.5), 0, 1)
+        alfa = 1 - t * t * (3 - 2 * t)
+        miekka = Image.fromarray((alfa * 255).round().astype("uint8"))
+        if not a.bez_koloru:
+            # w paśmie poszerzenia kolor tła mieszany z kolorem brzegu ryby – bez jasnej/ciemnej obwódki z tła
+            arr = np.array(img).astype(float)
+            brzeg = ndimage.gaussian_filter(arr[idx[0], idx[1]], sigma=(2.5, 2.5, 0))  # bez smug po kopiowaniu pikseli
+            w = np.clip(0.4 + d_out / max(a.szerzej, 1), 0, 1)[..., None] * (d_out > 0)[..., None]
+            img = Image.fromarray((arr * (1 - w) + brzeg * w).round().astype("uint8"))
+        z = int(a.szerzej + a.pioro + 3)                          # bbox z zapasem, żeby nie ucinać rozmytej krawędzi
+        bbox = [max(0, bbox[0] - z), max(0, bbox[1] - z), min(W, bbox[2] + z), min(H, bbox[3] + z)]
     rozmyte = img.filter(ImageFilter.GaussianBlur(a.rozmycie))
     wynik = Image.composite(img, rozmyte, miekka)
 
