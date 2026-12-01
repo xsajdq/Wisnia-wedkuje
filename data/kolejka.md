@@ -1,6 +1,6 @@
 # Kolejka odcinków – Atlas Ryb Polski
 
-Stan: 38 gatunków (37 Sapa – film gotowy; 38 Stynka – makieta czeka na akceptację; 25 Troć jeziorowa – czeka na źródło zdjęć).
+Stan: 38 gatunków (38 Stynka – film gotowy; 25 Troć jeziorowa – czeka na źródło zdjęć). Następna: seria 2 – babka bycza.
 Rekordy Polski (Wiadomości Wędkarskie, „Oficjalne rekordy Polski” i „Normy medalowe”) obejmują tylko 30 gatunków
 słodkowodnych – mają je tylko gatunki 1–5 poniżej. Pozostałe nie mają oficjalnego rekordu, więc scena 7 potrzebuje
 innej treści (propozycja: „Największe okazy” wg FishBase/Wikipedii albo druga ciekawostka – do akceptacji przy 1. takim odcinku).
