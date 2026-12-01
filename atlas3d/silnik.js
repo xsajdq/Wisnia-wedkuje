@@ -41,7 +41,15 @@ renderer.localClippingEnabled = true;
 // PRZEKRÓJ LODU (ujęcie pół na pół przez lód): pionowa płaszczyzna tnie lód po stronie kamery; drugi warunek (clipIntersection) – tylko powyżej spodu lodu,
 // więc ryby, dno i rośliny pod lodem nigdy nie są cięte. Nieaktywny = płaszczyzna w nieskończoności.
 const CIECIE = [new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e6), new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)];
-const normMat = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide, clippingPlanes: CIECIE, clipIntersection: true });   // obustronnie: cienkie płaty (skrzydła mew, liście) zasłaniają tło także w przebiegu głębi – tusz tła nie prześwituje
+const normMat = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide, clippingPlanes: CIECIE, clipIntersection: true });
+// przebieg tuszu też ma otwory przerębli (tylko w warstwie lodu) – w przekroju lód z lewej i prawej nie łączy się kreską nad/pod otworem;
+// spód lodu widziany z góry (przez otwór w przekroju) nie daje tuszu. Wnętrze otworu (ścianka, woda) jest w warstwie POSTACIE:
+// daje głębię do mgły wody (maska), ale bez tuszu świata – żadnych kresek wewnątrz przerębli
+const PRZEREBLE = { value: Array.from({ length: 32 }, () => new THREE.Vector3(9999, 9999, 0)) }, PRZEREBLE_Y = { value: new THREE.Vector2(1e6, 1e6) }, NORM_KAMY = { value: 0 };   /* NORM_KAMY: wysokość kamery (MeshNormalMaterial nie dostaje cameraPosition) */
+normMat.onBeforeCompile = sh => { sh.uniforms.uDziury = PRZEREBLE; sh.uniforms.uLodY = PRZEREBLE_Y; sh.uniforms.uKamY = NORM_KAMY;
+  sh.vertexShader = 'varying vec3 vWl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWl = (modelMatrix * vec4(transformed, 1.)).xyz;');
+  sh.fragmentShader = 'uniform vec3 uDziury[32]; uniform vec2 uLodY; uniform float uKamY; varying vec3 vWl;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (vWl.y > uLodY.x && vWl.y < uLodY.y) { for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z * 1.04) discard;\n    if (vWl.y < uLodY.x + .02 && uKamY > vWl.y + .001) discard; }'); };
+normMat.customProgramCacheKey = () => 'normPrzereble';   // obustronnie: cienkie płaty (skrzydła mew, liście) zasłaniają tło także w przebiegu głębi – tusz tła nie prześwituje
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const kompozycja = new THREE.ShaderMaterial({
   uniforms: { tC: { value: rtC.texture }, tN: { value: rtN.texture }, tD: { value: rtN.depthTexture }, tM: { value: rtM.texture }, tMD: { value: rtM.depthTexture }, tB: { value: rtB.texture },
@@ -203,7 +211,7 @@ function nowaScena(p) {
   kompozycja.uniforms.fogC.value = C(p.mgla); kompozycja.uniforms.fogR.value.set(p.mglaOd || 70, p.mglaDo || 320);
   { const pc = p.przyciemnij; kompozycja.uniforms.przyc.value.set(...(pc ? [...C(pc.kolor).toArray(), pc.jasnosc] : [1, 1, 1, 1])); }
   kompozycja.uniforms.wodaC.value = C(p.wodaC || '#3fa7b5'); kompozycja.uniforms.wodaG.value = C(p.wodaG || '#0b3d5a');
-  kompozycja.uniforms.wodaK.value = p.wodaK ?? .052; kompozycja.uniforms.lod.value = p.lod ? 1 : 0; kompozycja.uniforms.wodaY.value = 0;
+  kompozycja.uniforms.wodaK.value = p.wodaK ?? .052; kompozycja.uniforms.lod.value = p.lod ? 1 : 0; kompozycja.uniforms.wodaY.value = 0; PRZEREBLE_Y.value.set(1e6, 1e6);
 }
 const add = (m, x = 0, y = 0, z = 0) => { m.position.set(x, y, z); scene.add(m); return m; };
 const cien = m => { m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return m; };
@@ -407,7 +415,6 @@ function deszcz(n = 1400, sila = 1) {
 // Wierzch: śnieg z zaspami i płatami czystego lodu, drobna faktura; spód: jasny „sufit” (czysty lód przepuszcza światło, pod śniegiem ciemniej).
 // Przeręble (x, z, r ≈ 0,1 m – RAPR: średnica do 20 cm): otwór w obu warstwach, rant lodu, woda w otworze, wióry i rozmoczony śnieg dookoła,
 // pod wodą smuga światła z otworu. Ślady butów (o.sciezki: łamane [[x,z],…]) wydeptane w śniegu.
-const PRZEREBLE = { value: Array.from({ length: 32 }, () => new THREE.Vector3(9999, 9999, 0)) };
 function wytnijPrzereble(m) { const w = m.onBeforeCompile;
   m.onBeforeCompile = (sh, r) => { if (w) w(sh, r); sh.uniforms.uDziury = PRZEREBLE;
     sh.vertexShader = 'varying vec3 vWl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWl = (modelMatrix * vec4(transformed, 1.)).xyz;');
@@ -419,7 +426,7 @@ let _posw = null; const POSWIATA = () => _posw || (_posw = (() => { const c = do
   gr.addColorStop(0, 'rgba(235,250,255,1)'); gr.addColorStop(.33, 'rgba(220,245,255,.75)'); gr.addColorStop(1, 'rgba(220,245,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })());
 function lodJeziora(o = {}) {
   const GR = o.grubosc ?? .16, yG = .055, yD = yG - GR, yW = yG - GR * (o.lustro ?? .5),   /* yW: lustro wody w przerębli (część grubości lodu od wierzchu) */ przereble = o.przereble || [], S = 130, N = 300;
-  kompozycja.uniforms.wodaY.value = yD; CIECIE[1].constant = yD - .004; CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6);
+  kompozycja.uniforms.wodaY.value = yD; CIECIE[1].constant = yD - .004; PRZEREBLE_Y.value.set(yD - .01, yG + .03); CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6);
   przereble.forEach(([x, z, r = .1], i) => PRZEREBLE.value[i].set(x, z, r)); for (let i = przereble.length; i < 32; i++) PRZEREBLE.value[i].set(9999, 9999, 0);
   // płaty: czysty lód (wywiany śnieg) i zaspy – ten sam szum na wierzchu i od spodu
   // płaty wywianego lodu: wydłużone z wiatrem (wzdłuż x), nieregularne (kilka oktaw), miękkie brzegi przechodzące w cienki nawiany śnieg
@@ -471,11 +478,11 @@ function lodJeziora(o = {}) {
     const RW = GR + .004, rg = new THREE.CylinderGeometry(r, r * 1.02, RW, 28, 8, true)   /* ścianka sięga do wewnętrznej krawędzi usypu – bez szczeliny */, rp = rg.attributes.position, rk = [];
     for (let i = 0; i < rp.count; i++) { const a = Math.atan2(rp.getZ(i), rp.getX(i)), k = ksz(a), yy = rp.getY(i) + RW / 2; rp.setX(i, rp.getX(i) * k); rp.setZ(i, rp.getZ(i) * k);
       const c = yy > GR - .016 ? cSn : yy < yW - yD ? C('#a9d8e6') : cLodR.clone().lerp(cLodD, 1 - yy / GR);   /* pod lustrem wody ścianka jasna (światło z otworu prześwituje przez lód) */ rk.push(c.r, c.g, c.b); }
-    rg.setAttribute('color', new THREE.Float32BufferAttribute(rk, 3)); rg.computeVertexNormals(); { const rm = new THREE.Mesh(rg, rantKM); rm.layers.set(NOINK); add(rm, x, yD + RW / 2, z); }   /* ścianka bez tuszu: w przekroju bez linii krawędzi; zarys otworu z góry daje usyp */
-    const tlo = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.12, r * 1.12, RW - .002, 28, 1, true), oslonaM); tlo.layers.set(NOINK); add(tlo, x, yD + RW / 2, z);   /* osłona za ścianką otworu: w przekroju nie prześwituje dno */
-    const wsl = new THREE.Mesh(new THREE.CylinderGeometry(r * .99, r * .99, yW - yD, 26, 1, true), wodaSlupM); wsl.layers.set(NOINK); add(wsl, x, (yD + yW) / 2, z);   // słup wody w otworze (widać go w przekroju lodu)
-    const w = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(-Math.PI / 2), wodaM); w.layers.set(NOINK); add(w, x, yW, z);
-    const wd = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(Math.PI / 2), tnij(new THREE.MeshBasicMaterial({ color: '#e4f6fc', fog: false }))); wd.layers.set(NOINK); add(wd, x, yW - .001, z);
+    rg.setAttribute('color', new THREE.Float32BufferAttribute(rk, 3)); rg.computeVertexNormals(); { const rm = new THREE.Mesh(rg, rantKM); rm.layers.set(NOINK); rm.layers.enable(POSTACIE); add(rm, x, yD + RW / 2, z); }   /* ścianka bez tuszu: w przekroju bez linii krawędzi; zarys otworu z góry daje usyp */
+    const tlo = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.12, r * 1.12, RW - .002, 28, 1, true), oslonaM); tlo.layers.set(NOINK); tlo.layers.enable(POSTACIE); add(tlo, x, yD + RW / 2, z);   /* osłona za ścianką otworu: w przekroju nie prześwituje dno */
+    const wsl = new THREE.Mesh(new THREE.CylinderGeometry(r * .99, r * .99, yW - yD, 26, 1, true), wodaSlupM); wsl.layers.set(NOINK); wsl.layers.enable(POSTACIE); add(wsl, x, (yD + yW) / 2, z);   // słup wody w otworze (widać go w przekroju lodu)
+    const w = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(-Math.PI / 2), wodaM); w.layers.set(NOINK); w.layers.enable(POSTACIE); add(w, x, yW, z);
+    const wd = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(Math.PI / 2), tnij(new THREE.MeshBasicMaterial({ color: '#e4f6fc', fog: false }))); wd.layers.set(NOINK); wd.layers.enable(POSTACIE); add(wd, x, yW - .001, z);
     const kr = new THREE.Mesh(new THREE.RingGeometry(r * .99, r * 1.2, 28).rotateX(Math.PI / 2), tnij(new THREE.MeshBasicMaterial({ color: '#3f7286' }))); kr.userData.bezZanurzenia = true; add(kr, x, yD - .0015, z);   /* od spodu: ciemniejsza krawędź otworu – przerębel zawsze czytelna (z tuszem) */   // od spodu: jasne lustro wody w otworze (niebo prześwituje)   // woda stoi w otworze ok. 7 cm pod wierzchem lodu
     // USYP po świdrze: wióry lodu wyniesione spiralą świdra leżą wokół otworu – najwyżej tuż przy krawędzi (3–4 cm), opadają na zewnątrz,
     // więcej po stronie odrzutu; nieregularny zewnętrzny brzeg; przy otworze mokre i szare (wylana woda), dalej białe ziarna na śniegu
@@ -549,7 +556,7 @@ function przekrojLodu(p) {
   if (!p) { CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6); sciana.visible = false; return; }
   const n = new THREE.Vector3(-Math.sin(p.kier ?? 0), 0, -Math.cos(p.kier ?? 0)), P = new THREE.Vector3(p.x, 0, p.z);
   CIECIE[0].setFromNormalAndCoplanarPoint(n, P);
-  sciana.visible = true; sciana.position.set(p.x - n.x * .004, (yG + yD) / 2 + .003, p.z - n.z * .004);   /* ściana tuż przed płaszczyzną cięcia – nie migocze w przebiegu tuszu */ sciana.rotation.set(0, p.kier ?? 0, 0);   // ściana zwrócona do kamery
+  sciana.visible = true; sciana.position.set(p.x + n.x * .004, (yG + yD) / 2 + .003, p.z + n.z * .004);   /* ściana tuż ZA płaszczyzną cięcia: nie jest cięta, więc jest w przebiegu tuszu i głębi (mgła wody) */ sciana.rotation.set(0, p.kier ?? 0, 0);   // ściana zwrócona do kamery
 }
 function swiatJezioro(o = {}) {
   POLKA = o.polka || 0;
@@ -1033,7 +1040,7 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
   // render: kolor → normalne + głębia świata (warstwa 0) → maska + głębia postaci → kompozycja (tusz + woda)
   renderer.setRenderTarget(rtC); renderer.render(scene, camera);
   const bg = scene.background, fog = scene.fog, mask = camera.layers.mask; scene.background = null; scene.fog = null;
-  scene.overrideMaterial = normMat; camera.layers.set(0);
+  NORM_KAMY.value = camera.position.y; scene.overrideMaterial = normMat; camera.layers.set(0);
   renderer.setRenderTarget(rtN); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
   scene.overrideMaterial = null; camera.layers.set(POSTACIE);
   renderer.setRenderTarget(rtM); renderer.clear(); renderer.render(scene, camera);
