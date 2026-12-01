@@ -25,7 +25,7 @@ import { POSTACIE } from './postacie.js';
 import { stworzTwister, stworzRipper, stworzWahadlowke, stworzObrotowke, stworzWoblera, stworzMormyszke } from './przynety.js';
 const W = 1920, H = 1080;
 const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; document.body.prepend(r.domElement);
-const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, W, H, 0, -10, 10); cam.layers.enable(POSTACIE);
+const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, W, H, 0, -3000, 3000); cam.layers.enable(POSTACIE);
 let html = ''; const lista = [];
 // każda przynęta wyśrodkowana w swoim polu (600 × 400 px), w dwóch fazach ruchu: górna i dolna
 const dodaj = (fn, o, cx, cy, faza) => { const g = fn(o); g.userData.przyneta.anim(faza); g.updateMatrixWorld(true);

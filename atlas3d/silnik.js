@@ -470,10 +470,11 @@ function lodJeziora(o = {}) {
     // ścianka otworu: u góry przecięta warstwa śniegu (2–3 cm), niżej lód – ciemniejszy w głębi
     const rg = new THREE.CylinderGeometry(r, r * 1.02, GR, 28, 8, true), rp = rg.attributes.position, rk = [];
     for (let i = 0; i < rp.count; i++) { const a = Math.atan2(rp.getZ(i), rp.getX(i)), k = ksz(a), yy = rp.getY(i) + GR / 2; rp.setX(i, rp.getX(i) * k); rp.setZ(i, rp.getZ(i) * k);
-      const c = yy > GR - .016 ? cSn : cLodR.clone().lerp(cLodD, 1 - yy / GR); rk.push(c.r, c.g, c.b); }
+      const c = yy > GR - .016 ? cSn : yy < -.015 - yD ? C('#a9d8e6') : cLodR.clone().lerp(cLodD, 1 - yy / GR);   /* pod lustrem wody ścianka jasna (światło z otworu prześwituje przez lód) */ rk.push(c.r, c.g, c.b); }
     rg.setAttribute('color', new THREE.Float32BufferAttribute(rk, 3)); rg.computeVertexNormals(); add(new THREE.Mesh(rg, rantKM), x, (yG + yD) / 2, z);
     const wsl = new THREE.Mesh(new THREE.CylinderGeometry(r * .99, r * .99, -.015 - yD, 26, 1, true), wodaSlupM); wsl.layers.set(NOINK); add(wsl, x, (yD - .015) / 2, z);   // słup wody w otworze (widać go w przekroju lodu)
-    const w = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(-Math.PI / 2), wodaM); w.layers.set(NOINK); add(w, x, -.015, z);   // woda stoi w otworze ok. 7 cm pod wierzchem lodu
+    const w = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(-Math.PI / 2), wodaM); w.layers.set(NOINK); add(w, x, -.015, z);
+    const wd = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(Math.PI / 2), tnij(new THREE.MeshBasicMaterial({ color: '#e4f6fc', fog: false }))); wd.layers.set(NOINK); add(wd, x, -.016, z);   // od spodu: jasne lustro wody w otworze (niebo prześwituje)   // woda stoi w otworze ok. 7 cm pod wierzchem lodu
     // USYP po świdrze: wióry lodu wyniesione spiralą świdra leżą wokół otworu – najwyżej tuż przy krawędzi (3–4 cm), opadają na zewnątrz,
     // więcej po stronie odrzutu; nieregularny zewnętrzny brzeg; przy otworze mokre i szare (wylana woda), dalej białe ziarna na śniegu
     const ROUT = a => r * (2.6 + .5 * Math.sin(a * 3 + fa) + .35 * Math.sin(a * 7 - x) + 1.6 * Math.max(0, Math.cos(a - fa)) ** 2);
@@ -505,8 +506,8 @@ function lodJeziora(o = {}) {
       const ns = 46, sr = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 6).rotateX(-Math.PI / 2), sryzM, ns);
       for (let k = 0; k < ns; k++) { const a = R() * 6.28, d = Math.sqrt(R()) * r * .92, s = .004 + R() * .01; q.setFromEuler(new THREE.Euler(0, R() * 6, 0)); M4.compose(V(x + Math.cos(a) * d, -.013, z + Math.sin(a) * d), q, V(s, 1, s * (.6 + R() * .4))); sr.setMatrixAt(k, M4); }
       sr.layers.set(NOINK); scene.add(sr); }
-    const sw = new THREE.Mesh(new THREE.ConeGeometry(r * 7, 4.5, 20, 1, true), new THREE.MeshBasicMaterial({ map: swiatloT, transparent: true, opacity: .17, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-    sw.layers.set(NOINK); add(sw, x, yD - 2.25, z);   // smuga światła pod przeręblą: wierzchołek w otworze, rozszerza się ku dnu
+    const sw = new THREE.Mesh(new THREE.CylinderGeometry(r * .98, r * 7, 4.5, 28, 1, true),   /* ścięty stożek: u góry pełna średnica otworu */ new THREE.MeshBasicMaterial({ map: swiatloT, transparent: true, opacity: .17, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    sw.layers.set(NOINK); add(sw, x, yD - 2.25, z);   // smuga światła pod przeręblą: zaczyna się średnicą otworu i rozszerza ku dnu
     const pw2 = new THREE.Mesh(new THREE.CircleGeometry(r * 3, 24).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ map: POSWIATA(), transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     pw2.layers.set(NOINK); add(pw2, x, yD - .006, z); }   // jasna plama na spodzie lodu wokół otworu (światło rozprasza się w lodzie)
   // ślady butów w śniegu (wgłębienia: cień od strony słońca, jaśniejsza krawędź)

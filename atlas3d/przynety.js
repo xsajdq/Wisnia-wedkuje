@@ -2,7 +2,8 @@
 // części z własnymi osiami ruchu. Każda przynęta: widok z boku, „nos” (miejsce wiązania żyłki) w prawo.
 // stworzX({ dl, ... }) zwraca THREE.Group, a grupa.userData.przyneta = { anim(t, { predkosc }), dl, nos }:
 //   dl – długość przynęty w jednostkach świata, nos – punkt wiązania żyłki (lokalnie, do żyłki w scenie).
-// Przynęty: twister, ripper (guma na główce jigowej), wahadłówka (blacha), obrotówka, wobler, mormyszka.
+// Przynęty: twister, ripper (guma na główce jigowej), wahadłówka (blacha), obrotówka, wobler, mormyszka (z ochotką),
+// podlodowe: żuczek, diabełek, poziomka (balanser), blaszka podlodowa.
 import * as THREE from 'three';
 import { INK, narzedzia } from './postacie.js';
 const { gladko, obrys, wypelnij, lg, czesc, odmiany, zloz, nowyNumer } = narzedzia;
@@ -286,20 +287,143 @@ export function stworzZabe({ dl = .09, kolor = '#4f9a3a', brzuch = '#f2e6a0' } =
     const w = 10 * (st.predkosc ?? 1); cialo.rotation.z = .05 * Math.sin(w * .5 * t + f); nogi.scale.y = .8 + .2 * Math.sin(w * t + f); nogi.rotation.z = .08 * Math.sin(w * t + f); } };   // nogi „kopią”
   return grupa;
 }
-// ---------- MORMYSZKA: wolframowa kropla z haczykiem i koralikiem (podlodowa) ----------
-export function stworzMormyszke({ dl = .025, kolor = '#d9a43a' } = {}) {
+// ---------- PRZYNĘTY PODLODOWE (wiszą pionowo: oczko u góry, „nos” = oczko na żyłkę) ----------
+// Rysowane większą rozdzielczością (res), bo w filmie pokazywane w zbliżeniach. Wymiary względne zgodne z przynętami sklepowymi:
+// mormyszka/żuczek: korpus 3–6 mm, haczyk nr 14–18; diabełek: wrzeciono 15–30 mm z kotwiczką wlutowaną od spodu;
+// poziomka (balanser): rybka 30–60 mm, haczyki na nosie i ogonie, kotwiczka pod brzuchem, oczko na grzbiecie;
+// blaszka podlodowa: wąska, wydłużona błystka pionowa 30–50 mm, kotwiczka na kółku.
+const STAL = '#b8c0c8';
+function hakMaly(g, x, y, dl = 60, s = 1, sz = 7) {   // pojedynczy haczyk: trzonek w dół od (x, y), kolanko i ostrze w górę (s = strona ostrza)
+  const k = () => { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + dl); g.quadraticCurveTo(x, y + dl + dl * .42, x + s * dl * .3, y + dl + dl * .36); g.quadraticCurveTo(x + s * dl * .46, y + dl + dl * .28, x + s * dl * .44, y + dl * .72); };
+  k(); obrys(g, sz + 1); k(); obrys(g, sz * .45, STAL);
+  g.beginPath(); g.moveTo(x + s * dl * .44, y + dl * .72); g.lineTo(x + s * dl * .36, y + dl * .86); obrys(g, sz * .5);   // zadzior
+  return [x + s * dl * .44, y + dl * .74];   // grot (do nadziewania ochotki)
+}
+function koralik(g, x, y, r, kol) { g.beginPath(); g.arc(x, y, r, 0, 7); wypelnij(g, lg(g, x - r, y - r, x + r, y + r, [[0, '#ffffff'], [.3, kol], [1, '#3a1010']])); obrys(g, 3.5); blik(g, x - r * .3, y - r * .35, r * .3, r * .2, .9); }
+// OCHOTKA: larwa ochotki (Chironomidae), czerwona, segmentowana, 10–15 mm; nadziana za pierwszy segment, zwisa i wije się
+function ochotki(s, O, grot, n, kb) {
+  const lista = [];
+  for (let k = 0; k < n; k++) { const kat = (k - (n - 1) / 2) * .45, dl = 100 + k % 2 * 16;
+    const c = czesc(s, ...O, [grot[0] - 160, grot[1] - 20, grot[0] + 160, grot[1] + 200], grot, g => {
+      g.save(); g.translate(...grot); g.rotate(kat);
+      const N = 24, zw = (k % 2 ? 1 : -1) * (14 + 6 * k), pts = []; for (let i = 0; i <= N; i++) { const u = i / N; pts.push([zw * Math.sin(u * 2.6) * u + 4 * Math.sin(u * 6 + k), 4 + u * dl * (1 - .2 * u)]); }
+      const szer = i => 7.5 - 2.5 * Math.abs(i / N - .4);   // okrągła, cienka larwa: najgrubsza w 2/5 długości
+      for (let i = 0; i < N; i++) { g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[i + 1]); obrys(g, szer(i) + 4.5); }
+      for (let i = 0; i < N; i++) { g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[i + 1]); obrys(g, szer(i), '#cf2a32'); }
+      for (let i = 2; i < N; i += 2) { const [x, y] = pts[i]; g.beginPath(); g.moveTo(x - szer(i) * .5, y); g.lineTo(x + szer(i) * .5, y); obrys(g, 1.3, 'rgba(110,10,25,.55)'); }   // segmenty
+      g.beginPath(); g.moveTo(pts[2][0] - 1.5, pts[2][1]); for (let i = 3; i < N - 3; i++) g.lineTo(pts[i][0] - 1.5, pts[i][1]); obrys(g, 1.6, 'rgba(255,200,200,.6)');   // połysk
+      g.beginPath(); g.arc(pts[0][0], pts[0][1] + 1, 4.5, 0, 7); wypelnij(g, '#5a2a1a'); obrys(g, 2);                               // ciemna główka (przebita haczykiem)
+      g.restore(); }, { kolejnosc: -1, res: 3 });
+    c.userData.faza = k * 1.7; lista.push(c); }
+  return lista;
+}
+// ---------- MORMYSZKA: wolframowa kropla z haczykiem i koralikiem; opcjonalnie z ochotką (n larw na haczyku) ----------
+export function stworzMormyszke({ dl = .025, kolor = '#d9a43a', ochotka = 0 } = {}) {
   const s = dl / 200, O = [110, 90], kb = nowyNumer();
   const c = czesc(s, ...O, [20, 20, 200, 215], [150, 58], g => {
     const hak = () => { g.beginPath(); g.moveTo(108, 108); g.lineTo(84, 168); g.quadraticCurveTo(74, 198, 100, 198); g.quadraticCurveTo(124, 196, 122, 170); };   // trzonek zalany w wolframie
-    hak(); obrys(g, 8); hak(); obrys(g, 3.5, '#b8c0c8');
+    hak(); obrys(g, 8); hak(); obrys(g, 3.5, STAL);
     g.beginPath(); g.moveTo(122, 170); g.lineTo(116, 180); obrys(g, 3.5);                                               // zadzior
     g.beginPath(); g.moveTo(150, 60); g.quadraticCurveTo(170, 120, 120, 135); g.quadraticCurveTo(72, 140, 70, 98); g.quadraticCurveTo(80, 56, 150, 60); g.closePath();
     wypelnij(g, lg(g, 70, 60, 170, 140, [[0, '#fff3c4'], [.45, kolor], [1, '#5a3a10']])); obrys(g, 7); blik(g, 108, 84, 14, 8, .85);
-    g.beginPath(); g.arc(150, 58, 9, 0, 7); obrys(g, 5); obrys(g, 2.5, '#b8c0c8');
+    g.beginPath(); g.arc(150, 58, 9, 0, 7); obrys(g, 5); obrys(g, 2.5, STAL);
     g.beginPath(); g.arc(96, 140, 10, 0, 7); wypelnij(g, '#e2452a'); obrys(g, 4); blik(g, 93, 136, 3, 2, .9);              // koralik na wyjściu haka
-  }, { kolejnosc: 0 });
-  const grupa = zloz([c], kb), f = Math.random() * 6;
-  grupa.userData.przyneta = { dl, nos: new THREE.Vector3((150 - 110) * s, (90 - 58) * s, 0), anim: t => { c.rotation.z = .25 * Math.sin(t * 9 + f) * Math.max(0, Math.sin(t * 2)); } };   // drga na oczku
+  }, { kolejnosc: 0, res: 3 });
+  const larwy = ochotka ? ochotki(s, O, [121, 174], ochotka, kb) : [];
+  const grupa = zloz([...larwy, c], kb), f = Math.random() * 6; larwy.forEach(l => podepnij(c, l));
+  grupa.userData.przyneta = { dl, nos: new THREE.Vector3((150 - 110) * s, (90 - 58) * s, 0), anim: (t, st = {}) => {
+    c.rotation.z = .25 * Math.sin(t * 9 + f) * Math.max(0, Math.sin(t * 2));                                                // drga na oczku
+    larwy.forEach(l => { l.rotation.z = -c.rotation.z * .6 + .18 * Math.sin(t * 3.1 + l.userData.faza); }); } };            // ochotki zwisają pionowo i wiją się
   return grupa;
 }
-export const PRZYNETY = { twister: stworzTwister, ripper: stworzRipper, wahadlowka: stworzWahadlowke, obrotowka: stworzObrotowke, wobler: stworzWoblera, jerk: stworzJerka, jaskolka: stworzJaskolke, popper: stworzPoppera, zaba: stworzZabe, kopyto: stworzRipper, mormyszka: stworzMormyszke };
+// ---------- ŻUCZEK: mormyszka w kształcie chrząszcza (płaski owalny korpus, pokrywy, nóżki), haczyk od tyłu ----------
+export function stworzZuczka({ dl = .022, kolor = '#4a6a2e', ochotka = 0 } = {}) {
+  const s = dl / 200, O = [110, 100], OCZ = [150, 52], kb = nowyNumer();
+  const c = czesc(s, ...O, [20, 20, 200, 220], OCZ, g => {
+    hakMaly(g, 92, 132, 46, 1, 7);
+    g.save(); g.translate(112, 100); g.rotate(-.55);
+    for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(sx * 24, -14 + k * 16); g.lineTo(sx * 40, -20 + k * 18); g.lineTo(sx * 46, -8 + k * 18); obrys(g, 4.5); obrys(g, 2, '#2a2a24'); }   // nóżki
+    g.beginPath(); g.ellipse(0, 6, 30, 42, 0, 0, 7); wypelnij(g, lg(g, -30, -36, 30, 48, [[0, '#d8e6a6'], [.35, kolor], [1, '#1c2a12']])); obrys(g, 6);   // pokrywy
+    g.beginPath(); g.moveTo(0, -30); g.lineTo(0, 46); obrys(g, 3, 'rgba(20,30,10,.7)');                                                  // szew pokryw
+    for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(-12, -6 + k * 14, 4, 2.4, 0, 0, 7); wypelnij(g, '#e2b84a'); g.beginPath(); g.ellipse(12, -6 + k * 14, 4, 2.4, 0, 0, 7); wypelnij(g, '#e2b84a'); }   // złote kropki
+    g.beginPath(); g.ellipse(0, -38, 18, 12, 0, 0, 7); wypelnij(g, '#2a2a20'); obrys(g, 5);                                               // główka
+    blik(g, -10, -10, 8, 16, .55); g.restore();
+    g.beginPath(); g.arc(...OCZ, 8, 0, 7); obrys(g, 5); obrys(g, 2.5, STAL);                                                               // oczko
+  }, { kolejnosc: 0, res: 3 });
+  const larwy = ochotka ? ochotki(s, O, [112, 166], ochotka, kb) : [];
+  const grupa = zloz([...larwy, c], kb), f = Math.random() * 6; larwy.forEach(l => podepnij(c, l));
+  grupa.userData.przyneta = { dl, nos: new THREE.Vector3((OCZ[0] - O[0]) * s, (O[1] - OCZ[1]) * s, 0), anim: t => {
+    c.rotation.z = .22 * Math.sin(t * 10 + f) * Math.max(0, Math.sin(t * 2)); larwy.forEach(l => { l.rotation.z = -c.rotation.z * .6 + .18 * Math.sin(t * 3.1 + l.userData.faza); }); } };
+  return grupa;
+}
+// ---------- DIABEŁEK: wrzecionowaty korpus (ostrzem w dół), u spodu wlutowana kotwiczka z koralikami na trzonkach; bez przynęty naturalnej ----------
+export function stworzDiabelka({ dl = .03, kolor = '#2b2b30', koraliki = ['#e2452a', '#5bd06a', '#e2452a'] } = {}) {
+  const s = dl / 260, O = [120, 120], OCZ = [120, 28], kb = nowyNumer();
+  const c = czesc(s, ...O, [20, 10, 220, 270], OCZ, g => {
+    const ostrza = [[-1, 0], [1, 0], [0, 1]];   // dwa ostrza w bok, trzecie do widza (skrót)
+    for (const [sx, przod] of ostrza) { const x = 120 + sx * 16, y0 = 176;
+      const k = () => { g.beginPath(); g.moveTo(120, y0); g.quadraticCurveTo(x, y0 + 20, x + sx * 6, y0 + 50); g.quadraticCurveTo(x + sx * 10, y0 + 76, x + sx * 30, y0 + 66); g.quadraticCurveTo(x + sx * 40, y0 + 58, x + sx * 36, y0 + 36); };
+      if (przod) { g.beginPath(); g.moveTo(120, y0); g.lineTo(120, y0 + 58); g.quadraticCurveTo(120, y0 + 78, 128, y0 + 74); obrys(g, 7); g.beginPath(); g.moveTo(120, y0); g.lineTo(120, y0 + 58); g.quadraticCurveTo(120, y0 + 78, 128, y0 + 74); obrys(g, 3.2, STAL); }
+      else { k(); obrys(g, 7); k(); obrys(g, 3.2, STAL); g.beginPath(); g.moveTo(x + sx * 36, y0 + 36); g.lineTo(x + sx * 28, y0 + 46); obrys(g, 3); } }
+    koralik(g, 104, 202, 8, koraliki[0]); koralik(g, 136, 202, 8, koraliki[2]); koralik(g, 120, 214, 8, koraliki[1]);   // koraliki na trzonkach
+    g.beginPath(); g.moveTo(120, 30); g.bezierCurveTo(152, 60, 150, 128, 120, 184); g.bezierCurveTo(90, 128, 88, 60, 120, 30); g.closePath();          // wrzeciono
+    wypelnij(g, lg(g, 92, 0, 150, 0, [[0, '#9aa0aa'], [.3, kolor], [.55, '#6a6e78'], [1, '#141418']])); obrys(g, 7);
+    for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(104 + k * 2, 70 + k * 30); g.lineTo(136 - k * 2, 66 + k * 30); obrys(g, 2, 'rgba(255,255,255,.25)'); }   // szlif (fasetki)
+    blik(g, 112, 74, 5, 22, .7);
+    g.beginPath(); g.arc(...OCZ, 9, 0, 7); obrys(g, 5); obrys(g, 2.5, STAL);
+  }, { kolejnosc: 0, res: 3 });
+  const grupa = zloz([c], kb), f = Math.random() * 6;
+  grupa.userData.przyneta = { dl, nos: new THREE.Vector3(0, (O[1] - OCZ[1]) * s, 0), anim: t => { c.rotation.z = .12 * Math.sin(t * 12 + f) * Math.max(0, Math.sin(t * 2)); } };   // drobne drgania
+  return grupa;
+}
+// ---------- POZIOMKA (balanser): ołowiana rybka w poziomie, plastikowy ogonek-sterownik, haczyki na nosie i ogonie, kotwiczka na kółku pod brzuchem,
+// oczko na grzbiecie; po podbiciu zatacza łuk (wychyla się przodem do przodu i wraca) ----------
+export function stworzPoziomke({ dl = .05, grzbiet = '#3f7a3a', bok = '#c9d86a', brzuch = '#f08a3a' } = {}) {
+  const s = dl / 420, O = [210, 110], OCZ = [228, 58], kb = nowyNumer();
+  const kotw = czesc(s, ...O, [150, 130, 270, 260], [210, 150], g => { kolko(g, 210, 150, 10); kotwiczka(g, 210, 158, 30, 0); g.beginPath(); g.arc(210, 186, 8, 0, 7); wypelnij(g, '#e2452a'); obrys(g, 3.5); }, { kolejnosc: 0, res: 3 });
+  const c = czesc(s, ...O, [0, 20, 420, 200], OCZ, g => {
+    // haczyk z nosa (wychodzi z pyszczka do przodu i zawija w górę) i z ogona (do tyłu, zawija w górę)
+    const hN = () => { g.beginPath(); g.moveTo(340, 112); g.lineTo(392, 112); g.quadraticCurveTo(414, 112, 410, 92); g.quadraticCurveTo(406, 76, 390, 80); };
+    const hO = () => { g.beginPath(); g.moveTo(80, 112); g.lineTo(28, 112); g.quadraticCurveTo(6, 112, 10, 92); g.quadraticCurveTo(14, 76, 30, 80); };
+    for (const h of [hN, hO]) { h(); obrys(g, 8); h(); obrys(g, 3.5, STAL); }
+    g.beginPath(); g.moveTo(390, 80); g.lineTo(398, 90); obrys(g, 3); g.beginPath(); g.moveTo(30, 80); g.lineTo(22, 90); obrys(g, 3);
+    // ogonek-sterownik (przezroczysty plastik)
+    g.beginPath(); g.moveTo(112, 104); g.lineTo(56, 62); g.quadraticCurveTo(46, 110, 56, 158); g.lineTo(112, 118); g.closePath(); wypelnij(g, 'rgba(226,69,42,.55)'); obrys(g, 5);
+    for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(108, 111); g.lineTo(60, 74 + k * 24); obrys(g, 1.5, 'rgba(255,255,255,.5)'); }
+    // korpus rybki
+    const ciało = () => { g.beginPath(); g.moveTo(350, 112); g.bezierCurveTo(340, 66, 250, 58, 180, 74); g.bezierCurveTo(140, 82, 112, 98, 104, 112); g.bezierCurveTo(112, 126, 140, 140, 180, 146); g.bezierCurveTo(250, 160, 340, 152, 350, 112); g.closePath(); };
+    ciało(); wypelnij(g, lg(g, 0, 64, 0, 156, [[0, grzbiet], [.45, bok], [.78, brzuch], [1, '#f6e2b0']])); g.save(); ciało(); g.clip();
+    for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(290 - k * 36, 60); g.quadraticCurveTo(280 - k * 36, 100, 292 - k * 36, 128); obrys(g, 12, 'rgba(30,50,20,.45)'); }   // pręgi
+    blik(g, 240, 86, 70, 8, .5); g.restore(); ciało(); obrys(g, 7);
+    g.beginPath(); g.arc(322, 100, 13, 0, 7); wypelnij(g, '#ffe14a'); obrys(g, 4); g.beginPath(); g.arc(325, 100, 6, 0, 7); wypelnij(g, INK);   // oko
+    g.beginPath(); g.moveTo(300, 82); g.quadraticCurveTo(292, 104, 302, 124); obrys(g, 3, 'rgba(36,23,38,.6)');                                   // pokrywa skrzelowa
+    g.beginPath(); g.moveTo(228, 66); g.lineTo(228, 58); obrys(g, 5); g.beginPath(); g.arc(...OCZ, 8, 0, 7); obrys(g, 5); obrys(g, 2.5, STAL);        // oczko na grzbiecie
+  }, { kolejnosc: 1, res: 2.5 });
+  const grupa = zloz([kotw, c], kb); podepnij(c, kotw); const f = Math.random() * 6;
+  grupa.userData.przyneta = { dl, nos: new THREE.Vector3((OCZ[0] - O[0]) * s, (O[1] - OCZ[1]) * s, 0), anim: (t, st = {}) => {
+    const p = st.podbicie ?? Math.max(0, Math.sin(t * 1.6 + f));   // podbicie: wychył przodem do przodu i w górę, powrót łukiem
+    c.rotation.z = .5 * p * Math.sin(t * 5 + f) * .6 + .05 * Math.sin(t * 2 + f);
+    kotw.rotation.z = -c.rotation.z * .9 + .06 * Math.sin(t * 4 + f); } };   // kotwiczka wisi pionowo
+  return grupa;
+}
+// ---------- BLASZKA PODLODOWA: wąska, wydłużona błystka pionowa (srebro/złoto), kotwiczka na kółku u dołu; przy opadzie trzepocze ----------
+export function stworzBlaszkePodlodowa({ dl = .045, metal = 'srebro', kropla = '#e2452a' } = {}) {
+  const s = dl / 340, O = [100, 150], OCZ = [100, 22], kb = nowyNumer(), M = metal === 'zloto' ? ['#fff3c4', '#d9a43a', '#7a5414'] : ['#f6f8fa', '#aeb8c2', '#5d6670'];
+  const ksz = g => { g.beginPath(); g.moveTo(100, 34); g.bezierCurveTo(128, 60, 132, 190, 112, 252); g.quadraticCurveTo(100, 270, 88, 252); g.bezierCurveTo(70, 190, 72, 60, 100, 34); g.closePath(); };
+  const przod = jasno => g => { ksz(g); wypelnij(g, lg(g, 72, 0, 130, 0, [[0, M[2]], [.35, M[0]], [.6, M[1]], [1, M[2]]])); g.save(); ksz(g); g.clip();
+    g.beginPath(); g.moveTo(100, 40); g.lineTo(100, 262); obrys(g, 3, 'rgba(255,255,255,.4)');   // grań
+    blik(g, 92, 120, 6, 50, .8); if (jasno) { g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(60, 20, 90, 260); }
+    g.beginPath(); g.ellipse(100, 214, 9, 12, 0, 0, 7); wypelnij(g, kropla); obrys(g, 3);   // kropla barwnika (punkt ataku)
+    g.restore(); ksz(g); obrys(g, 7); g.beginPath(); g.arc(100, 44, 6, 0, 7); wypelnij(g, '#e9edf0'); obrys(g, 3); g.beginPath(); g.arc(100, 258, 5, 0, 7); wypelnij(g, '#e9edf0'); obrys(g, 3); };
+  const lyz = odmiany(czesc(s, ...O, [50, 0, 150, 290], OCZ, () => {}, { kolejnosc: 1, res: 3 }), { przod: przod(false), blysk: przod(true) }); lyz.userData.ustaw('przod');
+  const kol = czesc(s, ...O, [50, 0, 150, 60], OCZ, g => { kolko(g, 100, 30, 12); }, { kolejnosc: 2, res: 3 });
+  const kotw = czesc(s, ...O, [40, 250, 160, 380], [100, 262], g => { kolko(g, 100, 266, 9); kotwiczka(g, 100, 274, 34, 0); }, { kolejnosc: 0, res: 3 });
+  const grupa = zloz([kotw, lyz, kol], kb); podepnij(lyz, kotw); const f = Math.random() * 6;
+  grupa.userData.przyneta = { dl, nos: new THREE.Vector3(0, (O[1] - OCZ[1]) * s, 0), anim: (t, st = {}) => {
+    const opad = st.opad ?? Math.max(0, Math.sin(t * 1.3 + f)), fi = opad * .9 * Math.sin(t * 14 + f), cc = Math.cos(fi);   // trzepotanie przy opadzie (przechył i błysk)
+    lyz.scale.x = cc; lyz.userData.ustaw(cc > .985 && opad > .3 ? 'blysk' : 'przod'); lyz.rotation.z = .1 * opad * Math.sin(t * 7 + f);
+    kotw.scale.x = 1 / Math.max(.2, cc); kotw.rotation.z = -lyz.rotation.z; } };
+  return grupa;
+}
+export const PRZYNETY = { twister: stworzTwister, ripper: stworzRipper, wahadlowka: stworzWahadlowke, obrotowka: stworzObrotowke, wobler: stworzWoblera, jerk: stworzJerka, jaskolka: stworzJaskolke, popper: stworzPoppera, zaba: stworzZabe, kopyto: stworzRipper, mormyszka: stworzMormyszke,
+  zuczek: stworzZuczka, diabelek: stworzDiabelka, poziomka: stworzPoziomke, balanser: stworzPoziomke, blaszka: stworzBlaszkePodlodowa };
