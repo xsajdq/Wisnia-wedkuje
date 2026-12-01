@@ -255,3 +255,7 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - sty_lod.jpg – Pentti Ketola (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/109274277
 - sty_snieg.jpg – Irina Butorina (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/150931405
 - sty_pomost2.jpg – Daniil Poliakov (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/167490049
+- bab_czarne.jpg – Alex R (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/16059644
+- bab_akwarium.jpg – Matthew Tobey (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/122492338
+- bab_szklo.jpg – Koaw Nature (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/138306505
+- bab_podwodna.jpg – Micha Baum (iNaturalist), CC BY-SA – https://www.inaturalist.org/observations/59127170

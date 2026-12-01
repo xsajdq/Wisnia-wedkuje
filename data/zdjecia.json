@@ -2766,5 +2766,69 @@
   "autor": "Daniil Poliakov (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/167490049"
+ },
+ "bab_podwodna": {
+  "plik": "ryby/bab_podwodna.jpg",
+  "wycinek": "ryby/bab_podwodna.png",
+  "oryginal": "photos/bab_podwodna.jpg",
+  "w": 1024,
+  "h": 896,
+  "bbox": [
+   149,
+   302,
+   853,
+   562
+  ],
+  "autor": "Micha Baum (iNaturalist)",
+  "licencja": "CC BY-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/59127170"
+ },
+ "bab_czarne": {
+  "plik": "ryby/bab_czarne.jpg",
+  "wycinek": "ryby/bab_czarne.png",
+  "oryginal": "photos/bab_czarne.jpg",
+  "w": 1024,
+  "h": 649,
+  "bbox": [
+   79,
+   104,
+   941,
+   483
+  ],
+  "autor": "Alex R (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/16059644"
+ },
+ "bab_akwarium": {
+  "plik": "ryby/bab_akwarium.jpg",
+  "wycinek": "ryby/bab_akwarium.png",
+  "oryginal": "photos/bab_akwarium.jpg",
+  "w": 1024,
+  "h": 670,
+  "bbox": [
+   116,
+   178,
+   850,
+   511
+  ],
+  "autor": "Matthew Tobey (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/122492338"
+ },
+ "bab_szklo": {
+  "plik": "ryby/bab_szklo.jpg",
+  "wycinek": "ryby/bab_szklo.png",
+  "oryginal": "photos/bab_szklo.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   140,
+   259,
+   810,
+   440
+  ],
+  "autor": "Koaw Nature (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/138306505"
  }
 }

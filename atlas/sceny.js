@@ -13,7 +13,7 @@ window.zbudujSceny = function () {
   const N = 9;
   const pasek = (i) => `
     <div class="progress">${Array.from({length: N}, (_, j) => `<i class="${j < i ? 'on' : j === i ? 'on teraz' : ''}"><b></b></i>`).join('')}</div>
-    <div class="badge">ATLAS RYB POLSKI <span class="nr">#${String(G.nr).padStart(2, '0')}</span></div>
+    <div class="badge">${G.seria || 'ATLAS RYB POLSKI'} <span class="nr">#${String(G.nr).padStart(2, '0')}</span></div>
     <div class="handle">@${P}</div>`;
   const kg = (v) => v.toFixed(2).replace('.', ',');
   const cm = (v) => Number.isInteger(v) ? v : String(v).replace('.', ',');
@@ -97,7 +97,7 @@ window.zbudujSceny = function () {
       <div class="zrodlo">${BR ? zr(BR.zrodla) : `${zr(['ww'])} · na zdjęciu inny okaz`}</div>`,
     // 8. przepisy
     () => `${tlo('tlo', 'filter:blur(30px) brightness(.4)')}${pasek(7)}
-      <div class="prz"><h2 data-a="lewo" data-d="0">Zanim <span>zabierzesz</span></h2>
+      <div class="prz"><h2 data-a="lewo" data-d="0">${G.przepisy.tytul || 'Zanim <span>zabierzesz</span>'}</h2>
         <div class="karta-p" data-a="prawo" data-przy="wymiar"><div class="ic">📏</div><div><div class="k">${PZW ? 'wymiar państwowy' : 'wymiar ochronny'}</div><div class="v">${G.przepisy.wymiar}</div></div></div>
         <div class="karta-p" data-a="prawo" data-przy="okres"><div class="ic">🚫</div><div><div class="k">okres ochronny</div><div class="v">${G.przepisy.okres}</div></div></div>
         ${PZW ? `<div class="karta-p pzw" data-a="prawo" data-przy="${PZW.przy || 'pzw'}"><div class="ic">🎣</div><div><div class="k">na wodach PZW najczęściej</div><div class="v">${PZW.wymiar}</div>
@@ -111,9 +111,9 @@ window.zbudujSceny = function () {
       <div class="zrodlo">${zr(G.przepisy.zrodla)}${PZW ? ` · regulaminy ${PZW.n} okręgów PZW (2023–2026)` : ''}</div>`,
     // 9. CTA
     () => `${ryba('cta', { ...SZER, y: 240, h: 480 }, { wycinek: true, margines: 0.03 })}${pasek(8)}
-      <div class="cta"><h2 data-a="pop" data-d="0">Zapisz <span>atlas</span><br>i obserwuj</h2>
+      <div class="cta"><h2 data-a="pop" data-d="0">Zapisz <span>${G.cta_slowo || 'atlas'}</span><br>i obserwuj</h2>
         <div class="btn" data-a="pop" data-przy="obserwuj">@${P}</div>
         <div class="next" data-a="dol" data-przy="następny">Następny gatunek: <b>${G.nastepny}</b></div>
-        <div class="row" data-a="dol" data-d="2.2"><span class="pill">🔖 Zapisz</span><span class="pill">💬 Twój rekord?</span></div></div>`,
+        <div class="row" data-a="dol" data-d="2.2"><span class="pill">🔖 Zapisz</span><span class="pill">💬 ${G.cta_pytanie || 'Twój rekord?'}</span></div></div>`,
   ].map((s, i) => `<section class="frame" id="${String(i + 1).padStart(2, '0')}">${s()}</section>`);
 };
