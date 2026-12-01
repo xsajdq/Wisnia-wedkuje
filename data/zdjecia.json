@@ -2750,5 +2750,21 @@
   "autor": "Irina Butorina (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/150931405"
+ },
+ "sty_pomost": {
+  "plik": "ryby/sty_pomost.jpg",
+  "wycinek": "ryby/sty_pomost.png",
+  "oryginal": "photos/sty_pomost.jpg",
+  "w": 1024,
+  "h": 460,
+  "bbox": [
+   58,
+   186,
+   901,
+   430
+  ],
+  "autor": "Daniil Poliakov (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/167320959"
  }
 }

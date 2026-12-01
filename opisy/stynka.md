@@ -30,7 +30,7 @@ Zawsze sprawdź swoje zezwolenie ✅
 🔖 Zapisz, a następnym razem powąchaj złowioną stynkę.
 
 📚 Źródła: Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) · regulaminy okręgów PZW · Wiadomości Wędkarskie – Oficjalne rekordy Polski · Wikipedia (pl, en)
-📷 Zdjęcia: Stepan Markin, Hans Hillewaert, Pentti Ketola, Irina Butorina (iNaturalist). Zdjęcia zostały przycięte i częściowo rozmyte.
+📷 Zdjęcia: Stepan Markin, Hans Hillewaert, Pentti Ketola, Daniil Poliakov (iNaturalist). Zdjęcia zostały przycięte i częściowo rozmyte.
 
 #stynka #wędkarstwo #rybypolski #bałtyk #ciekawostki
 

@@ -21,6 +21,6 @@
 - Kuchnia (jedzona w całości, miękkie ości) – zostawione na opis/komentarz.
 
 ## Zdjęcia
-sty_piasek (Stepan Markin – żywa pod wodą, Morze Białe), sty_czarne (Hans Hillewaert), sty_lod (Pentti Ketola), sty_snieg (Irina Butorina)
+sty_piasek (Stepan Markin – żywa pod wodą, Morze Białe), sty_czarne (Hans Hillewaert), sty_lod (Pentti Ketola), sty_pomost (Daniil Poliakov; zamiast sty_snieg – oszroniona ryba, odrzucona przez użytkownika)
 – iNaturalist, CC BY-NC / BY-NC-SA (prawo cytatu, decyzja użytkownika), wszystkie Research Grade bez sprzeciwów.
 Odrzucone: ryby w dłoniach, w miskach i na ladach, ławice w skrzynkach, ryba wśród trzcin (łodygi na ciele), zdjęcia Commons kuchenne.

@@ -254,3 +254,4 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - sty_czarne.jpg – Hans Hillewaert (iNaturalist), CC BY-NC-SA (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/331558212
 - sty_lod.jpg – Pentti Ketola (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/109274277
 - sty_snieg.jpg – Irina Butorina (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/150931405
+- sty_pomost.jpg – Daniil Poliakov (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/167320959
