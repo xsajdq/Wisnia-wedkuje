@@ -22,7 +22,7 @@
 // Karta przynęt: każda przynęta w 2 fazach ruchu (pokazuje, co się w niej porusza).
 import * as THREE from 'three';
 import { POSTACIE } from './postacie.js';
-import { stworzMormyszke, stworzZuczka, stworzDiabelka, stworzPoziomke, stworzBlaszkePodlodowa } from './przynety.js';
+import { stworzMormyszke, stworzZestawSplawikowy, stworzDiabelka, stworzPoziomke, stworzBlaszkePodlodowa } from './przynety.js';
 const W = 1920, H = 1080;
 const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; document.body.prepend(r.domElement);
 const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, W, H, 0, -3000, 3000); cam.layers.enable(POSTACIE);
@@ -31,14 +31,14 @@ let html = ''; const lista = [];
 const dodaj = (fn, o, cx, cy, faza) => { const g = fn(o); g.userData.przyneta.anim(faza); g.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()); g.position.set(cx - c.x, H - cy - c.y, 0); sc.add(g); lista.push([g, faza]); };
 const P = [
-  [stworzMormyszke, { dl: 230 }, 'Mormyszka', 'wisi poziomo, żyłka przez otwór w główce'],
-  [stworzMormyszke, { dl: 230, ochotka: 3 }, 'Mormyszka + ochotka', '3 larwy nadziane za pierwszy segment'],
-  [stworzZuczka, { dl: 230, ochotka: 2 }, 'Żuczek + ochotka', 'mormyszka-chrząszcz, otwór w główce'],
+  [stworzMormyszke, { dl: 230 }, 'Mormyszka', 'poziomo, hakiem do góry'],
+  [stworzMormyszke, { dl: 230, ochotka: 3 }, 'Mormyszka + ochotka', 'ochotka na kolanku haczyka'],
+  [stworzZestawSplawikowy, { dl: 330, ochotka: 3 }, 'Zestaw spławikowy', 'spławik, śruciny, haczyk z ochotką'],
   [stworzDiabelka, { dl: 260 }, 'Diabełek', 'wrzeciono + wlutowana kotwiczka z koralikami'],
   [stworzPoziomke, { dl: 400 }, 'Poziomka (balanser)', 'haczyki na nosie i ogonie, kotwiczka pod brzuchem'],
   [stworzBlaszkePodlodowa, { dl: 270 }, 'Blaszka podlodowa', 'wąska błystka pionowa, kotwiczka na kółku'],
   [stworzBlaszkePodlodowa, { dl: 270, metal: 'zloto' }, 'Blaszka podlodowa', 'złota'],
-  [stworzZuczka, { dl: 230, kolor: '#6a3418', polysk: '#f0b060' }, 'Żuczek (brązowy)', 'bez ochotki'],
+  [stworzMormyszke, { dl: 230, kolor: '#c9ced4', ochotka: 2 }, 'Mormyszka (srebrna)', 'z ochotką'],
 ];
 P.forEach(([fn, o, n, d], i) => { const cx = 270 + (i % 4) * 470, cy = 300 + Math.floor(i / 4) * 440;
   dodaj(fn, o, cx, cy, 0);

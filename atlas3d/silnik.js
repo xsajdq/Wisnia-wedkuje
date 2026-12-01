@@ -471,8 +471,8 @@ function lodJeziora(o = {}) {
     const RW = GR + .004, rg = new THREE.CylinderGeometry(r, r * 1.02, RW, 28, 8, true)   /* ścianka sięga do wewnętrznej krawędzi usypu – bez szczeliny */, rp = rg.attributes.position, rk = [];
     for (let i = 0; i < rp.count; i++) { const a = Math.atan2(rp.getZ(i), rp.getX(i)), k = ksz(a), yy = rp.getY(i) + RW / 2; rp.setX(i, rp.getX(i) * k); rp.setZ(i, rp.getZ(i) * k);
       const c = yy > GR - .016 ? cSn : yy < yW - yD ? C('#a9d8e6') : cLodR.clone().lerp(cLodD, 1 - yy / GR);   /* pod lustrem wody ścianka jasna (światło z otworu prześwituje przez lód) */ rk.push(c.r, c.g, c.b); }
-    rg.setAttribute('color', new THREE.Float32BufferAttribute(rk, 3)); rg.computeVertexNormals(); add(new THREE.Mesh(rg, rantKM), x, yD + RW / 2, z);
-    const tlo = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.12, r * 1.12, RW - .002, 28, 1, true), oslonaM); add(tlo, x, yD + RW / 2, z);   /* osłona za ścianką otworu: w przekroju nie prześwituje dno */
+    rg.setAttribute('color', new THREE.Float32BufferAttribute(rk, 3)); rg.computeVertexNormals(); { const rm = new THREE.Mesh(rg, rantKM); rm.layers.set(NOINK); add(rm, x, yD + RW / 2, z); }   /* ścianka bez tuszu: w przekroju bez linii krawędzi; zarys otworu z góry daje usyp */
+    const tlo = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.12, r * 1.12, RW - .002, 28, 1, true), oslonaM); tlo.layers.set(NOINK); add(tlo, x, yD + RW / 2, z);   /* osłona za ścianką otworu: w przekroju nie prześwituje dno */
     const wsl = new THREE.Mesh(new THREE.CylinderGeometry(r * .99, r * .99, yW - yD, 26, 1, true), wodaSlupM); wsl.layers.set(NOINK); add(wsl, x, (yD + yW) / 2, z);   // słup wody w otworze (widać go w przekroju lodu)
     const w = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(-Math.PI / 2), wodaM); w.layers.set(NOINK); add(w, x, yW, z);
     const wd = new THREE.Mesh(new THREE.CircleGeometry(r * 1.08, 28).rotateX(Math.PI / 2), tnij(new THREE.MeshBasicMaterial({ color: '#e4f6fc', fog: false }))); wd.layers.set(NOINK); add(wd, x, yW - .001, z);

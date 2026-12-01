@@ -96,4 +96,4 @@
   (skoki pozycji i zwroty) – zgłoszenia wyjaśnij albo popraw.
 - **Płynne przejścia między scenami** (fala), dynamiczna kamera, detale otoczenia (bąbelki, rośliny, światło, owady).
 - **Modele i tekstury rób dokładnie i wielokrotnego użytku**: postacie w `atlas3d/postacie.js`, przynęty w `atlas3d/przynety.js`
-  (twister, ripper, wahadłówka, obrotówka, wobler, mormyszka z ochotką; podlodowe: żuczek, diabełek, poziomka/balanser, blaszka podlodowa – karta `atlas3d/przynety_lod.html`). Wygląd bohaterów nie zmienia się między filmami.
+  (twister, ripper, wahadłówka, obrotówka, wobler, mormyszka z ochotką; podlodowe: zestaw spławikowy, diabełek, poziomka/balanser, blaszka podlodowa; czerpak i kuchenny cedzak w `rekwizyty.js` – karta `atlas3d/przynety_lod.html`). Wygląd bohaterów nie zmienia się między filmami.

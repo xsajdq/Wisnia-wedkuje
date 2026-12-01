@@ -441,3 +441,37 @@ export function lodz({ dl = 3.6, szer = 1.35, gl = .48, kolor = '#2f6f5a', pas =
 }
 
 export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz };
+// ---------- CZERPAK DO LODU (łyżka do śryżu) i KUCHENNY CEDZAK ----------
+// Czerpak: płytka, perforowana miska ze stali nierdzewnej Ø ok. 11 cm (otwory ok. 6 mm), drut-obręcz, pręt ok. 25 cm i plastikowa rączka ok. 12 cm.
+// Cedzak kuchenny (zamiennik): półkulista siatka Ø ok. 14 cm w obręczy, płaska stalowa rączka z zaczepem po drugiej stronie.
+// Grupa: środek miski w (0, 0, 0), otwór miski do góry, rączka wzdłuż +x (lekko w górę). userData.uchwyt – punkt chwytu dłoni.
+export function czerpak({ kuchenny = false, raczka = '#e2622a' } = {}) {
+  const g = new THREE.Group(), stal = toon('#c3ccd3'), stalC = toon('#9aa4ad');
+  const R0 = kuchenny ? .07 : .055, GL = kuchenny ? .055 : .026;
+  // miska: profil obracany (lathe), otwory/siatka jako alphaMap (widać przez nią śryż i wodę)
+  const prof = []; for (let i = 0; i <= 12; i++) { const u = i / 12, a = u * Math.PI / 2; prof.push(new THREE.Vector2(Math.max(.001, R0 * Math.sin(a)), -GL * Math.cos(a))); }
+  const otw = tekstura(512, 256, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#000';
+    if (kuchenny) { c.strokeStyle = '#000'; c.lineWidth = 3; for (let x = 0; x < w; x += 7) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 0; y < h; y += 7) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } }
+    else for (let y = 30; y < h - 8; y += 34) for (let x = (y / 34 % 2) * 17; x < w; x += 34) { c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill(); } });
+  otw.colorSpace = THREE.NoColorSpace;
+  const misaM = toon(kuchenny ? '#b4bdc5' : '#aab4bd', { alphaMap: otw, alphaTest: .5, side: THREE.DoubleSide });
+  const misa = new THREE.Mesh(new THREE.LatheGeometry(prof, 36), misaM); misa.position.y = GL; g.add(misa);
+  const obr = new THREE.Mesh(new THREE.TorusGeometry(R0, kuchenny ? .0035 : .0028, 6, 40), stal); obr.rotation.x = Math.PI / 2; obr.position.y = GL; g.add(obr);
+  if (kuchenny) {   // płaska rączka z otworem na końcu + zaczep z drugiej strony
+    const r = new THREE.Mesh(new THREE.BoxGeometry(.2, .004, .016), stal); r.position.set(R0 + .1, GL + .012, 0); r.rotation.z = .12; g.add(r);
+    const ucho = new THREE.Mesh(new THREE.TorusGeometry(.007, .002, 6, 16), stalC); ucho.position.set(R0 + .19, GL + .024, 0); ucho.rotation.x = Math.PI / 2; g.add(ucho);
+    const zacz = new THREE.Mesh(new THREE.TorusGeometry(.012, .0025, 6, 16, Math.PI), stal); zacz.position.set(-R0 - .006, GL, 0); zacz.rotation.set(Math.PI / 2, 0, Math.PI / 2); g.add(zacz);
+    g.userData.uchwyt = V(R0 + .15, GL + .02, 0);
+  } else {   // pręt od obręczy, lekko wygięty do góry, i plastikowa rączka z karbami
+    const p0 = V(R0, GL, 0), p1 = V(R0 + .05, GL + .022, 0), p2 = V(R0 + .25, GL + .05, 0);
+    g.add(walec(p0, p1, .0032, .0032, stal)); g.add(walec(p1, p2, .0035, .0035, stal));
+    const kier = p2.clone().sub(p1).normalize(), pr = toon(raczka), k0 = p2.clone().sub(kier.clone().multiplyScalar(.01)), k1 = p2.clone().add(kier.clone().multiplyScalar(.12));
+    g.add(walec(k0, k1, .011, .0105, pr));
+    for (let i = 1; i < 6; i++) { const q = k0.clone().lerp(k1, i / 6.5), t = new THREE.Mesh(new THREE.TorusGeometry(.0112, .0016, 5, 16), toon('#b8441a')); t.position.copy(q); t.quaternion.setFromUnitVectors(V(0, 0, 1), kier); g.add(t); }   // karby
+    const kon = new THREE.Mesh(new THREE.SphereGeometry(.0108, 12, 8), pr); kon.position.copy(k1); g.add(kon);
+    const ucho = new THREE.Mesh(new THREE.TorusGeometry(.006, .0016, 6, 14), toon('#2a2a2a')); ucho.position.copy(k1.clone().add(kier.clone().multiplyScalar(.014))); ucho.quaternion.setFromUnitVectors(V(0, 0, 1), V(0, 1, 0)); g.add(ucho);   // pętelka na smycz
+    g.userData.uchwyt = k0.clone().lerp(k1, .5);
+  }
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
