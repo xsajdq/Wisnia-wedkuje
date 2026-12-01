@@ -5,3 +5,6 @@ wideo/*.png
 atlas3d/out/*/film_obraz.mp4
 # sceny filmu (robocze, do wznawiania renderu) – za duże do repozytorium
 atlas3d/out/*/sceny_*/
+
+# podglądy świata okoń spod lodu – w repo tylko plansza
+atlas3d/out/okon_lod/*.png
