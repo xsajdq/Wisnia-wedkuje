@@ -31,14 +31,14 @@ let html = ''; const lista = [];
 const dodaj = (fn, o, cx, cy, faza) => { const g = fn(o); g.userData.przyneta.anim(faza); g.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()); g.position.set(cx - c.x, H - cy - c.y, 0); sc.add(g); lista.push([g, faza]); };
 const P = [
-  [stworzMormyszke, { dl: 230 }, 'Mormyszka', 'wolframowa kropla, haczyk z koralikiem'],
+  [stworzMormyszke, { dl: 230 }, 'Mormyszka', 'wisi poziomo, żyłka przez otwór w główce'],
   [stworzMormyszke, { dl: 230, ochotka: 3 }, 'Mormyszka + ochotka', '3 larwy nadziane za pierwszy segment'],
-  [stworzZuczka, { dl: 230, ochotka: 2 }, 'Żuczek + ochotka', 'mormyszka-chrząszcz'],
+  [stworzZuczka, { dl: 230, ochotka: 2 }, 'Żuczek + ochotka', 'mormyszka-chrząszcz, otwór w główce'],
   [stworzDiabelka, { dl: 260 }, 'Diabełek', 'wrzeciono + wlutowana kotwiczka z koralikami'],
   [stworzPoziomke, { dl: 400 }, 'Poziomka (balanser)', 'haczyki na nosie i ogonie, kotwiczka pod brzuchem'],
   [stworzBlaszkePodlodowa, { dl: 270 }, 'Blaszka podlodowa', 'wąska błystka pionowa, kotwiczka na kółku'],
   [stworzBlaszkePodlodowa, { dl: 270, metal: 'zloto' }, 'Blaszka podlodowa', 'złota'],
-  [stworzZuczka, { dl: 230, kolor: '#8a3a2a' }, 'Żuczek (brązowy)', 'bez ochotki'],
+  [stworzZuczka, { dl: 230, kolor: '#6a3418', polysk: '#f0b060' }, 'Żuczek (brązowy)', 'bez ochotki'],
 ];
 P.forEach(([fn, o, n, d], i) => { const cx = 270 + (i % 4) * 470, cy = 300 + Math.floor(i / 4) * 440;
   dodaj(fn, o, cx, cy, 0);
