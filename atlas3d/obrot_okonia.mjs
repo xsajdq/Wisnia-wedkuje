@@ -2,7 +2,7 @@
 // node atlas3d/obrot_okonia.mjs [sekundy=3] [fps=24] [wyjscie.mp4]
 import { chromium } from 'playwright'; import { przegladarka, zrzutStrony } from './przegladarka.mjs'; /* llvmpipe na Xvfb (szybciej), awaryjnie SwiftShader */ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
 const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '..'), [DL = 3, FPS = 24, OUT = 'wideo/okon_3d_obrot.mp4'] = process.argv.slice(2);
-const typy = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const typy = { '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': typy[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
 const b = (await przegladarka()).przegladarka;
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } }); const zrzut = await zrzutStrony(pg); pg.on('pageerror', e => console.error('błąd strony:', e.message));

@@ -12,7 +12,7 @@ const SEK = Number(args.find(a => /^\d/.test(a)) || 5), FPS = 30;
 const podglad = args.includes('--podglad') ? args[args.indexOf('--podglad') + 1].split(',').map(Number) : null;
 
 // mały serwer statyczny (moduły ES nie ładują się z file://)
-const typy = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' };
+const typy = { '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' };
 const srv = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   if (!p.startsWith(ROOT) || !fs.existsSync(p)) { res.writeHead(404); return res.end(); }

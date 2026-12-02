@@ -4,7 +4,7 @@ import { chromium } from 'playwright'; import { przegladarka } from './przeglada
 const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '..'), a = process.argv.slice(2), [film, sc, od, doo] = a;
 const arg = (n, d) => a.includes('--' + n) ? Number(a[a.indexOf('--' + n) + 1]) : d, FPS = arg('fps', 30), SK = arg('skala', 1);
 const out = path.resolve(ROOT, a[4] && !a[4].startsWith('--') ? a[4] : `wideo/${film}_s${sc}_${od}-${doo}.mp4`);
-const typy = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const typy = { '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': typy[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); }).listen(0);
 const b = (await przegladarka()).przegladarka;
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: SK }); pg.on('pageerror', e => console.error('błąd strony:', e.message));

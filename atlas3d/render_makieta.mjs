@@ -23,7 +23,7 @@ const DL = argi.includes('--dl') ? Number(argi[argi.indexOf('--dl') + 1]) : (FIL
 const lista = argi.find((a, i) => /^\d/.test(a) && argi[i - 1] !== '--dl' && argi[i - 1] !== '--fps' && argi[i - 1] !== '--skala' && argi[i - 1] !== '--popraw' && argi[i - 1] !== '--watki' && argi[i - 1] !== '--ss');   // liczby po opcjach to nie lista scen
 const OUT = path.join(ROOT, 'atlas3d/out', nazwa); fs.mkdirSync(OUT, { recursive: true });
 
-const typy = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css' };
+const typy = { '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css' };
 const srv = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }

@@ -564,6 +564,18 @@ function lodJeziora(o = {}) {
   for (let i = 0; i < 420; i++) { pg.fillStyle = `rgba(255,255,255,${.4 + R() * .5})`; pg.beginPath(); pg.ellipse(R() * 1024, 30 + R() * 96, .8 + R() * 1.6, 1 + R() * 3, 0, 0, 7); pg.fill(); }   // pęcherzyki
   pg.fillStyle = 'rgba(255,255,255,.9)'; for (let x = 0; x < 1024; x += 3) pg.fillRect(x, 0, 3, 14 + 6 * Math.sin(x * .05) + 3 * Math.sin(x * .17));   // śnieg na wierzchu
   const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; pt.wrapS = THREE.RepeatWrapping; pt.repeat.set(6, 1);
+  // inne rodzaje lodu w przekroju: 'bialy' – na czarnym lodzie warstwa białego (śnieg podtopiony i zamarznięty: mleczny, pełen pęcherzyków),
+  // 'szary' – lód nasiąknięty wodą (szary, porowaty, pionowe kanaliki z wodą), 'czarny' – czysty, przezroczysty (domyślny)
+  const tekRodzaj = rys => { const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g2 = c.getContext('2d'); rys(g2); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(6, 1); return t; };
+  const TEK_LODU = { czarny: pt,
+    bialy: tekRodzaj(g2 => { g2.drawImage(pc, 0, 0); const gr2 = g2.createLinearGradient(0, 0, 0, 64); gr2.addColorStop(0, '#fbfdff'); gr2.addColorStop(.25, '#f1f5f8'); gr2.addColorStop(1, '#dde8ee'); g2.fillStyle = gr2; g2.fillRect(0, 0, 1024, 62);
+      for (let x = 0; x < 1024; x += 4) { g2.fillStyle = '#dde8ee'; g2.fillRect(x, 58, 4, 4 + 3 * Math.sin(x * .07)); }
+      for (let i = 0; i < 900; i++) { g2.fillStyle = `rgba(255,255,255,${.5 + R() * .5})`; g2.beginPath(); g2.arc(R() * 1024, 8 + R() * 54, .6 + R() * 1.8, 0, 7); g2.fill(); }
+      for (let i = 0; i < 400; i++) { g2.fillStyle = 'rgba(160,185,200,.35)'; g2.beginPath(); g2.arc(R() * 1024, 8 + R() * 54, .5 + R(), 0, 7); g2.fill(); } }),
+    szary: tekRodzaj(g2 => { const gr2 = g2.createLinearGradient(0, 0, 0, 128); gr2.addColorStop(0, '#9aa6ad'); gr2.addColorStop(.5, '#7f8d95'); gr2.addColorStop(1, '#66757e'); g2.fillStyle = gr2; g2.fillRect(0, 0, 1024, 128);
+      for (let i = 0; i < 160; i++) { g2.strokeStyle = `rgba(55,75,88,${.25 + R() * .35})`; g2.lineWidth = 1 + R() * 2.5; const x = R() * 1024; g2.beginPath(); g2.moveTo(x, R() * 20); g2.lineTo(x + (R() - .5) * 6, 60 + R() * 68); g2.stroke(); }
+      for (let i = 0; i < 300; i++) { g2.fillStyle = `rgba(200,210,215,${.2 + R() * .3})`; g2.beginPath(); g2.ellipse(R() * 1024, R() * 128, 1 + R() * 2.5, 1 + R() * 3, 0, 0, 7); g2.fill(); }
+      g2.fillStyle = 'rgba(70,95,110,.5)'; for (let x = 0; x < 1024; x += 3) g2.fillRect(x, 0, 3, 5 + 3 * Math.sin(x * .09)); }) };
   const scianaM = new THREE.MeshBasicMaterial({ map: pt });
   scianaM.onBeforeCompile = sh => { sh.uniforms.uDziury = PRZEREBLE; sh.uniforms.uWodaY = { value: yW };
     sh.vertexShader = 'varying vec3 vWl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWl = (modelMatrix * vec4(transformed, 1.)).xyz;');
@@ -573,7 +585,7 @@ function lodJeziora(o = {}) {
   scianaM.customProgramCacheKey = () => 'scianaPrzekroju';   /* w przerębli: woda do połowy grubości lodu, wyżej pusto (widać tylną ściankę otworu) */
   const sciana = new THREE.Mesh(new THREE.PlaneGeometry(12, GR + .006), scianaM);
   sciana.visible = false; sciana.userData.lodSciana = true; scene.add(sciana);
-  LOD_PRZEKROJ = { yG, yD, sciana };
+  LOD_PRZEKROJ = { yG, yD, sciana, TEK_LODU };
   return { yG, yD, plat };
 }
 // przekrój lodu: { x, z } – punkt na płaszczyźnie cięcia, kier – kąt (rad) kierunku patrzenia kamery w poziomie (0 = -z); null – wyłącz.
@@ -586,6 +598,7 @@ function przekrojLodu(p) {
   CIECIE[0].setFromNormalAndCoplanarPoint(n, P);
   { const tg = new THREE.Vector3(-n.z, 0, n.x), szer = p.szer ?? 6, gl = p.gl ?? 9;   /* cięcie tylko w pobliżu przerębli – dalej lód zostaje (przelot pod lodem bez „dziury w niebo”) */
     CIECIE[2].set(tg.clone(), -tg.dot(P) - szer); CIECIE[3].set(tg.clone().negate(), tg.dot(P) - szer); CIECIE[4].set(n.clone().negate(), n.dot(P) - gl); }
+  { const tk = LOD_PRZEKROJ.TEK_LODU[p.typ || 'czarny']; if (sciana.material.map !== tk) { sciana.material.map = tk; sciana.material.needsUpdate = true; } }
   sciana.visible = true; sciana.position.set(p.x + n.x * .004, (yG + yD) / 2 + .003, p.z + n.z * .004);   /* ściana tuż ZA płaszczyzną cięcia: nie jest cięta, więc jest w przebiegu tuszu i głębi (mgła wody) */ sciana.rotation.set(0, p.kier ?? 0, 0);   // ściana zwrócona do kamery
 }
 function swiatJezioro(o = {}) {
@@ -978,7 +991,7 @@ const tmpC = new THREE.Color();
 // obiekty całkowicie pod wodą (pale, kamienie, kłody, rośliny) rysowane PO tafli – jak ryby: znad wody zachowują swój kolor
 // (brązowy pal pod wodą = ten sam brąz co nad wodą); dno zostaje pod taflą, więc woda nadal wygląda jak woda
 function zanurzone() { scene.updateMatrixWorld(true); const b = new THREE.Box3();
-  scene.traverse(m => { if (!m.isMesh || m.isInstancedMesh || m.userData.teren || m.userData.bezZanurzenia || m.layers.isEnabled(NOINK) || m.layers.isEnabled(POSTACIE) || m.material.transparent) return;
+  scene.traverse(m => { if (!m.isMesh || m.isInstancedMesh || m.userData.teren || m.userData.bezZanurzenia || m.layers.isEnabled(NOINK) || m.layers.isEnabled(POSTACIE) || Array.isArray(m.material) || m.material.transparent) return;
     for (let x = m; x; x = x.parent) if (x.userData.ryba || x.userData.postac || x.userData.przyneta) return;
     b.setFromObject(m); if (b.max.y > -.01) return;
     m.material = m.material.clone(); m.material.transparent = true; m.renderOrder = 4; przygasWoda(m.material); }); }

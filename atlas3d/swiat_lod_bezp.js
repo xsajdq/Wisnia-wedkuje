@@ -32,7 +32,8 @@ export function ZIMOWE_JEZIORO_B(pora = ZIMA_LOD) {
     ...odc(RZEKA.pkt.slice(0, 5), 1.1).map(e => [...e, 2.2]),                         // nurt rzeki: otwarta woda środkiem koryta
     [28.5, -2.8, 24.5, -1.2, 2.3, 3.5],                              // ujście rzeki w jeziorze: połynia
     [10.8, -27, 9.6, -22.5, .35, 1.2], [9.8, -22.8, 9.1, -19.8, 1, 2.2],   // strumień i jego ujście
-    [2, 23.2, 2, 18.6, -.25, 1.4],                                   // wokół pali pomostu: ciemny lód, miejscami szpary
+    [-20, 18.6, -20, 15.6, -.25, 1.4],                         // wokół pali pomostu: ciemny lód, miejscami szpary
+    [-23.4, 13.15, -22.6, 12.85, .75, 1.8],                     // przerębel po załamaniu lodu (scena: wpadłeś)                                   // wokół pali pomostu: ciemny lód, miejscami szpary
     [-29.5, -5, -27, 4, -.6, 1.6], [-26, -12.5, -23.5, -10.5, -.6, 1.6],  // przy trzcinach: ciemny, słabszy lód
   ];
   swiatJezioro({ polka: -1.5, gorka: GORKA, bezKonarow: true, snieg: true, teren: H => koryto(STRUMIEN, koryto(RZEKA, H)),
@@ -41,14 +42,15 @@ export function ZIMOWE_JEZIORO_B(pora = ZIMA_LOD) {
       MIEJSCA_B.brzeg = [-33, -7];
       MIEJSCA_B.lowisko = [-22.5, -6.2];
       MIEJSCA_B.druga = [-21.2, -7.6];   // drugi otwór (pomiar dalej od brzegu)
-      MIEJSCA_B.ujscie = [26.5, -2]; MIEJSCA_B.rzeka = [44, -13]; MIEJSCA_B.strumien = [9.4, -21.5]; MIEJSCA_B.pomost = [2, 21]; MIEJSCA_B.trzciny = [-27.5, -2];
+      MIEJSCA_B.ujscie = [26.5, -2]; MIEJSCA_B.rzeka = [44, -13]; MIEJSCA_B.strumien = [9.4, -21.5]; MIEJSCA_B.pomost = [-20, 16.5]; MIEJSCA_B.wypadek = [-23, 13]; MIEJSCA_B.p6 = [-27.4, -9.4]; MIEJSCA_B.brzegW = [-30.5, 14.4]; MIEJSCA_B.trzciny = [-27.5, -2];
       MIEJSCA_B.srodek = [2, -2];
       przereble.push([...MIEJSCA_B.lowisko, .075, { czysta: true, kier: 1.2 }], [...MIEJSCA_B.druga, .075, { kier: 2 }]);
-      sciezki.push([[-36, -7.6], [-30, -7.2], [MIEJSCA_B.lowisko[0] - .9, MIEJSCA_B.lowisko[1] - .2]]);
+      sciezki.push([[-36, -7.6], [-30, -7.2], [MIEJSCA_B.lowisko[0] - .9, MIEJSCA_B.lowisko[1] - .2]], [[-31, -7.3], [-28.6, -8.4], [MIEJSCA_B.p6[0] - .2, MIEJSCA_B.p6[1] + .2]],
+        [[-35, 15.2], [MIEJSCA_B.brzegW[0], MIEJSCA_B.brzegW[1]], [MIEJSCA_B.wypadek[0] - .9, MIEJSCA_B.wypadek[1] + .15]]);
     } });
   // trzciny wystające z lodu przy zachodnim brzegu (lód słabszy przy łodygach) i przy ujściu rzeki
   for (const [x, z, n, r] of [[-28.6, -3, 14, 1.4], [-28, 1.5, 12, 1.2], [-25, -11.6, 12, 1.2], [29.5, -6.5, 10, 1.1], [29, 1.2, 9, 1]]) trzciny(x, z, n, r, true);
-  pomost(2, 24.5, 18.4);
+  pomost(-20, 21.5, 15.4);
   kamien(31, -8, .9); kamien(35.5, -3.5, .7); kamien(12.6, -25.6, .6);
   return MIEJSCA_B;
 }
