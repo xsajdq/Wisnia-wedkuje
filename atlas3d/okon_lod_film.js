@@ -86,7 +86,7 @@ function UJECIE(n) {
   const lawica = g => {
     if (g < 9.5) return [sx + 3.2, -1.0, lerp(sz + 5, sz - 4, sm(g / 9.5) * .6 + g / 9.5 * .4)];
     if (g < 17) { const u = sm((g - 9.5) / 7.5); return [lerp(sx + 3.2, gx + 1.2, u), lerp(-1.0, -2.0, u), lerp(sz - 4, gz + 1, u)]; }
-    const a = (g - 17) * .25; return [gx + 1.6 + 1.0 * Math.cos(a) - 1.0 + 1.0 * sm((g - 17) / 3), -2.0 + .15 * Math.sin(a * 1.7), gz + 1 + 1.6 * Math.sin(a)]; };   /* krąg nad spadem (głębiej), wejście w krąg płynne */
+    const a = (g - 17) * .25; return [gx + 1.2 + 1.0 * (Math.cos(a) - 1) + .4 * sm((g - 17) / 3), -2.0 + .15 * Math.sin(a * 1.7), gz + 1 + 1.6 * Math.sin(a)]; };   /* krąg nad spadem (głębiej), wejście w krąg płynne */
   for (let i = 0; i < 8; i++) { const ox = ((i * 37) % 7 - 3) * .22, oy = ((i * 13) % 5 - 2) * .12, oz = ((i * 29) % 9 - 4) * .2;
     const r = postaw(okon3d(.26 + (i % 3) * .03, { mina: 'czujny' }), sx, -1, sz);
     r.userData.ruch = g => { const [x, y, z] = lawica(g - i * .12), X = x + ox + .06 * Math.sin(g * 1.3 + i), Z = z + oz; return { x: X, y: Math.max(y + oy, TEREN(X, Z) + .32), z: Z }; }; }   /* nad dnem płynnie (bez podbijania przez kolizję) */
