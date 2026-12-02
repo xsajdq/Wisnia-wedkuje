@@ -141,7 +141,8 @@ if (ANIM) {
     if (LEKTOR) { we.push('-i', LEKTOR); const k = rodzaje.length + 1;   // lektor po wejściach efektów
       fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-28:TP=-8:LRA=11[tlo]`);
       fil.push(`[${k}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,apad[lek]`);
-      fil.push(`[tlo][lek]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,aresample=48000[a]`); }
+      fil.push(`[tlo]apad,atrim=0:${start.toFixed(3)}[tloP]`);   // podkład zawsze na pełną długość filmu (inaczej koniec filmu był bez dźwięku)
+      fil.push(`[tloP][lek]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,aresample=48000[a]`); }
     else fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]`);
     const wynik = path.join(ROOT, 'wideo', TEST ? `${nazwa}_test.mp4` : POZ ? `${nazwa}_youtube_${Math.round(1080 * SKALA)}p${FPS}.mp4` : SKALA !== 1 ? `${nazwa}_${Math.round(1080 * SKALA)}p${FPS}.mp4` : LEKTOR ? `${nazwa}.mp4` : `${nazwa}_bez_lektora.mp4`);
     const plikFil = path.join(OUT, 'filtr_audio.txt'); fs.writeFileSync(plikFil, fil.join(';\n'));   // filtr z pliku (długi filtr nie mieści się w poleceniu na Windowsie)
