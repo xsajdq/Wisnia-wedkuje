@@ -181,7 +181,7 @@ const plotka = drobnica(stworzPlotke), ukleja = drobnica(stworzUkleje), plotka3d
 const wedkarz = (wys, o = {}) => { const g = stworzWedkarza({ wys, zima: o.zima, siedzi: o.siedzi }); const b = owin(g, 1);
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // wędkarz 3D (bryła) – to samo API co wedkarz()
-const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi, dlWedki: o.dlWedki }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
+const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi, dlWedki: o.dlWedki, kiwok: o.kiwok }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // dowolny asset 2D (sprzęt, przynęta na planszy) jako element sceny zwrócony do kamery, z własną animacją części
 const element = (g, st = {}) => { const b = owin(g, 1); b.userData.animuj = t => (g.userData.sprzet || g.userData.przyneta)?.anim(t, st); return b; };
@@ -281,23 +281,23 @@ function teren(H, o = {}) {
   const tafla = new THREE.Mesh(new THREE.PlaneGeometry(S, S).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tt, transparent: true, opacity: o.taflaOp ?? .6, depthWrite: false, side: THREE.DoubleSide }));
   tafla.layers.set(NOINK); tafla.renderOrder = 3; tafla.position.y = .005; scene.add(tafla);
   tafle.push([tt, o.nurt ? 0 : .02, o.nurt ? -.35 : 0, tafla]);
-  dnoSzczegoly(H);
+  dnoSzczegoly(H, !!o.snieg);
   return m;
 }
 // szczegóły dna w płatach z teren(): żwir (kamyczki) i kępki roślin dennych; bez tuszu (NOINK), żeby nie robić szumu linii
 function scal(geos) { const pos = [], nor = []; for (const g0 of geos) { const g = g0.index ? g0.toNonIndexed() : g0; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); }
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return out; }
-function dnoSzczegoly(H) {
+function dnoSzczegoly(H, zima = false) {   // zima: kępki dna obumarłe (brunatnooliwkowe, niższe, przygięte)
   const NK = 1400, NR = 600, kam = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), toon('#ffffff'), NK);
   const kepa = scal(Array.from({ length: 7 }, (_, i) => { const h = .16 + (i % 3) * .07, c = new THREE.ConeGeometry(.018, h, 3); c.translate(0, h / 2, 0); c.rotateZ((i / 7 - .5) * .9); c.rotateY(i * 2.4); return c; }));
-  const rosl = new THREE.InstancedMesh(kepa, toon('#5f8a3a'), NR), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sx = new THREE.Vector3(), P = new THREE.Vector3(), E = new THREE.Euler(), kol = new THREE.Color();
+  const KOL_R = zima ? ['#6f6a3c', '#7d6d43', '#5e6438'] : ['#5f8a3a'], rosl = new THREE.InstancedMesh(kepa, toon('#ffffff'), NR), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sx = new THREE.Vector3(), P = new THREE.Vector3(), E = new THREE.Euler(), kol = new THREE.Color();
   let ik = 0, ir = 0;
   for (let n = 0; n < 40000 && (ik < NK || ir < NR); n++) { const x = (R() - .5) * 120, z = (R() - .5) * 100, y = H(x, z); if (y > -.35) continue;
     const pz = szum(x * .43 - 31, z * .47 + 13), pr = szum(x * .37 + 5, z * .33 + 41);
     if (ik < NK && pz > .42) { const r = .018 + R() * R() * .06; P.set(x, y + r * .2, z); Q.setFromEuler(E.set(R() * 3, R() * 3, R() * 3)); Sx.set(r * (1 + R() * .5), r * .55, r);
       kam.setMatrixAt(ik, M.compose(P, Q, Sx)); kam.setColorAt(ik++, kol.set(['#a8a294', '#9a8f7e', '#b3ab98', '#8f8a80'][ik % 4]).offsetHSL(0, 0, (R() - .5) * .1)); }
-    else if (ir < NR && pr > .38 && y > -4.5) { const k = .7 + R() * .8; P.set(x, y - .02, z); Q.setFromEuler(E.set((R() - .5) * .3, R() * 6, (R() - .5) * .3)); Sx.set(k, k, k);
-      rosl.setMatrixAt(ir, M.compose(P, Q, Sx)); rosl.setColorAt(ir++, kol.set('#5f8a3a').offsetHSL((R() - .5) * .04, 0, (R() - .5) * .14)); } }
+    else if (ir < NR && pr > .38 && y > -4.5) { const k = .7 + R() * .8; P.set(x, y - .02, z); Q.setFromEuler(E.set((R() - .5) * (zima ? .9 : .3), R() * 6, (R() - .5) * (zima ? .9 : .3))); Sx.set(k, k * (zima ? .6 : 1), k);
+      rosl.setMatrixAt(ir, M.compose(P, Q, Sx)); rosl.setColorAt(ir++, kol.set(KOL_R[ir % KOL_R.length]).offsetHSL((R() - .5) * .04, 0, (R() - .5) * .14)); } }
   kam.count = ik; rosl.count = ir; for (const m of [kam, rosl]) { m.layers.set(NOINK); m.receiveShadow = true; scene.add(m); }
 }
 // las i pagórki dookoła (instancje, żeby świat nie kończył się na brzegu)

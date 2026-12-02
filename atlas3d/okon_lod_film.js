@@ -3,7 +3,7 @@
 // pod lód i nad lód przechodzi przez przekrój lodu przy przerębli (płaszczyzna cięcia wsuwa się i wysuwa płynnie, nic nie „wyskakuje”).
 // Czasy scen są szacunkowe (D) – po nagraniu lektora przypniemy do słów tylko chwile (napisy, start akcji), ruch zostaje w czasie rzeczywistym.
 import { kam, postaw, okon3d, wedkarz3d, atak, zylka, babelki, mul, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu, anim, sm, lerp, ujecie, wstaw, wskaz } from './silnik.js';
-import { czerpak } from './rekwizyty.js';
+import { czerpak, skrzynka } from './rekwizyty.js';
 import { ZIMOWE_JEZIORO, MIEJSCA, LOD_D, LOD_G } from './swiat_lod.js';
 
 // ---------- czasy scen (s) ----------
@@ -75,9 +75,14 @@ function UJECIE(n) {
   for (const [x, z] of [S, G]) { ustawObszar(x + 2, z); babelki(26, LOD_D); mul(160); }
   ustawObszar(gx, gz); snieg();
   // wędkarze: siedzą przy przerębli, twarzą do kamery (na zachód); szczytówka nad otworem
-  const usiadz = (w, [hx, hz]) => { w.rotation.set(0, KIER, 0); w.updateMatrixWorld(true); const tip = w.userData.postac.czubek(); w.position.x += hx - tip.x; w.position.z += hz - tip.z; return w; };
-  const w1 = usiadz(postaw(wedkarz3d(1.9, { zima: true, siedzi: true, dlWedki: .3, kierunek: KIER, st: { mina: 'skupiony' } }), sx + 1.6, LOD_G, sz), S);
-  const w2 = usiadz(postaw(wedkarz3d(1.9, { zima: true, siedzi: true, dlWedki: .3, kierunek: KIER, st: { mina: 'skupiony' } }), gx + 1.6, LOD_G, gz), G);
+  // wędkarz siedzi na sześciokątnej skrzynce, wędka podlodowa nisko w stronę przerębli, kiwok nad otworem (żyłka pionowo w dół)
+  const PODLOD = () => ({ mina: 'skupiony', korba: true, obrotyKorby: 0, chwytWedki: [-.04, .44, .2], kierWedki: [-.05, -.35, 1] });
+  const usiadz = (w, [hx, hz]) => { w.rotation.set(0, KIER, 0); const P = w.userData.postac; for (let t = 0; t <= 4; t += .05) P.anim(t, P.st);   /* poza ustalona przed pomiarem */
+    w.updateMatrixWorld(true); const tip = P.czubek(); w.position.x += hx - tip.x; w.position.z += hz - tip.z;
+    const sk = skrzynka(); sk.rotation.y = KIER; wstaw(sk, w.position.x + .08, w.position.z, { y: LOD_G, cienie: false });   /* skrzynka pod siedzeniem (za stopami) */
+    return w; };
+  const w1 = usiadz(postaw(wedkarz3d(1.9, { zima: true, siedzi: true, dlWedki: .3, kiwok: true, kierunek: KIER, st: PODLOD() }), sx + 1.6, LOD_G, sz), S);
+  const w2 = usiadz(postaw(wedkarz3d(1.9, { zima: true, siedzi: true, dlWedki: .3, kiwok: true, kierunek: KIER, st: PODLOD() }), gx + 1.6, LOD_G, gz), G);
   postaw(wedkarz3d(1.9, { zima: true, kierunek: Math.PI / 2, st: { mina: 'skupiony' } }), MIEJSCA.druga[0] - 1.2, LOD_G, MIEJSCA.druga[1]);   // druga osoba w oddali (≥ 10 m)
   // hook: mormyszka nad dnem pod samotną przeręblą, kiwok stoi – nic nie bierze
   const yS = TEREN(sx, sz) + .25;
@@ -86,7 +91,7 @@ function UJECIE(n) {
   const lawica = g => {
     if (g < 9.5) return [sx + 3.2, -1.0, lerp(sz + 5, sz - 4, sm(g / 9.5) * .6 + g / 9.5 * .4)];
     if (g < 17) { const u = sm((g - 9.5) / 7.5); return [lerp(sx + 3.2, gx + 1.2, u), lerp(-1.0, -2.0, u), lerp(sz - 4, gz + 1, u)]; }
-    const a = (g - 17) * .25; return [gx + 1.2 + 1.0 * (Math.cos(a) - 1) + .4 * sm((g - 17) / 3), -2.0 + .15 * Math.sin(a * 1.7), gz + 1 + 1.6 * Math.sin(a)]; };   /* krąg nad spadem (głębiej), wejście w krąg płynne */
+    const a = (g - 17) * .25; return [gx + 1.2 + .6 * (Math.cos(a) - 1) + 1.4 * sm((g - 17) / 3), -2.0 + .15 * Math.sin(a * 1.7), gz + 1 + 1.3 * Math.sin(a)]; };   /* krąg nad spadem (głębiej), wejście w krąg płynne */
   for (let i = 0; i < 8; i++) { const ox = ((i * 37) % 7 - 3) * .22, oy = ((i * 13) % 5 - 2) * .12, oz = ((i * 29) % 9 - 4) * .2;
     const r = postaw(okon3d(.26 + (i % 3) * .03, { mina: 'czujny' }), sx, -1, sz);
     r.userData.ruch = g => { const [x, y, z] = lawica(g - i * .12), X = x + ox + .06 * Math.sin(g * 1.3 + i), Z = z + oz; return { x: X, y: Math.max(y + oy, TEREN(X, Z) + .32), z: Z }; }; }   /* nad dnem płynnie (bez podbijania przez kolizję) */
@@ -126,8 +131,13 @@ function UJECIE(n) {
     if (g < t8 + 2.6) return R;
     if (g < t8 + 5.3) return R + .5 * sm((g - t8 - 2.6) / 2.7) + .012 * Math.sin(g * 34) * (1 - sm((g - t8 - 5.1) / .2));
     return R + .5; };
+  anim.push(g => { const st = w2.userData.postac.st, uD = cykl(g, DI[1], diT);
+    const drz = (g > DI[1] && g < DI[2] && uD < 2.4) || (g > t8 + 2.6 && g < t8 + 5.3) ? 1 : 0;   /* mormyszka i diabełek: drobne drgania widać na kiwoku */
+    const bran = sm((g - ts + .35) / .2) * (1 - sm((g - ts - .1) / .1));                           /* branie w pauzie: kiwok się unosi (prostuje) */
+    const hol = sm((g - ts - .15) / .3);
+    st.kiwokDrz = drz * (1 - hol); st.kiwok = lerp(.65 - .55 * bran, 1.25, hol); st.obrotyKorby = g > ts + .4 && g < ts + 5 ? 1.1 : 0; });
   const atakujacy = postaw(okon3d(.34, { mina: 'czujny' }), gx + 1.5, R + .45, gz + .6);
-  atak(w2, atakujacy, g => [gx, mY(g), gz], { ts, typ: 'mormyszka', dl: .12, przyneta: { ochotka: 3, otwor: G, okno: g => g >= t8 }, odleglosc: .16, zryw: .14, sledz: .55,
+  atak(w2, atakujacy, g => [gx, mY(g), gz], { ts, typ: 'mormyszka', dl: .12, przyneta: { ochotka: 3, otwor: G, okno: g => g >= t8 }, odleglosc: .16, zryw: .14, sledz: .55, zasadzka: [gx + 1.7, R + .3, gz + .9], od: t8 + 2.6, dojscie: 1.6,   /* czeka z boku, podpływa przy pracy mormyszki */
     potem: g => { const u = sm((g - ts - .6) / 3.5); return [lerp(gx + .3, gx + .15, u), lerp(R + .45, LOD_D - .35, u), lerp(gz + .2, gz, u)]; }, walkaDo: 3.5 });
   // sprzęt przy głównej przerębli: czerpak i (żartem) kuchenny cedzak leżą na lodzie
   wstaw(czerpak(), gx - .32, gz + .34, { y: LOD_G + .014, rot: 2.3, cienie: false });

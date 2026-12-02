@@ -240,29 +240,58 @@ export function rdest({ pedy = 5, rozrzut = 1.5, glebia = 1.2, klosy = 3 } = {})
   g.userData = { kolysz, kolizja: [] }; return g;
 }
 // rdestnica przeszyta (Potamogeton perfoliatus): zanurzone łodygi od dna, jajowate falujące liście obejmujące łodygę (naprzemiennie)
+let _tekZima = null;
+function tekLiscZima() { if (_tekZima) return _tekZima;
+  const c = document.createElement('canvas'); c.width = 256; c.height = 160; const g = c.getContext('2d');
+  g.beginPath(); for (let i = 0; i <= 40; i++) { const u = i / 40, sz = Math.sin(Math.PI * Math.min(1, u * .95 + .05)) ** .7 * (1 - .12 * Math.abs(Math.sin(u * 37))); g.lineTo(u * 256, 80 - sz * 74); }
+  for (let i = 40; i >= 0; i--) { const u = i / 40, sz = Math.sin(Math.PI * Math.min(1, u * .95 + .05)) ** .7 * (1 - .12 * Math.abs(Math.sin(u * 29 + 1))); g.lineTo(u * 256, 80 + sz * 74); }
+  g.closePath(); const gr = g.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, '#5e5430'); gr.addColorStop(.5, '#8a7a4a'); gr.addColorStop(1, '#a08e5a'); g.fillStyle = gr; g.fill();
+  g.save(); g.clip();
+  g.strokeStyle = 'rgba(200,185,130,.55)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(4, 80); g.lineTo(252, 80); g.stroke();   // nerw główny
+  g.lineWidth = 1.2; for (let i = 1; i < 9; i++) { const x = i * 28; g.beginPath(); g.moveTo(x - 8, 80); g.quadraticCurveTo(x + 6, 50, x + 22, 14); g.moveTo(x - 8, 80); g.quadraticCurveTo(x + 6, 110, x + 22, 146); g.stroke(); }
+  for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(${40 + Math.random() * 30},${32 + Math.random() * 20},${16},${.25 + Math.random() * .3})`; g.beginPath(); g.ellipse(Math.random() * 256, Math.random() * 160, 3 + Math.random() * 12, 2 + Math.random() * 8, Math.random() * 3, 0, 7); g.fill(); }   // plamy rozkładu
+  g.fillStyle = 'rgba(90,110,80,.25)'; g.fillRect(0, 0, 256, 160);   // nalot (glony, muł)
+  g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(40 + Math.random() * 200, 30 + Math.random() * 100, 3 + Math.random() * 9, 2 + Math.random() * 6, Math.random() * 3, 0, 7); g.fill(); }   // dziury
+  g.restore();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (_tekZima = t); }
 export function rdestnica({ n = 7, h = 1.6, rozrzut = .5, zima = false } = {}) {   // zima: obumarłe resztki – brunatne łodygi i liście
-  const g = new THREE.Group(), zielona = toon(zima ? '#6e5c34' : '#5a9a30'), lisc = zima ? toon('#8a7444', { side: THREE.DoubleSide }) : toon('#ffffff', { map: tekLiscRdestu(), side: THREE.DoubleSide, transparent: true, opacity: .92 }), kolysz = [];
+  const g = new THREE.Group(), zielona = toon(zima ? '#6e5c34' : '#5a9a30'), lisc = zima ? toon('#ffffff', { map: tekLiscZima(), side: THREE.DoubleSide, alphaTest: .4 }) : toon('#ffffff', { map: tekLiscRdestu(), side: THREE.DoubleSide, transparent: true, opacity: .92 }), kolysz = [];
   const geoL = new THREE.PlaneGeometry(.26, .16, 8, 4), p = geoL.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), u = (x + .13) / .26, szer = Math.sin(Math.PI * Math.min(1, u * .95 + .05)) ** .7;   // jajowaty, sercowata nasada obejmuje łodygę
     p.setXYZ(i, x + .13, y * szer, .014 * Math.sin(u * 12) * Math.abs(y) / .08); }                                                                  // falisty brzeg
   geoL.computeVertexNormals();
   for (let i = 0; i < n; i++) { const pl = new THREE.Group(), x = (R() - .5) * rozrzut * 2, z = (R() - .5) * rozrzut, hh = h * (.7 + R() * .4), f = R() * 6, pts = [];
-    for (let j = 0; j <= 8; j++) { const u = j / 8; pts.push(V(Math.sin(u * 3 + f) * .1 * u, u * hh, Math.cos(u * 2.5 + f) * .07 * u)); }
-    const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, .011, zielona));
-    for (let j = 1; j < 20; j++) { const u = j / 20, q = krz.getPoint(u), l = new THREE.Mesh(geoL, lisc); l.position.copy(q); l.rotation.set((R() - .5) * .4, j * 2.4, (j % 2 ? 1 : -1) * (.35 + R() * .25)); l.scale.setScalar(.75 + .45 * Math.sin(u * 3)); pl.add(l); }
+    const pk = zima ? .35 + R() * .5 : 0;   /* zimą łodyga pochylona, wierzchołek opada */
+    for (let j = 0; j <= 8; j++) { const u = j / 8; pts.push(V(Math.sin(u * 3 + f) * .1 * u + pk * u * u * hh * .7, u * hh * (1 - pk * .45 * u), Math.cos(u * 2.5 + f) * .07 * u)); }
+    const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, zima ? .007 : .011, zielona));
+    for (let j = 1; j < (zima ? 9 : 20); j++) { const u = j / (zima ? 9 : 20), q = krz.getPoint(u), l = new THREE.Mesh(geoL, lisc); l.position.copy(q);
+      if (zima) { l.rotation.set((R() - .5) * .6, j * 2.4, -(.7 + R() * .6)); l.scale.set(.45 + .25 * R(), .5 + .3 * R(), 1); }   /* zimą: mniej liści, mniejsze, zwisające w dół */
+      else { l.rotation.set((R() - .5) * .4, j * 2.4, (j % 2 ? 1 : -1) * (.35 + R() * .25)); l.scale.setScalar(.75 + .45 * Math.sin(u * 3)); } pl.add(l); }
     pl.position.set(x, 0, z); g.add(pl); kolysz.push(pl); }
   g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [{ x: 0, z: 0, r: rozrzut + .2, top: h * .5 }] }; return g;
 }
 // rogatek: gęste okółki cienkich widlastych liści na łodydze („lisi ogon”), ciemnozielony
+// liść rogatka: cienki, widlasto rozwidlony (1–2 razy), sztywny, lekko wygięty ku górze – jedna geometria na okółek (szybko i gęsto)
+let _lisRog = null;
+function lisRogatka() { if (_lisRog) return _lisRog;
+  const czesci = [], seg = (a, b, r0, r1) => { const d = b.clone().sub(a), L = d.length(), c = new THREE.CylinderGeometry(r1, r0, L, 4, 1); c.translate(0, L / 2, 0);
+    c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize())); c.translate(a.x, a.y, a.z); czesci.push(c.index ? c.toNonIndexed() : c); };
+  const A = V(0, 0, 0), B = V(.055, .018, 0), C1 = V(.095, .04, .016), C2 = V(.095, .03, -.018), D1 = V(.125, .06, .03), D2 = V(.122, .05, .006), D3 = V(.12, .045, -.012), D4 = V(.118, .036, -.034);
+  seg(A, B, .0022, .0018); seg(B, C1, .0018, .0014); seg(B, C2, .0018, .0014); seg(C1, D1, .0014, .0006); seg(C1, D2, .0014, .0006); seg(C2, D3, .0014, .0006); seg(C2, D4, .0014, .0006);
+  const pos = [], nor = []; for (const g of czesci) { pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); }
+  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return (_lisRog = out); }
 export function rogatek({ n = 4, h = 1.2, rozrzut = .4, zima = false } = {}) {   // zima: rogatek zimuje zielony, ale ciemniejszy, oliwkowy i przyprószony mułem
-  const g = new THREE.Group(), zielona = toon(zima ? '#3f4f24' : '#2f6a26'), jasna = toon(zima ? '#58652f' : '#3f7d2c'), kolysz = [];
-  const igla = new THREE.CylinderGeometry(.004, .006, .16, 3);
+  const g = new THREE.Group(), zielona = toon(zima ? '#3f4f24' : '#2f6a26'), kolysz = [], KOL = zima ? ['#3f4f24', '#4f5c2c', '#5a6233'] : ['#2f6a26', '#3f7d2c', '#356f29'];
+  const mats = KOL.map(k => toon(k)), lis = lisRogatka();
   for (let i = 0; i < n; i++) { const pl = new THREE.Group(), hh = h * (.7 + R() * .5), f = R() * 6, pts = [];
     for (let j = 0; j <= 6; j++) { const u = j / 6; pts.push(V(Math.sin(u * 2.5 + f) * .12 * u, u * hh, Math.cos(u * 2 + f) * .08 * u)); }
-    const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, .01, zielona));
-    for (let j = 2; j < 26; j++) { const u = j / 26, q = krz.getPoint(u), dl = .55 + .45 * Math.sin(u * Math.PI);   // okółki gęstsze i dłuższe w środku
-      for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + j, m = new THREE.Mesh(igla, k % 2 ? zielona : jasna); m.scale.y = dl; m.position.copy(q).add(V(Math.cos(a) * .06 * dl, 0, Math.sin(a) * .06 * dl)); m.rotation.set(Math.sin(a) * 1.2, 0, -Math.cos(a) * 1.2); pl.add(m); } }
+    const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, .006, zielona));
+    // okółki co ok. 2–3 cm, przy wierzchołku gęstsze i krótsze („lisi ogon”); listki rozwidlone, skierowane skośnie w górę
+    const NO = Math.round(hh / .03);
+    for (let j = 1; j < NO; j++) { const u = Math.pow(j / NO, .85), q = krz.getPoint(u), dl = (.6 + .5 * Math.sin(Math.min(1, u * 1.15) * Math.PI)) * (u > .85 ? .7 : 1), mat = mats[(j + i) % mats.length];
+      for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2 + j * .7, m = new THREE.Mesh(lis, mat); m.position.copy(q); m.scale.setScalar(dl);
+        m.rotation.set(0, a, .35 + .35 * u + (R() - .5) * .25); pl.add(m); } }
     pl.position.set((R() - .5) * rozrzut * 2, 0, (R() - .5) * rozrzut); g.add(pl); kolysz.push(pl); }
   g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [{ x: 0, z: 0, r: rozrzut + .2, top: h * .55 }] }; return g;
@@ -501,7 +530,34 @@ export function wedkaUchwyt({ dl = 2.4 } = {}) {
   for (let i = 1; i <= 5; i++) { const y = .5 + (dl - .55) * (1 - Math.pow(1 - i / 5.6, 1.4)), r = .03 * (1 - i / 7); const p = new THREE.Mesh(new THREE.TorusGeometry(r, .004, 6, 14), metal); p.position.set(0, y, .02 + r); g.add(p); }
   g.userData.czubek = V(0, dl, 0); return g;
 }
-export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak };
+// ---------- SKRZYNKA PODLODOWA (torba-siedzisko w kształcie sześciokąta) ----------
+// Sztywna, sześciokątna torba-skrzynka (ok. 40 cm szer., 38 cm wys.): korpus z grubej tkaniny ze lamówkami na krawędziach, miękka poduszka-wieko,
+// kieszeń z przodu, dwa uchwyty i pas na ramię. Podstawa w y = 0, góra siedziska w userData.wys (do posadzenia wędkarza).
+export function skrzynka({ kolor = '#3d5236', lamowka = '#20261d', wieko = '#2b2b2e', R0 = .2, Hs = .36 } = {}) {
+  const g = new THREE.Group();
+  const tkanina = tekstura(256, 256, (c, w, h) => { c.fillStyle = kolor; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${.03 + Math.random() * .05})`; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); }   // splot tkaniny
+    c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1; for (let y = 8; y < h; y += 8) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } });
+  const korpusM = toon('#ffffff', { map: tkanina }), lamM = toon(lamowka), wiekoM = toon(wieko);
+  const korpus = new THREE.Mesh(new THREE.CylinderGeometry(R0, R0 * .97, Hs, 6, 1), korpusM); korpus.position.y = Hs / 2; korpus.rotation.y = Math.PI / 6; g.add(korpus);
+  // lamówki na pionowych krawędziach i wokół dna/góry
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, r = R0 * .985; g.add(walec(V(Math.cos(a) * r * .97, .006, Math.sin(a) * r * .97), V(Math.cos(a) * r, Hs - .004, Math.sin(a) * r), .0065, .0065, lamM, 5)); }
+  for (const y of [.008, Hs - .006]) { const ob = new THREE.Mesh(new THREE.TorusGeometry(R0 * (y < .1 ? .97 : 1) * .97, .007, 5, 6), lamM); ob.rotation.set(Math.PI / 2, 0, Math.PI / 6 - Math.PI / 6); ob.position.y = y; ob.rotation.z = 0; g.add(ob); }
+  // poduszka-wieko: miękka, lekko wypukła, z obszyciem
+  const pod = new THREE.Mesh(new THREE.CylinderGeometry(R0 * 1.03, R0 * 1.03, .05, 6, 1), wiekoM); pod.position.y = Hs + .025; pod.rotation.y = Math.PI / 6; g.add(pod);
+  const wyp = new THREE.Mesh(new THREE.SphereGeometry(R0 * .98, 6, 6, 0, Math.PI * 2, 0, Math.PI / 2), wiekoM); wyp.scale.y = .09; wyp.position.y = Hs + .05; wyp.rotation.y = Math.PI / 6; g.add(wyp);
+  const szew = new THREE.Mesh(new THREE.TorusGeometry(R0 * 1.03, .005, 4, 6), lamM); szew.rotation.x = Math.PI / 2; szew.position.y = Hs + .05; g.add(szew);
+  // kieszeń z przodu (na ściance +z) z klapką
+  const kie = new THREE.Mesh(new THREE.BoxGeometry(R0 * .75, Hs * .42, .03), toon(kolor)); kie.position.set(0, Hs * .38, R0 * .866 + .012); g.add(kie);
+  const klap = new THREE.Mesh(new THREE.BoxGeometry(R0 * .78, Hs * .12, .036), lamM); klap.position.set(0, Hs * .58, R0 * .866 + .014); g.add(klap);
+  // uchwyty (dwie pętle taśmy na bokach) i pas na ramię
+  for (const sx of [-1, 1]) { const u = new THREE.Mesh(new THREE.TorusGeometry(.045, .008, 5, 12, Math.PI), lamM); u.position.set(sx * R0 * .95, Hs * .82, 0); u.rotation.set(0, Math.PI / 2, 0); g.add(u); }
+  const pas = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-R0 * .98, Hs * .8, 0), V(-R0 * 1.15, Hs * .35, .05), V(-R0 * .2, .02, R0 * 1.2), V(R0 * 1.1, Hs * .3, .08), V(R0 * .98, Hs * .8, 0)]), 30, .009, 5), lamM); g.add(pas);   // pas leży luźno na lodzie
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { wys: Hs + .055, kolysz: [], kolizja: [] };
+  return g;
+}
+export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka };
 
 // ======================================================= PODBIERAK 3D ==========================================
 // obręcz (stal) z workiem z gumowanej siatki: oczka w romby (dwie rodziny linii śrubowych) + lekko przezroczyste wypełnienie worka.

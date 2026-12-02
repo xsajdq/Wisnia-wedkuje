@@ -1365,7 +1365,7 @@ function teksturaKonczyny(kol, kolCiemny, krata, mankiet) {
   if (mankiet) { g.fillStyle = mankiet; g.fillRect(0, 232, 128, 24); g.fillStyle = INK; g.fillRect(0, 230, 128, 3); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWedki = .62 } = {}) {   // dlWedki: długość blanku (× wzrost); podlodowa ok. .3
+export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWedki = .62, kiwok = false } = {}) {   // kiwok: sygnalizator brań na szczytówce wędki podlodowej   // dlWedki: długość blanku (× wzrost); podlodowa ok. .3
   // Proporcje kreskówki (ułamki wzrostu H): głowa ok. 23% (środek .865, r .118), barki .75, talia .59, biodra/krocze .46,
   // kolana .26, kostki .055; ramiona szerokości ok. 2,6 głowy; dłonie sięgają połowy uda.
   // Tułów = jedna powierzchnia z przekrojów (biodra → talia → klatka → barki → szyja), kończyny i wędka = ciągłe rurki na kościach.
@@ -1511,7 +1511,16 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   for (let i = 2; i < NSEG; i++) { const pr = bryla3(new THREE.TorusGeometry((.012 - i * .0011) * H, .0022 * H, 6, 14), '#c9ced3', gr * .3); pr.position.set(0, -.02 * H, (.016 - i * .001) * H); segs[i].add(pr); }
   // przelotka szczytowa: kółko nasadzone na sam czubek blanku, w jego osi (żyłka wychodzi ze szczytówki)
   { const ps = bryla3(new THREE.TorusGeometry(.0042 * H, .0016 * H, 6, 14), '#c9ced3', gr * .3); ps.rotation.x = Math.PI / 2; ps.position.set(0, .002 * H, 0); segs[NSEG].add(ps); }
-  const czubekObj = new THREE.Object3D(); segs[NSEG].add(czubekObj);
+  // KIWOK (wędka podlodowa): cienka sprężynka przedłużająca szczytówkę, pod ciężarem przynęty ugina się w dół ok. 30–45° (Decathlon),
+  // drga razem z przynętą, a przy braniu prostuje się albo przestaje drgać. Żyłka wychodzi z jego końca (czubek()). Ugięcie: st.kiwok (rad), drgania: st.kiwokDrz.
+  const kiwokSegs = []; let koniec = segs[NSEG];
+  if (kiwok) { const NK = 9, LK = .085 * H;
+    for (let i = 0; i < NK; i++) { const sg = new THREE.Object3D(); sg.position.y = i ? LK / NK : .004 * H; koniec.add(sg); kiwokSegs.push(sg);
+      const r0 = (.0028 - .0016 * i / NK) * H, r1 = (.0028 - .0016 * (i + 1) / NK) * H, c = bryla3(new THREE.CylinderGeometry(r1, r0, LK / NK * 1.02, 6), i < 2 ? '#3a3a3a' : '#d8dde2', gr * .2);
+      c.position.y = LK / NK / 2; sg.add(c); koniec = sg; }
+    const kul = bryla3(new THREE.SphereGeometry(.0055 * H, 10, 8), '#ff5a1f', gr * .2); kul.position.y = LK / NK; koniec.add(kul);   // świecąca końcówka (widać ją na tle śniegu)
+    const k2 = new THREE.Object3D(); k2.position.y = LK / NK; koniec.add(k2); koniec = k2; }
+  const czubekObj = new THREE.Object3D(); koniec.add(czubekObj);
   // cień kontaktowy
   const cien = new THREE.Mesh(new THREE.CircleGeometry(.2 * H, 24), new THREE.MeshBasicMaterial({ color: '#1e1428', transparent: true, opacity: .4, depthWrite: false }));
   cien.material.userData.jasnosc = .15; cien.rotation.x = -Math.PI / 2; cien.scale.set(1, siedzi ? 1.4 : .7, 1); cien.position.set(0, .004 * H, siedzi ? .1 * H : .02 * H); cien.layers.set(POSTACIE); grupa.add(cien);
@@ -1574,6 +1583,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const stan = { ...POZY.spokoj, kleczy: 0 }; let tPop = null, kw = 0, katKorby = 0, wLs = 0, wPs = 0, celLo = null, celPo = null; const faza = Math.random() * 6;
   const sk = o => o.getWorldScale(new THREE.Vector3()).y;   // skala świata (długości kości w metrach sceny)
   const anim = (t, st = {}) => {
+    if (kiwokSegs.length) { const kat = (st.kiwok ?? .65) + (st.kiwokDrz ?? 0) * Math.sin(t * 31) * .5; kiwokSegs.forEach((sg, i) => { sg.rotation.x = i ? kat / (kiwokSegs.length - 1) : 0; }); }   /* ugięcie kiwoka w stronę spodu wędki (+z) */
     const cel = { ...(st.hol ? POZY.hol : st.trzyma ? POZY.trzyma : POZY.spokoj) }; cel.kleczy = st.kleczy ?? 0;
     if (st.schyl) { cel.pochyl += .8 * st.schyl; cel.kolana += .5 * st.schyl * (1 - (st.kleczy ?? 0)); cel.gX += .3 * st.schyl; }   // schyl: pochylenie (i przysiad) – np. przy odkładaniu ryby
    // prowadzenie / hol z kręceniem: wędka przed brzuchem, kołowrotek w zasięgu lewej ręki
@@ -1600,10 +1610,10 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     // KRĘCENIE: wędka ustawiona w układzie wędkarza (chwyt prawą dłonią po prawej od środka, szczytówka w górę i w prawo), prawa ręka dochodzi do chwytu
     // przez IK, lewa do gałki; łokcie lustrzanie – ręce symetryczne „jak do modlitwy”, bez krzyżowania
     if (kw > .01) { grupa.updateMatrixWorld(true); const gq = grupa.getWorldQuaternion(new THREE.Quaternion()), gs = grupa.getWorldScale(new THREE.Vector3()).x;
-      const G = grupa.localToWorld(new THREE.Vector3(CHWYT[0] * H, CHWYT[1] * H, CHWYT[2] * H)), Sp = Pr.bark.getWorldPosition(new THREE.Vector3());
+      const CH = st.chwytWedki ?? CHWYT, G = grupa.localToWorld(new THREE.Vector3(CH[0] * H, CH[1] * H, CH[2] * H)),   /* st.chwytWedki / st.kierWedki: inna pozycja wędki (np. podlodowa: nisko, w stronę przerębli) */ Sp = Pr.bark.getWorldPosition(new THREE.Vector3());
       ik2(Pr, G, new THREE.Vector3(...BIEGP), kw);   // łokieć pod i za dłonią – przedramię w jednej linii z wędką (do przodu)
       // orientacja wędki: oś +y wędki wzdłuż D (w układzie wędkarza), roll tak, by kołowrotek (+z wędki) wisiał w dół
-      const D = new THREE.Vector3(...KIER_WEDKI).normalize().applyQuaternion(gq), dol = new THREE.Vector3(0, -1, 0); dol.sub(D.clone().multiplyScalar(dol.dot(D))).normalize();
+      const D = new THREE.Vector3(...(st.kierWedki ?? KIER_WEDKI)).normalize().applyQuaternion(gq), dol = new THREE.Vector3(0, -1, 0); dol.sub(D.clone().multiplyScalar(dol.dot(D))).normalize();
       const X = new THREE.Vector3().crossVectors(D, dol), qW = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, D, dol));
       if (wedka.parent === Pr.nadg) wedka.quaternion.copy(wedkaQ0).slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qW), kw); }
     else if (wedka.parent === Pr.nadg) wedka.quaternion.copy(wedkaQ0);
