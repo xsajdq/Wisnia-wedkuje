@@ -333,10 +333,10 @@ function ochotki(s, O, grot, n, kb) {
 function hakMormyszki(g, x0, y0) {   // od wyjścia z korpusu (x0, y0): w tył i w górę, kolanko nad korpusem, ostrze w dół; zwraca [grot, kolanko]
   // krótki haczyk (nr 16–18): kolanko tuż nad tylną częścią korpusu, ostrze sięga do połowy korpusu
   // trzonek wychodzi POZIOMO z tyłu korpusu (przedłużenie osi), kolanko zawija w górę, ostrze nad trzonkiem skierowane do przodu (równolegle)
-  const k = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 - 26, y0); g.bezierCurveTo(x0 - 46, y0, x0 - 48, y0 - 30, x0 - 28, y0 - 30); g.lineTo(x0 - 16, y0 - 30); };
-  k(); obrys(g, 8.5); k(); obrys(g, 3.8, STAL);
-  ostrze(g, x0 - 16, y0 - 30, x0 - 28, y0 - 30, x0 - 20, y0, 3.6);   // grot do przodu, zadzior od strony trzonka (w dół)
-  return [[x0 - 12, y0 - 30], [x0 - 41, y0 - 12]];
+  const k = () => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 - 36, y0); g.bezierCurveTo(x0 - 64, y0, x0 - 67, y0 - 42, x0 - 39, y0 - 42); g.lineTo(x0 - 22, y0 - 42); };
+  k(); obrys(g, 9.5); k(); obrys(g, 4.3, STAL);
+  ostrze(g, x0 - 22, y0 - 42, x0 - 39, y0 - 42, x0 - 28, y0, 4.2);   // grot do przodu, zadzior od strony trzonka (w dół)
+  return [[x0 - 17, y0 - 42], [x0 - 57, y0 - 17]];
 }
 function otwor(g, x, y) { g.beginPath(); g.ellipse(x, y, 5, 3.6, 0, 0, 7); wypelnij(g, '#2a2024'); obrys(g, 1.8, 'rgba(0,0,0,.5)'); }   // przewiercony otwór na żyłkę
 // ---------- MORMYSZKA: wolframowa kropla (poziomo, hakiem do góry), otwór w główce, koralik na wyjściu haka; opcjonalnie z ochotką ----------
