@@ -657,7 +657,29 @@ export function telefonWoreczek() {
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = { kolysz: [], kolizja: [] }; return g;
 }
-export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka, swider, pierzchnia, kolce, rzutka, miarka, telefonWoreczek };
+// gwizdek ratunkowy (bez kulki – działa mokry): pomarańczowy korpus, ustnik, kółko i smycz
+export function gwizdek({ kolor = '#ff7a1a' } = {}) {
+  const g = new THREE.Group(), pl = toon(kolor), ciem = toon('#b8501a'), sm = toon('#2f6fd0');
+  const korp = new THREE.Mesh(new THREE.CapsuleGeometry(.011, .035, 6, 12), pl); korp.rotation.z = Math.PI / 2; korp.position.y = .012; g.add(korp);
+  const ust = new THREE.Mesh(new THREE.BoxGeometry(.022, .009, .014), pl); ust.position.set(-.032, .012, 0); g.add(ust);
+  const otw = new THREE.Mesh(new THREE.BoxGeometry(.008, .004, .015), ciem); otw.position.set(.004, .022, 0); g.add(otw);
+  const ko = new THREE.Mesh(new THREE.TorusGeometry(.007, .0018, 6, 14), toon('#c3ccd3')); ko.position.set(.033, .012, 0); g.add(ko);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.039, .012, 0), V(.07, .004, .03), V(.1, .003, .0), V(.08, .003, -.04), V(.045, .006, -.02), V(.039, .012, 0)]), 24, .0022, 5), sm));
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { kolysz: [], kolizja: [] }; return g;
+}
+// kładka (most pieszy) nad strumieniem: deski, dwie poręcze, słupki wbite w brzegi; oś x = długość
+export function kladka({ dl = 7, szer = 1.1, wys = .9, wysPor = .9 } = {}) {
+  const g = new THREE.Group(), deska = toon('#8a5a34'), deska2 = toon('#7b4f2d'), pal = toon('#5e3d22'), snieg = toon('#f2f6fa');
+  for (let x = -dl / 2; x < dl / 2; x += .22) { const d = new THREE.Mesh(new THREE.BoxGeometry(.2, .05, szer), Math.round(x * 5) % 2 ? deska : deska2); d.position.set(x + .11, wys, 0); g.add(d); }
+  const sn = new THREE.Mesh(new THREE.BoxGeometry(dl, .02, szer * .8), snieg); sn.position.y = wys + .035; g.add(sn);
+  for (const z of [-szer / 2, szer / 2]) { const bel = new THREE.Mesh(new THREE.BoxGeometry(dl, .12, .1), pal); bel.position.set(0, wys - .08, z); g.add(bel);
+    const por = new THREE.Mesh(new THREE.BoxGeometry(dl, .06, .06), deska); por.position.set(0, wys + wysPor, z); g.add(por);
+    for (let x = -dl / 2; x <= dl / 2 + .01; x += dl / 4) { const s = new THREE.Mesh(new THREE.BoxGeometry(.08, wysPor + wys + .6, .08), pal); s.position.set(x, (wysPor + wys - .6) / 2, z); g.add(s); } }
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { kolysz: [], kolizja: [] }; return g;
+}
+export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka, swider, pierzchnia, kolce, rzutka, miarka, telefonWoreczek, gwizdek, kladka };
 
 // ======================================================= PODBIERAK 3D ==========================================
 // obręcz (stal) z workiem z gumowanej siatki: oczka w romby (dwie rodziny linii śrubowych) + lekko przezroczyste wypełnienie worka.

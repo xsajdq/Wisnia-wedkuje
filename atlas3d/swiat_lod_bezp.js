@@ -5,7 +5,8 @@
 //  – STRUMIEŃ (mały dopływ) od południa: wąska połynia przy ujściu,
 //  – POMOST na północnym brzegu i TRZCINY na zachodzie: lód wokół pali i łodyg słabszy (ciemniejszy, miejscami otwory).
 // Wszystko w jednym świecie – film to jedno ciągłe ujęcie z przelotami kamery między miejscami.
-import { nowaScena, swiatJezioro, trzciny, pomost, kamien, TEREN, sm, lerp } from './silnik.js';
+import { nowaScena, swiatJezioro, trzciny, pomost, kamien, TEREN, sm, lerp, wstaw } from './silnik.js';
+import { kladka } from './rekwizyty.js';
 import { ZIMA_LOD, spad, GORKA } from './swiat_lod.js';
 
 export const MIEJSCA_B = {};
@@ -51,6 +52,8 @@ export function ZIMOWE_JEZIORO_B(pora = ZIMA_LOD) {
   // trzciny wystające z lodu przy zachodnim brzegu (lód słabszy przy łodygach) i przy ujściu rzeki
   for (const [x, z, n, r] of [[-28.6, -3, 14, 1.4], [-28, 1.5, 12, 1.2], [-25, -11.6, 12, 1.2], [29.5, -6.5, 10, 1.1], [29, 1.2, 9, 1]]) trzciny(x, z, n, r, true);
   pomost(-20, 21.5, 15.4);
+  // kładka nad strumieniem, kilka metrów od ujścia (przy mostach lód słabszy)
+  { const [mx, mz] = [11.75, -31]; MIEJSCA_B.most = [mx, mz]; wstaw(kladka({ dl: 7.5 }), mx, mz, { y: .32, rot: 0 }); }
   kamien(31, -8, .9); kamien(35.5, -3.5, .7); kamien(12.6, -25.6, .6);
   return MIEJSCA_B;
 }

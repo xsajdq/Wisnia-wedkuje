@@ -79,3 +79,16 @@ Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby 
 Po nagraniu (1 generacja, „JA Paweł”, eleven_v4, ×1,1) transkrypcja → przypięcie wejść napisów do pierwszych słów fraz; jeśli zdanie nie zmieści się w scenie, wydłużam scenę (pauza w ruchu), nie przyspieszam akcji.
 
 - v3.1 (uwaga użytkownika): zasada 1-10-1 przeniesiona do „Celowo pominięte” – to pomoc pamięciowa, nie czas dla każdego; nie sugerujemy czekania minutę przed działaniem.
+
+## Lektor v4 – scenariusz użytkownika (obowiązuje), lektor ok. ×1,2, film 112 s
+1. Dziesięć centymetrów. Tyle powinien mieć lód, ale nawet taka grubość nie gwarantuje bezpieczeństwa.
+2. To umowne minimum, nie gwarancja. Na lodzie zawsze trzeba uważać. Pokażę ci, jak sprawdzić jego grubość i na co zwracać uwagę.
+3. Liczy się też rodzaj lodu. Najmocniejszy jest czarny – to sama zamarznięta, przezroczysta woda. Biały powstaje, gdy śnieg się podtopi i ponownie zamarznie. Może mieć nawet o połowę mniejszą wytrzymałość niż czarny lód. Nie traktuj jednak podwojenia grubości jako gwarancji bezpieczeństwa. Szary, nasiąknięty wodą? Zawróć.
+4. Lód nie jest wszędzie taki sam. Najcieńszy bywa tam, gdzie woda płynie: na rzekach, gdzie nurt utrudnia zamarzanie, przy ujściach rzek do jezior i przy każdym dopływie. Niebezpiecznie może być też przy mostach, kanałach, ujęciach wody, pomostach i trzcinach.
+5. Zanim wejdziesz: kolce asekuracyjne na szyi, kamizelka albo kombinezon wypornościowy, lina ratunkowa, gwizdek i telefon w wodoszczelnym woreczku. Nigdy nie wchodź na lód sam i powiedz komuś, gdzie idziesz.
+6. Idąc po lodzie, uderzaj pierzchnią przed sobą i regularnie sprawdzaj jego wytrzymałość. Jeśli przebije lód, usłyszysz pękanie albo pojawi się woda – natychmiast zawróć tą samą drogą.
+7. Na miejscu wywierć otwór świdrem i zmierz grubość lodu. Sprawdzaj ją regularnie, bo lód nie zamarza równomiernie. Pamiętaj też, że sama grubość nie mówi wszystkiego o jego wytrzymałości.
+8. A jeśli wpadniesz? Przede wszystkim opanuj oddech i wołaj o pomoc. Rozłóż szeroko ręce, żeby utrzymać się na powierzchni. Odwróć się w stronę, z której przyszedłeś. Wbij kolce w krawędź lodu, pomagaj sobie nogami i spróbuj wysunąć się na brzuchu. Gdy wyjdziesz, nie wstawaj. Odsuń się od przerębli, czołgając lub turlając się.
+9. Ratujesz kogoś? Nie biegnij do niego! Zadzwoń pod sto dwanaście. Jeśli możesz zrobić to bez narażania siebie, połóż się na lodzie, podczołgaj do bezpiecznej odległości i podaj linę, kij albo gałąź. Nie wchodź do wody!
+10. Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby spod lodu. Zapisz ten film i wyślij go osobie, z którą jeździsz na ryby.
+Napis końcowy: NIE MA W 100% BEZPIECZNEGO LODU. Nawet gruba pokrywa może załamać się bez ostrzeżenia.
