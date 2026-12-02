@@ -181,7 +181,7 @@ const plotka = drobnica(stworzPlotke), ukleja = drobnica(stworzUkleje), plotka3d
 const wedkarz = (wys, o = {}) => { const g = stworzWedkarza({ wys, zima: o.zima, siedzi: o.siedzi }); const b = owin(g, 1);
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // wędkarz 3D (bryła) – to samo API co wedkarz()
-const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
+const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi, dlWedki: o.dlWedki }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // dowolny asset 2D (sprzęt, przynęta na planszy) jako element sceny zwrócony do kamery, z własną animacją części
 const element = (g, st = {}) => { const b = owin(g, 1); b.userData.animuj = t => (g.userData.sprzet || g.userData.przyneta)?.anim(t, st); return b; };
@@ -867,7 +867,7 @@ function kam(p0, cel, o = {}) {
   camera.fov = o.fov ?? 48; if (POZIOM) camera.fov = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) * (o.skalaPoziom ?? .7)) * 180 / Math.PI;   // poziom: ciaśniej w pionie, szerzej w poziomie
   camera.position.set(...p0);
   camera.userData = { cel: new THREE.Vector3(...cel), p1: o.p1 ? new THREE.Vector3(...o.p1) : null, l1: o.l1 ? new THREE.Vector3(...o.l1) : null,
-    najazd: o.najazd ?? [0, .12], orbita: o.orbita ?? .1, stalaY: o.stalaY, panorama: o.panorama,
+    najazd: o.najazd ?? [0, .12], orbita: o.orbita ?? .1, stalaY: o.stalaY, panorama: o.panorama, sciezka: o.sciezka,
     klucze: o.klucze ? o.klucze.map(([t, p, l, przez]) => [o.rzecz ? t : chwila(t), new THREE.Vector3(...p), new THREE.Vector3(...l), przez ? new THREE.Vector3(...przez) : null]) : null };   // przez: punkt kontrolny łuku przelotu (omija rośliny / przelot nad wodą)   // klucze: [[czas, pozycja, cel], …]
   OBSZAR = { x: cel[0], z: cel[2] };
 }
@@ -975,7 +975,9 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
   const off = start.clone().sub(cel);
   off.applyAxisAngle(new THREE.Vector3(0, 1, 0), (k.orbita ?? .1) * (f - .5)).multiplyScalar(1 - lerp(k.najazd[0], k.najazd[1], fe));
   camera.position.copy(cel).add(off); if (k.stalaY !== undefined) camera.position.y = k.stalaY;
-  if (k.klucze) {   // przejazd po kluczach (czas bezwzględny w scenie), łagodnie między nimi
+  if (k.sciezka) {   // tor kamery jako funkcja czasu RUCHU (ujęcie ciągłe): [pozycja, cel, fov?] – gładki w całym ujęciu, bez zatrzymań na kluczach
+    const [pp, ll, fv] = k.sciezka(t); camera.position.set(...pp); if (fv && fv !== camera.fov) { camera.fov = fv; camera.updateProjectionMatrix(); } camera.lookAt(...ll); camera.updateMatrixWorld();
+  } else if (k.klucze) {   // przejazd po kluczach (czas bezwzględny w scenie), łagodnie między nimi
     const K = k.klucze; let i = 0; while (i < K.length - 1 && tk >= K[i + 1][0]) i++;
     const [ta, pa, la] = K[i], [tb, pb, lb] = K[Math.min(i + 1, K.length - 1)], u = tb > ta ? sm((tk - ta) / (tb - ta)) : 1;
     const pz = K[Math.min(i + 1, K.length - 1)][3]; if (pz && u < 1) camera.position.copy(pa).multiplyScalar((1 - u) ** 2).addScaledVector(pz, 2 * u * (1 - u)).addScaledVector(pb, u * u); else camera.position.copy(pa).lerp(pb, u); camera.lookAt(la.clone().lerp(lb, u)); camera.updateMatrixWorld();
