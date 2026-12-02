@@ -191,3 +191,41 @@ QA po każdej zmianie:
 - Wędkarz 3D kręci kołowrotkiem: `st.korba` (wędka w prawej ręce, kołowrotek pod wędką, lewa dłoń na gałce z IK dwóch kości, pozy `korba`/`korbaHol`
   dobrane pomiarem: dłoń na gałce, dłonie ≥ 16 cm od siebie, dłoń ≥ 12 cm od wędki, wędka ≥ 32 cm od głowy), `st.obrotyKorby` (domyślnie 1,1 obr./s).
 - Przynęta w pysku obraca się razem z głową ryby (bez przeskoku przy zawracaniu).
+
+## Zasady użytkownika z filmu o szczupaku (11.2026)
+- **Dłonie: kciuk i palce jak w prawdziwej dłoni.** Kciuk od wewnątrz → palce w dół; kciuk w górę → palce do wewnątrz;
+  kciuk na zewnątrz → palce w górę. Kciuk zmienia położenie TYLKO obrotem całej dłoni wokół przedramienia
+  (`st.ulozL`/`st.ulozP`: 'wew' | 'gora' | 'zew' | 'gw'), nigdy przez przełożenie kciuka w geometrii. Kciuk wyrasta u nasady dłoni
+  (przy nadgarstku), a jego koniec jest lekko zagięty w stronę palców. Przedramię i dłoń to osobne bryły dobrze połączone w nadgarstku.
+- **Trzymanie przedmiotów:** palce zaciśnięte wokół przedmiotu (`st.chwytL`/`st.chwytP`). Szczypce: między kciukiem a palcem wskazującym
+  (`st.chwytKP`), w jednej linii z przedramieniem, nadgarstek lekko zgięty w dół (`st.zgiecieP`), kciuk między pionem a środkiem ciała (`'gw'`).
+  Ręce nie przecinają się ani nie wchodzą w ciało; strona L modelu to +x.
+- **Przedmioty skądś się biorą.** Nic nie pojawia się nagle w rękach ani w kadrze. Rekwizyt (szczypce, mata, podbierak, wędka, ryba)
+  leży wcześniej w widocznym miejscu, także w poprzednich scenach tego miejsca. Postać po niego sięga, chwyta go, a po użyciu odkłada.
+  Na cięciu między scenami obiekty nie znikają i nie pojawiają się.
+- **Ryby pod wodą widziane znad tafli:** ciało, płetwy i ogon jednakowo przygaszone kolorem wody (płetwy nie mogą być jaskrawsze).
+- **Ryba wyjęta z wody (mata, miarka):** leży na boku, bokiem do kamery, BEZ animacji pływania (`ryba.spokoj`, `ryba.zamroz`).
+- **Paszcza z boku:** prześwit między szczękami (nie czarny klin); po chwyceniu przynęty pysk zamknięty przez cały hol.
+- **Teleporty ryb:** przy zgłoszeniu skoku wypisz pozycje co 0,1–0,2 s (`window.zbuduj(n)`, `window.klatka(t)`) zamiast poprawiać na oko.
+  Bez progów (`if`) w kierunku i pozycji, tylko płynne mieszanie. Po poprawce sceny przerenderuj też następną scenę ciągłą.
+- **Komentarz `//` w środku jednolinijkowego kodu połyka resztę linii.** Komentarze na końcu linii albo w `/* */`.
+
+## Lektor i długość scen
+- Akapity tnij w NAJCICHSZYM punkcie między ostatnim słowem a pierwszym słowem następnego akapitu (okno ±0,12 s, ramki 20 ms),
+  a nie według czasów słów ze Scribe (są ok. 0,1 s za późne). Akapit nie może kończyć się sylabą następnego ani ucinać własnej pierwszej głoski.
+  Wzór: `narzedzia/lektor_szczupak_v5.py` (punkty cięć w `audio/<film>/ciecia_v5.json`).
+- Sceny dopasowane do głosu: kończą się ok. 0,35–0,5 s po lektorze, bez pustej ciszy. Nie skracaj przed końcem akcji
+  (atak, podbieranie, chwyt) ani zanim da się przeczytać kartę (ok. 1,8 s od wejścia).
+- Jedna generacja ElevenLabs na tekst (limit 5000 znaków → dłuższy tekst w częściach). Nie generuj ponownie, jeśli nagranie jest poprawne.
+
+## Napisy bez skakania
+- `.etk` pozycjonowane przez `translate3d` (subpiksele). Podpis przypięty do ryby nie powtarza jej falowania (wygładzanie pionu).
+  `rozsunNapisy` przesuwa płynnie z histerezą, karty wchodzą easeOutCubic bez sprężynowania (po wejściu `transform: none`).
+- Wersja na telefon: `-preset slower -tune animation`, żeby tekst nie pulsował przy kompresji.
+
+## Wersje filmu
+- Oryginał całego filmu zostaje pod swoją nazwą. Poprawki renderuj tylko w zmienionych scenach (`--wznow --popraw <lista>`),
+  a wynik zapisuj pod inną nazwą. `render_makieta.mjs` zawsze zapisuje do `wideo/<film>_youtube_<wys>p<fps>.mp4`, więc przed renderem
+  fragmentu zrób kopię oryginału i sprawdź, czy wynik jest świeży.
+- Testy: 480p (`--skala 0.45`) przy 12 kl./s. Finał: `--poziom --fps 24` (1080p), ok. 0,5–0,9 s na klatkę na GTX 1060.
+- Podgląd wysyłany na telefon: poniżej 30 MB.

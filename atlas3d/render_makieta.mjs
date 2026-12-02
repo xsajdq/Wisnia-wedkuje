@@ -15,11 +15,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '..');
 const nazwa = process.argv[2] || 'okon_gdzie';
 const argi = process.argv.slice(3), TEST = argi.includes('--test'), FILM = TEST || argi.includes('--film'), ANIM = FILM || argi.includes('--animacja'), FPS = argi.includes('--fps') ? Number(argi[argi.indexOf('--fps') + 1]) : TEST ? 5 : FILM ? 24 : 24, SKALA = argi.includes('--skala') ? Number(argi[argi.indexOf('--skala') + 1]) : TEST ? .5 : 1;   // domyślnie 24 kl./s (wystarcza na IG/TikTok)
 const DL = argi.includes('--dl') ? Number(argi[argi.indexOf('--dl') + 1]) : (FILM ? 4.3 : 3.6);
-const lista = argi.find((a, i) => /^\d/.test(a) && argi[i - 1] !== '--dl' && argi[i - 1] !== '--fps' && argi[i - 1] !== '--skala');
+const lista = argi.find((a, i) => /^\d/.test(a) && argi[i - 1] !== '--dl' && argi[i - 1] !== '--fps' && argi[i - 1] !== '--skala' && argi[i - 1] !== '--popraw' && argi[i - 1] !== '--watki' && argi[i - 1] !== '--ss');   // liczby po opcjach to nie lista scen
 const OUT = path.join(ROOT, 'atlas3d/out', nazwa); fs.mkdirSync(OUT, { recursive: true });
 
 const typy = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css' };
@@ -41,6 +41,9 @@ page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') co
 await page.goto(`http://localhost:${srv.address().port}/atlas3d/${nazwa}.html?dl=${DL}&skala=${SKR}${POZ ? '&poziom=1' : ''}${argi.includes('--rozmycie') ? '&rozmycie=1' : ''}`, { waitUntil: 'networkidle' });
 await page.waitForFunction(() => window.gotowe);
 await page.evaluate(() => document.fonts.ready);
+// wszystkie odmiany czcionek wczytane z góry (z polskimi znakami): napisy kolejnych scen nie mogą wyjść czcionką zastępczą w pierwszych klatkach
+await page.evaluate(() => Promise.all(['400 40px Anton', '400 40px Bangers', '600 40px Inter', '700 40px Inter', '800 40px Inter', '900 40px Inter']
+  .map(f => document.fonts.load(f, 'AaĄąĆćĘęŁłŃńÓóŚśŹźŻż0123456789'))).catch(() => {}));
 const liczba = await page.evaluate(() => window.liczbaScen || 9), kadryFilmu = await page.evaluate(() => window.kadryMakiety);
 const wybor = lista ? lista.split(',').map(Number) : null;
 if (ANIM) {
@@ -50,17 +53,40 @@ if (ANIM) {
   const WZNOW = argi.includes('--wznow'), POPRAW = argi.includes('--popraw') ? argi[argi.indexOf('--popraw') + 1].split(',').map(Number) : [];
   const SC = path.join(OUT, 'sceny' + (TEST ? '_test' : '') + (POZ ? '_poziom' : '') + `_${Math.round(1080 * SKALA)}p${FPS}`); fs.mkdirSync(SC, { recursive: true });
   const t0 = Date.now(), zdarzenia = [], tla = [], segmenty = [], bledy = [], podWodaSc = []; let start = 0, ostatnia = null, klatek = 0;
+  // --watki K: K przeglądarek renderuje sceny równolegle (scena n → przeglądarka n mod K); proces główny czeka na pozostałe i skleja film.
+  // --czesc i/K (wewnętrzne): proces pomocniczy renderuje tylko swoje sceny i kończy (bez sklejania). Wymaga karty graficznej albo wolnego CPU.
+  const WATKI = argi.includes('--watki') ? Number(argi[argi.indexOf('--watki') + 1]) : 1;
+  const CZ = argi.includes('--czesc') ? argi[argi.indexOf('--czesc') + 1].split('/').map(Number) : null;
+  const moja = n => !CZ || kadry.indexOf(n) % CZ[1] === CZ[0];
+  const dzieci = [];
+  if (WATKI > 1 && !CZ) for (let i = 1; i < WATKI; i++) {
+    const a = process.argv.slice(1).filter((x, k, t) => x !== '--watki' && t[k - 1] !== '--watki');
+    const d = spawn(process.execPath, [...a, '--czesc', `${i}/${WATKI}`, ...(a.includes('--wznow') ? [] : ['--wznow'])], { stdio: 'inherit' });
+    dzieci.push(new Promise(r => d.on('close', r)));
+  }
+  // ostatnia klatka sceny n (do przejścia falą): z pliku, a gdy scenę liczy inna przeglądarka – jedna klatka narysowana tutaj
+  const ostKlatka = async n => { const f = path.join(SC, `s${String(n).padStart(2, '0')}_ost.png`); if (fs.existsSync(f)) return fs.readFileSync(f);
+    const dl = await page.evaluate(n => window.zbuduj(n), n), N = Math.round(dl * FPS); await page.evaluate(t => window.klatka(t), (N - 1) / FPS); return zrzut('png'); };
+  // przebieg renderu; przy --watki najpierw każda przeglądarka liczy swoje sceny, potem proces główny przechodzi wszystkie (gotowe pomija) i zbiera dźwięk
+  const RAZY = WATKI > 1 && !CZ ? 2 : 1;
+  for (let przebieg = 0; przebieg < RAZY; przebieg++) {
+  const filtr = RAZY === 2 && przebieg === 0 ? (n => kadry.indexOf(n) % WATKI === 0) : CZ ? moja : null, zbieraj = !CZ && !(RAZY === 2 && przebieg === 0);
+  if (przebieg === 1) { await Promise.all(dzieci); ostatnia = null; }
+  let poprzednia = null;
   for (const n of kadry) {
+    if (filtr && !filtr(n)) continue;
+    if (filtr && poprzednia !== kadry[kadry.indexOf(n) - 1]) ostatnia = kadry.indexOf(n) > 0 && !(WZNOW && fs.existsSync(path.join(SC, `s${String(n).padStart(2, '0')}.mp4`)) && !POPRAW.includes(n)) ? await ostKlatka(kadry[kadry.indexOf(n) - 1]) : null;
+    poprzednia = n;
     const dl = await page.evaluate(n => window.zbuduj(n), n), N = Math.round(dl * FPS), seg = path.join(SC, `s${String(n).padStart(2, '0')}.mp4`), ost = seg.replace('.mp4', '_ost.png');
-    for (const z of await page.evaluate(() => window.zdarzeniaAudio())) zdarzenia.push({ t: start + z.t, typ: z.typ, gl: z.gl ?? 1 });
-    tla.push({ od: start, do: start + N / FPS, typ: await page.evaluate(() => window.tloAudio()) });
-    segmenty.push(seg); podWodaSc.push([start, seg.replace('.mp4', '_podwoda.json')]); start += N / FPS;
-    if (WZNOW && !POPRAW.includes(n) && fs.existsSync(seg) && fs.existsSync(ost)) { ostatnia = fs.readFileSync(ost); console.log(`scena ${n}: jest, pomijam`); continue; }
+    if (zbieraj) { for (const z of await page.evaluate(() => window.zdarzeniaAudio())) zdarzenia.push({ t: start + z.t, typ: z.typ, gl: z.gl ?? 1 });
+      tla.push({ od: start, do: start + N / FPS, typ: await page.evaluate(() => window.tloAudio()) });
+      segmenty.push(seg); podWodaSc.push([start, seg.replace('.mp4', '_podwoda.json')]); start += N / FPS; }
+    if ((WZNOW || przebieg === 1) && !(przebieg === 0 && POPRAW.includes(n)) && fs.existsSync(seg) && fs.existsSync(ost)) { ostatnia = fs.readFileSync(ost); console.log(`scena ${n}: jest, pomijam`); continue; }
     // przejście: ostatnia klatka poprzedniej sceny odpływa z falą (scena sama rysuje nakładkę)
     if (ostatnia) await page.evaluate(u => window.ustawPrzejscie(u), 'data:image/png;base64,' + ostatnia.toString('base64'));
     // bezstratnie (PNG → x264 crf 16) – bez podwójnej kompresji JPEG; podgląd/test w JPEG (szybciej)
     const fmt = FILM && !TEST ? 'png' : 'jpeg';
-    const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-crf', FILM && !TEST ? '16' : '20', '-r', String(FPS), seg], { stdio: ['pipe', 'ignore', 'ignore'] });
+    const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-crf', FILM && !TEST ? '16' : '20', '-r', String(FPS), seg], { stdio: ['pipe', 'ignore', 'pipe'] }); let ffErr = ''; ff.stderr.on('data', d => { ffErr += d; }); ff.on('close', k => { if (k) console.error('ffmpeg (scena ' + n + '):', ffErr.slice(-600)); });
     const ts = Date.now(), podWoda = [];
     for (let i = 0; i < N; i++) {
       // rozmycie ruchu: w szybkich chwilach (window.rozmycie) średnia z kilku pod-klatek, poza nimi zwykła klatka
@@ -72,8 +98,10 @@ if (ANIM) {
     }
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); fs.writeFileSync(ost, ostatnia); klatek += N;
     fs.writeFileSync(seg.replace('.mp4', '_podwoda.json'), JSON.stringify(podWoda));
-    console.log(`scena ${n} gotowa: ${N} kl. w ${Math.round((Date.now() - ts) / 1000)} s (${((Date.now() - ts) / N / 1000).toFixed(2)} s/kl.), razem ${Math.round((Date.now() - t0) / 1000)} s`);
+    console.log(`scena ${n} gotowa${CZ ? ` [przeglądarka ${CZ[0] + 1}/${CZ[1]}]` : ''}: ${N} kl. w ${Math.round((Date.now() - ts) / 1000)} s (${((Date.now() - ts) / N / 1000).toFixed(2)} s/kl.), razem ${Math.round((Date.now() - t0) / 1000)} s`);
   }
+  }
+  if (CZ) { if (bledy.length) console.error('UWAGA – podejrzane kadry:\n' + bledy.join('\n')); await browser.close(); srv.close(); process.exit(0); }
   if (bledy.length) { console.error('UWAGA – podejrzane kadry (czarne/białe plamy):\n' + bledy.join('\n')); }
   // sklejenie scen (bez ponownego kodowania)
   fs.writeFileSync(path.join(SC, 'lista.txt'), segmenty.map(f => `file '${f}'`).join('\n'));
@@ -98,20 +126,25 @@ if (ANIM) {
       fil.push(`anoisesrc=${TLO[ty][0]}:sample_rate=48000:duration=${start.toFixed(3)},${TLO[ty][1]},aformat=channel_layouts=stereo,volume='0.35*(${okna})':eval=frame[tlo${i}]`);
       mix.push(`[tlo${i}]`);
     });
+    // każdy plik efektu wczytany raz i rozdzielony (asplit) – na Windowsie setki wejść „-i” przekraczały limit długości polecenia
+    const rodzaje = [...new Set(zdarzenia.map(z => z.typ))], ileT = {}, nrT = {};
+    rodzaje.forEach((ty, k) => { we.push('-i', path.join(ROOT, 'audio/sfx', ty + '.wav')); const c = zdarzenia.filter(z => z.typ === ty).length; ileT[ty] = 0;
+      fil.push(`[${k + 1}:a]aresample=48000,aformat=channel_layouts=stereo${c > 1 ? `,asplit=${c}${Array.from({ length: c }, (_, j) => `[r${k}_${j}]`).join('')}` : `[r${k}_0]`}`); nrT[ty] = k; });
     zdarzenia.forEach((z, i) => {
-      we.push('-i', path.join(ROOT, 'audio/sfx', z.typ + '.wav'));
       const ms = Math.max(0, Math.round(z.t * 1000));
-      fil.push(`[${i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${((GL[z.typ] ?? .5) * z.gl).toFixed(3)},adelay=${ms}|${ms}[s${i}]`); mix.push(`[s${i}]`);
+      fil.push(`[r${nrT[z.typ]}_${ileT[z.typ]++}]volume=${((GL[z.typ] ?? .5) * z.gl).toFixed(3)},adelay=${ms}|${ms}[s${i}]`); mix.push(`[s${i}]`);
     });
+    zdarzenia.length = rodzaje.length;   // liczba wejść efektów (indeks lektora = rodzaje + 1)
     // --lektor <plik>: lektor -15 LUFS na wierzchu, efekty i tło ok. 13 dB ciszej (zasada projektu: efekty zawsze pod lektorem)
     const iL = argi.indexOf('--lektor'), LEKTOR = iL >= 0 ? path.resolve(ROOT, argi[iL + 1]) : null;
-    if (LEKTOR) { we.push('-i', LEKTOR); const k = zdarzenia.length + 1;
+    if (LEKTOR) { we.push('-i', LEKTOR); const k = rodzaje.length + 1;   // lektor po wejściach efektów
       fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-28:TP=-8:LRA=11[tlo]`);
       fil.push(`[${k}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,apad[lek]`);
       fil.push(`[tlo][lek]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,aresample=48000[a]`); }
     else fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]`);
     const wynik = path.join(ROOT, 'wideo', TEST ? `${nazwa}_test.mp4` : POZ ? `${nazwa}_youtube_${Math.round(1080 * SKALA)}p${FPS}.mp4` : SKALA !== 1 ? `${nazwa}_${Math.round(1080 * SKALA)}p${FPS}.mp4` : LEKTOR ? `${nazwa}.mp4` : `${nazwa}_bez_lektora.mp4`);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', plik, ...we, '-filter_complex', fil.join(';'), '-map', '0:v:0', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', start.toFixed(3), '-movflags', '+faststart', wynik]);
+    const plikFil = path.join(OUT, 'filtr_audio.txt'); fs.writeFileSync(plikFil, fil.join(';\n'));   // filtr z pliku (długi filtr nie mieści się w poleceniu na Windowsie)
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', plik, ...we, '-/filter_complex', plikFil, '-map', '0:v:0', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', start.toFixed(3), '-movflags', '+faststart', wynik]);
     fs.writeFileSync(path.join(OUT, 'zdarzenia_audio.json'), JSON.stringify({ zdarzenia, tla }, null, 1));
     fs.unlinkSync(plik);   // sceny zostają w atlas3d/out/<nazwa>/sceny_* (wznawianie, poprawki pojedynczych scen)
     console.log(wynik);

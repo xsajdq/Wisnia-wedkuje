@@ -1,0 +1,248 @@
+{
+ "nr": 1,
+ "seria": "NAJEŹDŹCY",
+ "nazwa": "Babka bycza",
+ "lacina": "Neogobius melanostomus",
+ "rodzaj": "z",
+ "tagi": [
+  "gatunek obcy",
+  "inwazyjna",
+  "przy dnie"
+ ],
+ "nastepny": "sumik karłowaty",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Złowiłeś ją?",
+ "hook": {
+  "tekst": "Ta ryba ma na brzuchu",
+  "wyroznienie": "przyssawkę!",
+  "zrodla": [
+   "wiki_en"
+  ],
+  "napisy_od": "jej",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Czarna plama na 1. płetwie grzbietowej",
+   "px": [
+    585,
+    207
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "czarnej"
+  },
+  {
+   "tekst": "Duże, lekko wyłupiaste oczy",
+   "px": [
+    848,
+    330
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "duże"
+  },
+  {
+   "tekst": "Płetwy brzuszne zrośnięte w przyssawkę",
+   "px": null,
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "płetwy"
+  },
+  {
+   "tekst": "Samiec w tarle czarny, z grubymi policzkami",
+   "px": null,
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "samiec"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "10–25",
+   "jednostka": "cm",
+   "opis": "długość dorosłej ryby (Wikipedia en)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "masa",
+   "wartosc": "5–80",
+   "jednostka": "g",
+   "opis": "tyle waży dorosła babka (Wikipedia en)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "waży"
+  },
+  {
+   "etykieta": "tarło",
+   "wartosc": "do 6",
+   "jednostka": "razy",
+   "opis": "w sezonie składa ikrę samica (Wikipedia en)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "samica"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Od 1990 r. w Zatoce Gdańskiej",
+    "przy": "polsce"
+   },
+   {
+    "ikona": "🏞️",
+    "tekst": "Całe wybrzeże Bałtyku, dolna Wisła i Odra",
+    "przy": "dziś"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Przy dnie, do 20 m głębokości",
+    "przy": "trzyma"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Je małże, skorupiaki i wieloszczety",
+    "przy": "je"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Trucizna w górę łańcucha",
+  "tekst": "Babka zjada omułki, w których gromadzą się metale ciężkie. Ją zjadają kormorany i czaple – i tak zanieczyszczenia trafiają na szczyt łańcucha pokarmowego.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord": "Babka bycza",
+ "bez_rekordu": {
+  "tytul": "Rekord Polski? <span>Brak!</span>",
+  "masa": {
+   "v": "24,6",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największe okazy",
+   "rok": "(Wikipedia)"
+  },
+  "dlugosc": {
+   "v": "4",
+   "j": "lata",
+   "k": "wiek",
+   "kto": "najstarsze ryby",
+   "rok": "(Wikipedia)"
+  },
+  "dopisek": "Babka bycza nie ma oficjalnego rekordu Polski Wiadomości Wędkarskich.",
+  "zrodla": [
+   "ww",
+   "wiki_pl"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "prawie",
+  "dlugosc": "żyje",
+  "kto": "rekordu"
+ },
+ "przepisy": {
+  "tytul": "Złowiłeś? <span>Nie wypuszczaj!</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "dopisek": "Gatunek obcy. W wielu okręgach PZW (m.in. Katowice, Olsztyn, Zielona Góra) złowionej babki byczej nie wolno wypuścić – trzeba ją uśmiercić i zabrać.",
+  "zrodla": [
+   "rozp2023",
+   "pzw"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "bab_czarne"
+  },
+  "karta": {
+   "nazwa": "bab_akwarium"
+  },
+  "rozpoznanie": {
+   "nazwa": "bab_czarne"
+  },
+  "rozmiary": {
+   "nazwa": "bab_szklo"
+  },
+  "tlo": {
+   "nazwa": "bab_podwodna"
+  },
+  "ciekawostka": {
+   "nazwa": "bab_podwodna"
+  },
+  "rekord": {
+   "nazwa": "bab_akwarium"
+  },
+  "cta": {
+   "nazwa": "bab_szklo"
+  }
+ },
+ "zrodla": {
+  "rozp2023": "Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) – babka bycza: brak wymiaru i okresu ochronnego",
+  "pzw": "Regulaminy PZW 2026: Katowice, Olsztyn (pkt 3.8), Zielona Góra (pkt 3.7), Poznań – zakaz wypuszczania gatunków obcych",
+  "ww": "Wiadomości Wędkarskie – Oficjalne rekordy Polski (brak babki byczej, stan na 1.12.2026)",
+  "wiki_pl": "Wikipedia: Babka bycza",
+  "wiki_en": "Wikipedia (en): Round goby"
+ },
+ "lektor": [
+  "Nie zgadniesz, że ta ryba ma na brzuchu przyssawkę! Jej płetwy brzuszne zrosły się w jeden krążek.",
+  "To babka bycza. Przybyszka znad Morza Czarnego i Kaspijskiego, w Polsce gatunek obcy i inwazyjny.",
+  "Poznasz ją po czarnej plamie na pierwszej płetwie grzbietowej. Ma duże, lekko wyłupiaste oczy na czubku głowy. Płetwy brzuszne tworzą przyssawkę. Samiec w czasie tarła robi się czarny i ma grube policzki.",
+  "Zwykle mierzy od dziesięciu do dwudziestu pięciu centymetrów. Waży od pięciu do osiemdziesięciu gramów. Samica może składać ikrę nawet sześć razy w sezonie, od kwietnia do września.",
+  "W Polsce zauważono ją w tysiąc dziewięćset dziewięćdziesiątym roku w Zatoce Gdańskiej. Dziś żyje wzdłuż całego wybrzeża Bałtyku, a także w dolnej Wiśle i Odrze. Trzyma się dna, do dwudziestu metrów głębokości. Je głównie małże, skorupiaki i wieloszczety.",
+  "Ciekawostka: babka zjada omułki, w których gromadzą się metale ciężkie. Ją z kolei jedzą kormorany i czaple. Tak zanieczyszczenia trafiają na sam szczyt łańcucha pokarmowego.",
+  "Babka bycza nie ma rekordu Polski. Największe okazy mają prawie dwadzieścia pięć centymetrów, a żyje najwyżej cztery lata.",
+  "Według przepisów państwowych babka bycza nie ma wymiaru ani okresu ochronnego. To gatunek obcy, więc w wielu okręgach PZW złowionej babki nie wolno wypuścić z powrotem do wody. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: sumik karłowaty."
+ ],
+ "napisy_zamiany": [
+  [
+   "od dziesięciu do dwudziestu pięciu centymetrów",
+   "10–25 cm"
+  ],
+  [
+   "od pięciu do osiemdziesięciu gramów",
+   "5–80 g"
+  ],
+  [
+   "sześć razy",
+   "6 razy"
+  ],
+  [
+   "tysiąc dziewięćset dziewięćdziesiątym roku",
+   "1990 roku"
+  ],
+  [
+   "dwudziestu metrów",
+   "20 m"
+  ],
+  [
+   "prawie dwadzieścia pięć centymetrów",
+   "prawie 25 cm"
+  ],
+  [
+   "cztery lata",
+   "4 lata"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

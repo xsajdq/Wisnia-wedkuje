@@ -22,7 +22,7 @@
 // Karta przynęt: każda przynęta w 2 fazach ruchu (pokazuje, co się w niej porusza).
 import * as THREE from 'three';
 import { POSTACIE } from './postacie.js';
-import { stworzTwister, stworzRipper, stworzWahadlowke, stworzObrotowke, stworzWoblera, stworzMormyszke } from './przynety.js';
+import { stworzTwister, stworzTante, stworzRipper, stworzWahadlowke, stworzObrotowke, stworzWoblera, stworzMormyszke } from './przynety.js';
 const W = 1920, H = 1080;
 const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; document.body.prepend(r.domElement);
 const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, W, H, 0, -3000, 3000); cam.layers.enable(POSTACIE);
@@ -32,6 +32,7 @@ const dodaj = (fn, o, cx, cy, faza) => { const g = fn(o); g.userData.przyneta.an
   const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()); g.position.set(cx - c.x, H - cy - c.y, 0); sc.add(g); lista.push([g, faza]); };
 const P = [
   [stworzTwister, { dl: 380 }, 'Twister', 'ogonek-sierp pracuje przy każdym ruchu'],
+  [stworzTante, { dl: 380 }, 'Tanta', 'larwa: gęste pierścienie, drgający ogonek'],
   [stworzRipper, { dl: 380 }, 'Ripper', 'kopyto (łopatka) wibruje'],
   [stworzWahadlowke, { dl: 360 }, 'Blacha wahadłowa', 'kołysze się na kółku, przechyla i błyska'],
   [stworzObrotowke, { dl: 420 }, 'Obrotówka', 'paletka wiruje wokół drutu'],

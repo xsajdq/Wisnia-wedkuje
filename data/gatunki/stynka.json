@@ -1,0 +1,249 @@
+{
+ "nr": 38,
+ "nazwa": "Stynka",
+ "lacina": "Osmerus eperlanus",
+ "rodzaj": "z",
+ "tagi": [
+  "zapach ogórka",
+  "ryba wędrowna",
+  "otwarta toń"
+ ],
+ "nastepny": "babka bycza",
+ "hook": {
+  "tekst": "Ta ryba pachnie",
+  "wyroznienie": "świeżym ogórkiem!",
+  "zrodla": [
+   "wiki_pl",
+   "wiki_en"
+  ],
+  "napisy_od": "taki",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Smukłe, wydłużone ciało",
+   "px": null,
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "smukłym"
+  },
+  {
+   "tekst": "Wysunięta dolna szczęka, duże zęby",
+   "px": [
+    925,
+    385
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "dolna"
+  },
+  {
+   "tekst": "Mała płetwa tłuszczowa przed ogonem",
+   "px": [
+    275,
+    338
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "grzbiecie"
+  },
+  {
+   "tekst": "Duże, przezroczyste łuski, srebrne boki",
+   "px": [
+    560,
+    370
+   ],
+   "zrodla": [
+    "wiki_pl",
+    "wiki_en"
+   ],
+   "przy": "łuski"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "średnio",
+   "wartosc": "16,5",
+   "jednostka": "cm",
+   "opis": "średnia długość (Wikipedia en)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "średnio"
+  },
+  {
+   "etykieta": "1. rok",
+   "wartosc": "8",
+   "jednostka": "cm",
+   "opis": "tyle mierzy po pierwszym roku (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "pierwszym"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "50+",
+   "jednostka": "tys.",
+   "opis": "jaj składa średnio samica (Wikipedia en)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "samica"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Zalewy Szczeciński i Wiślany, Zatoka Gdańska",
+    "przy": "polsce"
+   },
+   {
+    "ikona": "🏞️",
+    "tekst": "Głębsze jeziora na północy kraju",
+    "przy": "także"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Pływa w otwartej toni wody",
+    "przy": "pływa"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło nocą, II–V, do 30 km w górę rzek",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Zjada swoich",
+  "tekst": "W drugim roku życia stynka staje się drapieżnikiem. Duże ryby zjadają głównie małe stynki.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord": "Stynka",
+ "bez_rekordu": {
+  "tytul": "Rekord Polski? <span>Brak!</span>",
+  "masa": {
+   "v": "30",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największe okazy",
+   "rok": "(Wikipedia)"
+  },
+  "dlugosc": {
+   "v": "8",
+   "j": "lat",
+   "k": "wiek",
+   "kto": "najstarsze ryby",
+   "rok": "(Wikipedia)"
+  },
+  "dopisek": "Stynka nie ma oficjalnego rekordu Polski Wiadomości Wędkarskich.",
+  "zrodla": [
+   "ww",
+   "wiki_pl"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "trzydziestu",
+  "dlugosc": "najstarsze",
+  "kto": "rekordu"
+ },
+ "przepisy": {
+  "wymiar": "brak",
+  "okres": "brak",
+  "dopisek": "W wielu okręgach PZW (m.in. Gdańsk, Kraków, Zielona Góra) stynka wlicza się do limitu 5 kg ryb „innych” na dobę. Sprawdź swoje zezwolenie.",
+  "zrodla": [
+   "rozp2023",
+   "pzw"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "sty_piasek"
+  },
+  "karta": {
+   "nazwa": "sty_lod"
+  },
+  "rozpoznanie": {
+   "nazwa": "sty_czarne"
+  },
+  "rozmiary": {
+   "nazwa": "sty_pomost2"
+  },
+  "tlo": {
+   "nazwa": "sty_piasek"
+  },
+  "ciekawostka": {
+   "nazwa": "sty_piasek"
+  },
+  "rekord": {
+   "nazwa": "sty_lod"
+  },
+  "cta": {
+   "nazwa": "sty_czarne"
+  }
+ },
+ "zrodla": {
+  "rozp2023": "Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) – stynka: brak wymiaru i okresu ochronnego",
+  "pzw": "Regulaminy PZW 2026: Gdańsk, Kraków, Zielona Góra – limit 5 kg ryb innych gatunków",
+  "ww": "Wiadomości Wędkarskie – Oficjalne rekordy Polski (brak stynki, stan na 1.12.2026)",
+  "wiki_pl": "Wikipedia: Stynka",
+  "wiki_en": "Wikipedia (en): European smelt"
+ },
+ "lektor": [
+  "Nie zgadniesz, że ta mała ryba pachnie świeżym ogórkiem! Taki zapach ma jej mięso, a Anglicy mają dla niej nawet nazwę z ogórkiem.",
+  "To stynka. Ryba wędrowna: żyje w morzu i w zalewach, a na tarło wpływa do rzek.",
+  "Poznasz ją po smukłym, wydłużonym ciele. Dolna szczęka jest lekko wysunięta, a zęby stosunkowo duże. Na grzbiecie, przed ogonem, ma małą płetwę tłuszczową. Ma duże, przezroczyste łuski i srebrne boki.",
+  "Średnio mierzy szesnaście i pół centymetra. W pierwszym roku życia dorasta do ośmiu centymetrów. Samica składa średnio ponad pięćdziesiąt tysięcy jaj.",
+  "W Polsce żyje w Zalewie Szczecińskim, Zatoce Gdańskiej i Zalewie Wiślanym. Także w głębszych jeziorach na północy kraju. Pływa w otwartej toni wody. Tarło ma nocą, od lutego do maja, i wędruje nawet trzydzieści kilometrów w górę rzek.",
+  "Ciekawostka: w drugim roku życia stynka staje się drapieżnikiem. Duże ryby zjadają głównie małe stynki, czyli własny gatunek.",
+  "Stynka nie ma rekordu Polski. Największe okazy mają około trzydziestu centymetrów, a najstarsze ryby dożywają ośmiu lat.",
+  "Według przepisów państwowych stynka nie ma wymiaru ani okresu ochronnego. W wielu okręgach PZW wlicza się do dziennego limitu pięciu kilogramów innych ryb. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz atlas i obserwuj Wiśnia Wędkuje. Następny gatunek: babka bycza."
+ ],
+ "napisy_zamiany": [
+  [
+   "szesnaście i pół centymetra",
+   "16,5 cm"
+  ],
+  [
+   "ośmiu centymetrów",
+   "8 cm"
+  ],
+  [
+   "ponad pięćdziesiąt tysięcy",
+   "ponad 50 tys."
+  ],
+  [
+   "trzydzieści kilometrów",
+   "30 km"
+  ],
+  [
+   "trzydziestu centymetrów",
+   "30 cm"
+  ],
+  [
+   "ośmiu lat",
+   "8 lat"
+  ],
+  [
+   "pięciu kilogramów",
+   "5 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

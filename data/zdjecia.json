@@ -1582,5 +1582,1253 @@
   "autor": "Anton Toft",
   "licencja": "CC BY 4.0",
   "zrodlo": "https://www.gbif.org/occurrence/5893929650"
+ },
+ "sieja_kamienie": {
+  "plik": "ryby/sieja_kamienie.jpg",
+  "wycinek": "ryby/sieja_kamienie.png",
+  "oryginal": "photos/sieja_kamienie.jpg",
+  "w": 2048,
+  "h": 1166,
+  "bbox": [
+   136,
+   381,
+   1972,
+   848
+  ],
+  "autor": "Andrea Battisti",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/248431406"
+ },
+ "sieja_trawa": {
+  "plik": "ryby/sieja_trawa.jpg",
+  "wycinek": "ryby/sieja_trawa.png",
+  "oryginal": "photos/sieja_trawa.jpg",
+  "w": 1600,
+  "h": 1200,
+  "bbox": [
+   44,
+   539,
+   1547,
+   870
+  ],
+  "autor": "Una Harstad Cusick",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/6356591327"
+ },
+ "sieja_miarka": {
+  "plik": "ryby/sieja_miarka.jpg",
+  "wycinek": "ryby/sieja_miarka.png",
+  "oryginal": "photos/sieja_miarka.jpg",
+  "w": 2731,
+  "h": 1830,
+  "bbox": [
+   61,
+   608,
+   2667,
+   1248
+  ],
+  "autor": "NHMO (Naturhistorisk museum, Oslo)",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/6158735357"
+ },
+ "sieja_deska": {
+  "plik": "ryby/sieja_deska.jpg",
+  "wycinek": "ryby/sieja_deska.png",
+  "oryginal": "photos/sieja_deska.jpg",
+  "w": 2581,
+  "h": 1936,
+  "bbox": [
+   58,
+   595,
+   2543,
+   1238
+  ],
+  "autor": "NHMO (Naturhistorisk museum, Oslo)",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/6158735622"
+ },
+ "glowacica_rzeka": {
+  "plik": "ryby/glowacica_rzeka.jpg",
+  "wycinek": "ryby/glowacica_rzeka.png",
+  "oryginal": "photos/glowacica_rzeka.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bbox": [
+   81,
+   295,
+   1774,
+   830
+  ],
+  "autor": "Liquid Art",
+  "licencja": "CC BY-SA 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Danube_Salmon_-_Huchen_(Hucho_hucho).jpg"
+ },
+ "glowacica_plycizna": {
+  "plik": "ryby/glowacica_plycizna.jpg",
+  "wycinek": "ryby/glowacica_plycizna.png",
+  "oryginal": "photos/glowacica_plycizna.jpg",
+  "w": 1920,
+  "h": 1441,
+  "bbox": [
+   94,
+   373,
+   1624,
+   920
+  ],
+  "autor": "Mladica",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Donaulax.jpg"
+ },
+ "glowacica_akwarium": {
+  "plik": "ryby/glowacica_akwarium.jpg",
+  "wycinek": "ryby/glowacica_akwarium.png",
+  "oryginal": "photos/glowacica_akwarium.jpg",
+  "w": 2048,
+  "h": 1542,
+  "bbox": [
+   680,
+   162,
+   1836,
+   1056
+  ],
+  "autor": "Marino Linić",
+  "licencja": "CC0",
+  "zrodlo": "https://www.inaturalist.org/observations/244563565"
+ },
+ "losos_rzeka": {
+  "plik": "ryby/losos_rzeka.jpg",
+  "wycinek": "ryby/losos_rzeka.png",
+  "oryginal": "photos/losos_rzeka.jpg",
+  "w": 1536,
+  "h": 2048,
+  "bbox": [
+   222,
+   506,
+   1232,
+   906
+  ],
+  "autor": "Jeli",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/240382021"
+ },
+ "losos_brzeg": {
+  "plik": "ryby/losos_brzeg.jpg",
+  "wycinek": "ryby/losos_brzeg.png",
+  "oryginal": "photos/losos_brzeg.jpg",
+  "w": 2731,
+  "h": 2048,
+  "bbox": [
+   581,
+   888,
+   2166,
+   1336
+  ],
+  "autor": "SGAV-and-NHMD (Statens Naturhistoriske Museum)",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/5893461672"
+ },
+ "losos_mlody": {
+  "plik": "ryby/losos_mlody.jpg",
+  "wycinek": "ryby/losos_mlody.png",
+  "oryginal": "photos/losos_mlody.jpg",
+  "w": 1800,
+  "h": 1156,
+  "bbox": [
+   279,
+   441,
+   1689,
+   699
+  ],
+  "autor": "Simon Tonge",
+  "licencja": "CC0",
+  "zrodlo": "https://www.inaturalist.org/observations/14789258"
+ },
+ "losos_trawa": {
+  "plik": "ryby/losos_trawa.jpg",
+  "wycinek": "ryby/losos_trawa.png",
+  "oryginal": "photos/losos_trawa.jpg",
+  "w": 1440,
+  "h": 1080,
+  "bbox": [
+   97,
+   367,
+   1356,
+   792
+  ],
+  "autor": "SGAV-and-NHMD (Statens Naturhistoriske Museum)",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/5893390424"
+ },
+ "losos_akwarium": {
+  "plik": "ryby/losos_akwarium.jpg",
+  "wycinek": "ryby/losos_akwarium.png",
+  "oryginal": "photos/losos_akwarium.jpg",
+  "w": 960,
+  "h": 642,
+  "bbox": [
+   122,
+   224,
+   679,
+   399
+  ],
+  "autor": "U.S. Fish and Wildlife Service Northeast Region",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Atlantic_Salmon_Pre-Smolt_(5197994241).jpg"
+ },
+ "trocj_mech": {
+  "plik": "ryby/trocj_mech.jpg",
+  "wycinek": "ryby/trocj_mech.png",
+  "oryginal": "photos/trocj_mech.jpg",
+  "w": 1920,
+  "h": 1080,
+  "bbox": [
+   157,
+   337,
+   1802,
+   823
+  ],
+  "autor": "Rogens naturreservat (Wikimedia Commons)",
+  "licencja": "CC BY-SA 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Insj%C3%B6%C3%B6ring_-_Salmo_trutta_lacustris_f%C3%A5ngad_i_en_tj%C3%A4rn_i_Rogens_naturreservat.tif"
+ },
+ "trocj_kamienie": {
+  "plik": "ryby/trocj_kamienie.jpg",
+  "wycinek": "ryby/trocj_kamienie.png",
+  "oryginal": "photos/trocj_kamienie.jpg",
+  "w": 981,
+  "h": 1308,
+  "bbox": [
+   56,
+   249,
+   779,
+   901
+  ],
+  "autor": "Andreas Knudsen Sund",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/6356482491"
+ },
+ "trocj_narybek": {
+  "plik": "ryby/trocj_narybek.jpg",
+  "wycinek": "ryby/trocj_narybek.png",
+  "oryginal": "photos/trocj_narybek.jpg",
+  "w": 1920,
+  "h": 1277,
+  "bbox": [
+   358,
+   774,
+   686,
+   868
+  ],
+  "autor": "Flickr 4827643382 (Wikimedia Commons)",
+  "licencja": "CC BY 2.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Brown_trout_Salmo_trutta_lacustris_fingerlings_(4827643382).jpg"
+ },
+ "trocj_zwir": {
+  "plik": "ryby/trocj_zwir.jpg",
+  "wycinek": "ryby/trocj_zwir.png",
+  "oryginal": "photos/trocj_zwir.jpg",
+  "w": 600,
+  "h": 400,
+  "bbox": [
+   38,
+   121,
+   569,
+   259
+  ],
+  "autor": "źródło do uzupełnienia",
+  "licencja": "nadesłane",
+  "zrodlo": "przesłane przez użytkownika"
+ },
+ "trocj_trawa": {
+  "plik": "ryby/trocj_trawa.jpg",
+  "wycinek": "ryby/trocj_trawa.png",
+  "oryginal": "photos/trocj_trawa.jpg",
+  "w": 1920,
+  "h": 1039,
+  "bbox": [
+   99,
+   263,
+   1793,
+   685
+  ],
+  "autor": "źródło do uzupełnienia",
+  "licencja": "nadesłane",
+  "zrodlo": "przesłane przez użytkownika"
+ },
+ "pstrt_rzeka": {
+  "plik": "ryby/pstrt_rzeka.jpg",
+  "wycinek": "ryby/pstrt_rzeka.png",
+  "oryginal": "photos/pstrt_rzeka.jpg",
+  "w": 1782,
+  "h": 1309,
+  "bbox": [
+   35,
+   331,
+   1756,
+   855
+  ],
+  "autor": "Liquid Art",
+  "licencja": "CC BY-SA 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Rainbow_Trout_(Oncorhynchus_mykiss)_(cropped).jpg"
+ },
+ "pstrt_akwarium": {
+  "plik": "ryby/pstrt_akwarium.jpg",
+  "wycinek": "ryby/pstrt_akwarium.png",
+  "oryginal": "photos/pstrt_akwarium.jpg",
+  "w": 1920,
+  "h": 1285,
+  "bbox": [
+   195,
+   411,
+   1871,
+   846
+  ],
+  "autor": "Хомелка",
+  "licencja": "CC BY-SA 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Oncorhynchus_mykiss_у_Будапешцкім_Акеанарыуме_11.JPG"
+ },
+ "pstrt_kamienie": {
+  "plik": "ryby/pstrt_kamienie.jpg",
+  "wycinek": "ryby/pstrt_kamienie.png",
+  "oryginal": "photos/pstrt_kamienie.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bbox": [
+   298,
+   429,
+   1397,
+   765
+  ],
+  "autor": "Liquid Art",
+  "licencja": "CC BY-SA 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Rainbow_Trout_(Oncorhynchus_mykiss).jpg"
+ },
+ "pstrt_mlody": {
+  "plik": "ryby/pstrt_mlody.jpg",
+  "wycinek": "ryby/pstrt_mlody.png",
+  "oryginal": "photos/pstrt_mlody.jpg",
+  "w": 1024,
+  "h": 708,
+  "bbox": [
+   41,
+   214,
+   1020,
+   655
+  ],
+  "autor": "robposse (Flickr)",
+  "licencja": "CC BY 2.0",
+  "zrodlo": "https://www.flickr.com/photos/51274664@N06/6837128957"
+ },
+ "pstrz_praga": {
+  "plik": "ryby/pstrz_praga.jpg",
+  "wycinek": "ryby/pstrz_praga.png",
+  "oryginal": "photos/pstrz_praga.jpg",
+  "w": 1920,
+  "h": 1238,
+  "bbox": [
+   165,
+   109,
+   1843,
+   818
+  ],
+  "autor": "Karelj",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Salvelinus_fontinalis_Prague_Vltava_1.jpg"
+ },
+ "pstrz_akwarium": {
+  "plik": "ryby/pstrz_akwarium.jpg",
+  "wycinek": "ryby/pstrz_akwarium.png",
+  "oryginal": "photos/pstrz_akwarium.jpg",
+  "w": 1920,
+  "h": 1175,
+  "bbox": [
+   167,
+   356,
+   1800,
+   1117
+  ],
+  "autor": "Karelj",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Salvelinus_fontinalis_Prague_Vltava_5.jpg"
+ },
+ "pstrz_potok": {
+  "plik": "ryby/pstrz_potok.jpg",
+  "wycinek": "ryby/pstrz_potok.png",
+  "oryginal": "photos/pstrz_potok.jpg",
+  "w": 1920,
+  "h": 1391,
+  "bbox": [
+   30,
+   399,
+   1898,
+   917
+  ],
+  "autor": "U.S. Fish and Wildlife Service",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Brook_trout_01_(cropped).jpg"
+ },
+ "pstrz_noc": {
+  "plik": "ryby/pstrz_noc.jpg",
+  "wycinek": "ryby/pstrz_noc.png",
+  "oryginal": "photos/pstrz_noc.jpg",
+  "w": 1280,
+  "h": 645,
+  "bbox": [
+   26,
+   126,
+   1175,
+   510
+  ],
+  "autor": "James St. John",
+  "licencja": "CC BY 2.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Salvelinus_fontinalis_(coaster_brook_trout)_2.jpg"
+ },
+ "pstrz_kamien": {
+  "plik": "ryby/pstrz_kamien.jpg",
+  "wycinek": "ryby/pstrz_kamien.png",
+  "oryginal": "photos/pstrz_kamien.jpg",
+  "w": 1280,
+  "h": 924,
+  "bbox": [
+   31,
+   241,
+   1261,
+   568
+  ],
+  "autor": "U.S. Fish and Wildlife Service",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Brook_trout_in_Marsh_Brook,_Rochester,_NY._(8574372559)_(cropped).jpg"
+ },
+ "rozp_piasek": {
+  "plik": "ryby/rozp_piasek.jpg",
+  "wycinek": "ryby/rozp_piasek.png",
+  "oryginal": "photos/rozp_piasek.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   284,
+   582,
+   1922,
+   1034
+  ],
+  "autor": "Yuriy Danilevsky",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/239649583"
+ },
+ "rozp_akwarium": {
+  "plik": "ryby/rozp_akwarium.jpg",
+  "wycinek": "ryby/rozp_akwarium.png",
+  "oryginal": "photos/rozp_akwarium.jpg",
+  "w": 500,
+  "h": 327,
+  "bbox": [
+   28,
+   48,
+   459,
+   230
+  ],
+  "autor": "Jukka Halonen",
+  "licencja": "Attribution",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Abramis_ballerus.jpg"
+ },
+ "rozp_wegry": {
+  "plik": "ryby/rozp_wegry.jpg",
+  "wycinek": "ryby/rozp_wegry.png",
+  "oryginal": "photos/rozp_wegry.jpg",
+  "w": 500,
+  "h": 292,
+  "bbox": [
+   22,
+   75,
+   493,
+   239
+  ],
+  "autor": "Harka, Ákos",
+  "licencja": "CC BY 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Ballerus_ballerus_Hungary.jpg"
+ },
+ "swinka_akwarium": {
+  "plik": "ryby/swinka_akwarium.jpg",
+  "wycinek": "ryby/swinka_akwarium.png",
+  "oryginal": "photos/swinka_akwarium.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   96,
+   348,
+   1924,
+   998
+  ],
+  "autor": "Karim Haddad",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/412887552"
+ },
+ "swinka_kamienie": {
+  "plik": "ryby/swinka_kamienie.jpg",
+  "wycinek": "ryby/swinka_kamienie.png",
+  "oryginal": "photos/swinka_kamienie.jpg",
+  "w": 914,
+  "h": 610,
+  "bbox": [
+   182,
+   92,
+   793,
+   376
+  ],
+  "autor": "flatpix (Flickr)",
+  "licencja": "CC BY-SA 2.0",
+  "zrodlo": "https://www.flickr.com/photos/10542514@N02/5361581318"
+ },
+ "swinka_toni": {
+  "plik": "ryby/swinka_toni.jpg",
+  "wycinek": "ryby/swinka_toni.png",
+  "oryginal": "photos/swinka_toni.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   382,
+   684,
+   1920,
+   1158
+  ],
+  "autor": "Julien Renoult",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/15446553"
+ },
+ "swinka_mata": {
+  "plik": "ryby/swinka_mata.jpg",
+  "wycinek": "ryby/swinka_mata.png",
+  "oryginal": "photos/swinka_mata.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   0,
+   514,
+   1986,
+   1038
+  ],
+  "autor": "Michel Frisch",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/60796104"
+ },
+ "tolp_pstra_plywa": {
+  "plik": "ryby/tolp_pstra_plywa.jpg",
+  "wycinek": "ryby/tolp_pstra_plywa.png",
+  "oryginal": "photos/tolp_pstra_plywa.jpg",
+  "w": 1024,
+  "h": 833,
+  "bbox": [
+   119,
+   302,
+   911,
+   500
+  ],
+  "autor": "Philip Schaffer (iNaturalist)",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/154304439"
+ },
+ "tolp_skok": {
+  "plik": "ryby/tolp_skok.jpg",
+  "wycinek": "ryby/tolp_skok.png",
+  "oryginal": "photos/tolp_skok.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   325,
+   222,
+   633,
+   509
+  ],
+  "autor": "Rev. Lee A. Payne, Jr. (iNaturalist)",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/246025486"
+ },
+ "tolp_wegry": {
+  "plik": "ryby/tolp_wegry.jpg",
+  "wycinek": "ryby/tolp_wegry.png",
+  "oryginal": "photos/tolp_wegry.jpg",
+  "w": 640,
+  "h": 293,
+  "bbox": [
+   38,
+   31,
+   624,
+   244
+  ],
+  "autor": "Ákos Harka",
+  "licencja": "CC BY 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Hypophthalmichthys_molitrix_Hungary.jpg"
+ },
+ "tolp_lot": {
+  "plik": "ryby/tolp_lot.jpg",
+  "wycinek": "ryby/tolp_lot.png",
+  "oryginal": "photos/tolp_lot.jpg",
+  "w": 1280,
+  "h": 923,
+  "bbox": [
+   302,
+   196,
+   910,
+   469
+  ],
+  "autor": "Columbia Environmental Research Center (USGS)",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Jumping_silver_carp.jpg"
+ },
+ "jel_rosliny": {
+  "plik": "ryby/jel_rosliny.jpg",
+  "wycinek": "ryby/jel_rosliny.png",
+  "oryginal": "photos/jel_rosliny.jpg",
+  "w": 1024,
+  "h": 576,
+  "bbox": [
+   251,
+   49,
+   898,
+   229
+  ],
+  "autor": "Nicola Crockford",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/312067011"
+ },
+ "jel_glony": {
+  "plik": "ryby/jel_glony.jpg",
+  "wycinek": "ryby/jel_glony.png",
+  "oryginal": "photos/jel_glony.jpg",
+  "w": 1024,
+  "h": 576,
+  "bbox": [
+   199,
+   215,
+   806,
+   392
+  ],
+  "autor": "Nicola Crockford",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/379802948"
+ },
+ "jel_piasek": {
+  "plik": "ryby/jel_piasek.jpg",
+  "wycinek": "ryby/jel_piasek.png",
+  "oryginal": "photos/jel_piasek.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   125,
+   244,
+   887,
+   374
+  ],
+  "autor": "James Heal",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/371361493"
+ },
+ "jel_ton": {
+  "plik": "ryby/jel_ton.jpg",
+  "wycinek": "ryby/jel_ton.png",
+  "oryginal": "photos/jel_ton.jpg",
+  "w": 1024,
+  "h": 576,
+  "bbox": [
+   137,
+   249,
+   870,
+   414
+  ],
+  "autor": "Nicola Crockford",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/312067011"
+ },
+ "jel_wegry": {
+  "plik": "ryby/jel_wegry.jpg",
+  "wycinek": "ryby/jel_wegry.png",
+  "oryginal": "photos/jel_wegry.jpg",
+  "w": 640,
+  "h": 373,
+  "bbox": [
+   60,
+   118,
+   619,
+   305
+  ],
+  "autor": "Ákos Harka",
+  "licencja": "CC BY 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Leuciscus_leuciscus_Hungary.jpg"
+ },
+ "jel_rtw": {
+  "plik": "ryby/jel_rtw.jpg",
+  "wycinek": "ryby/jel_rtw.png",
+  "oryginal": "photos/jel_rtw.jpg",
+  "w": 800,
+  "h": 450,
+  "bbox": [
+   8,
+   103,
+   795,
+   396
+  ],
+  "autor": "RTW.org.pl",
+  "licencja": "© rtw.org.pl",
+  "zrodlo": "https://www.rtw.org.pl/atlas/jelec.html"
+ },
+ "siel_lag1": {
+  "plik": "ryby/siel_lag1.jpg",
+  "wycinek": "ryby/siel_lag1.png",
+  "oryginal": "photos/siel_lag1.jpg",
+  "w": 1600,
+  "h": 503,
+  "bbox": [
+   31,
+   52,
+   1563,
+   426
+  ],
+  "autor": "Natural History Museum, University of Oslo",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/6158735365"
+ },
+ "siel_lag5": {
+  "plik": "ryby/siel_lag5.jpg",
+  "wycinek": "ryby/siel_lag5.png",
+  "oryginal": "photos/siel_lag5.jpg",
+  "w": 1600,
+  "h": 418,
+  "bbox": [
+   108,
+   48,
+   1563,
+   334
+  ],
+  "autor": "Natural History Museum, University of Oslo",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/6158735540"
+ },
+ "siel_biale": {
+  "plik": "ryby/siel_biale.jpg",
+  "wycinek": "ryby/siel_biale.png",
+  "oryginal": "photos/siel_biale.jpg",
+  "w": 1280,
+  "h": 315,
+  "bbox": [
+   65,
+   40,
+   1248,
+   270
+  ],
+  "autor": "Markus Kauppinen",
+  "licencja": "CC BY-SA 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Coregonus_albula.jpg"
+ },
+ "siel_lag3": {
+  "plik": "ryby/siel_lag3.jpg",
+  "wycinek": "ryby/siel_lag3.png",
+  "oryginal": "photos/siel_lag3.jpg",
+  "w": 1600,
+  "h": 416,
+  "bbox": [
+   39,
+   41,
+   1559,
+   368
+  ],
+  "autor": "Natural History Museum, University of Oslo",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.gbif.org/occurrence/6158736969"
+ },
+ "jes_skala": {
+  "plik": "ryby/jes_skala.jpg",
+  "wycinek": "ryby/jes_skala.png",
+  "oryginal": "photos/jes_skala.jpg",
+  "w": 1280,
+  "h": 841,
+  "bbox": [
+   22,
+   302,
+   1253,
+   564
+  ],
+  "autor": "Cephas",
+  "licencja": "CC BY-SA 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Acipenser_oxyrinchus_BM_(cropped).jpg"
+ },
+ "jes_bok": {
+  "plik": "ryby/jes_bok.jpg",
+  "wycinek": "ryby/jes_bok.png",
+  "oryginal": "photos/jes_bok.jpg",
+  "w": 960,
+  "h": 674,
+  "bbox": [
+   22,
+   219,
+   934,
+   449
+  ],
+  "autor": "NoonIcarus",
+  "licencja": "CC BY-SA 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Acipenser_oxyrinchus_Montreal_Biodome_(cropped).JPG"
+ },
+ "jes_akwarium": {
+  "plik": "ryby/jes_akwarium.jpg",
+  "wycinek": "ryby/jes_akwarium.png",
+  "oryginal": "photos/jes_akwarium.jpg",
+  "w": 960,
+  "h": 692,
+  "bbox": [
+   30,
+   149,
+   938,
+   443
+  ],
+  "autor": "Cephas",
+  "licencja": "CC BY-SA 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Acipenser_oxyrinchus_PAQ_(cropped).jpg"
+ },
+ "jes_skok": {
+  "plik": "ryby/jes_skok.jpg",
+  "wycinek": "ryby/jes_skok.png",
+  "oryginal": "photos/jes_skok.jpg",
+  "w": 1280,
+  "h": 822,
+  "bbox": [
+   560,
+   250,
+   1280,
+   620
+  ],
+  "autor": "Tim Ross (USFWS)",
+  "licencja": "domena publiczna",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Gulf_sturgeon_jumping_near_Rock_Bluff_in_Suwannee_River,_Florida_2007.jpg"
+ },
+ "jes_przod": {
+  "plik": "ryby/jes_przod.jpg",
+  "wycinek": "ryby/jes_przod.png",
+  "oryginal": "photos/jes_przod.jpg",
+  "w": 960,
+  "h": 643,
+  "bbox": [
+   348,
+   200,
+   773,
+   479
+  ],
+  "autor": "Virginia State Parks staff",
+  "licencja": "CC BY 2.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Not_just_in_aquariums_anymore_(8263546875)_(2).jpg"
+ },
+ "ukl_akwarium": {
+  "plik": "ryby/ukl_akwarium.jpg",
+  "wycinek": "ryby/ukl_akwarium.png",
+  "oryginal": "photos/ukl_akwarium.jpg",
+  "w": 960,
+  "h": 720,
+  "bbox": [
+   237,
+   126,
+   921,
+   463
+  ],
+  "autor": "Piet Spaans",
+  "licencja": "CC BY-SA 2.5",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:AlburnusAlburnusYoung.JPG"
+ },
+ "ukl_para": {
+  "plik": "ryby/ukl_para.jpg",
+  "wycinek": "ryby/ukl_para.png",
+  "oryginal": "photos/ukl_para.jpg",
+  "w": 960,
+  "h": 720,
+  "bbox": [
+   140,
+   330,
+   815,
+   547
+  ],
+  "autor": "Viridiflavus",
+  "licencja": "CC BY 2.5",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Alburnus_alburnus_female.jpg"
+ },
+ "ukl_stado": {
+  "plik": "ryby/ukl_stado.jpg",
+  "wycinek": "ryby/ukl_stado.png",
+  "oryginal": "photos/ukl_stado.jpg",
+  "w": 1024,
+  "h": 576,
+  "bbox": [
+   30,
+   175,
+   874,
+   413
+  ],
+  "autor": "Павлик Лисицын",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/294864445"
+ },
+ "ukl_kamyki": {
+  "plik": "ryby/ukl_kamyki.jpg",
+  "wycinek": "ryby/ukl_kamyki.png",
+  "oryginal": "photos/ukl_kamyki.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   0,
+   188,
+   969,
+   441
+  ],
+  "autor": "Ульяна Ярцева",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/285615666"
+ },
+ "ukl_wegry": {
+  "plik": "ryby/ukl_wegry.jpg",
+  "wycinek": "ryby/ukl_wegry.png",
+  "oryginal": "photos/ukl_wegry.jpg",
+  "w": 500,
+  "h": 284,
+  "bbox": [
+   27,
+   41,
+   487,
+   206
+  ],
+  "autor": "Ákos Harka",
+  "licencja": "CC BY 3.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Alburnus_alburnus_Hungary.jpg"
+ },
+ "jaz_akwarium": {
+  "plik": "ryby/jaz_akwarium.jpg",
+  "wycinek": "ryby/jaz_akwarium.png",
+  "oryginal": "photos/jaz_akwarium.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   352,
+   343,
+   747,
+   529
+  ],
+  "autor": "Nick T.",
+  "licencja": "CC BY-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/200812768"
+ },
+ "jaz_mech": {
+  "plik": "ryby/jaz_mech.jpg",
+  "wycinek": "ryby/jaz_mech.png",
+  "oryginal": "photos/jaz_mech.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   83,
+   249,
+   924,
+   510
+  ],
+  "autor": "Karim Haddad",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/412887764"
+ },
+ "jaz_snieg": {
+  "plik": "ryby/jaz_snieg.jpg",
+  "wycinek": "ryby/jaz_snieg.png",
+  "oryginal": "photos/jaz_snieg.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   15,
+   156,
+   895,
+   495
+  ],
+  "autor": "Edmundas Greimas",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/296582845"
+ },
+ "jaz_user": {
+  "plik": "ryby/jaz_user.jpg",
+  "wycinek": "ryby/jaz_user.png",
+  "oryginal": "photos/jaz_user.jpg",
+  "w": 1010,
+  "h": 700,
+  "bbox": [
+   9,
+   18,
+   945,
+   581
+  ],
+  "autor": "nadesłane przez użytkownika",
+  "licencja": "źródło do uzupełnienia",
+  "zrodlo": ""
+ },
+ "kie_kamien": {
+  "plik": "ryby/kie_kamien.jpg",
+  "wycinek": "ryby/kie_kamien.png",
+  "oryginal": "photos/kie_kamien.jpg",
+  "w": 960,
+  "h": 680,
+  "bbox": [
+   20,
+   198,
+   943,
+   618
+  ],
+  "autor": "Gilles San Martin",
+  "licencja": "CC BY-SA 2.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Gobio_gobio2_(cropped).jpg"
+ },
+ "kie_akwarium": {
+  "plik": "ryby/kie_akwarium.jpg",
+  "wycinek": "ryby/kie_akwarium.png",
+  "oryginal": "photos/kie_akwarium.jpg",
+  "w": 960,
+  "h": 695,
+  "bbox": [
+   25,
+   90,
+   933,
+   503
+  ],
+  "autor": "Bernard Dupont",
+  "licencja": "CC BY-SA 2.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Gudgeons_(Gobio_gobio)_(13533313875)_(cropped).jpg"
+ },
+ "kie_piasek": {
+  "plik": "ryby/kie_piasek.jpg",
+  "wycinek": "ryby/kie_piasek.png",
+  "oryginal": "photos/kie_piasek.jpg",
+  "w": 960,
+  "h": 625,
+  "bbox": [
+   0,
+   113,
+   939,
+   412
+  ],
+  "autor": "Lorenz Seebauer",
+  "licencja": "CC BY-SA 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:LS_09776a_gruendling_(cropped).jpg"
+ },
+ "kie_zwir": {
+  "plik": "ryby/kie_zwir.jpg",
+  "wycinek": "ryby/kie_zwir.png",
+  "oryginal": "photos/kie_zwir.jpg",
+  "w": 960,
+  "h": 668,
+  "bbox": [
+   25,
+   170,
+   931,
+   476
+  ],
+  "autor": "Tylwyth Eldar",
+  "licencja": "CC BY-SA 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Oniria_-_Goujon_(cropped).jpg"
+ },
+ "sap_akwarium": {
+  "plik": "ryby/sap_akwarium.jpg",
+  "wycinek": "ryby/sap_akwarium.png",
+  "oryginal": "photos/sap_akwarium.jpg",
+  "w": 1280,
+  "h": 746,
+  "bbox": [
+   116,
+   220,
+   1270,
+   712
+  ],
+  "autor": "Ákos Harka",
+  "licencja": "CC BY 4.0",
+  "zrodlo": "https://commons.wikimedia.org/wiki/File:Ballerus-sapa.jpg"
+ },
+ "sap_pojemnik": {
+  "plik": "ryby/sap_pojemnik.jpg",
+  "wycinek": "ryby/sap_pojemnik.png",
+  "oryginal": "photos/sap_pojemnik.jpg",
+  "w": 1024,
+  "h": 604,
+  "bbox": [
+   89,
+   31,
+   995,
+   499
+  ],
+  "autor": "jelle_wissink (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/409514574"
+ },
+ "sap_piasek": {
+  "plik": "ryby/sap_piasek.jpg",
+  "wycinek": "ryby/sap_piasek.png",
+  "oryginal": "photos/sap_piasek.jpg",
+  "w": 1024,
+  "h": 577,
+  "bbox": [
+   58,
+   168,
+   911,
+   428
+  ],
+  "autor": "valentinagubareva (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/389981515"
+ },
+ "sap_niebieska": {
+  "plik": "ryby/sap_niebieska.jpg",
+  "wycinek": "ryby/sap_niebieska.png",
+  "oryginal": "photos/sap_niebieska.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   203,
+   297,
+   751,
+   479
+  ],
+  "autor": "andriy_miskov (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/120307932"
+ },
+ "sty_piasek": {
+  "plik": "ryby/sty_piasek.jpg",
+  "wycinek": "ryby/sty_piasek.png",
+  "oryginal": "photos/sty_piasek.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   13,
+   225,
+   1002,
+   539
+  ],
+  "autor": "Stepan Markin (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/300091381"
+ },
+ "sty_czarne": {
+  "plik": "ryby/sty_czarne.jpg",
+  "wycinek": "ryby/sty_czarne.png",
+  "oryginal": "photos/sty_czarne.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   35,
+   267,
+   953,
+   464
+  ],
+  "autor": "Hans Hillewaert (iNaturalist)",
+  "licencja": "CC BY-NC-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/331558212"
+ },
+ "sty_lod": {
+  "plik": "ryby/sty_lod.jpg",
+  "wycinek": "ryby/sty_lod.png",
+  "oryginal": "photos/sty_lod.jpg",
+  "w": 1024,
+  "h": 664,
+  "bbox": [
+   117,
+   211,
+   980,
+   464
+  ],
+  "autor": "Pentti Ketola (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/109274277"
+ },
+ "sty_snieg": {
+  "plik": "ryby/sty_snieg.jpg",
+  "wycinek": "ryby/sty_snieg.png",
+  "oryginal": "photos/sty_snieg.jpg",
+  "w": 1024,
+  "h": 684,
+  "bbox": [
+   41,
+   214,
+   952,
+   449
+  ],
+  "autor": "Irina Butorina (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/150931405"
+ },
+ "sty_pomost2": {
+  "plik": "ryby/sty_pomost2.jpg",
+  "wycinek": "ryby/sty_pomost2.png",
+  "oryginal": "photos/sty_pomost2.jpg",
+  "w": 1024,
+  "h": 455,
+  "bbox": [
+   206,
+   122,
+   941,
+   307
+  ],
+  "autor": "Daniil Poliakov (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/167490049"
+ },
+ "bab_podwodna": {
+  "plik": "ryby/bab_podwodna.jpg",
+  "wycinek": "ryby/bab_podwodna.png",
+  "oryginal": "photos/bab_podwodna.jpg",
+  "w": 1024,
+  "h": 896,
+  "bbox": [
+   149,
+   302,
+   853,
+   562
+  ],
+  "autor": "Micha Baum (iNaturalist)",
+  "licencja": "CC BY-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/59127170"
+ },
+ "bab_czarne": {
+  "plik": "ryby/bab_czarne.jpg",
+  "wycinek": "ryby/bab_czarne.png",
+  "oryginal": "photos/bab_czarne.jpg",
+  "w": 1024,
+  "h": 649,
+  "bbox": [
+   79,
+   104,
+   941,
+   483
+  ],
+  "autor": "Alex R (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/16059644"
+ },
+ "bab_akwarium": {
+  "plik": "ryby/bab_akwarium.jpg",
+  "wycinek": "ryby/bab_akwarium.png",
+  "oryginal": "photos/bab_akwarium.jpg",
+  "w": 1024,
+  "h": 670,
+  "bbox": [
+   116,
+   178,
+   850,
+   511
+  ],
+  "autor": "Matthew Tobey (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/122492338"
+ },
+ "bab_szklo": {
+  "plik": "ryby/bab_szklo.jpg",
+  "wycinek": "ryby/bab_szklo.png",
+  "oryginal": "photos/bab_szklo.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   140,
+   259,
+   810,
+   440
+  ],
+  "autor": "Koaw Nature (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/138306505"
  }
 }

@@ -9,3 +9,7 @@ atlas3d/out/*/sceny_*/
 # podglądy świata okoń spod lodu – w repo tylko plansza
 atlas3d/out/okon_lod/*.png
 atlas3d/out/okon_lod_film/*.png
+# szczupak_jak: duże pliki filmu (MP4 ponad limit GitHuba, WAV lektora odtwarzany skryptem, robocze kadry)
+wideo/szczupak_jak_*.mp4
+audio/szczupak_jak/*.wav
+atlas3d/out/szczupak_jak/

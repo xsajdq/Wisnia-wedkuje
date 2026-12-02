@@ -416,7 +416,7 @@ const matPostaci = (map, opt = {}) => { const m = new THREE.MeshLambertMaterial(
 function platPletwy(szer, wys, rysuj, s) {
   const cv = document.createElement('canvas'); cv.width = Math.ceil(szer * 2); cv.height = Math.ceil(wys * 2); const g = cv.getContext('2d'); g.scale(2, 2); g.lineJoin = 'round'; g.lineCap = 'round'; rysuj(g);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(szer * s, wys * s, 8, 2), matPostaci(tex, { transparent: true, alphaTest: .4, side: THREE.DoubleSide })); m.layers.set(POSTACIE); return m;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(szer * s, wys * s, 8, 2), matPostaci(tex, { alphaTest: .4, side: THREE.DoubleSide })); m.layers.set(POSTACIE); return m;   // bez transparent: płetwy w tym samym przebiegu co ciało (pod taflą przygaszone jak ciało)
 }
 function plamkiPletwy(g, x0, y0, x1, y1, n = 10, kol = 'rgba(45,35,20,.55)') {
   let z = 3; const los = () => (z = (z * 48271) % 2147483647) / 2147483647;
@@ -505,15 +505,15 @@ export function stworzSzczupaka({ wys = .6, mina = 'spokojny' } = {}) {
   const uZ = .82, uK = .856, C0 = Math.cos(.6 * Math.PI), zaw = new THREE.Vector3(x0 + uZ * Lb, przekroj(uZ)[2] * Lb - .01 * Lb, 0), zuchwa = [], usta = new Float32Array(geo.attributes.position.count);
   for (let i = 0; i <= NU; i++) { const u = i / NU; if (u < uZ - .02) continue;
     for (let j = 0; j <= NT; j++) { const k = i * (NT + 1) + j, c = Math.cos(j / NT * Math.PI * 2), w = c < C0 ? sm((u - uZ + .02) / .06) : 0; if (w > 0) zuchwa.push([k, w]);
-      const cN = Math.cos((j + (j < NT / 2 ? 1 : -1)) / NT * Math.PI * 2); if ((c >= C0) !== (cN >= C0) || (c < C0 && Math.cos((j - (j < NT / 2 ? 1 : -1)) / NT * Math.PI * 2) >= C0)) usta[k] = u >= uK ? 1 : 0; } }   // pas na linii pyska: przed kącikiem (u ≥ uK) znika przy otwarciu, za nim zostaje skórą łączącą wargi (kącik pyska)
+      const cN = Math.cos((j + (j < NT / 2 ? 1 : -1)) / NT * Math.PI * 2); if ((c >= C0) !== (cN >= C0) || (c < C0 && Math.cos((j - (j < NT / 2 ? 1 : -1)) / NT * Math.PI * 2) >= C0)) usta[k] = u >= uZ + .012 ? 1 : 0; } }   // 24.11: bez pasa skóry w kąciku (czarny klin pod okiem) – kącik to prześwit   // pas na linii pyska: przed kącikiem (u ≥ uK) znika przy otwarciu, za nim zostaje skórą łączącą wargi (kącik pyska)
   zuchwa.push([czubek.D, 1]); usta[czubek.M] = 1;
   geo.setAttribute('aUsta', new THREE.Float32BufferAttribute(usta, 1));
   { const uP = { value: 0 }; cialo.userData.uPasz = uP; const m = cialo.material, wcz = m.onBeforeCompile;
     m.onBeforeCompile = (sh, r) => { if (wcz) wcz(sh, r); sh.uniforms.uPasz = uP;
       sh.vertexShader = 'attribute float aUsta;\nvarying float vUsta;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vUsta = aUsta;');
       sh.vertexShader = sh.vertexShader.replace('varying float vUsta;', 'varying float vUsta;\nvarying float vU;').replace('vUsta = aUsta;', 'vUsta = aUsta; vU = uv.x;');
-      sh.fragmentShader = 'uniform float uPasz;\nvarying float vUsta;\nvarying float vU;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (uPasz > .03 && vUsta > .985) discard;\n  if (!gl_FrontFacing && (uPasz < .03 || vU < .8)) discard;')
-        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb = vec3(.36, .1, .12);'); };   // wnętrze policzków widziane przez szczelinę: ciemne gardło zamiast czarnego tuszu otoczki; otwarta paszcza: rozciągnięty pas między szczękami znika – szczelina przezroczysta, widać zęby
+      sh.fragmentShader = 'uniform float uPasz;\nvarying float vUsta;\nvarying float vU;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (uPasz > .03 && vUsta > .985) discard;\n  if (!gl_FrontFacing && (uPasz < .03 || vU < .85)) discard;')
+        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb = vec3(.2, .05, .07);'); };   // wnętrze policzków widziane przez szczelinę: ciemne gardło zamiast czarnego tuszu otoczki; otwarta paszcza: rozciągnięty pas między szczękami znika – szczelina przezroczysta, widać zęby
     m.side = THREE.DoubleSide; m.customProgramCacheKey = () => 'paszczaSzczupaka';
     const ow = otoczka.material.onBeforeCompile; otoczka.material.onBeforeCompile = (sh, r) => { ow(sh, r); sh.uniforms.uPasz = uP;
       sh.vertexShader = 'attribute float aUsta;\nvarying float vUsta;\nvarying float vU;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vUsta = aUsta; vU = uv.x;');
@@ -527,7 +527,7 @@ export function stworzSzczupaka({ wys = .6, mina = 'spokojny' } = {}) {
   // zęby (wg budowy szczupaka): na żuchwie rząd dużych, zakrzywionych kłów różnej długości, w górnej szczęce drobniejsze,
   // na podniebieniu pasy małych zębów – wszystkie pochylone do tyłu, ku gardłu (ofiara nie może się wycofać)
   const zab2 = new THREE.ConeGeometry(.0034 * Lb, .011 * Lb, 5), KLY = [1, 1.5, 1.1, 1.75, 1.2, 1.6, 1.05, 1.4, .95];
-  for (let i = 0; i < 9; i++) { const u = .875 + i * .0135, [yD, zD] = naLinii(u, -.06), [yG, zG] = naLinii(u, .06), xs = x0 + u * Lb + Lb * .012 * sm((u - .9) / .1) * .3;
+  for (let i = 0; i < 9; i++) { const u = .889 + i * .0122, [yD, zD] = naLinii(u, -.06), [yG, zG] = naLinii(u, .06), xs = x0 + u * Lb + Lb * .012 * sm((u - .9) / .1) * .3;
     for (const sg of [1, -1]) { const zg = new THREE.Mesh(zab, bialy); zg.scale.set(1, KLY[i], 1); zg.position.set(xs - zaw.x, yD - zaw.y + .004 * Lb * KLY[i], sg * zD); zg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-.5, .82, -sg * .28).normalize()); zg.layers.set(POSTACIE); zebyD.add(zg);
       const zgG = new THREE.Mesh(zab2, bialy); zgG.position.set(xs, yG - .003 * Lb, sg * zG); zgG.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-.5, -.82, -sg * .28).normalize()); zgG.layers.set(POSTACIE); grupa.add(zgG); zgG.userData.zabG = 1;
       if (i % 2 === 0 && i >= 2 && i < 8) { const zp = new THREE.Mesh(zab2, bialy), [, wP, ycP] = przekroj(u); zp.scale.setScalar(.8); zp.position.set(xs - .006 * Lb, yG - .001 * Lb, sg * wP * Lb * .55); zp.quaternion.copy(zgG.quaternion); zp.layers.set(POSTACIE); grupa.add(zp); zp.userData.zabG = 1; } } }
@@ -538,10 +538,12 @@ export function stworzSzczupaka({ wys = .6, mina = 'spokojny' } = {}) {
   const anim = (t, st = {}) => {
     const w = 6.5 * (st.tempo ?? 1), ph = faza, A = Lb * .045;
     const es = st.esowanie ?? 0;   // S-start (atak szczupaka): ciało wygięte w „S” tuż przed zrywem (Webb i Skadsen 1980; Schriefer i Hale 2004)
+    const luk = st.luk ?? 0, zwis = st.zwis ?? 0;   // luk: ciało wygięte w łuk na bok (ryba w siatce, na macie); zwis: ogon opada (ryba trzymana w rękach)
     const fala = u => A * Math.pow(Math.max(0, 1 - u / .75), 2) * Math.sin(w * t + ph - (1 - u) * 3) * (1 - .7 * es)
-      + (es > 0 && u < .86 ? es * Lb * .07 * Math.sin(2 * Math.PI * (.86 - u) / .86) * Math.sqrt((.86 - u) / .86) : 0);
+      + (es > 0 && u < .86 ? es * Lb * .07 * Math.sin(2 * Math.PI * (.86 - u) / .86) * Math.sqrt((.86 - u) / .86) : 0) + luk * Lb * .1 * (1 - Math.pow((u - .5) / .5, 2));
+    const opad = u => -zwis * Lb * .1 * Math.pow(Math.max(0, .55 - u) / .55, 2);
     const P = geo.attributes.position.array;
-    for (let i = 0; i <= NU; i++) { const u = i / NU, dz = fala(u); for (let j = 0; j <= NT; j++) { const k = (i * (NT + 1) + j) * 3; P[k + 2] = b0[k + 2] + dz; } }
+    for (let i = 0; i <= NU; i++) { const u = i / NU, dz = fala(u), dy = opad(u); for (let j = 0; j <= NT; j++) { const k = (i * (NT + 1) + j) * 3; P[k + 2] = b0[k + 2] + dz; P[k + 1] = b0[k + 1] + dy; } }
     // paszcza: płynne otwieranie (0..1), żuchwa obraca się wokół zawiasu w płaszczyźnie xy
     { const cel = typeof st.paszcza === 'number' ? st.paszcza : st.paszcza ? 1 : 0, dt = tPasz === undefined ? 1 : t - tPasz; tPasz = t;   // płynnie, ok. 0,15 s na otwarcie; przy skoku czasu (kadr makiety) od razu
       pasz = dt <= 0 || dt > .2 ? cel : pasz + Math.sign(cel - pasz) * Math.min(Math.abs(cel - pasz), dt / (st.paszczaCzas ?? .15)); }   // paszczaCzas: czas pełnego otwarcia (atak: ok. 0,05 s jak u prawdziwego szczupaka)
@@ -552,6 +554,8 @@ export function stworzSzczupaka({ wys = .6, mina = 'spokojny' } = {}) {
     geo.attributes.position.needsUpdate = true;
     const dzO = fala(0), kat = Math.atan2(fala(.02) - fala(0), .02 * Lb);
     ogonPiw.position.z = dzO; ogonPiw.rotation.y = kat * 1.6 + .25 * Math.sin(w * t + ph - 3.3) * (st.ogon ?? 1);
+    if (ogonPiw.userData.y0 === undefined) ogonPiw.userData.y0 = ogonPiw.position.y; ogonPiw.position.y = ogonPiw.userData.y0 + opad(0); ogonPiw.rotation.z = -Math.atan2(opad(.03) - opad(0), .03 * Lb) * 1.2;   // ogon za zwisającym ciałem
+    odbyt.position.y = (odbyt.userData.y0 ??= odbyt.position.y) + opad(.17); grzb.position.y = (grzb.userData.y0 ??= grzb.position.y) + opad(.17);
     grzb.position.z = fala(.17); odbyt.position.z = fala(.17); grzb.rotation.y = odbyt.rotation.y = kat * .8;
     brzuch.forEach((p, i) => { p.position.z = naPowierzchni(.47, i ? 2 * Math.PI - .85 * Math.PI : .85 * Math.PI, -.004).z + fala(.47); p.rotation.y = .25 * Math.sin(w * .45 * t + ph + i); });
     piers.forEach((p, i) => { p.rotation.y = .35 * Math.sin(w * .5 * t + ph + i * 1.5); });
@@ -1018,6 +1022,32 @@ export function stworzOkonia3D({ wys = .6, mina = 'spokojny' } = {}) {
     return lista; };
   const piers = parzysta(.76, .6 * Math.PI, 150, 110, ['rgba(244,200,110,.9)', 'rgba(230,150,70,.85)'], .5);
   const brzuch = parzysta(.7, .9 * Math.PI, 130, 100, ['#f2a040', '#e2452a'], .7);
+  // ---- paszcza (atak): żuchwa obraca się w dół wokół zawiasu pod okiem, w środku ciemne gardło (jak w szczupaku 3D).
+  // Okoń ma paszczę końcową, dość dużą (sięga pod oko), z drobnymi ząbkami szczotkowatymi – z daleka niewidocznymi, więc bez zębów (FishBase, Wikipedia).
+  const uZ = .845, uK = .875, C0 = Math.cos(.57 * Math.PI), zaw = new THREE.Vector3(x0 + uZ * Lb, przekroj(uZ)[2] * Lb - .015 * Lb, 0), zuchwa = [], usta = new Float32Array(geo.attributes.position.count);
+  for (let i = 0; i <= NU; i++) { const u = i / NU; if (u < uZ - .02) continue;
+    for (let j = 0; j <= NT; j++) { const k = i * (NT + 1) + j, c = Math.cos(j / NT * Math.PI * 2), w = c < C0 ? sm((u - uZ + .02) / .06) : 0; if (w > 0) zuchwa.push([k, w]);
+      const cN = Math.cos((j + (j < NT / 2 ? 1 : -1)) / NT * Math.PI * 2); if ((c >= C0) !== (cN >= C0) || (c < C0 && Math.cos((j - (j < NT / 2 ? 1 : -1)) / NT * Math.PI * 2) >= C0)) usta[k] = u >= uK ? 1 : 0; } }   // pas na linii pyska: przed kącikiem znika przy otwarciu, za nim zostaje skórą kącika
+  usta[(NU + 1) * (NT + 1) + 1] = 1;   // środek czubka pyska
+  for (let j = 0; j <= NT; j++) usta[NU * (NT + 1) + j] = 1;   // przedni pierścień: zaślepka czubka znika przy otwarciu (inaczej rozciąga się w jasny klin między szczękami)
+  geo.setAttribute('aUsta', new THREE.Float32BufferAttribute(usta, 1));
+  { const uP = { value: 0 }; cialo.userData.uPasz = uP; const m = cialo.material, wcz = m.onBeforeCompile;
+    m.onBeforeCompile = (sh, r) => { if (wcz) wcz(sh, r); sh.uniforms.uPasz = uP;
+      sh.vertexShader = 'attribute float aUsta;\nvarying float vUsta;\nvarying float vU;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vUsta = aUsta; vU = uv.x;');
+      sh.fragmentShader = 'uniform float uPasz;\nvarying float vUsta;\nvarying float vU;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (uPasz > .03 && vUsta > .985) discard;\n  if (!gl_FrontFacing && (uPasz < .03 || vU < .8)) discard;')
+        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb = vec3(.36, .1, .12);'); };   // wnętrze pyska widziane przez szczelinę: ciemne gardło
+    m.side = THREE.DoubleSide; m.customProgramCacheKey = () => 'paszczaOkonia3D';
+    const ow = om.onBeforeCompile; om.onBeforeCompile = (sh, r) => { ow(sh, r); sh.uniforms.uPasz = uP;
+      sh.vertexShader = 'attribute float aUsta;\nvarying float vUsta;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vUsta = aUsta;');
+      sh.fragmentShader = 'uniform float uPasz;\nvarying float vUsta;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (uPasz > .03 && vUsta > .985) discard;'); };
+    om.customProgramCacheKey = () => 'otoczkaOkon3Paszcza' + grO.toFixed(5); }
+  // gardło: ciemne wnętrze pyska między szczękami – z boku nie prześwituje tło przez rozchylone szczęki
+  // klin w płaszczyźnie środkowej głowy: zawias – czubek górnej szczęki – czubek żuchwy (wierzchołki liczone co klatkę)
+  const gGeo = new THREE.BufferGeometry(); gGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(12), 3)); gGeo.setIndex([0, 1, 2, 0, 2, 3]);
+  const gardlo = new THREE.Mesh(gGeo, new THREE.MeshBasicMaterial({ color: '#4a1018', side: THREE.DoubleSide })); gardlo.material.userData.jasnosc = .3; gardlo.material.customProgramCacheKey = () => 'gardloOkonia3D'; gardlo.frustumCulled = false;
+  const gTyl = new THREE.Vector3(zaw.x - .03 * Lb, zaw.y + .01 * Lb, 0), gGora = new THREE.Vector3(x0 + Lb * .99, -.008 * Lb, 0), gDol = new THREE.Vector3(x0 + Lb * .99, -.02 * Lb, 0);
+  gardlo.layers.set(POSTACIE); gardlo.visible = false; grupa.add(gardlo);
+  let pasz = 0, tPasz;
   grupa.traverse(o => { if (o.isMesh) o.renderOrder = kb; });
   const faza = Math.random() * 6;
   const anim = (t, st = {}) => {
@@ -1025,6 +1055,18 @@ export function stworzOkonia3D({ wys = .6, mina = 'spokojny' } = {}) {
     const fala = u => A * Math.pow(Math.max(0, 1 - u / .7), 2) * Math.sin(w * t + ph - (1 - u) * 2.6);
     const P = geo.attributes.position.array;
     for (let i = 0; i <= NU; i++) { const dz = fala(i / NU); for (let j = 0; j <= NT; j++) { const k = (i * (NT + 1) + j) * 3; P[k + 2] = b0[k + 2] + dz; } }
+    // paszcza: płynnie 0..1 (st.paszczaCzas – czas pełnego otwarcia; atak ok. 0,05 s), żuchwa obraca się wokół zawiasu w płaszczyźnie xy
+    { const cel = typeof st.paszcza === 'number' ? st.paszcza : st.paszcza ? 1 : 0, dt = tPasz === undefined ? 1 : t - tPasz; tPasz = t;
+      pasz = dt <= 0 || dt > .2 ? cel : pasz + Math.sign(cel - pasz) * Math.min(Math.abs(cel - pasz), dt / (st.paszczaCzas ?? .15)); }
+    const ka = -.72 * pasz;
+    if (pasz > .002) for (const [k, wg] of zuchwa) { const x = b0[k * 3] - zaw.x, y = b0[k * 3 + 1] - zaw.y, a2 = ka * wg, ca = Math.cos(a2), sa = Math.sin(a2); P[k * 3] = zaw.x + x * ca - y * sa; P[k * 3 + 1] = zaw.y + x * sa + y * ca; }
+    else for (const [k] of zuchwa) { P[k * 3] = b0[k * 3]; P[k * 3 + 1] = b0[k * 3 + 1]; }
+    cialo.userData.uPasz.value = pasz;
+    // gardło wypełnia klin między szczękami (środek klina leży na dwusiecznej kąta otwarcia)
+    // decyzja użytkownika: z boku przez otwartą paszczę ma być PRZEŚWIT (przezroczysty), nie czarny klin – gardło tylko jako ciemne wnętrze policzków (tył ścianek)
+    gardlo.visible = false; if (gardlo.visible) { const ca = Math.cos(ka), sa = Math.sin(ka), x = gDol.x - zaw.x, y = gDol.y - zaw.y, pa = gGeo.attributes.position.array;
+      const d = [zaw.x + x * ca - y * sa, zaw.y + x * sa + y * ca];   // czubek żuchwy po obrocie
+      pa.set([gTyl.x, gTyl.y, 0, gGora.x, gGora.y, 0, d[0], d[1], 0, zaw.x, zaw.y - .01 * Lb, 0]); gGeo.attributes.position.needsUpdate = true; }
     geo.attributes.position.needsUpdate = true;
     const kat = Math.atan2(fala(.02) - fala(0), .02 * Lb);
     ogonPiw.position.z = fala(0); ogonPiw.rotation.y = kat * 1.6 + .22 * Math.sin(w * t + ph - 3) * (st.ogon ?? 1);
@@ -1421,9 +1463,26 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const geo = rurka(p0, Lr, d => (.04 - .011 * (d / Lr)) * H, d => d / H < .18 ? [0, 1, przejscie(d / H, .1, .15)] : [1, 2, przejscie(d / H, .225, .24)]);
     wiazania.push(skora(geo, texR, [bark, lokiec, nadg], gr, grupa));
     const dl = new THREE.Group(); dl.position.y = -.03 * H; nadg.add(dl);
-    dl.add(kula(.037, REKAWICA, 1, 1.15, .82)); const kc = kula(.017, REKAWICA, 1, 1.5, 1, gr * .7); kc.position.set(-sx * .028 * H, .004 * H, .026 * H); kc.rotation.z = sx * .6; dl.add(kc);
-    if (!zima) for (let i = 0; i < 4; i++) { const pal = kula(.0105, SKORA_C, 1, 1, 1, gr * .45); pal.position.set((-.018 + i * .012) * H * sx, -.03 * H, .016 * H); dl.add(pal); }   // zgięte palce
-    return { bark, lokiec, nadg, dl }; };
+    { const nad = bryla3(new THREE.CapsuleGeometry(.0165 * H, .004 * H, 4, 12), REKAWICA, gr * .6); nad.position.y = 0; nad.scale.z = .65; nadg.add(nad); }   /* nadgarstek: osobna część od mankietu do krawędzi śródręcza */
+    // dłoń: płaska rękawica bez palców (śródręcze), cztery palce z dwóch członów zgięte do przodu (chwyt), kciuk od wewnętrznej strony
+    const kap = (r, l, kol, g2) => bryla3(new THREE.CapsuleGeometry(r * H, l * H, 4, 10), kol, g2);
+    { const wt = .032 * H, wb = .046 * H, h = .042 * H, r = .009 * H, rt = .006 * H, sh = new THREE.Shape();   // śródręcze: wąskie przy nadgarstku, rozszerza się ku palcom (zaokrąglone rogi)
+      sh.moveTo(0, -h / 2); sh.lineTo(wb / 2 - r, -h / 2); sh.quadraticCurveTo(wb / 2, -h / 2, wb / 2, -h / 2 + r); sh.lineTo(wt / 2, h / 2 - rt); sh.quadraticCurveTo(wt / 2, h / 2, wt / 2 - rt, h / 2);
+      sh.lineTo(-wt / 2 + rt, h / 2); sh.quadraticCurveTo(-wt / 2, h / 2, -wt / 2, h / 2 - rt); sh.lineTo(-wb / 2, -h / 2 + r); sh.quadraticCurveTo(-wb / 2, -h / 2, -wb / 2 + r, -h / 2);   // bez powtórzenia punktu startu
+      const g = new THREE.ExtrudeGeometry(sh, { depth: .011 * H, bevelEnabled: true, bevelThickness: .003 * H, bevelSize: .003 * H, bevelSegments: 3, curveSegments: 6 }); g.translate(0, -.009 * H, -.0055 * H); g.computeVertexNormals();
+      dl.add(bryla3(g, REKAWICA, gr * .7)); }
+    // palce: dwa człony na stawach (k1 – knykieć, k2 – staw środkowy), zgięcie ustawiane w anim (chwyt 0 = luźno, 1 = pięść wokół rękojeści)
+    const palce = [];
+    for (let i = 0; i < 4; i++) { const x = (-.0155 + i * .0103) * sx * H, d1 = (i === 0 || i === 3 ? .022 : .026) * H, d2 = (i === 0 || i === 3 ? .016 : .019) * H, kol = zima ? REKAWICA : SKORA_C;
+      const k1 = new THREE.Group(); k1.position.set(x, -.029 * H, .002 * H); dl.add(k1);
+      const f1 = kap(.0074, d1 / H - .0148, kol, gr * .4); f1.position.y = -d1 / 2; k1.add(f1);
+      const k2 = new THREE.Group(); k2.position.y = -d1 + .004 * H; k1.add(k2);
+      const f2 = kap(.0068, d2 / H - .0136, kol, gr * .4); f2.position.y = -d2 / 2; k2.add(f2); palce.push([k1, k2]); }
+    const uchwyt = new THREE.Object3D(); uchwyt.position.set(0, -.042 * H, .02 * H); dl.add(uchwyt);
+    const kp = new THREE.Object3D(); kp.position.set(sx * .019 * H, -.03 * H, .02 * H); dl.add(kp);   // szczelina między kciukiem a palcem wskazującym (tu przechodzą szczypce)   // środek zaciśniętej pięści (tu przechodzi rękojeść)
+    const kc = kap(.0085, .022, zima ? REKAWICA : SKORA_C, gr * .5); { const Y = new THREE.Vector3(0, 1, 0), kd = new THREE.Vector3(sx * .5, -.75, .43).normalize(), baza = new THREE.Vector3(sx * .015 * H, .005 * H, .007 * H); kc.quaternion.setFromUnitVectors(Y, kd); kc.position.copy(baza).addScaledVector(kd, .0195 * H);
+      const k2d = new THREE.Vector3(sx * .08, -.62, .78).normalize(), kc2 = kap(.0078, .012, zima ? REKAWICA : SKORA_C, gr * .5), koniec = baza.clone().addScaledVector(kd, .034 * H); kc2.quaternion.setFromUnitVectors(Y, k2d); kc2.position.copy(koniec).addScaledVector(k2d, .0098 * H); dl.add(kc2); } dl.add(kc);   // kciuk: nasada przy nadgarstku, człon końcowy zagięty delikatnie w stronę palców   // nasada kciuka u nasady dłoni (przy nadgarstku), kciuk skośnie w dół i na zewnątrz   /* kciuk po stronie zgodnej z zasadą: wew→palce w dół, góra→palce do wewnątrz, zew→palce do góry (sprawdzone pomiarem) */ dl.rotation.y = Math.PI;   // dłoń obrócona o 180° wokół przedramienia; kciuk po zewnętrznej stronie
+    return { bark, lokiec, nadg, dl, palce, uchwyt, kp, cs: .35, kc, kcX: kc.position.x, kcRz: kc.rotation.z, kciuk: Math.atan2(kc.position.x, kc.position.z) }; };
   const L = reka(1), Pr = reka(-1);   // postać stoi przodem do kamery: jej PRAWA ręka jest po stronie −x (wędka w prawej, lewa kręci korbką)
   // ---- wędka w prawej dłoni: rękojeść, kołowrotek pod blankiem, blank jako jedna skórowana rurka na 6 kościach (płynne ugięcie) ----
   const d = new THREE.Vector3(-.85, -.32, .55).normalize(), dolS = new THREE.Vector3(0, 0, -1); dolS.sub(d.clone().multiplyScalar(dolS.dot(d))).normalize();
@@ -1449,7 +1508,9 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(poz.map(() => 0).slice(0, poz.length / 3 * 2), 2));
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
   wiazania.push(skora(gB, texKolor('#3b3f48'), segs, gr * .45, wedka));
-  for (let i = 2; i <= NSEG; i++) { const pr = bryla3(new THREE.TorusGeometry((.012 - i * .0011) * H, .0022 * H, 6, 14), '#c9ced3', gr * .3); pr.position.set(0, -.02 * H, (.016 - i * .001) * H); segs[i].add(pr); }
+  for (let i = 2; i < NSEG; i++) { const pr = bryla3(new THREE.TorusGeometry((.012 - i * .0011) * H, .0022 * H, 6, 14), '#c9ced3', gr * .3); pr.position.set(0, -.02 * H, (.016 - i * .001) * H); segs[i].add(pr); }
+  // przelotka szczytowa: kółko nasadzone na sam czubek blanku, w jego osi (żyłka wychodzi ze szczytówki)
+  { const ps = bryla3(new THREE.TorusGeometry(.0042 * H, .0016 * H, 6, 14), '#c9ced3', gr * .3); ps.rotation.x = Math.PI / 2; ps.position.set(0, .002 * H, 0); segs[NSEG].add(ps); }
   const czubekObj = new THREE.Object3D(); segs[NSEG].add(czubekObj);
   // cień kontaktowy
   const cien = new THREE.Mesh(new THREE.CircleGeometry(.2 * H, 24), new THREE.MeshBasicMaterial({ color: '#1e1428', transparent: true, opacity: .4, depthWrite: false }));
@@ -1510,28 +1571,31 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const loc = (o, v) => v.applyQuaternion(o.parent.getWorldQuaternion(new THREE.Quaternion()).invert());
     R.bark.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), loc(R.bark, E.clone().sub(Sb).normalize())), w); R.bark.updateMatrixWorld(true);
     const El = R.lokiec.getWorldPosition(new THREE.Vector3()); R.lokiec.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), loc(R.lokiec, T.clone().sub(El).normalize())), w); R.lokiec.updateMatrixWorld(true); };
-  const stan = { ...POZY.spokoj }; let tPop = null, kw = 0; const faza = Math.random() * 6;
+  const stan = { ...POZY.spokoj, kleczy: 0 }; let tPop = null, kw = 0, katKorby = 0, wLs = 0, wPs = 0, celLo = null, celPo = null; const faza = Math.random() * 6;
   const sk = o => o.getWorldScale(new THREE.Vector3()).y;   // skala świata (długości kości w metrach sceny)
   const anim = (t, st = {}) => {
-    const cel = { ...(st.hol ? POZY.hol : st.trzyma ? POZY.trzyma : POZY.spokoj) };
+    const cel = { ...(st.hol ? POZY.hol : st.trzyma ? POZY.trzyma : POZY.spokoj) }; cel.kleczy = st.kleczy ?? 0;
+    if (st.schyl) { cel.pochyl += .8 * st.schyl; cel.kolana += .5 * st.schyl * (1 - (st.kleczy ?? 0)); cel.gX += .3 * st.schyl; }   // schyl: pochylenie (i przysiad) – np. przy odkładaniu ryby
    // prowadzenie / hol z kręceniem: wędka przed brzuchem, kołowrotek w zasięgu lewej ręki
     if (st.rzut !== undefined) { const p = Math.min(1, Math.max(0, st.rzut)), a = p < .35 ? sm(p / .35) : 1 - sm((p - .35) / .4);
       cel.pSx = lerp(-.4, -2.5, a) + (p > .35 ? -.25 * sm((p - .35) / .3) * (1 - sm((p - .7) / .3)) : 0); cel.pE = lerp(-1.2, -.5, a); cel.skret = .35 * a - .15 * sm((p - .4) / .3); cel.pochyl = -.1 * a + .1 * sm((p - .4) / .4); }
     const dt = tPop === null ? -1 : t - tPop; tPop = t; const k = dt <= 0 || dt > .5 ? 1 : 1 - Math.exp(-dt * 7);
     for (const kl in cel) stan[kl] += (cel[kl] - stan[kl]) * k;
     const S = stan, odd = Math.sin(t * 2.2 + faza), drz = S.ugiecie * (.04 * Math.sin(t * 9) + .025 * Math.sin(t * 23)), kol = Math.sin(t * .6 + faza);
-    miednica.position.set(kol * .006 * H, (YM - S.kolana * .055) * H, 0);
+    const kl = S.kleczy ?? 0;   // klęczenie: uda pionowo, golenie płasko do tyłu, kolana na podłodze – biodra na wysokości uda
+    miednica.position.set(kol * .006 * H * (1 - kl), lerp((YM - .335 * (1 - Math.cos(.9 * S.kolana))) * H, .215 * H, kl), 0);   // przysiad: biodra opadają o tyle, ile skracają się zgięte nogi
     kregoslup.rotation.set(S.pochyl * .5, (S.skret + .05 * Math.sin(t * .4 + faza)) * .5, -kol * .012);
     klatka.rotation.set(S.pochyl * .5, (S.skret + .05 * Math.sin(t * .4 + faza)) * .5, -kol * .012);
     klatka.position.y = (.1 + .002 * odd) * H;
     nogi.forEach(({ biodro, kolano, kostka, sx }) => { if (siedzi) { biodro.rotation.set(-1.45, 0, 0); kolano.rotation.x = 1.45; kostka.rotation.x = 0; }
-      else { biodro.rotation.set(-S.kolana * .9, 0, sx * (.035 + .008 * kol * sx)); kolano.rotation.x = S.kolana * 1.8; kostka.rotation.x = -S.kolana * .9; } });
+      else { biodro.rotation.set(lerp(-S.kolana * .9, -.08, kl), 0, sx * (.035 + .008 * kol * sx) * (1 - kl) + sx * .06 * kl); kolano.rotation.x = lerp(S.kolana * 1.8, 1.62, kl); kostka.rotation.x = lerp(-S.kolana * .9, .9, kl); } });
     glowa.rotation.set(S.gX + .025 * odd, .14 * Math.sin(t * .35 + faza) * (1 - S.ugiecie * .6), .03 * Math.sin(t * 1.1 + faza) + (st.glowa ?? 0));
     const pod = st.podrywanie ? Math.max(0, Math.sin(t * 5)) ** 6 : 0;
     Pr.bark.rotation.set(S.pSx - .08 * pod + .02 * Math.sin(t * 1.4 + faza), 0, -S.pSz); Pr.lokiec.rotation.x = S.pE - .25 * pod; Pr.nadg.rotation.set(-.35 * pod + drz - (st.reka ?? 0) + (S.pWx ?? 0), 0, S.pWz ?? 0);   // pWx/pWz: nadgarstek prawej ręki (kąt wędki w dłoni)
     L.bark.rotation.set(S.lSx + .03 * Math.sin(t * 1.4 + faza + 1), 0, -S.lSz); L.lokiec.rotation.x = S.lE; L.nadg.rotation.x = -.1;
     // kręcenie kołowrotkiem (st.korba): korbka obraca się (ok. 1,1 obr./s), lewa dłoń trzyma gałkę – ręka liczona z IK dwóch kości, płynnie wchodzi i schodzi (waga kw)
-    kw += ((st.korba ? 1 : 0) - kw) * k; korbaRam.rotation.x = 2 * Math.PI * (st.obrotyKorby ?? 1.1) * t;   // kierunek jak przy zwijaniu: górą do przodu (od wędkarza)
+    kw += ((st.korba ? 1 : 0) - kw) * k; const wK = 2 * Math.PI * (st.obrotyKorby ?? 1.1);   // korbka kręci się tylko, gdy wędkarz kręci (waga kw), inaczej stoi
+    katKorby = dt <= 0 || dt > .5 ? wK * t * kw : katKorby + wK * dt * kw; korbaRam.rotation.x = katKorby;   // kierunek jak przy zwijaniu: górą do przodu (od wędkarza)
     bezKolizji(Pr, -1);
     // KRĘCENIE: wędka ustawiona w układzie wędkarza (chwyt prawą dłonią po prawej od środka, szczytówka w górę i w prawo), prawa ręka dochodzi do chwytu
     // przez IK, lewa do gałki; łokcie lustrzanie – ręce symetryczne „jak do modlitwy”, bez krzyżowania
@@ -1541,8 +1605,8 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       // orientacja wędki: oś +y wędki wzdłuż D (w układzie wędkarza), roll tak, by kołowrotek (+z wędki) wisiał w dół
       const D = new THREE.Vector3(...KIER_WEDKI).normalize().applyQuaternion(gq), dol = new THREE.Vector3(0, -1, 0); dol.sub(D.clone().multiplyScalar(dol.dot(D))).normalize();
       const X = new THREE.Vector3().crossVectors(D, dol), qW = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, D, dol));
-      wedka.quaternion.copy(wedkaQ0).slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qW), kw); }
-    else wedka.quaternion.copy(wedkaQ0);
+      if (wedka.parent === Pr.nadg) wedka.quaternion.copy(wedkaQ0).slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qW), kw); }
+    else if (wedka.parent === Pr.nadg) wedka.quaternion.copy(wedkaQ0);
     polozKorbe();
     if (kw > .01) { grupa.updateMatrixWorld(true);
       const T = galka.getWorldPosition(new THREE.Vector3()), Sb = L.bark.getWorldPosition(new THREE.Vector3()), a1 = .125 * H * sk(L.bark), b1 = .145 * H * sk(L.bark);
@@ -1556,6 +1620,43 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const El = L.lokiec.getWorldPosition(new THREE.Vector3()), q0l = L.lokiec.quaternion.clone(), q2 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), T.clone().sub(El).normalize().applyQuaternion(doLok(L.lokiec)));
       L.lokiec.quaternion.copy(q0l.slerp(q2, kw)); L.nadg.rotation.x = lerp(-.1, .25, kw); }
     else bezKolizji(L, 1);
+    // dłonie do punktów w świecie (st.celL / st.celP, wagi st.wL / st.wP mieszane płynnie): np. obie dłonie pod rybą, prawa ze szczypcami
+    if (st.celL) celLo = st.celL; if (st.celP) celPo = st.celP;
+    wLs += ((st.celL ? (st.wL ?? 1) : 0) - wLs) * k; wPs += ((st.celP ? (st.wP ?? 1) : 0) - wPs) * k;
+    // IK celuje w środek DŁONI (nie w nadgarstek): po pierwszym przebiegu cel przesuwany o błąd dłoni i drugi przebieg – obie dłonie dokładnie w punktach
+    const osDloni = (R, d) => { if (!d) return; R.nadg.updateMatrixWorld(true); const qn = R.nadg.getWorldQuaternion(new THREE.Quaternion()), y = new THREE.Vector3(0, 1, 0).applyQuaternion(qn), x = d.clone().normalize();
+      y.addScaledVector(x, -y.dot(x)).normalize(); const z = new THREE.Vector3().crossVectors(x, y); R.dl.quaternion.copy(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)))); R.dl.updateMatrixWorld(true); };
+    const doDloni = (R, T, pole, w, piesc, os) => { ik2(R, T, pole, w); R.nadg.rotation.x = lerp(R.nadg.rotation.x, .5, w); osDloni(R, os); R.dl.updateMatrixWorld(true);
+      const p = (piesc === 'kp' ? R.kp : piesc ? R.uchwyt : R.dl).getWorldPosition(new THREE.Vector3()); ik2(R, T.clone().multiplyScalar(2).sub(p), pole, w); R.nadg.rotation.x = lerp(R.nadg.rotation.x, .5, w); osDloni(R, os); };   // piesc: w cel trafia środek zaciśniętej pięści
+    // dłoń nigdy za tułowiem: cel co najmniej 0,15 m przed linią barków (w układzie wędkarza)
+    const przed = T => { grupa.updateMatrixWorld(true); const p = grupa.worldToLocal(T.clone()), zMin = (klatka.getWorldPosition(new THREE.Vector3()), .15 * H / 1.9 + grupa.worldToLocal(L.bark.getWorldPosition(new THREE.Vector3())).z); if (p.z < zMin) p.z = zMin; return grupa.localToWorld(p); };
+    if (celLo) celLo = przed(celLo); if (celPo) celPo = przed(celPo);
+    if (wLs > .01 && celLo) doDloni(L, celLo, new THREE.Vector3(.6, -1, -.2), wLs, (st.chwytL ?? 0) > .7);   // L jest po stronie +x modelu – łokieć na zewnątrz
+    if (wPs > .01 && celPo) doDloni(Pr, celPo, new THREE.Vector3(-.6, -1, -.2), wPs, st.chwytKP ? 'kp' : (st.chwytP ?? 0) > .7, st.osP);
+    // kciuk w zadanym kierunku (np. wzdłuż szczypiec, w stronę szczęk): obrót dłoni wokół osi przedramienia
+    // st.podRyba: dłonie wewnętrzną stroną do góry, palce od wędkarza (pod rybą, palce podwinięte na jej boki)
+    if (st.podRyba) { grupa.updateMatrixWorld(true); const F = new THREE.Vector3(0, 0, 1).applyQuaternion(grupa.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize(), up = new THREE.Vector3(0, 1, 0);
+      const yL = F.clone().negate();
+      for (const [R, w] of [[L, wLs], [Pr, wPs]]) if (w > .01) { const a = (st.podRybaRoll ?? 0) * (R === L ? 1 : -1), xb = new THREE.Vector3().crossVectors(yL, up), zr = up.clone().multiplyScalar(Math.cos(a)).addScaledVector(xb, Math.sin(a)), xr = new THREE.Vector3().crossVectors(yL, zr), Qw = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xr, yL, zr));   // podRybaRoll: obrót dłoni wokół palców (kciuk w górę za rybą)
+        R.nadg.updateMatrixWorld(true); const q = R.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(Qw); R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(q, w)); } }
+    // ułożenie dłoni (obrót wokół przedramienia, kciuk i palce sztywno związane jak w prawdziwej dłoni):
+    // 'wew' – kciuk od wewnątrz, palce w dół; 'gora' – kciuk do góry, palce do wewnątrz; 'zew' – kciuk na zewnątrz, palce do góry
+    const ulozenie = (R, tryb) => { grupa.updateMatrixWorld(true); const gq = grupa.getWorldQuaternion(new THREE.Quaternion()), prawoC = new THREE.Vector3(1, 0, 0).applyQuaternion(gq);
+      const sr = R === L ? -1 : 1, srodek = prawoC.multiplyScalar(sr), c = tryb === 'wew' ? new THREE.Vector3(0, -1, 0) : tryb === 'zew' ? new THREE.Vector3(0, 1, 0) : tryb === 'gw' ? srodek.clone().add(new THREE.Vector3(0, -1, 0)).normalize() : srodek;   // 'gw': pół drogi – kciuk skośnie w górę i do wewnątrz   // L jest po stronie +x modelu – środek ciała w −x
+      R.nadg.updateMatrixWorld(true); const qn = R.nadg.getWorldQuaternion(new THREE.Quaternion()), F = new THREE.Vector3(0, -1, 0).applyQuaternion(qn).addScaledVector(new THREE.Vector3(0, -1, 0), R === L ? st.zgiecieL ?? 0 : st.zgiecieP ?? 0).normalize();   // zgięcie nadgarstka w dół względem przedramienia
+      const zz = c.addScaledVector(F, -c.dot(F)), dlz = zz.length(), wU = Math.min(1, Math.max(0, (dlz - .15) / .3));   // gdy przedramię prawie równoległe do kierunku palców (zwisająca ręka) – ułożenie wygasa (bez migotania)
+      if (wU <= 0) { R.dl.rotation.set(0, Math.PI, 0); return; }
+      const y = F.clone().negate(), z = zz.normalize(), x = new THREE.Vector3().crossVectors(y, z);
+      R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z))), wU)); };
+    if (st.ulozL) ulozenie(L, st.ulozL); if (st.ulozP) ulozenie(Pr, st.ulozP);
+    if (!st.podRyba) for (const [R, d] of [[L, st.ulozL ? 'x' : st.kciukL], [Pr, st.ulozP ? 'x' : st.osP ? null : st.kciukP]]) { if (d === 'x') continue; if (R === Pr && st.osP && wPs > .01) continue; if (!d) { R.dl.rotation.set(0, Math.PI, 0); continue; }   // pełne wyzerowanie (po chwycie „pod rybą” zostawał przechył dłoni)
+      R.nadg.updateMatrixWorld(true); const dl2 = d.clone().applyQuaternion(R.nadg.getWorldQuaternion(new THREE.Quaternion()).invert()); R.dl.rotation.set(0, Math.atan2(dl2.x, dl2.z) - R.kciuk, 0); }
+    // odkładanie wędki: st.wedkaQ (kwaternion świata) z wagą st.wedkaW; st.odlozona – wędka zostaje w świecie (np. leży w łodzi), dłoń wolna
+    if (wedka.parent === Pr.nadg && st.wedkaQ) { grupa.updateMatrixWorld(true); wedka.quaternion.copy(wedka.quaternion.clone().slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(st.wedkaQ), st.wedkaW ?? 1)); }
+    if (st.odlozona && wedka.parent === Pr.nadg) { let r = grupa; while (r.parent) r = r.parent; grupa.updateMatrixWorld(true); r.attach(wedka); }
+    wedka.visible = !st.bezWedki;   // wędka odłożona (np. leży w łodzi jako osobny rekwizyt)
+    for (const [R, c] of [[L, st.chwytL ?? (kw > .5 ? .9 : .35)], [Pr, st.chwytP ?? (st.bezWedki ? .35 : .95)]]) { R.cs += (c - R.cs) * k;   // chwyt: 0 luźno … 1 pięść
+      R.palce.forEach(([k1, k2], i) => { k1.rotation.x = -(.25 + 1.15 * R.cs) - .04 * i * R.cs; k2.rotation.x = -(.35 + 1.35 * R.cs); }); }
     segs.forEach((s, i) => { if (i) s.rotation.x = S.ugiecie * (.06 + i * .045) + drz * .5 * (i / NSEG); });
     const mina = st.mina || 'spokojny', f = ((t + faza) % 2.9) / 2.9, mrug = f > .955 || mina === 'mrug';
     oczy.forEach(({ o, zr }) => { o.scale.set(1, mrug ? .12 : mina === 'zdziwiony' ? 1.22 : mina === 'skupiony' ? .75 : 1, 1); zr.position.x = .006 * H * Math.sin(t * .35 + faza); });
@@ -1564,7 +1665,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   };
   anim(0, {}); ustawKorbe();
   const czubek = () => czubekObj.localToWorld(new THREE.Vector3());
-  const dlon = () => L.dl.localToWorld(new THREE.Vector3(0, -.01 * H, .02 * H));
+  const dlon = () => L.uchwyt.getWorldPosition(new THREE.Vector3());
   grupa.userData.wedkarz = { anim, czubek, dlon, galka: () => galka.getWorldPosition(new THREE.Vector3()), lewa: L, prawa: Pr, pozy: POZY, rod: () => [wedka.localToWorld(new THREE.Vector3(0, -.1 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .3 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .69 * H, 0)), glowa.getWorldPosition(new THREE.Vector3())], dbg: () => ({ korp: korp.getWorldPosition(new THREE.Vector3()), strona: stronaKorby, reel: reel.getWorldPosition(new THREE.Vector3()), os: korbaOs.getWorldPosition(new THREE.Vector3()) }) };
   return grupa;
 }

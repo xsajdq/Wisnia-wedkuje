@@ -170,3 +170,92 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - troc_szara.jpg – M. Norén (Naturhistoriska riksmuseet), CC BY 4.0 – via GBIF https://www.gbif.org/occurrence/111209
 - troc_miarka.jpg – M. Norén (Naturhistoriska riksmuseet), CC BY 4.0 – via GBIF https://www.gbif.org/occurrence/111245
 - troc_skaly.jpg – Anton Toft, CC BY 4.0 – via GBIF https://www.gbif.org/occurrence/5893929650
+
+## 22 Sieja (iNaturalist, GBIF)
+- sieja_kamienie.jpg – Andrea Battisti, CC BY – https://www.inaturalist.org/observations/248431406
+- sieja_trawa.jpg – Una Harstad Cusick, CC BY – via GBIF https://www.gbif.org/occurrence/6356591327
+- sieja_miarka.jpg – NHMO (Naturhistorisk museum, Oslo), CC BY – via GBIF https://www.gbif.org/occurrence/6158735357
+- sieja_deska.jpg – NHMO (Naturhistorisk museum, Oslo), CC BY – via GBIF https://www.gbif.org/occurrence/6158735622
+
+## 23 Głowacica (Wikimedia Commons, iNaturalist)
+- glowacica_rzeka.jpg – Liquid Art, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Danube_Salmon_-_Huchen_(Hucho_hucho).jpg
+- glowacica_plycizna.jpg – Mladica, domena publiczna – https://commons.wikimedia.org/wiki/File:Donaulax.jpg
+- glowacica_akwarium.jpg – Marino Linić, CC0 – https://www.inaturalist.org/observations/244563565
+
+## 24 Łosoś (iNaturalist, GBIF)
+- losos_rzeka.jpg – Jeli, CC BY – https://www.inaturalist.org/observations/240382021
+- losos_brzeg.jpg – SGAV-and-NHMD (Statens Naturhistoriske Museum), CC BY – via GBIF https://www.gbif.org/occurrence/5893461672 (obrócone o 90°)
+- losos_mlody.jpg – Simon Tonge, CC0 – https://www.inaturalist.org/observations/14789258
+- losos_trawa.jpg – SGAV-and-NHMD (Statens Naturhistoriske Museum), CC BY – via GBIF https://www.gbif.org/occurrence/5893390424
+- losos_akwarium.jpg – U.S. Fish and Wildlife Service Northeast Region, domena publiczna – https://commons.wikimedia.org/wiki/File:Atlantic_Salmon_Pre-Smolt_(5197994241).jpg
+
+## 25 Troć jeziorowa (Wikimedia Commons, GBIF)
+- trocj_mech.jpg – CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Insj%C3%B6%C3%B6ring_-_Salmo_trutta_lacustris_f%C3%A5ngad_i_en_tj%C3%A4rn_i_Rogens_naturreservat.tif
+- trocj_zwir.jpg, trocj_trawa.jpg – nadesłane przez użytkownika; ŹRÓDŁO I LICENCJA DO UZUPEŁNIENIA przed publikacją
+- trocj_kamienie.jpg – Andreas Knudsen Sund, CC BY – via GBIF https://www.gbif.org/occurrence/6356482491
+- trocj_narybek.jpg – CC BY 2.0 (Flickr 4827643382) – https://commons.wikimedia.org/wiki/File:Brown_trout_Salmo_trutta_lacustris_fingerlings_(4827643382).jpg
+
+## 26 Pstrąg tęczowy (Wikimedia Commons, Flickr przez Openverse)
+- pstrt_rzeka.jpg – Liquid Art, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Rainbow_Trout_(Oncorhynchus_mykiss)_(cropped).jpg
+- pstrt_kamienie.jpg – Liquid Art, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Rainbow_Trout_(Oncorhynchus_mykiss).jpg
+- pstrt_akwarium.jpg – Хомелка, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Oncorhynchus_mykiss_у_Будапешцкім_Акеанарыуме_11.JPG
+- pstrt_mlody.jpg – robposse (Flickr), CC BY 2.0 – https://www.flickr.com/photos/51274664@N06/6837128957
+
+## 27 Pstrąg źródlany (Wikimedia Commons)
+- pstrz_praga.jpg, pstrz_akwarium.jpg – Karelj, domena publiczna – https://commons.wikimedia.org/wiki/File:Salvelinus_fontinalis_Prague_Vltava_1.jpg, …_5.jpg
+- pstrz_potok.jpg – U.S. Fish and Wildlife Service, domena publiczna – https://commons.wikimedia.org/wiki/File:Brook_trout_01_(cropped).jpg
+- pstrz_kamien.jpg – U.S. Fish and Wildlife Service, domena publiczna – https://commons.wikimedia.org/wiki/File:Brook_trout_in_Marsh_Brook,_Rochester,_NY._(8574372559)_(cropped).jpg
+- pstrz_noc.jpg – James St. John, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Salvelinus_fontinalis_(coaster_brook_trout)_2.jpg
+
+## 28 Rozpiór (iNaturalist, Wikimedia Commons)
+- rozp_piasek.jpg – Yuriy Danilevsky, CC BY – https://www.inaturalist.org/observations/239649583
+- rozp_wegry.jpg – Harka, Ákos, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Ballerus_ballerus_Hungary.jpg (podgląd 500 px)
+- rozp_akwarium.jpg – Jukka Halonen, „Attribution” – https://commons.wikimedia.org/wiki/File:Abramis_ballerus.jpg (Commons: źródło do weryfikacji)
+- swinka_akwarium.jpg – Karim Haddad, CC BY – https://www.inaturalist.org/observations/412887552
+- swinka_kamienie.jpg – flatpix (Flickr), CC BY-SA 2.0 – https://www.flickr.com/photos/10542514@N02/5361581318
+- swinka_toni.jpg – Julien Renoult, CC BY – https://www.inaturalist.org/observations/15446553
+- swinka_mata.jpg – Michel Frisch, CC BY – https://www.inaturalist.org/observations/60796104
+- tolp_lot.jpg – Columbia Environmental Research Center (USGS), domena publiczna – https://commons.wikimedia.org/wiki/File:Jumping_silver_carp.jpg
+- tolp_wegry.jpg – Ákos Harka, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Hypophthalmichthys_molitrix_Hungary.jpg
+- tolp_skok.jpg – Rev. Lee A. Payne, Jr., CC BY – https://www.inaturalist.org/observations/246025486
+- tolp_pstra_plywa.jpg – Philip Schaffer, CC BY – https://www.inaturalist.org/observations/154304439
+- jel_rosliny.jpg, jel_ton.jpg – Nicola Crockford, CC BY – https://www.inaturalist.org/observations/312067011
+- jel_glony.jpg – Nicola Crockford, CC BY – https://www.inaturalist.org/observations/379802948
+- jel_piasek.jpg – James Heal, CC BY – https://www.inaturalist.org/observations/371361493
+- jel_wegry.jpg – Ákos Harka, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Leuciscus_leuciscus_Hungary.jpg
+- jel_rtw.jpg – © RTW.org.pl (brak licencji CC, użyte na wyraźną decyzję użytkownika) – https://www.rtw.org.pl/atlas/jelec.html
+- siel_biale.jpg – Markus Kauppinen, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Coregonus_albula.jpg
+- siel_lag1.jpg – Natural History Museum, University of Oslo, CC BY – https://www.gbif.org/occurrence/6158735365 (przycięte)
+- siel_lag5.jpg – Natural History Museum, University of Oslo, CC BY – https://www.gbif.org/occurrence/6158735540 (przycięte)
+- siel_lag3.jpg – Natural History Museum, University of Oslo, CC BY – https://www.gbif.org/occurrence/6158736969 (przycięte)
+- jes_skala.jpg – Cephas, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Acipenser_oxyrinchus_BM_(cropped).jpg
+- jes_akwarium.jpg – Cephas, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Acipenser_oxyrinchus_PAQ_(cropped).jpg
+- jes_bok.jpg – NoonIcarus, CC BY-SA 3.0 – https://commons.wikimedia.org/wiki/File:Acipenser_oxyrinchus_Montreal_Biodome_(cropped).JPG
+- jes_skok.jpg – Tim Ross (USFWS), domena publiczna – https://commons.wikimedia.org/wiki/File:Gulf_sturgeon_jumping_near_Rock_Bluff_in_Suwannee_River,_Florida_2007.jpg
+- jes_przod.jpg – Virginia State Parks staff, CC BY 2.0 – https://commons.wikimedia.org/wiki/File:Not_just_in_aquariums_anymore_(8263546875)_(2).jpg
+- ukl_akwarium.jpg – Piet Spaans, CC BY-SA 2.5 – https://commons.wikimedia.org/wiki/File:AlburnusAlburnusYoung.JPG
+- ukl_para.jpg – Viridiflavus, CC BY 2.5 – https://commons.wikimedia.org/wiki/File:Alburnus_alburnus_female.jpg
+- ukl_stado.jpg – Павлик Лисицын, CC BY – https://www.inaturalist.org/observations/294864445
+- ukl_kamyki.jpg – Ульяна Ярцева, CC BY – https://www.inaturalist.org/observations/285615666
+- ukl_wegry.jpg – Ákos Harka, CC BY 3.0 – https://commons.wikimedia.org/wiki/File:Alburnus_alburnus_Hungary.jpg
+- jaz_mech.jpg – Karim Haddad, CC BY – https://www.inaturalist.org/observations/412887764
+- jaz_akwarium.jpg – Nick T., CC BY-SA – https://www.inaturalist.org/observations/200812768
+- jaz_user.jpg – nadesłane przez użytkownika (źródło i licencja do uzupełnienia)
+- jaz_snieg.jpg – Edmundas Greimas, CC BY – https://www.inaturalist.org/observations/296582845
+- kie_akwarium.jpg – Bernard Dupont, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Gudgeons_(Gobio_gobio)_(13533313875)_(cropped).jpg
+- kie_kamien.jpg – Gilles San Martin, CC BY-SA 2.0 – https://commons.wikimedia.org/wiki/File:Gobio_gobio2_(cropped).jpg
+- kie_piasek.jpg – Lorenz Seebauer, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:LS_09776a_gruendling_(cropped).jpg
+- kie_zwir.jpg – Tylwyth Eldar, CC BY-SA 4.0 – https://commons.wikimedia.org/wiki/File:Oniria_-_Goujon_(cropped).jpg
+- sap_akwarium.jpg – Ákos Harka, CC BY 4.0 – https://commons.wikimedia.org/wiki/File:Ballerus-sapa.jpg
+- sap_pojemnik.jpg – jelle_wissink (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/409514574
+- sap_piasek.jpg – valentinagubareva (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/389981515
+- sap_niebieska.jpg – andriy_miskov (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/120307932
+- sty_piasek.jpg – Stepan Markin (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/300091381
+- sty_czarne.jpg – Hans Hillewaert (iNaturalist), CC BY-NC-SA (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/331558212
+- sty_lod.jpg – Pentti Ketola (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/109274277
+- sty_snieg.jpg – Irina Butorina (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/150931405
+- sty_pomost2.jpg – Daniil Poliakov (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/167490049
+- bab_czarne.jpg – Alex R (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/16059644
+- bab_akwarium.jpg – Matthew Tobey (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/122492338
+- bab_szklo.jpg – Koaw Nature (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/138306505
+- bab_podwodna.jpg – Micha Baum (iNaturalist), CC BY-SA – https://www.inaturalist.org/observations/59127170

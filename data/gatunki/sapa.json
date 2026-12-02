@@ -1,0 +1,266 @@
+{
+ "nr": 37,
+ "nazwa": "Sapa",
+ "lacina": "Ballerus sapa",
+ "rodzaj": "z",
+ "tagi": [
+  "klepiec",
+  "ryba stadna",
+  "przy dnie"
+ ],
+ "nastepny": "stynka",
+ "hook": {
+  "tekst": "Tę rybę w Polsce odkryto",
+  "wyroznienie": "dopiero w 1989!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "najpierw",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Bardzo duże oczy",
+   "px": [
+    183,
+    312
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "bardzo"
+  },
+  {
+   "tekst": "Tępy pysk, otwór gębowy od spodu",
+   "px": null,
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "pysk"
+  },
+  {
+   "tekst": "Dolny płat ogona większy od górnego",
+   "px": [
+    1150,
+    650
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "dolny"
+  },
+  {
+   "tekst": "Ciemny brzeg płetwy grzbietowej i odbytowej",
+   "px": [
+    770,
+    240
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "płetwy"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "3 lata",
+   "wartosc": "20",
+   "jednostka": "cm",
+   "opis": "tyle mierzy w Zalewie Zegrzyńskim (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "trzyletnia"
+  },
+  {
+   "etykieta": "5 lat",
+   "wartosc": "25",
+   "jednostka": "cm",
+   "opis": "tyle mierzy w Zalewie Zegrzyńskim (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "pięcioletnia"
+  },
+  {
+   "etykieta": "dojrzewa",
+   "wartosc": "3–7",
+   "jednostka": "lat",
+   "opis": "samce rok wcześniej niż samice (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "dojrzewa"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🏞️",
+    "tekst": "Przy dnie dużych rzek i zbiorników zaporowych",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Pływa w niewielkich stadach",
+    "przy": "pływa"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Je larwy chruścików i ochotek, mięczaki",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło: koniec IV – V, woda 10–16 °C",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Z morza do rzeki",
+  "tekst": "Wiele sap żyje w słonawych zalewach przy morzu. Na tarło wpływają do rzek i spływają z powrotem. Część zostaje w rzece na stałe.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord": "Sapa",
+ "bez_rekordu": {
+  "tytul": "Rekord Polski? <span>Brak!</span>",
+  "masa": {
+   "v": "30",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największe okazy",
+   "rok": "(Wikipedia)"
+  },
+  "dlugosc": {
+   "v": "0,5",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największe okazy",
+   "rok": "(Wikipedia)"
+  },
+  "dopisek": "Sapa nie ma oficjalnego rekordu Polski Wiadomości Wędkarskich.",
+  "zrodla": [
+   "ww",
+   "wiki_pl"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "trzydziestu",
+  "dlugosc": "pół",
+  "kto": "rekordu"
+ },
+ "przepisy": {
+  "wymiar": "brak",
+  "okres": "brak",
+  "pzw": {
+   "wymiar": "25 cm",
+   "zakres": [
+    25,
+    25
+   ],
+   "n": 5,
+   "gorny": null,
+   "gorny_n": 0,
+   "okres": "1.04–31.05",
+   "okres_n": 5,
+   "przy": "pzw",
+   "przy_uwaga": "zawsze"
+  },
+  "dopisek": "Sapa nie ma wymiaru w przepisach państwowych, ale okręgi PZW ją chronią. Sprawdź swoje zezwolenie.",
+  "zrodla": [
+   "rozp2023"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "sap_pojemnik"
+  },
+  "karta": {
+   "nazwa": "sap_niebieska"
+  },
+  "rozpoznanie": {
+   "nazwa": "sap_akwarium"
+  },
+  "rozmiary": {
+   "nazwa": "sap_piasek"
+  },
+  "tlo": {
+   "nazwa": "sap_akwarium"
+  },
+  "ciekawostka": {
+   "nazwa": "sap_niebieska"
+  },
+  "rekord": {
+   "nazwa": "sap_piasek"
+  },
+  "cta": {
+   "nazwa": "sap_akwarium"
+  }
+ },
+ "zrodla": {
+  "rozp2023": "Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) – sapa: brak wymiaru i okresu ochronnego",
+  "ww": "Wiadomości Wędkarskie – Oficjalne rekordy Polski (brak sapy, stan na 30.11.2026)",
+  "wiki_pl": "Wikipedia: Sapa (ryba)"
+ },
+ "lektor": [
+  "Nie zgadniesz, że tę rybę w Polsce odkryto dopiero w tysiąc dziewięćset osiemdziesiątym dziewiątym roku! Najpierw w Zalewie Zegrzyńskim, a potem w Bugu i w Zbiorniku Włocławskim.",
+  "To sapa, nazywana też klepcem. Ryba karpiowata z dorzecza Dunaju i rzek wpadających do Morza Czarnego.",
+  "Poznasz ją po bardzo dużych oczach. Ma tępy pysk, a otwór gębowy od spodu. Dolny płat ogona jest większy od górnego. Płetwy grzbietowa i odbytowa mają ciemny brzeg.",
+  "W Zalewie Zegrzyńskim trzyletnia sapa mierzy około dwudziestu centymetrów, a pięcioletnia około dwudziestu pięciu. Dojrzewa w wieku od trzech do siedmiu lat, samce rok wcześniej niż samice.",
+  "Żyje przy dnie dużych rzek i zbiorników zaporowych. Pływa w niewielkich stadach. Je głównie larwy chruścików i ochotek, a także mięczaki. Tarło ma od końca kwietnia do maja, w wodzie o temperaturze od dziesięciu do szesnastu stopni.",
+  "Ciekawostka: wiele sap żyje w słonawych zalewach przy morzu. Na tarło wpływają do rzek, a potem spływają z powrotem. Część zostaje jednak w rzece na stałe.",
+  "Sapa nie ma rekordu Polski. Największe okazy mają około trzydziestu centymetrów i pół kilograma.",
+  "Według przepisów państwowych sapa nie ma wymiaru ani okresu ochronnego. Ale na wodach PZW najczęściej obowiązuje wymiar dwudziestu pięciu centymetrów i okres ochronny od pierwszego kwietnia do końca maja. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz atlas i obserwuj Wiśnia Wędkuje. Następny gatunek: stynka."
+ ],
+ "napisy_zamiany": [
+  [
+   "tysiąc dziewięćset osiemdziesiątym dziewiątym roku",
+   "1989 roku"
+  ],
+  [
+   "dwudziestu centymetrów",
+   "20 cm"
+  ],
+  [
+   "dwudziestu pięciu centymetrów",
+   "25 cm"
+  ],
+  [
+   "dwudziestu pięciu",
+   "25 cm"
+  ],
+  [
+   "od trzech do siedmiu lat",
+   "3–7 lat"
+  ],
+  [
+   "od dziesięciu do szesnastu stopni",
+   "10–16 °C"
+  ],
+  [
+   "trzydziestu centymetrów",
+   "30 cm"
+  ],
+  [
+   "pół kilograma",
+   "0,5 kg"
+  ],
+  [
+   "od pierwszego kwietnia do końca maja",
+   "1.04–31.05"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

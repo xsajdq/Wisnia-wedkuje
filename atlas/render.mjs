@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import path from 'node:path';
 import fs from 'node:fs';
 
-const dir = path.dirname(new URL(import.meta.url).pathname);
+const dir = path.dirname((await import('node:url')).fileURLToPath(import.meta.url));
 const root = path.join(dir, '..');
 const gatunek = process.argv[2] || 'szczupak';
 const guides = process.argv.includes('--guides');

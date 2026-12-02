@@ -203,7 +203,85 @@
     "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
     "rok": 2026,
     "cytat": "„łososia, siei, troci do 35 cm” · „łososia, troci – od 1 października do 31 grudnia”"
-   }
+   },
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "15.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„łososia, siei, troci do 35 cm” · „siei, sielawy – od 15 października do 31 grudnia”"
+   },
+   "glowacica": [
+    70,
+    null
+   ],
+   "glowacica_okres": "1.03–31.05",
+   "glowacica_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„głowacicy do 70 cm” · „głowacicy, lipienia – od 1 marca do 31 maja”"
+   },
+   "losos": [
+    35,
+    null
+   ],
+   "losos_okres": "1.10–31.12",
+   "losos_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„łososia, siei, troci do 35 cm” · „łososia, troci – od 1 października do 31 grudnia, w pozostałym okresie zakaz połowu w czwartki, piątki, soboty i niedziele”"
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„bolenia, troci jeziorowej do 50 cm” · „troci jeziorowej, pstrąga potokowego – od 1 września do 31 stycznia”"
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„miętusa, rozpióra, świnki do 25 cm”"
+   },
+   "swinka": [
+    25,
+    null
+   ],
+   "swinka_okres": "1.01–15.05",
+   "swinka_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„miętusa, rozpióra, świnki do 25 cm” · „świnki – od 1 stycznia do 15 maja”"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„jelca, wzdręgi do 15 cm”"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://krakow.pzw.pl/brepo/panel_repo/2025/12/23/5gnz5v/warunki-polowu-2026.pdf",
+    "rok": 2026,
+    "cytat": "„sielawy do 18 cm” · „siei, sielawy – od 15 października do 31 grudnia”"
+   },
+   "sielawa_okres": "15.10–31.12"
   },
   "Lublin": {
    "rok": 2026,
@@ -234,6 +312,73 @@
     "url": "https://zimorodek.pl/gospodarze-wod/pzw-lublin/ograniczenia",
     "rok": null,
     "cytat": "Zimorodek: „Wymiar dolny: 30 cm”"
+   },
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "15.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„sieja do 35 cm” · „sieja od 15 października do 31 grudnia”"
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„troć jeziorowa do 50 cm” · „troć jeziorowa od 1 września do 31 stycznia”"
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„rozpiór do 25 cm”"
+   },
+   "swinka": [
+    25,
+    null
+   ],
+   "swinka_okres": "1.01–15.05",
+   "swinka_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„świnka do 25 cm” · „świnka od 1 stycznia do 15 maja”"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„jelec do 15 cm”"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„sielawa do 18 cm”"
+   },
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://lublin.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-w-pzw-lublin-2026",
+    "rok": 2026,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
    }
   },
   "Katowice": {
@@ -255,7 +400,95 @@
    "sum": [
     70,
     null
-   ]
+   ],
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "1.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„sieja do 35 cm” · „sieja od 1 października do 31 grudnia”"
+   },
+   "glowacica": [
+    70,
+    null
+   ],
+   "glowacica_okres": "1.03–31.05",
+   "glowacica_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„głowacica do 70 cm” · „głowacica od 1 marca do 31 maja” · 1 szt. tygodniowo"
+   },
+   "losos": [
+    35,
+    null
+   ],
+   "losos_okres": "1.10–31.12",
+   "losos_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„łosoś do 35 cm” · „łosoś od 1 października do 31 grudnia”"
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„troć jeziorowa do 50 cm” · „troć jeziorowa od 1 września do 31 stycznia”"
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„rozpiór do 25 cm”"
+   },
+   "swinka": [
+    25,
+    null
+   ],
+   "swinka_okres": "1.01–15.05",
+   "swinka_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„świnka do 25 cm” · „świnka od 1 stycznia do 15 maja”"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„jelec do 15 cm”"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„sielawa do 18 cm” · „sielawa 1 października do 31 grudnia”"
+   },
+   "sielawa_okres": "1.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://zebrzydowice.pzw.pl/strefa-wedkarza/zasady-wedkowania-w-okregu-katowice-od-2026-r",
+    "rok": 2026,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
+   }
   },
   "Radom": {
    "rok": 2026,
@@ -394,6 +627,12 @@
     "url": "https://pzwradom.pl/wp-content/uploads/2026/01/Zezwolenie-2026...pdf",
     "rok": 2026,
     "cytat": "„troć jeziorowa, troć wędrowna, lipień - całkowity zakaz zabierania”"
+   },
+   "troc_jez_zakaz": true,
+   "troc_jez_zrodlo": {
+    "url": "https://pzwradom.pl/wp-content/uploads/2026/01/Zezwolenie-2026...pdf",
+    "rok": 2026,
+    "cytat": "„troć jeziorowa, troć wędrowna, lipień - całkowity zakaz zabierania”"
    }
   },
   "Poznań": {
@@ -426,6 +665,94 @@
     "url": "https://zimorodek.pl/gospodarze-wod/pzw-poznan/ograniczenia",
     "rok": null,
     "cytat": "Zimorodek: „Wymiar dolny: 35 cm”"
+   },
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "15.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Sieja Coregonus lavaretus 35 cm, okres od 15 października do 31 grudnia"
+   },
+   "glowacica": [
+    70,
+    null
+   ],
+   "glowacica_okres": "1.03–31.05",
+   "glowacica_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Głowacica Hucho hucho 70 cm, od 1 marca do 31 maja, 1 szt. tygodniowo"
+   },
+   "losos": [
+    50,
+    null
+   ],
+   "losos_okres": "1.10–31.12",
+   "losos_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Łosoś Salmo salar 50 cm, od 1 października do 31 grudnia, 2 szt. łącznie z trociami"
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Troć jeziorowa Salmo trutta m. lacustris 50 cm, od 1 września do 31 stycznia"
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Rozpiór Abramis ballerus 25 cm"
+   },
+   "swinka": [
+    25,
+    null
+   ],
+   "swinka_okres": "1.01–15.05",
+   "swinka_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Świnka Chondrostoma nasus 25 cm, od 1 stycznia do 15 maja"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Jelec Leuciscus leuciscus L. 15 cm"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Sielawa Coregonus albula L. 18 cm, od 15 października do 31 grudnia"
+   },
+   "sielawa_okres": "15.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://poznan.pzw.pl/public/strefa-wedkarza/rapr-pzw-poznan",
+    "rok": 2025,
+    "cytat": "tabela: Sapa Abramis sapa 25 cm, od 1 kwietnia do 31 maja"
    }
   },
   "Wałbrzych": {
@@ -568,7 +895,85 @@
     "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
     "rok": 2025,
     "cytat": "„troć do 35 cm” · „troć od 1 października do 31 grudnia”"
-   }
+   },
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "15.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„sieja do 35 cm” · „sieja od 15 października do 31 grudnia”"
+   },
+   "glowacica": [
+    70,
+    null
+   ],
+   "glowacica_okres": "1.03–31.05",
+   "glowacica_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„głowacica do 70 cm” · „głowacica od 1 marca do 31 maja” · limit 1 szt."
+   },
+   "losos": [
+    35,
+    null
+   ],
+   "losos_okres": "1.10–31.12",
+   "losos_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„łosoś do 35 cm” · „łosoś od 1 października do 31 grudnia”"
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„troć jeziorowa do 50 cm” · „troć jeziorowa od 1 września do 31 stycznia”"
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„rozpiór do 25 cm”"
+   },
+   "swinka": [
+    30,
+    null
+   ],
+   "swinka_okres": "1.01–15.05",
+   "swinka_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„świnka do 30 cm” · „świnka od 1 stycznia do 15 maja”"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„jelec do 15 cm”"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://pzw.org.pl/brepo/panel_repo/2024/12/27/kzdjwa/rapr-zasady-wedkowania-walbrzych-2025-i-regulamin.pdf",
+    "rok": 2025,
+    "cytat": "„sielawa do 18 cm” · „sielawa od 15 października do 31 grudnia”"
+   },
+   "sielawa_okres": "15.10–31.12"
   },
   "Zielona Góra": {
    "rok": 2025,
@@ -718,6 +1123,83 @@
     "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
     "rok": 2025,
     "cytat": "tabela: Troć wędrowna „do 35”, okres „01.10 – 31.01”, 2 szt."
+   },
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "1.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Sieja „do 35”, okres „01.10 – 31.12”, 2 szt."
+   },
+   "glowacica": [
+    70,
+    null
+   ],
+   "glowacica_okres": "1.03–31.05",
+   "glowacica_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Głowacica „do 70”, okres „01.03 – 31.05”, 1 szt."
+   },
+   "losos": [
+    35,
+    null
+   ],
+   "losos_okres": "1.10–31.12",
+   "losos_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Łosoś „do 35”, okres „01.10 – 31.12”, 2 szt."
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Troć jeziorowa „do 50”, okres „01.09 – 31.01”, 2 szt."
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Rozpiór „do 25”, do 5 kg"
+   },
+   "swinka": [
+    25,
+    null
+   ],
+   "swinka_okres": "1.01–15.05",
+   "swinka_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Świnka „do 25”, okres „01.01 – 15.05”"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Jelec „do 15”"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://zozgora.pzw.pl/uploaded_files/1737012939_1736930708zasady-wedkowania-2025.pdf",
+    "rok": 2025,
+    "cytat": "tabela: Sielawa „do 18” (kolumna okresu w tekście PDF nieczytelna – pominięta)"
    }
   },
   "Bydgoszcz": {
@@ -758,7 +1240,91 @@
     70,
     null
    ],
-   "sandacz_okres": "1.01–31.05"
+   "sandacz_okres": "1.01–31.05",
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "15.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„sieja do 35 cm” · „sieja od 15 października do 31 grudnia”"
+   },
+   "glowacica": [
+    70,
+    null
+   ],
+   "glowacica_okres": "1.03–31.05",
+   "glowacica_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„głowacica do 70 cm” · „głowacica od 1 marca do 31 maja” · 1 szt. tygodniowo"
+   },
+   "losos": [
+    35,
+    null
+   ],
+   "losos_okres": "1.10–31.12",
+   "losos_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„łosoś do 35 cm” · „łosoś od 1 października do 31 grudnia”"
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„troć jeziorowa do 50 cm” · „troć jeziorowa od 1 września do 31 stycznia”"
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„rozpiór do 25 cm”"
+   },
+   "swinka_zakaz": true,
+   "swinka_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„zabrania się zabierania z łowiska następujących gatunków ryb: brzana, certa, świnka”"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„jelec do 15 cm”"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„sielawa do 18 cm” · „sielawa od 15 października do 31 grudnia”"
+   },
+   "sielawa_okres": "15.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://olsztyn.pzw.pl/strefa-wedkarza/regulamin-amatorskiego-polowu-ryb-okreg-pzw-w-olsztynie",
+    "rok": null,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
+   }
   },
   "Nowy Sącz": {
    "rok": 2026,
@@ -958,6 +1524,93 @@
     "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
     "rok": 2026,
     "cytat": "„troć do 35 cm” · dolna Wisła od zapory we Włocławku 1.12–koniec lutego, pozostałe rzeki 1.10–31.12"
+   },
+   "sieja": [
+    35,
+    null
+   ],
+   "sieja_okres": "15.10–31.12",
+   "sieja_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„sieja do 35 cm” · „sieja od 15 października do 31 grudnia”"
+   },
+   "glowacica": [
+    70,
+    null
+   ],
+   "glowacica_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„głowacica do 70 cm”"
+   },
+   "losos": [
+    35,
+    null
+   ],
+   "losos_okres": "1.10–31.12",
+   "losos_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„łosoś do 35 cm” · Wisła od zapory we Włocławku do ujścia 1.12–koniec lutego, pozostałe rzeki 1.10–31.12"
+   },
+   "troc_jez": [
+    50,
+    null
+   ],
+   "troc_jez_okres": "1.09–31.01",
+   "troc_jez_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„troć jeziorowa do 50 cm” · „troć jeziorowa od 1 września do 31 stycznia”"
+   },
+   "rozpior": [
+    25,
+    null
+   ],
+   "rozpior_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„rozpiór do 25 cm”"
+   },
+   "swinka": [
+    25,
+    null
+   ],
+   "swinka_okres": "1.01–15.05",
+   "swinka_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„świnka do 25 cm” · „świnka od 1 stycznia do 15 maja”"
+   },
+   "jelec": [
+    15,
+    null
+   ],
+   "jelec_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„jelec do 15 cm”"
+   },
+   "sielawa": [
+    18,
+    null
+   ],
+   "sielawa_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„sielawa do 18 cm” · „sielawa 15 października do 31 grudnia”"
+   },
+   "sielawa_okres": "15.10–31.12",
+   "sapa": [
+    25,
+    null
+   ],
+   "sapa_okres": "1.04–31.05",
+   "sapa_zrodlo": {
+    "url": "https://pzw.gda.pl/wp-content/uploads/2026/01/RAPR-PZW-Gdansk-2026-z-RAPR.pdf",
+    "rok": 2026,
+    "cytat": "„sapa do 25 cm” · „sapa od 1 kwietnia do 31 maja”"
    }
   },
   "Mazowiecki (Warszawa)": {

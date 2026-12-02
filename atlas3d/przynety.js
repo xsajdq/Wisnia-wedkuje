@@ -106,6 +106,29 @@ export function stworzRipper({ dl = .12, kolor = '#f2f0e6', glowka = '#3b3f48', 
     ogon.scale.x = .3 + .7 * Math.abs(c); ogon.rotation.z = .1 * Math.sin(w * t + f); } };   // kopyto obraca się w poprzek (widać skrót)
   return grupa;
 }
+// ---------- TANTA: mała, smukła guma imitująca larwę owada – gęsto żebrowany korpus i cienki, drgający ogonek, na lekkiej główce jigowej ----------
+export function stworzTante({ dl = .1, kolor = '#6b5a2e', glowka = '#3b3f48' } = {}) {
+  const s = dl / 560, O = [300, 110], OCZKO = [524, 58], kb = nowyNumer();
+  // ogonek: cienki, spłaszczony koniec larwy – piwot u nasady (schowany w korpusie), drga szybko i drobno
+  const ogon = czesc(s, ...O, [60, 70, 270, 150], [262, 110], g => {
+    const k = () => { g.beginPath(); g.moveTo(266, 98); g.bezierCurveTo(200, 100, 140, 104, 72, 108); g.bezierCurveTo(66, 110, 66, 112, 72, 114); g.bezierCurveTo(140, 117, 200, 121, 266, 122); g.closePath(); };
+    k(); wypelnij(g, lg(g, 70, 0, 266, 0, [[0, 'rgba(255,255,255,.35)'], [.5, kolor], [1, kolor]])); k(); obrys(g, 6);
+  }, { kolejnosc: 0 });
+  const cialo = czesc(s, ...O, [240, 0, 580, 170], OCZKO, g => {
+    const pts = [[480, 84], [440, 80], [380, 84], [300, 92], [256, 97], [256, 123], [300, 128], [380, 136], [440, 140], [480, 136]];
+    gladko(g, pts); wypelnij(g, lg(g, 0, 78, 0, 142, [[0, '#3c3218'], [.45, kolor], [1, 'rgba(255,255,255,.55)']]));
+    g.save(); gladko(g, pts); g.clip(); brokat(g, 256, 78, 480, 142, 40, 'rgba(255,220,120,.7)');
+    for (let i = 0; i < 16; i++) { const x = 470 - i * 13.5; g.beginPath(); g.moveTo(x, 76); g.quadraticCurveTo(x - 5, 110, x, 144); obrys(g, 4, 'rgba(36,23,38,.6)'); }   // gęste pierścienie (segmenty larwy)
+    blik(g, 380, 96, 70, 5, .4); g.restore(); gladko(g, pts); obrys(g, 7);
+    glowkaJig(g, glowka); grotHaka(g);
+  }, { kolejnosc: 1 });
+  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = Math.random() * 6;
+  grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
+    const w = 22 * (st.predkosc ?? 1);
+    cialo.rotation.z = .03 * Math.sin(w * .4 * t + f);                       // korpus lekko się kołysze
+    ogon.rotation.z = .16 * Math.sin(w * t + f); ogon.scale.y = .9 + .1 * Math.cos(w * t + f); } };   // ogonek drga drobno, jak u larwy
+  return grupa;
+}
 // ---------- WAHADŁÓWKA (blacha): łyżka kołysze się na kółku łącznikowym, przechyla (błysk), kotwica wisi na kółku ----------
 export function stworzWahadlowke({ dl = .1, wzor = ['#e2452a', '#f4efe2'] } = {}) {
   const s = dl / 420, O = [300, 110], KOLKO = [478, 110], OGON = [100, 110], kb = nowyNumer();
@@ -447,5 +470,5 @@ export function stworzBlaszkePodlodowa({ dl = .045, metal = 'srebro', kropla = '
     kotw.scale.x = 1 / Math.max(.2, cc); kotw.rotation.z = -lyz.rotation.z; } };
   return grupa;
 }
-export const PRZYNETY = { twister: stworzTwister, ripper: stworzRipper, wahadlowka: stworzWahadlowke, obrotowka: stworzObrotowke, wobler: stworzWoblera, jerk: stworzJerka, jaskolka: stworzJaskolke, popper: stworzPoppera, zaba: stworzZabe, kopyto: stworzRipper, mormyszka: stworzMormyszke,
+export const PRZYNETY = { twister: stworzTwister, tanta: stworzTante, ripper: stworzRipper, wahadlowka: stworzWahadlowke, obrotowka: stworzObrotowke, wobler: stworzWoblera, jerk: stworzJerka, jaskolka: stworzJaskolke, popper: stworzPoppera, zaba: stworzZabe, kopyto: stworzRipper, mormyszka: stworzMormyszke,
   splawik: stworzZestawSplawikowy, diabelek: stworzDiabelka, poziomka: stworzPoziomke, balanser: stworzPoziomke, blaszka: stworzBlaszkePodlodowa };

@@ -17,8 +17,16 @@
   3. dopiero po „OK” użytkownika: lektor (1 wariant) → transkrypcja → oś czasu → `render_wideo.mjs`.
 - **Elementy na ekranie muszą pasować do słów lektora**: tekst każdego kafelka/punktu ma odpowiadać frazie, przy której
   wchodzi (`przy` = pierwsze słowo tej frazy). Nie łącz w jednym kafelku rzeczy mówionych w różnych momentach.
+- **Przed renderem filmu zawsze `python3 narzedzia/kontrola_przy.py <g>`** (po `os_czasu.py`): pokazuje, przy którym słowie
+  wejdzie każdy punkt/kafelek. Szablon dopasowuje najpierw dokładne słowo, potem prefiks – unikaj krótkich `przy`
+  („nie”, „je”, „w”), jeśli to samo słowo pada wcześniej w scenie; przy powtórzonych liczbach bierz słowo, które się nie powtarza.
+- **Napisy w hooku (`hook.napisy_od`)**: pierwsze słowo zdania lektora, które NIE stoi na ekranie jako duży tekst hooka
+  (zwykle pierwsze słowo 2. zdania). Za późne `napisy_od` = lektor mówi bez napisów; `kontrola_przy.py` to sprawdza.
 - **Nazwa gatunku pada dopiero w scenie 2 („To <gatunek>”)**. W hooku (scena 1) mów „ta ryba”, nigdy nazwy gatunku
   ani jej odmiany (np. „sumy”, „leszcz”), żeby odsłonięcie nazwy miało sens.
+- **Rodzaj gatunku**: w `data/gatunki/<g>.json` pole `rodzaj` (`"z"` dla ryby żeńskiej, np. sieja, troć, płoć; `"m"` dla męskiej).
+  Szablon dobiera z niego tytuł sceny 3 („Jak ją rozpoznać?” / „Jak go rozpoznać?”). Każdy napis i lektor w formie zgodnej z rodzajem ryby.
+- **Liczby w scenie rozmiarów zawsze w jednej linii** (szablon zmniejsza zakresy typu „30–50”); etykieta „średnio” dla średniej długości.
 - **Scena rekordu**: pod masą i pod długością osobno rekordzista i rok, każde w nowej linii (szablon robi to sam).
 - Format i proces: patrz `README.md` (Atlas Ryb Polski, 9 scen, render `atlas/render_wideo.mjs`).
 - Każdy fakt musi mieć źródło (rozporządzenie Dz.U. 2023 poz. 1373, oficjalne rekordy Wiadomości Wędkarskich,
@@ -27,11 +35,21 @@
 - **Wycinanie ryb**: `przygotuj_zdjecie.py` domyka i zaokrągla kontur (`--wygladz`) i dodaje zapas pikseli (`--rozszerz`).
   Po każdym wycięciu porównaj maskę z oryginałem (cała ryba, wszystkie płetwy, koniec ogona) – brakujące
   fragmenty dopnij dodatkowymi `--punkt`.
-- **Szukanie zdjęć w wielu źródłach**: `python3 narzedzia/szukaj_zdjec.py "<Nazwa łacińska>" <katalog>` – iNaturalist (wszystkie
-  obserwacje), GBIF (muzea, observation.org, PlutoF), Wikimedia Commons. Tylko CC0 / CC BY / CC BY-SA (bez ND, bez NC).
+- **Szukanie zdjęć w wielu źródłach**: `python3 narzedzia/szukaj_zdjec.py "<Nazwa łacińska>" <katalog> --hasla "<nazwa polska>;<niemiecka>;<angielska>;… underwater"`
+  – iNaturalist, GBIF (muzea, observation.org, PlutoF), Wikimedia Commons (kategoria + wyszukiwanie po nazwach) i **Openverse**
+  (Flickr, Wikimedia, muzea i inne – najwięcej zdjęć żywych ryb pod wodą). Każde źródło ma osobny limit. Zawsze podawaj `--hasla`
+  z nazwami potocznymi w kilku językach. Tylko CC0 / CC BY / CC BY-SA / domena publiczna (bez ND, bez NC).
+- **Zdjęcia: żywe ryby, dobrze widoczne (decyzja użytkownika)** – najpierw ryby pływające (pod wodą, w akwarium), potem świeżo złowione
+  na łowisku. Bez okazów wypchanych/w gablotach, bez ryb chorych, poranionych, rozkładających się i bez „kuchennych”.
+  Lepiej przejrzeć więcej wyników niż wziąć słabe zdjęcie; jeśli dobrych nie ma – powiedz o tym użytkownikowi przed makietą.
+- **Minimum 4 różne zdjęcia ryby w każdej rolce** (decyzja użytkownika), widoczne na scenach – nie licząc rozmytego tła.
+  Jeśli iNaturalist nie wystarcza, szukaj osobno w GBIF (muzea) i Wikimedia Commons (`szukaj_zdjec.py` ma limit `--max`,
+  który potrafi zająć sam iNaturalist). Zdjęcie z rybą leżącą pionowo można obrócić, żeby leżała poziomo.
 - **Wybieraj zdjęcia, na których ryby nic nie zasłania** – bez dłoni na rybie, trawy/patyków/podbieraka na ciele,
   gałęzi przed rybą. Najlepiej ryba leżąca w całości na czystym tle (deska, kamienie, mata, woda). Zdjęcia „średnie”
   (ryba w dłoniach, przysłonięta) odrzucaj, nawet jeśli trzeba przejrzeć więcej wyników iNaturalist.
+  Odrzucaj też zdjęcia „kuchenne” (deska do krojenia, noże, lada sklepowa, lód w sklepie) – atlas pokazuje rybę
+  w naturze albo na łowisku; najlepiej żywą ryba pod wodą lub w akwarium (decyzja użytkownika).
 - Profil: @wisnia_wedkuje. Do każdego odcinka opis posta w `opisy/<gatunek>.md` i MP4 w `wideo/`.
 - **Opis posta**: numer odcinka bez znaku `#` (np. „ATLAS RYB POLSKI 08 – PŁOĆ”), zawsze **dokładnie 5 hashtagów** (te same na IG i TikTok).
 - **Przepisy w rolce: dwa poziomy.** (1) wymiar/okres z rozporządzenia (państwowy), (2) typowy wymiar na wodach PZW
@@ -40,6 +58,7 @@
   np. „według przepisów państwowych 45 cm, ale na wodach PZW najczęściej 50 cm”. Dane okręgów: `data/przepisy_pzw.json`
   – dla nowego gatunku najpierw dopisz wartości z regulaminów okręgów (ze źródłem i rokiem).
 - **Koniec sceny przepisów**: lektor zawsze mówi dokładnie „Zawsze sprawdź swoje zezwolenie.” (decyzja użytkownika).
+- **Słownictwo**: zamiast „krępsza” mów „bardziej krępa” (decyzja użytkownika).
 - Docelowa długość rolki: 60–80 s (zaakceptowane przez użytkownika; lektor przyspieszany ×1,1). Nie skracaj tekstu na siłę.
 
 ## Dźwięk i montaż
@@ -48,6 +67,18 @@
   tykanie przy liczbach i dzwonek przy rekordzie. **Efekty zawsze ciszej niż lektor** (domyślnie `--sfx 0.22` ≈ -13 dB),
   lektor normalizowany do -15 LUFS. Po renderze sprawdź poziom: `ffmpeg -i wideo/<g>.mp4 -af ebur128 -f null -`.
 - Muzykę w tle dodaje użytkownik w aplikacji IG/TikTok (licencjonowana biblioteka platformy) – nie wgrywamy cudzej muzyki.
+
+## Skille Instagram (`.claude/skills/ig-*`, github.com/Jakeschincariol/instagram-agent-skill, MIT) – używaj przy każdym odcinku
+- **Hook (decyzja użytkownika)**: przygotuj 3–5 wariantów (różne formuły z `ig-reel/hooks.json`), przetłumacz każdy na angielski
+  i oceń ANGIELSKĄ wersję: `python3 .claude/skills/ig-reel/hookscore.py hooki_en.txt`. Pokaż użytkownikowi ranking razem z makietą.
+  Cel: STRONG (≥70); poniżej 50 – szukaj innego hooka. Wynik to wskazówka (konkret, liczba, stawka, zwrot do widza),
+  ale fakty i zasada „ta ryba” bez nazwy gatunku mają pierwszeństwo nad punktami.
+- **Lektor**: przed makietą sprawdź tempo `python3 .claude/skills/ig-reel/beats.py <tekst_en.txt> --target 75` (wersja angielska)
+  i przepuść tekst przez zasady `ig-human` (bez „AI-owych” zwrotów, krótkie zdania mówione).
+- **Opis posta**: zasady `ig-caption` (pierwsza linia przed „… więcej” niesie hook, jedno wezwanie do działania),
+  lint `python3 .claude/skills/ig-caption/caption.py` na angielskim tłumaczeniu. Nadal dokładnie 5 hashtagów (nasza zasada).
+- Napisy na ekranie: max ok. 6 słów na kartę, strefa bezpieczna (nic powyżej y=230, poniżej y=1440, prawe 230 px wolne).
+- Nic nie publikujemy – skille tylko piszą i oceniają.
 
 ## Pluginy social media (używaj przy każdym odcinku)
 - `social-media-skills:hook-writer` – 2–3 warianty hooka przed napisaniem lektora; wybierz najmocniejszy zgodny ze źródłami.
@@ -58,6 +89,8 @@
 - Fakty nadal tylko ze źródeł (rozporządzenie, rekordy WW, FishBase, Wikipedia) – pluginy nie zastępują weryfikacji.
 
 ## Opublikowane filmy – nie zmieniamy (decyzja użytkownika)
+- Rolki Atlasu ze zdjęciami, które użytkownik już ma/opublikował (m.in. głowacica): nie renderujemy ich ponownie,
+  nawet po poprawce zdjęcia lub szablonu – poprawki trafiają tylko do kolejnych odcinków.
 - Film „Okoń – gdzie i jak łowić” (Atlas 3D, `okon_jak2`, wersje 720p24 i YouTube 1080p24) jest opublikowany: nie poprawiamy go i nie renderujemy ponownie.
 - Ulepszenia (atak z przynętą w pysku, płynna paszcza, szybszy render itp.) stosujemy tylko w kolejnych filmach – cel: jak najwyższa jakość w przyszłości.
   Zmiany we wspólnym kodzie (`silnik.js`, `postacie.js`) mogą zmienić wygląd starych plików HTML – to nie szkodzi, bo opublikowanych filmów nie renderujemy ponownie.
@@ -71,6 +104,8 @@
 
 ## Animacje 2.5D (Atlas 3D, decyzje użytkownika)
 - Proces i assety opisuje skill `wisnia-animacja-2-5d` (`.claude/skills/wisnia-animacja-2-5d/SKILL.md`). Używaj go przy każdej animacji 3D.
+  Przed każdą sceną z postacią przeczytaj w nim sekcję „Zasady użytkownika z filmu o szczupaku”: dłonie (kciuk/palce, `st.ulozL/P`),
+  chwyt przedmiotów (`st.chwytL/P`, `st.chwytKP`, `st.zgiecieP`), rekwizyty leżą wcześniej w kadrze i postać po nie sięga, ryba poza wodą, paszcza, teleporty.
 - **Świat 3D nie może wisieć w powietrzu** (bez wyciętych dioram): brzegi, otoczenie i horyzont. Pod wodę wchodzimy ujęciem pół na pół.
 - **Ryby i postacie nieprzezroczyste**, przezroczysta jest tylko woda.
 - **Ryby nie wchodzą w dno, kamienie ani ponad taflę.** Płyną głową do przodu.
