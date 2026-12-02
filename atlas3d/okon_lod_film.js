@@ -36,12 +36,16 @@ function klucze(S, G, rb) {   // rb: wysokość przynęty w spoczynku (10 cm nad
     [38.3, [gx + .3, 1.2, gz + 2.7], [gx + .5, .28, gz]],
     [39.3, [gx - 1.7, .9, gz + 1.05], [gx + .3, .1, gz]],             // 7: zejście pod lód przy głównej przerębli
     [40.7, [gx - 1.3, -1.8, gz + 1.1], [gx, -2.4, gz]],
-    [42, [gx - .85, rb + .2, gz + .7], [gx + .06, rb + .02, gz]],                // widok z boku na toń pod przeręblą: dno, 10 cm nad dnem, przynęty
-    [62.3, [gx - .9, rb + .22, gz + .72], [gx + .06, rb + .04, gz]],
-    [64, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],                 // 8: przekrój – kiwok nad lodem i mormyszka przy dnie w jednym kadrze
-    [72.1, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],
-    [74.5, [gx - 1, rb + .42, gz + .8], [gx + .05, rb + .35, gz]],      // zbliżenie przed braniem (próba wyżej nad dnem)
-    [76.6, [gx - 1.05, rb + .42, gz + .82], [gx + .05, rb + .35, gz]],  // 9: branie i hol
+    [42, [gx + .1, rb + .14, gz + 1.05], [gx + .02, rb + .03, gz]],     // widok wzdłuż spadu (od północy): toń pod przeręblą, dno, 10 cm nad dnem
+    [62.3, [gx + .1, rb + .15, gz + 1.08], [gx + .02, rb + .04, gz]],
+    [64, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],                   // 8: przekrój – kiwok nad lodem i mormyszka opadająca do dna
+    [65.2, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],
+    [65.9, [gx + .12, .78, gz + .9], [gx, .64, gz]],                    // zbliżenie kiwoka: dotyk dna – kiwok się prostuje, żyłka luźna; podwinięcie – znów ugięty
+    [68.5, [gx + .12, .78, gz + .92], [gx, .64, gz]],
+    [70.2, [gx + .1, rb + .16, gz + 1.05], [gx + .02, rb + .05, gz]],   // mormyszka przy dnie: kiwanie
+    [71.9, [gx + .1, rb + .16, gz + 1.05], [gx + .02, rb + .05, gz]],
+    [74.5, [gx + .1, rb + .5, gz + 1.1], [gx + .02, rb + .38, gz]],     // wyżej nad dnem
+    [76.6, [gx + .1, rb + .5, gz + 1.12], [gx + .02, rb + .38, gz]],    // 9: branie i hol
     [80.5, [gx - 1.4, -1, gz + 1], [gx, -.6, gz]],
     [83.3, [gx - 1.4, -1, gz + 1], [gx, -.5, gz]],
     [85.5, [gx - 3.6, 1.4, gz + 1.2], [gx + .5, .4, gz]],              // 10: nad lód – przepisy
@@ -150,7 +154,7 @@ function UJECIE(n) {
     const dy = Math.max(-.02, Math.min(.12, (yPrzynety(g) - R) * .25)) + .012 * drz * Math.sin(2 * Math.PI * 2.4 * g);   /* nadgarstek: podbicie przynęty = uniesienie szczytówki */
     st.kierWedki = [-.05, -.16 + dy, 1]; st.obrotyKorby = g > ts + .4 && g < ts + 5 ? 1.1 : 0; });
   const atakujacy = postaw(okon3d(.34, { mina: 'czujny' }), gx + 1.5, R + .45, gz + .6);
-  atak(w2, atakujacy, g => [gx, mY(g), gz], { ts, typ: 'mormyszka', dl: .12, przyneta: { ochotka: 3, otwor: G, okno: g => g >= t8, luz: luzM, skala: g => 1 + (1 - sm((g - t8 - 9.6) / 2.4)) },   /* w przekroju (z daleka) mormyszka 2× większa, przy zbliżeniu wraca */ odleglosc: .16, zryw: .14, sledz: .55, zasadzka: [gx + 1.7, R + .3, gz + .9], od: t8 + 10.5, dojscie: 1.6,   /* czeka z boku, podpływa przy pracy mormyszki */
+  atak(w2, atakujacy, g => [gx, mY(g), gz], { ts, typ: 'mormyszka', dl: .12, przyneta: { ochotka: 3, otwor: G, okno: g => g >= t8, luz: luzM, skala: g => 1 + sm((g - t8 - .3) / .6) * (1 - sm((g - t8 - 2.8) / .5)) },   /* w przekroju (z daleka) mormyszka 2× większa, przy zbliżeniu wraca */ odleglosc: .16, zryw: .14, sledz: .55, zasadzka: [gx + 1.7, R + .3, gz + .9], od: t8 + 10.5, dojscie: 1.6,   /* czeka z boku, podpływa przy pracy mormyszki */
     potem: g => { const u = sm((g - ts - .6) / 3.5); return [lerp(gx + .3, gx + .15, u), lerp(R + .45, LOD_D - .35, u), lerp(gz + .2, gz, u)]; }, walkaDo: 3.5 });
   // sprzęt przy głównej przerębli: czerpak i (żartem) kuchenny cedzak leżą na lodzie
   wstaw(czerpak(), gx - .32, gz + .34, { y: LOD_G + .014, rot: 2.3, cienie: false });
@@ -175,13 +179,13 @@ const SC = {
       + K('BALANSER', 'podbicie ok. 20 cm → szeroka ósemka pod przeręblą → pauza', 10.2, 16.4)
       + K('DIABEŁEK', 'szybkie drgania i powolne unoszenie → pauza', 18, 23.9)
       + `<div class="chip" style="top:1700px" data-od="1">przynęta zawsze ok. 10 cm nad dnem</div>`; },
-  8: () => { const { G, B } = UJECIE(8); wskaz('kiwok', G[0], .7, G[1], 150, 40, 'z', .8, 9); wskaz('mormyszka', G[0], B + .1, G[1], 70, -120, 'z', 1.2, 9);
+  8: () => { const { G, B } = UJECIE(8); wskaz('kiwok', G[0], .7, G[1], 150, 40, 'z', .8, 3.2); wskaz('mormyszka', G[0], B + .1, G[1], 70, -120, 'z', 1.2, 3.3);
     const K = (t, s, od, doT, kl = '', top = 960) => `<div class="karta ${kl}" style="top:${top}px" data-od="${od}" data-do="${doT}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
-    return K('1. Opuść do dna', 'żyłka napięta, kiwok ugięty', .8, 3.5) + K('Kiwok się prostuje, żyłka luźna', '= mormyszka leży na dnie', 3.6, 5.5, 'z')
-      + K('2. Podwiń 5–10 cm', 'kiwok znów się ugina', 5.6, 6.2) + K('3. Kiwaj góra–dół', 'drobno, tuż nad dnem', 6.2, 9.3) + K('Brak brań? 4. Wyżej nad dnem', 'ryby mogą stać wyżej', 9.4, 13, 'z', 250); },
+    return K('1. Opuść do dna', 'żyłka napięta, kiwok ugięty', .8, 3.5) + K('Kiwok się prostuje, żyłka luźna', '= mormyszka leży na dnie', 3.6, 5.5, 'z', 1400)
+      + K('2. Podwiń 5–10 cm', 'kiwok znów się ugina', 5.6, 7.6, '', 1400) + K('3. Kiwaj góra–dół', 'drobno, tuż nad dnem', 7.7, 9.3, '', 1400) + K('Brak brań? 4. Wyżej nad dnem', 'ryby mogą stać wyżej', 9.4, 13, 'z', 250); },
   9: () => { UJECIE(9); return LI([['krótkie zacięcie', 'z'], ['napięta żyłka'], ['złowiłeś? zostań – stado blisko']], 1380, 1.2); },
   10: () => { UJECIE(10); return `<div class="przep" data-od="2.6"><h3>Przepisy <span>zależą od łowiska</span></h3><div>🌙 nocą spod lodu – <b>zakaz</b></div><div>🐟 bez ryby jako przynęty</div><div>🎣 liczba wędek wg regulaminu</div><div>📏 wymiar okonia na wodach PZW: <b>18–25 cm</b> (zależnie od okręgu)</div><div style="font-size:32px;margin-top:14px">Zawsze sprawdź regulamin i zezwolenie na konkretną wodę.</div></div>`; },
   11: () => { UJECIE(11); return `<div class="cta" data-od=".4">ZAPISZ<br><span>przed wyjazdem na lód</span></div><div class="opis" style="top:1500px;text-align:center" data-od="1.4">obserwuj @wisnia_wedkuje</div>`; },
 };
 uruchom({ sceny: SC, liczba: 11, tytul: 'OKOŃ <b>SPOD LODU</b>', ruchRzeczywisty: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
-  kadry: [[1, 3], [2, 3.5], [3, 4.5], [4, 5], [5, 6], [6, 4], [7, 5], [7, 13], [7, 20], [8, 2.5], [8, 4.5], [8, 7.5], [8, 11.5], [9, 1.5], [10, 5], [11, 3]] });
+  kadry: [[1, 3], [2, 3.5], [3, 4.5], [4, 5], [5, 6], [6, 4], [7, 5], [7, 13], [7, 20], [8, 2.5], [8, 3.4], [8, 4.5], [8, 6], [8, 8.5], [8, 11.5], [9, 1.5], [10, 5], [11, 3]] });
