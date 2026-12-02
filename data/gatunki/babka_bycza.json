@@ -84,9 +84,9 @@
   },
   {
    "etykieta": "tarło",
-   "wartosc": "do 6",
+   "wartosc": "6",
    "jednostka": "razy",
-   "opis": "w sezonie składa ikrę samica (Wikipedia en)",
+   "opis": "aż tyle razy w sezonie może składać ikrę samica (Wikipedia en)",
    "zrodla": [
     "wiki_en"
    ],
