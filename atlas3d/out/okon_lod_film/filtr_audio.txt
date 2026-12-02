@@ -38,9 +38,9 @@ anoisesrc=color=brown:amplitude=0.5:seed=3:sample_rate=48000:duration=96.500,low
 [r2_5]volume=0.720,adelay=106780|106780[s31];
 [r3_5]volume=0.300,adelay=107000|107000[s32];
 [r0_6]volume=0.600,adelay=39500|39500[s33];
-[r4_9]volume=0.550,adelay=40900|40900[s34];
-[r4_10]volume=0.550,adelay=48700|48700[s35];
-[r4_11]volume=0.550,adelay=56500|56500[s36];
+[r4_9]volume=0.550,adelay=41700|41700[s34];
+[r4_10]volume=0.550,adelay=48800|48800[s35];
+[r4_11]volume=0.550,adelay=56700|56700[s36];
 [r1_6]volume=0.420,adelay=114660|114660[s37];
 [r2_6]volume=0.720,adelay=114780|114780[s38];
 [r3_6]volume=0.300,adelay=115000|115000[s39];
@@ -67,4 +67,4 @@ anoisesrc=color=brown:amplitude=0.5:seed=3:sample_rate=48000:duration=96.500,low
 [r1_10]volume=0.420,adelay=168660|168660[s60];
 [r2_10]volume=0.720,adelay=168780|168780[s61];
 [r3_10]volume=0.300,adelay=169000|169000[s62];
-[tlo0][s0][s1][s2][s3][s4][s5][s6][s7][s8][s9][s10][s11][s12][s13][s14][s15][s16][s17][s18][s19][s20][s21][s22][s23][s24][s25][s26][s27][s28][s29][s30][s31][s32][s33][s34][s35][s36][s37][s38][s39][s40][s41][s42][s43][s44][s45][s46][s47][s48][s49][s50][s51][s52][s53][s54][s55][s56][s57][s58][s59][s60][s61][s62]amix=inputs=64:normalize=0:duration=longest,atrim=0:96.500,lowpass=f=700:enable='between(t,5.417,9.500)+between(t,9.500,12.167)+between(t,17.000,22.500)+between(t,22.500,24.583)+between(t,39.917,62.500)+between(t,62.500,65.417)+between(t,69.083,75.500)+between(t,75.500,83.500)+between(t,83.500,84.250)',loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]
+[tlo0][s0][s1][s2][s3][s4][s5][s6][s7][s8][s9][s10][s11][s12][s13][s14][s15][s16][s17][s18][s19][s20][s21][s22][s23][s24][s25][s26][s27][s28][s29][s30][s31][s32][s33][s34][s35][s36][s37][s38][s39][s40][s41][s42][s43][s44][s45][s46][s47][s48][s49][s50][s51][s52][s53][s54][s55][s56][s57][s58][s59][s60][s61][s62]amix=inputs=64:normalize=0:duration=longest,atrim=0:96.500,lowpass=f=700:enable='between(t,5.417,9.500)+between(t,9.500,12.167)+between(t,17.000,22.500)+between(t,22.500,24.583)+between(t,40.750,62.500)+between(t,62.500,65.333)+between(t,69.333,75.500)+between(t,75.500,83.500)+between(t,83.500,84.167)',loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]
