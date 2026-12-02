@@ -61,3 +61,19 @@ Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby 
 1. Hook A – OK?
 2. Długość ok. 75 s – OK?
 3. Scena 8 (wpadnięcie pod lód) – pokazać postać w przerębli (spokojnie, instruktażowo), czy tylko schemat ze strzałkami?
+
+## Lektor v3 – dopasowany do filmu testowego 3 (95,5 s, ok. 265 słów ≈ 2,8 słowa/s po ×1,1 – mówione cały czas)
+| # | Scena (czas w filmie) | Tekst |
+|---|---|---|
+| 1 | Hook – miarka, 10 CM (0–4,5 s) | Dziesięć centymetrów. Tyle musi mieć lód, zanim w ogóle na niego wejdziesz. |
+| 2 | Tytuł, dwóch wędkarzy (4,5–10,5 s) | To umowne minimum, nie gwarancja – na lodzie zawsze trzeba uważać. Pokażę ci, jak to sprawdzić. |
+| 3 | Trzy przekroje lodu (10,5–24,5 s) | Liczy się też rodzaj lodu. Najmocniejszy jest czarny – sama zamarznięta, przezroczysta woda. Biały powstaje, gdy śnieg się podtopi i znów zamarznie. Jest mniej więcej o połowę słabszy, więc musi być dwa razy grubszy. Szary, nasiąknięty wodą? Zawróć. |
+| 4 | Przelot: rzeka, ujście, dopływ, pomost, trzciny (24,5–40,5 s) | Lód nie jest wszędzie taki sam. Najcieńszy bywa tam, gdzie woda płynie: na rzece, gdzie nurt nie daje mu zamarznąć, przy ujściu rzeki do jeziora i przy każdym dopływie. Słabszy jest też przy pomostach i trzcinach, bo pale i łodygi przebijają lód. |
+| 5 | Sprzęt na brzegu (40,5–50,5 s) | Zanim wejdziesz: kolce asekuracyjne na szyi, kamizelka albo kombinezon wypornościowy, lina ratunkowa i telefon w wodoszczelnym woreczku. Nigdy nie wchodź na lód sam i powiedz komuś, gdzie idziesz. |
+| 6 | Pierzchnia (50,5–60,5 s) | Idąc po lodzie, co kilka kroków uderzaj pierzchnią przed sobą. Jeśli przebije lód albo wyjdzie woda – nie idź dalej. Zawróć i wracaj po własnych śladach. |
+| 7 | Świder i przekrój (60,5–69,5 s) | Na miejscu wywierć otwór świdrem i zmierz grubość lodu. Sprawdzaj ją co kawałek, bo dalej od brzegu lód często bywa cieńszy. |
+| 8 | Wpadnięcie i wyjście (69,5–81,5 s) | A jeśli wpadniesz? Pierwszą minutę opanuj oddech – potem masz około dziesięciu minut sił. Odwróć się tam, skąd przyszedłeś, wbijaj kolce w lód i pracuj nogami, aż wysuniesz się na brzuchu. Nie wstawaj – odturlaj się od przerębli. |
+| 9 | Ratowanie (81,5–88 s) | Ratujesz kogoś? Nie biegnij do niego. Połóż się na lodzie, podaj linę albo kij i dzwoń pod sto dwanaście. |
+| 10 | Zakończenie (88–95,5 s) | Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby spod lodu. Zapisz i wyślij temu, z kim jeździsz na ryby. |
+
+Po nagraniu (1 generacja, „JA Paweł”, eleven_v4, ×1,1) transkrypcja → przypięcie wejść napisów do pierwszych słów fraz; jeśli zdanie nie zmieści się w scenie, wydłużam scenę (pauza w ruchu), nie przyspieszam akcji.
