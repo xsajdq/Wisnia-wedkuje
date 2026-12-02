@@ -8,3 +8,4 @@ atlas3d/out/*/sceny_*/
 
 # podglądy świata okoń spod lodu – w repo tylko plansza
 atlas3d/out/okon_lod/*.png
+atlas3d/out/okon_lod_film/*.png
