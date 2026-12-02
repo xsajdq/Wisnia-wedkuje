@@ -40,7 +40,8 @@ const rtC = new THREE.WebGLRenderTarget(RW, RH, { samples: 4, type: THREE.HalfFl
 renderer.localClippingEnabled = true;
 // PRZEKRÓJ LODU (ujęcie pół na pół przez lód): pionowa płaszczyzna tnie lód po stronie kamery; drugi warunek (clipIntersection) – tylko powyżej spodu lodu,
 // więc ryby, dno i rośliny pod lodem nigdy nie są cięte. Nieaktywny = płaszczyzna w nieskończoności.
-const CIECIE = [new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e6), new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)];
+const CIECIE = [new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e6), new THREE.Plane(new THREE.Vector3(0, -1, 0), 0),
+  new THREE.Plane(new THREE.Vector3(1, 0, 0), -1e6), new THREE.Plane(new THREE.Vector3(1, 0, 0), -1e6), new THREE.Plane(new THREE.Vector3(1, 0, 0), -1e6)];   /* 2–4: ograniczenie przekroju do bryły wokół przerębli (±6 m w bok, 9 m w stronę kamery) */
 const normMat = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide, clippingPlanes: CIECIE, clipIntersection: true });
 // przebieg tuszu też ma otwory przerębli (tylko w warstwie lodu) – w przekroju lód z lewej i prawej nie łączy się kreską nad/pod otworem;
 // spód lodu widziany z góry (przez otwór w przekroju) nie daje tuszu. Wnętrze otworu (ścianka, woda) jest w warstwie POSTACIE:
@@ -559,9 +560,11 @@ function lodJeziora(o = {}) {
 function przekrojLodu(p) {
   if (!LOD_PRZEKROJ) return;
   const { yG, yD, sciana } = LOD_PRZEKROJ;
-  if (!p) { CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6); sciana.visible = false; return; }
+  if (!p) { CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6); for (const k of [2, 3, 4]) CIECIE[k].set(new THREE.Vector3(1, 0, 0), -1e6); sciana.visible = false; return; }
   const n = new THREE.Vector3(-Math.sin(p.kier ?? 0), 0, -Math.cos(p.kier ?? 0)), P = new THREE.Vector3(p.x, 0, p.z);
   CIECIE[0].setFromNormalAndCoplanarPoint(n, P);
+  { const tg = new THREE.Vector3(-n.z, 0, n.x), szer = p.szer ?? 6, gl = p.gl ?? 9;   /* cięcie tylko w pobliżu przerębli – dalej lód zostaje (przelot pod lodem bez „dziury w niebo”) */
+    CIECIE[2].set(tg.clone(), -tg.dot(P) - szer); CIECIE[3].set(tg.clone().negate(), tg.dot(P) - szer); CIECIE[4].set(n.clone().negate(), n.dot(P) - gl); }
   sciana.visible = true; sciana.position.set(p.x + n.x * .004, (yG + yD) / 2 + .003, p.z + n.z * .004);   /* ściana tuż ZA płaszczyzną cięcia: nie jest cięta, więc jest w przebiegu tuszu i głębi (mgła wody) */ sciana.rotation.set(0, p.kier ?? 0, 0);   // ściana zwrócona do kamery
 }
 function swiatJezioro(o = {}) {

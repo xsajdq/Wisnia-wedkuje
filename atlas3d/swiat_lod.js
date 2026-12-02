@@ -27,16 +27,16 @@ export function ZIMOWE_JEZIORO(pora = ZIMA_LOD, o = {}) {
     for (const [z, gl] of [[-3.2, -2.2], [-1.4, -2.6], [.6, -3], [2.4, -2.6], [4.2, -2.2]]) rzad.push([spad(z, gl), z]);
     MIEJSCA.rzad = rzad; MIEJSCA.glowna = rzad[2];
     MIEJSCA.samotna = [-21, -1.5];               // hook: jedna dziura na płyciźnie, daleko od ławicy
-    MIEJSCA.druga = [spad(14, -3) + 2, 14];      // druga ekipa (≥ 10 m od wędkarza – RAPR 5.5)
+    MIEJSCA.druga = [-22.5, -6.2];               // drugi wędkarz: płaska półka (ok. 1,6 m, dno równe) – tu pokaz prowadzenia przynęt; 12 m od głównej przerębli (RAPR 5.5: ≥ 10 m)
     MIEJSCA.trzciny = [];
     // średnica 15 cm (typowy świder 130–150 mm; przepisy: do 20 cm); przy głównej przerębli wędkarz wybrał śryż czerpakiem
     rzad.forEach(([x, z], i) => przereble.push([x, z, .075, { czysta: i === 2, kier: Math.PI * .85 }]));
-    przereble.push([...MIEJSCA.samotna, .075, { czysta: true, kier: 2.4 }], [...MIEJSCA.druga, .075, { czysta: true }], [MIEJSCA.druga[0] - 1.6, 14.6, .075]);
+    przereble.push([...MIEJSCA.samotna, .075, { czysta: true, kier: 2.4 }], [...MIEJSCA.druga, .075, { czysta: true, kier: 1.2 }], [MIEJSCA.druga[0] + 1.4, MIEJSCA.druga[1] - 1.3, .075]);
     if (o.przereble) przereble.push(...o.przereble);
     // ślady: od brzegu (zachód) do samotnej przerębli, potem wzdłuż rzędu; druga ścieżka do drugiej ekipy
     const [sx, sz] = MIEJSCA.samotna, [gx, gz] = MIEJSCA.glowna;
     sciezki.push([[-33, -2.6], [-27, -2.2], [sx - .5, sz - .3]], [[sx + .4, sz + .2], [rzad[0][0] - .6, rzad[0][1] + .3], [rzad[1][0] - .5, rzad[1][1]], [gx - .5, gz], [rzad[3][0] - .5, rzad[3][1]], [rzad[4][0] - .4, rzad[4][1] - .3]],
-      [[-31, 9], [-20, 11.5], [MIEJSCA.druga[0] - .5, 13.6]]);
+      [[-33, -8], [-27, -7.2], [MIEJSCA.druga[0] + 1.6, MIEJSCA.druga[1] - .3]]);
   } });
   // suche trzciny wystające z lodu przy zachodnim brzegu i w zatoczce na północy (tam lód słabszy)
   for (const a of [2.9, 3.02, 3.14, 3.26, 3.38]) { const x = Math.cos(a) * 32 * .93, z = Math.sin(a) * 24 * .93; for (let d = .93; d > .6; d -= .005) { const xx = Math.cos(a) * 32 * d, zz = Math.sin(a) * 24 * d; if (TEREN(xx, zz) <= -.35) { trzciny(xx, zz, 14, 1.4, true); MIEJSCA.trzciny.push([xx, zz]); break; } } }
