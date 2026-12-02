@@ -644,7 +644,7 @@ export function miarka({ dl = .3, znacznik = .1, hak = 'tyl' } = {}) {   // hak:
   const tas = new THREE.Mesh(new THREE.BoxGeometry(.03, dl, .002), [toon('#c9a81e'), toon('#c9a81e'), toon('#c9a81e'), toon('#c9a81e'), toon('#ffffff', { map: t }), toon('#c9a81e')]);
   tas.position.y = dl / 2; g.add(tas);
   const hk = hak === 'bok' ? new THREE.Mesh(new THREE.BoxGeometry(.04, .005, .022), toon('#9aa4ad')) : new THREE.Mesh(new THREE.BoxGeometry(.03, .004, .025), toon('#9aa4ad'));
-  if (hak === 'bok') { hk.position.set(.015 + .02, .0025, 0); const zg = new THREE.Mesh(new THREE.BoxGeometry(.005, .012, .022), toon('#9aa4ad')); zg.position.set(.054, .008, 0); g.add(zg); } else hk.position.set(0, .002, .0125); g.add(hk);   // hak na dole: zaczepia o spód lodu
+  if (hak === 'bok') hk.position.set(.015 + .02, .0025, 0); else hk.position.set(0, .002, .0125); g.add(hk);   // hak płaski: cały pod spodem lodu (nie wchodzi w lód)   // hak na dole: zaczepia o spód lodu
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = { kolysz: [], kolizja: [] }; return g;
 }

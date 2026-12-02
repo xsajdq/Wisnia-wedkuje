@@ -10,6 +10,7 @@ import { kladka } from './rekwizyty.js';
 import { ZIMA_LOD, spad, GORKA } from './swiat_lod.js';
 
 export const MIEJSCA_B = {};
+export const GRUBOSC_B = .10;   // lód 10 cm – dokładnie tyle, ile mówi lektor (miarka w filmie pokazuje 10 cm)
 // koryta: łamana środka, półszerokość koryta, głębokość, szerokość doliny (łagodne zbocza do wzgórz)
 export const RZEKA = { pkt: [[128, -104], [104, -80], [84, -62], [64, -36], [56, -27], [48, -17], [40, -9.5], [33, -4.5], [26, -2]], w: 3.6, gl: 1.5, dol: 10 };   // płynie z daleka (za las, aż do horyzontu)
 export const STRUMIEN = { pkt: [[13, -42], [12, -33], [10.8, -27], [9.6, -22.5], [9, -19.5]], w: 1.3, gl: .6, dol: 5 };
@@ -26,7 +27,7 @@ const koryto = (K, H) => (x, z) => { const y = H(x, z), [d] = odlLamanej(K.pkt, 
   return Math.min(y, lerp(dno, y, sm((d - K.w - 2) / K.dol))); };
 
 export function ZIMOWE_JEZIORO_B(pora = ZIMA_LOD) {
-  nowaScena({ ...pora, seed: 23 });
+  nowaScena({ ...pora, seed: 23, lod: true });   // lód: bez „pół na pół” przy kamerze tuż nad lodem (inaczej dolna część przekroju lodu barwiła się jak woda)
   const przereble = [], sciezki = [];
   const odc = (P, r) => P.slice(0, -1).map((p, i) => [p[0], p[1], P[i + 1][0], P[i + 1][1], r]);
   const otwarte = [
@@ -38,7 +39,7 @@ export function ZIMOWE_JEZIORO_B(pora = ZIMA_LOD) {
     [-29.5, -5, -27, 4, -.6, 1.6], [-26, -12.5, -23.5, -10.5, -.6, 1.6],  // przy trzcinach: ciemny, słabszy lód
   ];
   swiatJezioro({ polka: -1.5, gorka: GORKA, bezKonarow: true, snieg: true, teren: H => koryto(STRUMIEN, koryto(RZEKA, H)),
-    lodNowy: { przereble, sciezki, otwarte, nurt: [-.06, .045], rozmiar: 256, siatka: 560 }, przedLodem: () => {
+    lodNowy: { przereble, sciezki, otwarte, nurt: [-.06, .045], rozmiar: 256, siatka: 560, grubosc: GRUBOSC_B }, przedLodem: () => {
       // miejsce wędkarza: płaska półka (ok. 1,6 m), daleko od ujść; od brzegu ścieżka – po drodze sprawdza lód pierzchnią
       MIEJSCA_B.brzeg = [-33, -7];
       MIEJSCA_B.lowisko = [-22.5, -6.2];

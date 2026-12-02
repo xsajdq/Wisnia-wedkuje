@@ -56,8 +56,8 @@ float dOtw(vec2 p) { float d = 1e5; for (int i = 0; i < 16; i++) { vec2 a = uOtw
 const dOtw = (x, z) => { let d = 1e5; for (let i = 0; i < 16; i++) { const o = OTWARTE.value[i]; if (o.x > 9000) continue; const abx = o.z - o.x, abz = o.w - o.y, L = Math.max(abx * abx + abz * abz, 1e-4), h = Math.max(0, Math.min(1, ((x - o.x) * abx + (z - o.y) * abz) / L));
   d = Math.min(d, Math.hypot(x - o.x - abx * h, z - o.y - abz * h) - OTW_R.value[i]); } return d + .22 * Math.sin(x * 1.7 + z * .9) + .14 * Math.sin(x * 3.1 - z * 2.3) + .06 * Math.sin(x * 7.3 + z * 5.9); };
 normMat.onBeforeCompile = sh => { sh.uniforms.uDziury = PRZEREBLE; sh.uniforms.uLodY = PRZEREBLE_Y; sh.uniforms.uKamY = NORM_KAMY; sh.uniforms.uOtw = OTWARTE; sh.uniforms.uOtwR = OTW_R;
-  sh.vertexShader = 'varying vec3 vWl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWl = (modelMatrix * vec4(transformed, 1.)).xyz;');
-  sh.fragmentShader = GLSL_OTW + 'uniform vec3 uDziury[32]; uniform vec2 uLodY; uniform float uKamY; varying vec3 vWl;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (vWl.y > uLodY.x && vWl.y < uLodY.y) { for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z * .995) discard;\n    if (dOtw(vWl.xz) < 0.) discard;\n    if (vWl.y < uLodY.x + .02 && uKamY > vWl.y + .001) discard; }'); };
+  sh.vertexShader = 'varying vec3 vWl; varying float vPoz;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWl = (modelMatrix * vec4(transformed, 1.)).xyz; vPoz = abs(normalize(mat3(modelMatrix) * objectNormal).y);');
+  sh.fragmentShader = GLSL_OTW + 'uniform vec3 uDziury[32]; uniform vec2 uLodY; uniform float uKamY; varying vec3 vWl; varying float vPoz;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (vWl.y > uLodY.x && vWl.y < uLodY.y) { for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z * .995) discard;\n    if (dOtw(vWl.xz) < 0.) discard;\n    if (vPoz > .7 && vWl.y < uLodY.x + .02 && uKamY > vWl.y + .001) discard; }   /* tylko poziomy spód lodu – pionowa ściana przekroju zostaje (inaczej znikał jej dolny centymetr) */'); };
 normMat.customProgramCacheKey = () => 'normPrzereble';   // obustronnie: cienkie płaty (skrzydła mew, liście) zasłaniają tło także w przebiegu głębi – tusz tła nie prześwituje
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const kompozycja = new THREE.ShaderMaterial({
@@ -438,12 +438,12 @@ function wytnijPrzereble(m) { const w = m.onBeforeCompile;
 const tnij = m => Object.assign(m, { clippingPlanes: CIECIE, clipIntersection: true });   // materiał lodu cięty przekrojem
 // rekwizyty leżące na lodzie (czerpak, świder…) znikają w przekroju razem z lodem i wracają, gdy przekrój się zamyka (nie wiszą w powietrzu)
 export function tnijZLodem(o) { o.traverse(c => { if (!c.material) return; c.material = (Array.isArray(c.material) ? c.material : [c.material]).map(m => tnij(m.clone())); if (c.material.length === 1) c.material = c.material[0]; }); return o; }
-let LOD_PRZEKROJ = null;
+let LOD_PRZEKROJ = null, LOD_LUSTRO = null;   // LOD_LUSTRO: lustro połyń – w przekroju ukryte (w przebiegu maski nie jest cięte i zasłaniało dół ściany lodu)
 let _posw = null; const POSWIATA = () => _posw || (_posw = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   gr.addColorStop(0, 'rgba(235,250,255,1)'); gr.addColorStop(.33, 'rgba(220,245,255,.75)'); gr.addColorStop(1, 'rgba(220,245,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })());
 function lodJeziora(o = {}) {
   const GR = o.grubosc ?? .16, yG = .055, yD = yG - GR, yW = yG - GR * (o.lustro ?? .5),   /* yW: lustro wody w przerębli (część grubości lodu od wierzchu) */ przereble = o.przereble || [], S = o.rozmiar ?? 130, N = o.siatka ?? 300;   /* rozmiar: większa tafla (np. rzeka płynąca w dal) */
-  kompozycja.uniforms.wodaY.value = yD; CIECIE[1].constant = yD - .004; PRZEREBLE_Y.value.set(yD - .01, yG + .03); CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6);
+  LOD_LUSTRO = null; kompozycja.uniforms.wodaY.value = yD; CIECIE[1].constant = yD - .004; PRZEREBLE_Y.value.set(yD - .01, yG + .03); CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6);
   przereble.forEach(([x, z, r = .1], i) => PRZEREBLE.value[i].set(x, z, r)); for (let i = przereble.length; i < 32; i++) PRZEREBLE.value[i].set(9999, 9999, 0);
   for (let i = 0; i < 16; i++) { const p = (o.otwarte || [])[i]; if (p) { OTWARTE.value[i].set(p[0], p[1], p[2], p[3]); OTW_R.value[i] = p[4]; } else { OTWARTE.value[i].set(9999, 9999, 9999, 9999); OTW_R.value[i] = 0; } }
   const cienki = (x, z) => { let m = 0; for (const p of o.otwarte || []) { const abx = p[2] - p[0], abz = p[3] - p[1], h = Math.max(0, Math.min(1, ((x - p[0]) * abx + (z - p[1]) * abz) / Math.max(abx * abx + abz * abz, 1e-4)));
@@ -485,7 +485,7 @@ function lodJeziora(o = {}) {
     og.strokeStyle = 'rgba(190,225,235,.35)'; og.lineCap = 'round'; for (let i = 0; i < 60; i++) { const x = R() * 256, y = R() * 256; og.lineWidth = 1 + R() * 1.5; og.beginPath(); og.moveTo(x, y); og.lineTo(x + 10 + R() * 26, y + (R() - .5) * 3); og.stroke(); }
     const ot = new THREE.CanvasTexture(oc); ot.colorSpace = THREE.SRGBColorSpace; ot.wrapS = ot.wrapT = THREE.RepeatWrapping; ot.repeat.set(S / 5, S / 5);
     const lw = new THREE.Mesh(new THREE.PlaneGeometry(S, S).rotateX(-Math.PI / 2), tnij(new THREE.MeshBasicMaterial({ map: ot, transparent: true, opacity: .93 })));
-    lw.layers.set(NOINK); lw.layers.enable(POSTACIE); add(lw, 0, yW - .004, 0); tafle.push([ot, o.nurt?.[0] ?? -.05, o.nurt?.[1] ?? .02, lw]); }   // spód lodu: nie „zanurzony” obiekt (zachowuje otwory i kolejność)
+    lw.layers.set(NOINK); lw.layers.enable(POSTACIE); add(lw, 0, yW - .004, 0); LOD_LUSTRO = lw; tafle.push([ot, o.nurt?.[0] ?? -.05, o.nurt?.[1] ?? .02, lw]); }   // spód lodu: nie „zanurzony” obiekt (zachowuje otwory i kolejność)
   // przeręble
   const wodaM = tnij(new THREE.MeshBasicMaterial({ color: '#2b5466', transparent: true, opacity: .9 })),
     wodaSlupM = tnij(new THREE.MeshBasicMaterial({ color: '#3c7487', transparent: true, opacity: .85, side: THREE.BackSide, depthWrite: false }));
@@ -593,6 +593,7 @@ function lodJeziora(o = {}) {
 function przekrojLodu(p) {
   if (!LOD_PRZEKROJ) return;
   const { yG, yD, sciana } = LOD_PRZEKROJ;
+  if (LOD_LUSTRO) LOD_LUSTRO.visible = !p;
   if (!p) { CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6); for (const k of [2, 3, 4]) CIECIE[k].set(new THREE.Vector3(1, 0, 0), -1e6); sciana.visible = false; return; }
   const n = new THREE.Vector3(-Math.sin(p.kier ?? 0), 0, -Math.cos(p.kier ?? 0)), P = new THREE.Vector3(p.x, 0, p.z);
   CIECIE[0].setFromNormalAndCoplanarPoint(n, P);
@@ -1232,6 +1233,9 @@ window.zdarzeniaAudio = () => {
   return z2.map(e => ({ ...e, t: naRzecz(e.t) }));
 };
 window.tloAudio = () => CFG.tlo(numer);
+window.rzut = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return [+(((v.x + 1) / 2) * 1080).toFixed(1), +(((1 - v.y) / 2) * 1920).toFixed(1)]; };
+window.trafienie = (px, py) => { const rc = new THREE.Raycaster(); rc.layers.enableAll(); rc.setFromCamera(new THREE.Vector2(px / 1080 * 2 - 1, 1 - py / 1920 * 2), camera); const h = rc.intersectObjects(scene.children, true).filter(i => i.object.visible).slice(0, 4); return h.map(i => [i.object.name || i.object.type, i.object.geometry?.type, +i.distance.toFixed(3), i.point.toArray().map(a => +a.toFixed(3))]); };
+window.diagPrzekroj = () => LOD_PRZEKROJ && { yG: LOD_PRZEKROJ.yG, yD: LOD_PRZEKROJ.yD, sciana: LOD_PRZEKROJ.sciana.position.toArray(), h: LOD_PRZEKROJ.sciana.geometry.parameters.height, wid: LOD_PRZEKROJ.sciana.visible, kam: camera.position.toArray() };   // diagnostyka przekroju lodu
 window.scena = (n, t) => { window.zbuduj(n); window.klatka(t ?? DLUGOSC - .3); };
 window.__dzwiekiDl = () => dzwieki.length; window.__dzwiekiUtnij = n => { dzwieki.length = n; };   // ujęcie ciągłe: obiekty poprzedniej sceny bez jej dźwięków
 window.__scene = () => scene; window.__cam = () => camera; window.__THREE = THREE;
