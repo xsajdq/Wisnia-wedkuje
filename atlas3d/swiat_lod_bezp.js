@@ -10,7 +10,7 @@ import { ZIMA_LOD, spad, GORKA } from './swiat_lod.js';
 
 export const MIEJSCA_B = {};
 // koryta: łamana środka, półszerokość koryta, głębokość, szerokość doliny (łagodne zbocza do wzgórz)
-export const RZEKA = { pkt: [[64, -36], [56, -27], [48, -17], [40, -9.5], [33, -4.5], [26, -2]], w: 3.6, gl: 1.5, dol: 10 };
+export const RZEKA = { pkt: [[128, -104], [104, -80], [84, -62], [64, -36], [56, -27], [48, -17], [40, -9.5], [33, -4.5], [26, -2]], w: 3.6, gl: 1.5, dol: 10 };   // płynie z daleka (za las, aż do horyzontu)
 export const STRUMIEN = { pkt: [[13, -42], [12, -33], [10.8, -27], [9.6, -22.5], [9, -19.5]], w: 1.3, gl: .6, dol: 5 };
 
 // odległość od łamanej i parametr wzdłuż niej (0 = źródło, 1 = ujście)
@@ -29,20 +29,20 @@ export function ZIMOWE_JEZIORO_B(pora = ZIMA_LOD) {
   const przereble = [], sciezki = [];
   const odc = (P, r) => P.slice(0, -1).map((p, i) => [p[0], p[1], P[i + 1][0], P[i + 1][1], r]);
   const otwarte = [
-    ...odc(RZEKA.pkt.slice(0, 5), 1.1).map(e => [...e, 2.2]),                         // nurt rzeki: otwarta woda środkiem koryta
+    ...odc(RZEKA.pkt.slice(0, 8), 1.1).map(e => [...e, 2.2]),                         // nurt rzeki: otwarta woda środkiem koryta
     [28.5, -2.8, 24.5, -1.2, 2.3, 3.5],                              // ujście rzeki w jeziorze: połynia
     [10.8, -27, 9.6, -22.5, .35, 1.2], [9.8, -22.8, 9.1, -19.8, 1, 2.2],   // strumień i jego ujście
     [-20, 18.6, -20, 15.6, -.25, 1.4],                         // wokół pali pomostu: ciemny lód, miejscami szpary
-    [-23.4, 13.15, -22.6, 12.85, .75, 1.8],                     // przerębel po załamaniu lodu (scena: wpadłeś)                                   // wokół pali pomostu: ciemny lód, miejscami szpary
+    [-20.9, 9.65, -20.1, 9.35, .75, 1.8],                       // przerębel po załamaniu lodu (scena: wpadłeś) – z dala od płycizny
     [-29.5, -5, -27, 4, -.6, 1.6], [-26, -12.5, -23.5, -10.5, -.6, 1.6],  // przy trzcinach: ciemny, słabszy lód
   ];
   swiatJezioro({ polka: -1.5, gorka: GORKA, bezKonarow: true, snieg: true, teren: H => koryto(STRUMIEN, koryto(RZEKA, H)),
-    lodNowy: { przereble, sciezki, otwarte, nurt: [-.06, .045] }, przedLodem: () => {
+    lodNowy: { przereble, sciezki, otwarte, nurt: [-.06, .045], rozmiar: 256, siatka: 560 }, przedLodem: () => {
       // miejsce wędkarza: płaska półka (ok. 1,6 m), daleko od ujść; od brzegu ścieżka – po drodze sprawdza lód pierzchnią
       MIEJSCA_B.brzeg = [-33, -7];
       MIEJSCA_B.lowisko = [-22.5, -6.2];
       MIEJSCA_B.druga = [-21.2, -7.6];   // drugi otwór (pomiar dalej od brzegu)
-      MIEJSCA_B.ujscie = [26.5, -2]; MIEJSCA_B.rzeka = [44, -13]; MIEJSCA_B.strumien = [9.4, -21.5]; MIEJSCA_B.pomost = [-20, 16.5]; MIEJSCA_B.wypadek = [-23, 13]; MIEJSCA_B.p6 = [-27.4, -9.4]; MIEJSCA_B.brzegW = [-30.5, 14.4]; MIEJSCA_B.trzciny = [-27.5, -2];
+      MIEJSCA_B.ujscie = [26.5, -2]; MIEJSCA_B.rzeka = [44, -13]; MIEJSCA_B.strumien = [9.4, -21.5]; MIEJSCA_B.pomost = [-20, 16.5]; MIEJSCA_B.wypadek = [-20.5, 9.5]; MIEJSCA_B.p6 = [-27.4, -9.4]; MIEJSCA_B.brzegW = [-30.5, 11.6]; MIEJSCA_B.trzciny = [-27.5, -2];
       MIEJSCA_B.srodek = [2, -2];
       przereble.push([...MIEJSCA_B.lowisko, .075, { czysta: true, kier: 1.2 }], [...MIEJSCA_B.druga, .075, { kier: 2 }]);
       sciezki.push([[-36, -7.6], [-30, -7.2], [MIEJSCA_B.lowisko[0] - .9, MIEJSCA_B.lowisko[1] - .2]], [[-31, -7.3], [-28.6, -8.4], [MIEJSCA_B.p6[0] - .2, MIEJSCA_B.p6[1] + .2]],

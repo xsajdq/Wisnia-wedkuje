@@ -1599,6 +1599,8 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     klatka.position.y = (.1 + .002 * odd) * H;
     nogi.forEach(({ biodro, kolano, kostka, sx }) => { if (siedzi) { biodro.rotation.set(-1.45, 0, 0); kolano.rotation.x = 1.45; kostka.rotation.x = 0; }
       else { biodro.rotation.set(lerp(-S.kolana * .9, -.08, kl), 0, sx * (.035 + .008 * kol * sx) * (1 - kl) + sx * .06 * kl); kolano.rotation.x = lerp(S.kolana * 1.8, 1.62, kl); kostka.rotation.x = lerp(-S.kolana * .9, .9, kl);
+        if (st.nogiRoz) biodro.rotation.z += sx * .5 * st.nogiRoz;   // nogi rozstawione na boki (np. leżenie na lodzie – rozłożony ciężar)
+        if (st.kopanie) { const f = t * 7.5 + (sx > 0 ? 0 : Math.PI); biodro.rotation.x += .35 * st.kopanie * Math.sin(f); kolano.rotation.x += .5 * st.kopanie * Math.max(0, Math.sin(f + 1.2)); kostka.rotation.x += .4 * st.kopanie; }   // pracuje nogami (żabka/nożyce w wodzie)
         if (st.chod) { const f = (st.krok ?? 0) + (sx > 0 ? 0 : Math.PI), c = st.chod; biodro.rotation.x += -.42 * c * Math.sin(f); const zg = .75 * c * Math.max(0, Math.cos(f)); kolano.rotation.x += zg; kostka.rotation.x += -.35 * zg + .15 * c * Math.sin(f); } } });   // chód: st.krok – faza kroku (rad), st.chod – waga 0..1 (płynne ruszanie i zatrzymanie)
     if (st.chod && !siedzi) miednica.position.y += .012 * H * st.chod * Math.cos(2 * (st.krok ?? 0));   // lekkie bujanie bioder w rytmie kroków
     glowa.rotation.set(S.gX + .025 * odd, .14 * Math.sin(t * .35 + faza) * (1 - S.ugiecie * .6), .03 * Math.sin(t * 1.1 + faza) + (st.glowa ?? 0));

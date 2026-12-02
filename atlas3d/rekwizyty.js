@@ -613,8 +613,9 @@ export function kolce({ uklad = 'lezy', kolor = '#ff7a1a', linka = '#2f6fd0' } =
     return r; };
   const A = raczka(), B = raczka(); g.add(A, B);
   let pts;
-  if (uklad === 'szyja') { A.position.set(-.07, 0, 0); A.rotation.z = .25; B.position.set(.07, 0, 0); B.rotation.z = -.25;
-    pts = [V(-.095, .1, 0), V(-.12, .3, -.05), V(-.08, .48, -.12), V(0, .52, -.14), V(.08, .48, -.12), V(.12, .3, -.05), V(.095, .1, 0)]; }
+  if (uklad === 'szyja') {   // wiszą swobodnie na piersi (kolce w dół), linka idzie po bokach szyi i za kark – punkt (0,0,0) = środek między rączkami na piersi
+    A.position.set(-.05, -.1, 0); A.rotation.set(-.05, 0, -.06); B.position.set(.05, -.1, 0); B.rotation.set(-.05, 0, .06);
+    pts = [V(-.056, .002, 0), V(-.075, .08, -.01), V(-.085, .17, -.06), V(-.075, .25, -.15), V(-.04, .28, -.23), V(0, .285, -.25), V(.04, .28, -.23), V(.075, .25, -.15), V(.085, .17, -.06), V(.075, .08, -.01), V(.056, .002, 0)]; }
   else { A.rotation.z = -Math.PI / 2; A.position.set(.042, .016, 0); B.rotation.z = Math.PI / 2; B.position.set(-.042, .016, 0);   /* kolce skierowane do siebie (schowane) */
     pts = [V(.15, .016, 0), V(.22, .012, .07), V(.16, .01, .2), V(0, .01, .25), V(-.16, .01, .2), V(-.22, .012, .07), V(-.15, .016, 0)]; }
   g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .003, 5), lk));

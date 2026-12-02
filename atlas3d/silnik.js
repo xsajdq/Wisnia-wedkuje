@@ -442,7 +442,7 @@ let LOD_PRZEKROJ = null;
 let _posw = null; const POSWIATA = () => _posw || (_posw = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   gr.addColorStop(0, 'rgba(235,250,255,1)'); gr.addColorStop(.33, 'rgba(220,245,255,.75)'); gr.addColorStop(1, 'rgba(220,245,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })());
 function lodJeziora(o = {}) {
-  const GR = o.grubosc ?? .16, yG = .055, yD = yG - GR, yW = yG - GR * (o.lustro ?? .5),   /* yW: lustro wody w przerębli (część grubości lodu od wierzchu) */ przereble = o.przereble || [], S = 130, N = 300;
+  const GR = o.grubosc ?? .16, yG = .055, yD = yG - GR, yW = yG - GR * (o.lustro ?? .5),   /* yW: lustro wody w przerębli (część grubości lodu od wierzchu) */ przereble = o.przereble || [], S = o.rozmiar ?? 130, N = o.siatka ?? 300;   /* rozmiar: większa tafla (np. rzeka płynąca w dal) */
   kompozycja.uniforms.wodaY.value = yD; CIECIE[1].constant = yD - .004; PRZEREBLE_Y.value.set(yD - .01, yG + .03); CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6);
   przereble.forEach(([x, z, r = .1], i) => PRZEREBLE.value[i].set(x, z, r)); for (let i = przereble.length; i < 32; i++) PRZEREBLE.value[i].set(9999, 9999, 0);
   for (let i = 0; i < 16; i++) { const p = (o.otwarte || [])[i]; if (p) { OTWARTE.value[i].set(p[0], p[1], p[2], p[3]); OTW_R.value[i] = p[4]; } else { OTWARTE.value[i].set(9999, 9999, 9999, 9999); OTW_R.value[i] = 0; } }
