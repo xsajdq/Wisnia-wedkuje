@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Szczupak – jak i gdzie łowić (3D, YouTube) – makieta</title>
+<link href="fonty/fonty.css" rel="stylesheet">
+<link rel="stylesheet" href="styl3d.css">
+<style>
+  .postep { display: none !important; }
+  .chip.miejsce { top: 150px; }
+  .rozdz { position: absolute; left: 64px; top: 230px; background: #241726; color: #fff; padding: 14px 26px; border-radius: 18px; font: 900 34px Inter; letter-spacing: 2px; }
+  .rozdz b { color: var(--zolty); margin-right: 12px; }
+  .lista { position: absolute; left: 64px; right: 64px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .lista .karta { position: static; font: 800 34px Inter; padding: 14px 22px; }
+  .karta.c { background: #ff8a5c; } .karta.n { background: #9fe0ff; } .karta.g { background: #9be27a; }
+  .porownanie { position: absolute; top: 1560px; width: 560px; text-align: center; font: 900 40px Inter; padding: 16px; border-radius: 22px; border: 5px solid #241726; box-shadow: 0 7px 0 #241726; color: #241726; }
+  .ikony { position: absolute; left: 64px; display: flex; flex-wrap: wrap; gap: 14px; max-width: 1300px; }
+  .ikony div { width: 240px; background: #fff; color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; font: 900 28px/1.1 Inter; padding: 14px; text-align: center; }
+  .ikony div i { display: block; font-style: normal; font-size: 56px; margin-bottom: 6px; }
+  .ikony div.x { background: #ffd2c2; } .ikony div.v { background: #d9f6c8; }
+  .plansza2d { position: absolute; right: 64px; width: 860px; border-radius: 28px; border: 6px solid #241726; box-shadow: 0 9px 0 #241726; overflow: hidden; background: #fff; }
+  .plansza2d svg, .plansza2d img { display: block; width: 100%; }
+  .kropki { position: absolute; font: 400 64px Anton; color: #241726; background: var(--zolty); border: 5px solid #241726; border-radius: 50%; width: 92px; height: 92px; text-align: center; line-height: 82px; box-shadow: 0 6px 0 #241726; transform: translate(-50%, -50%); }
+  .licz { position: absolute; left: 64px; top: 880px; display: flex; gap: 14px; }
+  .licz span { color: #241726; font: 900 40px Inter; padding: 12px 22px; border-radius: 16px; background: #fff; border: 5px solid #241726; box-shadow: 0 6px 0 #241726; }
+  .licz span.p { background: #ff8a5c; } .licz span.g { background: #9be27a; }
+  .tytulowa { position: absolute; left: 64px; top: 300px; text-align: left; }
+  .tytulowa h2 { font: 400 150px/1 Anton; color: #fff; -webkit-text-stroke: 4px #241726; text-shadow: 0 8px 0 #241726; }
+  .tytulowa h2 span { color: var(--zolty); }
+  .kafle { position: absolute; left: 64px; top: 1180px; width: 1240px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .kafle div { background: #fff; color: #241726; border: 4px solid #241726; border-radius: 14px; box-shadow: 0 5px 0 #241726; font: 900 24px Inter; padding: 8px 10px; }
+  .kafle div b { color: #e0661f; margin-right: 6px; }
+  .koniec { position: absolute; left: 110px; width: 900px; top: 190px; padding: 44px 40px 40px; text-align: center; background: var(--zolty); border: 7px solid #241726; border-radius: 40px; box-shadow: 0 14px 0 #241726, 0 30px 60px rgba(0,0,0,.45); transform: rotate(-2deg); }
+  .k-pyt { font: 400 84px/1.02 Anton; text-transform: uppercase; color: #241726; }
+  .k-atlas { margin-top: 24px; font: 800 38px/1.25 Inter; color: #241726; }
+  .k-atlas b { background: #fff; padding: 0 10px; border-radius: 10px; border: 3px solid #241726; }
+  .obserwuj { position: absolute; right: 110px; width: 700px; top: 360px; text-align: center; background: #e2452a; border: 7px solid #241726; border-radius: 36px; padding: 26px 20px 30px; box-shadow: 0 12px 0 #241726, 0 26px 50px rgba(0,0,0,.4); transform: rotate(1.5deg); }
+  .obserwuj span { display: block; font: 400 120px/1 Anton; color: #fff; -webkit-text-stroke: 3px #241726; text-shadow: 0 6px 0 #241726; letter-spacing: 4px; }
+  .obserwuj b { display: block; margin-top: 10px; font: 900 56px Inter; color: var(--zolty); text-shadow: 0 4px 0 #241726; }
+  .obserwuj i { display: block; margin-top: 12px; font: 700 30px Inter; font-style: normal; color: #fff; }
+  .metna { position: absolute; inset: 0; background: rgba(120,104,60,.45); }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<script type="module">
+// FILM „Szczupak – jak i gdzie łowić” (atlas3d/scenariusze/szczupak_jak.md, 46 scen, 13 rozdziałów). Teraz MAKIETA: jeden kadr na scenę.
+// Świat szczupaka (swiat_szczupak.js) – inne jezioro i rzeka niż w filmie o okoniu (mniej powtórek). Wędkarz 3D.
+import { nowaScena, kam, trzciny, palki, grzybienie, grazele, rdestnice, rogatki, laka, zatopioneDrzewo, konar, kamien, pomost, postaw, plyw, pokaz,
+  szczupak, plotka3d, ukleja3d, wedkarz3d, sciezka, wskaz, etykieta, przypnij, wToni, element, PRZYNETY, babelki, mul, promienie, kregi, wazka, ustawObszar,
+  rzekaX, brzegX, ZATOKA, nurtLinia, TEREN, LATO, ZLOTA, JESIEN, ZIMA, NOC, DESZCZ, ksiezyc, deszcz, mewy, zylka, snieg, slonce, uruchom } from './silnik.js';
+import { SPRZET } from './sprzet.js';
+import { REKWIZYTY, krople, rozbryzg } from './rekwizyty.js';
+import { THREE, sm, lerp, atak, anim, dzwiek, camera } from './silnik.js';
+import { JEZIORO, RZEKA, brzeg, ZAT, PX, lodka } from './swiat_szczupak.js';
+
+// ---------- pomocnicze ----------
+const POD = (x, z, n = 5) => { if (PREV) return; ustawObszar(x, z); babelki(); mul(); promienie(n); };
+const PODR = (x, z) => { if (PREV) return; ustawObszar(x, z); babelki(30); mul(300, '#d9cfa8', 2.4); promienie(4); };
+const CH = (t, od = .1) => `<div class="chip miejsce" data-od="${od}">${t}</div>`;
+const KR = (t, s = '', top = 1460, kl = '', od = .4) => `<div class="karta ${kl}" style="top:${top}px" data-od="${od}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
+const LI = (el, top = 1400, od = .3) => `<div class="lista" style="top:${top}px">${el.map(([t, kl = ''], i) => `<div class="karta ${kl}" data-od="${(od + i * .35).toFixed(2)}">${t}</div>`).join('')}</div>`;
+const IK = (el, top = 1100, od = .3) => `<div class="ikony" style="top:${top}px">${el.map(([i, t, kl = ''], k) => `<div class="${kl}" data-od="${(od + k * .3).toFixed(2)}"><i>${i}</i>${t}</div>`).join('')}</div>`;
+const RZ = (nr, t) => `<div class="rozdz" data-od=".1"><b>${nr}</b>${t}</div>`;
+const PZ = (lewy, prawy) => LI([[lewy, 'g'], [prawy, 'c']], 1460, .2);   // poziom: porównanie ✓/✗ jako lista (karty .porownanie wypadały poza kadr)
+const PL = (svg, top = 400, od = .3) => `<div class="plansza2d" style="top:${top}px" data-od="${od}">${svg}</div>`;
+const WED = (st = {}, x = PX, z = -3.6, kier = 0, y = .65) => { const k = x + ',' + z; if (PREV && WEDY.has(k)) return WEDY.get(k); const w = postaw(wedkarz3d(1.9, { kierunek: kier, st: { mina: 'skupiony', ...st } }), x, y, z); if (!PREV) WEDY.set(k, w); return w; };   // ten sam wędkarz w ujęciu ciągłym
+const PRZ = (typ, o, x, y, z, lustro = false) => { const m = postaw(element(PRZYNETY[typ](o), { predkosc: .6 }), x, y, z); if (lustro) m.userData.wnetrze.scale.x = -1; return m; };   // lustro: nosem w lewo (płynie w −x)
+
+// ---------- plansze 2D (SVG, styl jak przekrój w okoniu: kontur #241726) ----------
+const INK = '#241726';
+let GID = 0;
+// szczupak 2D (plansze), anatomia wg FishBase/Wikipedii: bardzo wydłużone ciało, długa spłaszczona głowa (ok. 1/4 długości) z „kaczym dziobem”,
+// żuchwa lekko wysunięta, oko wysoko, jedna płetwa grzbietowa daleko z tyłu nad odbytową, brzuszne w połowie ciała, piersiowe nisko za pokrywą,
+// ogon wcięty; grzbiet ciemnooliwkowy → boki zielone z rzędami jasnych plamek-fasolek → brzuch kremowy; płetwy brązowe z ciemnymi plamkami
+const SZCZ = (s = 1, kol = '#7a9a3e') => { const id = 'sz' + (++GID), w = v => (v / s).toFixed(2);
+  const BODY = 'M-190 -4 C-176 -16 -150 -26 -110 -30 C-40 -36 40 -36 96 -31 C130 -27 156 -22 178 -17 C196 -13 211 -9 222 -6 L222 -3 C206 -1 191 1 180 3 L219 6 C212 12 196 16 170 17 C130 21 96 26 40 30 C-30 34 -100 30 -150 20 C-170 16 -184 8 -190 -4Z';
+  const plet = 'fill="#a8893c"', pl = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .6}" fill="#5a4a20" opacity=".55"/>`;
+  return `<g transform="scale(${s})"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5a24"/><stop offset=".38" stop-color="${kol}"/><stop offset=".72" stop-color="#c8d28a"/><stop offset="1" stop-color="#f2f0d6"/></linearGradient>
+    <clipPath id="${id}c"><path d="${BODY}"/></clipPath></defs>
+  <g stroke="${INK}" stroke-width="${w(4.5)}" stroke-linejoin="round">
+    <path d="M-186 -6 C-200 -14 -214 -30 -236 -44 C-232 -26 -226 -10 -218 -1 C-226 8 -232 24 -236 42 C-214 30 -200 14 -186 6Z" ${plet}/>
+    <path d="M-154 -23 C-150 -34 -142 -46 -130 -49 C-116 -47 -104 -40 -98 -31Z" ${plet}/>
+    <path d="M-154 18 C-150 30 -140 42 -128 44 C-114 42 -104 35 -100 27Z" ${plet}/>
+    <path d="M-26 30 C-20 46 -6 52 6 51 C4 42 0 35 -2 31Z" fill="#c99a42"/>
+    <path d="${BODY}" fill="url(#${id})" stroke-width="${w(6)}"/></g>
+  <g>${pl(-214, -24, 5)}${pl(-214, 22, 5)}${pl(-226, 0, 4)}${pl(-132, -38, 4.5)}${pl(-118, -42, 3.5)}${pl(-132, 33, 4.5)}${pl(-118, 37, 3.5)}</g>
+  <g stroke="${INK}" stroke-width="${w(1.6)}" opacity=".35" fill="none"><path d="M-142 -26 L-136 -44 M-130 -28 L-124 -47 M-118 -30 L-112 -44 M-142 21 L-136 38 M-130 24 L-124 41 M-118 26 L-112 38"/></g>
+  <g clip-path="url(#${id}c)"><g fill="#eef0b4" opacity=".9">${[[-160, -10], [-138, 4], [-118, -16], [-96, 0], [-74, -20], [-52, -2], [-30, -22], [-8, -4], [14, -22], [36, -4], [58, -20], [80, -6], [-150, 12], [-108, 14], [-64, 16], [-20, 16], [24, 14], [66, 10]].map(([x, y]) => `<path d="M${x - 8} ${y} C${x - 6} ${y - 5} ${x + 6} ${y - 6} ${x + 8} ${y - 1} C${x + 6} ${y + 4} ${x - 4} ${y + 5} ${x - 8} ${y}Z"/>`).join('')}</g>
+    <path d="M-182 2 C-100 -2 20 -6 118 -8" fill="none" stroke="#2f4418" stroke-width="${w(2)}" stroke-dasharray="${w(6)} ${w(5)}" opacity=".6"/></g>
+  <path d="M128 -28 C116 -10 116 10 128 24" fill="none" stroke="${INK}" stroke-width="${w(3.5)}" opacity=".75"/><path d="M112 -22 C106 -6 108 8 115 18" fill="none" stroke="${INK}" stroke-width="${w(2)}" opacity=".35"/>
+  <path d="M112 14 C96 26 80 34 66 34 C76 24 92 16 108 10Z" fill="#c99a42" stroke="${INK}" stroke-width="${w(3)}"/>
+  <circle cx="198" cy="-11" r="2.2" fill="${INK}"/>
+  <circle cx="166" cy="-17" r="8.5" fill="#ffd23a" stroke="${INK}" stroke-width="${w(3)}"/><circle cx="168" cy="-17" r="4.2" fill="${INK}"/><circle cx="169.5" cy="-19" r="1.6" fill="#fff"/></g>`; };
+// płotka 2D, anatomia: wyższe, bocznie spłaszczone ciało, płetwa grzbietowa nad brzusznymi, płetwy brzuszne i odbytowa czerwone,
+// piersiowe pomarańczowe, ogon wcięty szaroczerwony, oko z czerwoną tęczówką, mały pysk końcowy, linia boczna łukiem w dół, łuski
+const PLOC = (x, y, s) => { const id = 'pl' + (++GID), w = v => (v / s).toFixed(2), BODY = 'M-58 0 C-48 -20 -16 -30 12 -28 C36 -26 54 -14 62 -2 C58 6 40 22 10 24 C-20 26 -46 16 -58 0Z';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6c7e"/><stop offset=".45" stop-color="#c9d3da"/><stop offset="1" stop-color="#f6f7f6"/></linearGradient><clipPath id="${id}c"><path d="${BODY}"/></clipPath></defs>
+  <g stroke="${INK}" stroke-width="${w(4)}" stroke-linejoin="round"><path d="M-56 0 C-64 -8 -72 -16 -82 -22 C-78 -8 -78 8 -82 22 C-72 16 -64 8 -56 2Z" fill="#b8694e"/>
+    <path d="M-10 -27 L-2 -48 C8 -46 18 -36 21 -26Z" fill="#8a6f62"/><path d="M-6 22 C-4 32 4 38 11 36 C9 30 7 25 5 22Z" fill="#e04a2e"/><path d="M-32 17 C-32 28 -24 33 -17 31 C-19 25 -21 20 -23 18Z" fill="#e04a2e"/>
+    <path d="${BODY}" fill="url(#${id})" stroke-width="${w(5)}"/></g>
+  <g clip-path="url(#${id}c)" fill="none" stroke="#7d8b94" stroke-width="${w(1.2)}" opacity=".6"><path d="M-54 3 C-20 10 18 8 40 2" stroke="#3d4a52" stroke-dasharray="${w(3)} ${w(3)}"/></g>
+  <path d="M38 8 C30 16 22 19 17 17 C23 11 30 8 36 6Z" fill="#f0a060" stroke="${INK}" stroke-width="${w(2.5)}"/><path d="M40 -19 C33 -6 33 6 40 15" fill="none" stroke="${INK}" stroke-width="${w(2.5)}" opacity=".7"/>
+  <path d="M62 -2 L55 0" stroke="${INK}" stroke-width="${w(2.5)}" stroke-linecap="round"/>
+  <circle cx="47" cy="-7" r="6.5" fill="#e0402a" stroke="${INK}" stroke-width="${w(2.5)}"/><circle cx="48" cy="-7" r="3" fill="${INK}"/><circle cx="49" cy="-8.5" r="1.1" fill="#fff"/></g>`; };
+// 6. skala ofiar: szczupak 1 m, ofiary 10%, 20%, max ok. 1/3–1/2
+const SKALA = `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-weight="900"><rect width="960" height="600" fill="#e9f7ff"/>
+  <g transform="translate(470 170)">${SZCZ(1.9)}</g><line x1="60" y1="300" x2="900" y2="300" stroke="${INK}" stroke-width="5"/><text x="480" y="340" text-anchor="middle" font-size="34" fill="${INK}">szczupak = 100%</text>
+  ${PLOC(185, 452, .7)}<text x="185" y="540" text-anchor="middle" font-size="34" fill="${INK}">10%</text>${PLOC(375, 452, 1.3)}<text x="375" y="540" text-anchor="middle" font-size="34" fill="${INK}">20%</text>
+  <g opacity=".55">${PLOC(720, 450, 2.6)}</g><text x="720" y="572" text-anchor="middle" font-size="30" fill="#b0361f">rzadko: ⅓–½</text>
+  <rect x="80" y="400" width="420" height="180" rx="20" fill="none" stroke="#3a9a3a" stroke-width="6" stroke-dasharray="14 10"/><text x="290" y="395" text-anchor="middle" font-size="28" fill="#2f7a2f">✓ najczęściej</text></svg>`;
+// 8. przekrój latem: duży w chłodnej warstwie (16–21 °C), mały pod grzybieniami w ciepłej
+const PRZEKROJ2 = `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-weight="900">
+  <rect width="960" height="600" fill="#bfe6ff"/><path d="M0 92 H960 V250 H0Z" fill="#7fd6e6"/><path d="M0 250 H960 V430 H0Z" fill="#3f97c4"/><path d="M0 430 H960 V600 H0Z" fill="#53656f"/>
+  <path d="M0 250 H960 M0 430 H960" stroke="${INK}" stroke-width="3" stroke-dasharray="16 12" opacity=".7"/>
+  <path d="M0 92 C120 92 160 230 270 320 S560 560 960 575 V600 H0Z" fill="#8a6f4a" stroke="${INK}" stroke-width="6"/>
+  <g transform="translate(330 86)">${[0, 1, 2].map(i => `<ellipse cx="${i * 58}" cy="0" rx="34" ry="10" fill="#5f9a3a" stroke="${INK}" stroke-width="4"/><path d="M${i * 58} 8 V40" stroke="#4f7a2a" stroke-width="4"/>`).join('')}</g>
+  <g transform="translate(395 168)">${SZCZ(.42)}</g><text x="300" y="222" font-size="28" fill="${INK}">mały: kryjówka na płyciźnie</text>
+  <g transform="translate(600 330)">${SZCZ(.9)}</g>
+  <rect x="640" y="378" width="300" height="46" rx="12" fill="#fff" stroke="${INK}" stroke-width="4"/><text x="790" y="410" text-anchor="middle" font-size="28" fill="${INK}">duży: 16–21 °C</text>
+  <rect x="640" y="460" width="300" height="46" rx="12" fill="#ff8a5c" stroke="${INK}" stroke-width="4"/><text x="790" y="492" text-anchor="middle" font-size="28" fill="${INK}">mało tlenu ✗</text>
+  <text x="940" y="140" text-anchor="end" font-size="30" fill="${INK}">ciepła woda</text></svg>`;
+// 25. koło 30 mm: kotwica mieści się w kole (zgodna) i za duża kotwica
+const KOLO = `<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-weight="900"><rect width="960" height="520" fill="#fffbe9"/>
+  ${[[250, true], [700, false]].map(([cx, ok]) => { const r = ok ? 70 : 182; return `<circle cx="${cx}" cy="250" r="150" fill="none" stroke="${ok ? '#3a9a3a' : '#c0392b'}" stroke-width="8" stroke-dasharray="${ok ? '0' : '18 12'}"/>
+    <g stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"><path d="M${cx} 120 V250"/>${[-120, 0, 120].map(a => { const ar = a * Math.PI / 180; const x = cx + Math.sin(ar) * r, y = 250 + Math.cos(ar) * r; return `<path d="M${cx} 250 Q${(cx + x) / 2 + Math.cos(ar) * 30} ${(250 + y) / 2 - Math.sin(ar) * 30} ${x} ${y} l${-Math.cos(ar) * 18} ${Math.sin(ar) * 18}"/>`; }).join('')}</g>
+    <circle cx="${cx}" cy="112" r="14" fill="none" stroke="${INK}" stroke-width="8"/>`; }).join('')}
+  <text x="250" y="470" text-anchor="middle" font-size="40" fill="#2f7a2f">✓ w kole 30 mm</text><text x="700" y="470" text-anchor="middle" font-size="40" fill="#c0392b">✗ za duża</text></svg>`;
+// 40. stoper
+const STOPER = `<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-weight="900"><rect width="960" height="460" fill="#fffbe9"/>
+  <g transform="translate(250 245)"><circle r="160" fill="#fff" stroke="${INK}" stroke-width="10"/><rect x="-26" y="-212" width="52" height="40" rx="8" fill="${INK}"/><path d="M0 0 L0 -120" stroke="#c0392b" stroke-width="12" stroke-linecap="round"/><path d="M0 0 L82 70" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><circle r="16" fill="${INK}"/></g>
+  <text x="480" y="190" font-size="64" fill="#c0392b">5 min</text><text x="480" y="250" font-size="36" fill="${INK}">na powietrzu =</text><text x="480" y="298" font-size="36" fill="${INK}">godzina słabszego</text><text x="480" y="346" font-size="36" fill="${INK}">pływania</text>
+  <text x="480" y="412" font-size="42" fill="#2f7a2f">✓ jak najkrócej</text></svg>`;
+// 42. ikra: duża samica vs kilka małych
+const IKRA = `<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-weight="900"><rect width="960" height="500" fill="#e9f7ff"/>
+  <g transform="translate(275 170)">${SZCZ(1.05, '#7a9440')}</g>${Array.from({ length: 70 }, (_, i) => `<circle cx="${110 + (i % 14) * 22}" cy="${300 + Math.floor(i / 14) * 22}" r="9" fill="#ffc54a" stroke="${INK}" stroke-width="2"/>`).join('')}
+  ${[0, 1, 2].map(i => `<g transform="translate(700 ${110 + i * 70})">${SZCZ(.42, '#7a9440')}</g>`).join('')}${Array.from({ length: 18 }, (_, i) => `<circle cx="${610 + (i % 9) * 22}" cy="${340 + Math.floor(i / 9) * 22}" r="9" fill="#ffc54a" stroke="${INK}" stroke-width="2"/>`).join('')}
+  <text x="250" y="470" text-anchor="middle" font-size="36" fill="${INK}">1 duża samica</text><text x="700" y="470" text-anchor="middle" font-size="36" fill="${INK}">3 małe</text><text x="480" y="60" text-anchor="middle" font-size="30" fill="#7a5c00">schemat – nie w skali</text></svg>`;
+
+const R13 = ['jak poluje', 'jezioro', 'rzeka', 'kiedy łowić', 'szczupak się uczy', 'sprzęt', 'przynęty', 'prowadzenie', 'martwa rybka, żywiec, trolling', 'odprowadzenie', 'hol', 'wypuszczanie', 'duże samice'];
+const RN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII'];
+function lezy(x, z, nad = .2) { return TEREN(x, z) + nad; }
+// ---------- ujęcie ciągłe (decyzja użytkownika 24.11): kamera odjeżdża do nowego miejsca, ryby poprzedniej sceny żyją dalej (bez przenikania) ----------
+let PREV = false; const WEDY = new Map();
+const JZ = (...a) => PREV ? null : JEZIORO(...a), RZK = (...a) => PREV ? null : RZEKA(...a), DZ = (...a) => PREV ? null : dzwiek(...a);
+let PO_PRZELOCIE = 0;   // w ujęciu ciągłym napisy wchodzą po przelocie kamery
+const WSK = (...a) => { if (PREV) return null; if (a.length > 7) a[7] = Math.max(a[7], PO_PRZELOCIE); return wskaz(...a); }, PRZYP = (...a) => PREV ? null : przypnij(...a), MEWY = (...a) => PREV ? [] : mewy(...a), KREGI = (...a) => PREV ? null : kregi(...a);
+const WTONI = () => PREV ? null : wToni(), DESZ = (...a) => PREV ? null : deszcz(...a), SLON = (...a) => PREV ? null : slonce(...a), USTO = (...a) => PREV ? null : ustawObszar(...a);
+// obiekty sceny m dobudowane do sceny m+1: czas przesunięty o długość sceny m (ruch, animacje, chwile ataku), bez dźwięków
+function zPoprzedniej(m) { const D = DL[m - 1], sc = window.__scene(), n0 = sc.children.length, a0 = anim.length, d0 = window.__dzwiekiDl();
+  PREV = true; try { SC[m](); } finally { PREV = false; } window.__dzwiekiUtnij(d0);
+  for (let i = a0; i < anim.length; i++) { const f = anim[i]; anim[i] = t => f(t + D); }
+  for (const o of sc.children.slice(n0)) { const u = o.userData; if (o.renderOrder === 95 && o.material) { o.material = o.material.clone(); o.material.transparent = true; const m = o.material; anim.push(t => { m.opacity = 1 - sm(t / 1.2); o.visible = m.opacity > .01; }); }   // żyłka poprzedniej sceny płynnie znika
+    if (u.ruch) { const r = u.ruch; u.ruch = t => r(t + D); } if (u.pokaz !== undefined) u.pokaz -= D;
+    const R = u.ryba; if (R) { if (R.atakTs !== undefined) R.atakTs -= D; if (R.branieOd !== undefined) R.branieOd -= D; for (const k of ['esowanie', 'walka']) if (R[k]) { const f = R[k]; R[k] = t => f(t + D); } } } }
+// inne miejsce = cel kamery dalej niż 1,5 m (w tym samym miejscu zostaje przenikanie – obiekty nachodziłyby na siebie)
+const INNE_MIEJSCE = n => { const a = kamD(KAMY[n - 1])[1], b = kamD(KAMY[n])[1]; return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > 1.5; };
+
+// ---------- czasy scen (test bez lektora): słowa lektora / 2,6 słowa/s + zapas; sceny z akcją dłuższe ----------
+const DL = [13.5, 11.6667, 12.9167, 4.5, 11.3333, 9.5833, 8.6667, 16, 8.9167, 5.4167, 6.1667, 7.5, 4.6667, 8.9167, 8.3333, 7.5, 6.75, 8.1667, 6.0833, 7, 8.1667, 9.1667, 7.25, 9.5, 15.4167, 14.5833, 7.5833, 6.25, 10.25, 7.0833, 6.5, 11.3333, 10, 10.3333, 5.4167, 7.8333, 8.5833, 11.0833, 8.5833, 11.3333, 15.9167, 10.9167, 7.1667, 10];   // 25.11: długości scen dopasowane do lektora v5 (narzedzia/lektor_szczupak_v5.py)
+// świat sceny: ten sam świat i pora = jedno ciągłe ujęcie (przelot kamery zamiast fali)
+const SWIAT = n => ({ 15: 'R', 16: 'R', 17: 'R-', 20: 'JJ' }[n] || 'J');   // 24.11: lato, ciśnienie i koniec w świecie jeziora (przelot kamery zamiast fali)
+const CIAGLA = n => n > 1 && SWIAT(n) === SWIAT(n - 1);
+const kamD = v => typeof v === 'function' ? v() : v;
+const pchnij = ([p, c], k = .06) => [p.map((v, i) => v + (c[i] - v) * k), c];   // powolny najazd w trakcie sceny
+const GX = () => brzeg(2.66, -1), XG = () => rzekaX(4) + 9.4, XB = () => brzegX(-2, -1);
+// kamery scen: [pozycja, cel, opcje]
+const KAMY = {
+  1: [[-18.6, -.6, 3.2], [-19.8, -.9, -1.2], { fov: 52 }], 2: [[-12, -1.1, 3.6], [-18, -1.3, -1], { fov: 54 }], 3: [[-15.8, -1, 3.4], [-16.5, -1.2, .2], { fov: 50 }],
+  4: [[0, -1.2, 9], [-2, -1.6, 2], { fov: 56 }], 5: [[-14, -1.05, 3.4], [-14, -1.05, .4], { fov: 50 }], 6: [[-12, 18, 40], [-13, 0, 0], { fov: 50 }],
+  7: [[-19.5, -.9, 4.6], [-21.5, -1, -.4], { fov: 56 }], 8: [[-12, 18, 40], [-13, 0, 0], { fov: 50 }], 9: [[-11.5, -.6, 4.6], [-17, -1.4, -2], { fov: 56 }],
+  10: [[6.6, -1.3, 10.6], [3.6, -1.5, 6.2], { fov: 54 }],
+  11: () => { const [gx, gz] = GX(), ix = -Math.cos(2.66), iz = -Math.sin(2.66); return [[gx + ix * 2.6, -1.1, gz + iz * 2.6 + .8], [gx + .2, .1, gz], { fov: 62 }]; },
+  12: [[-24, 16, 28], [-38, 0, 13], { fov: 50 }], 13: [[-12.6, -1.3, -3.6], [-16.5, -1.8, -9.6], { fov: 52 }], 14: [[-6, 7, 24], [-14, 0, 4], { fov: 50 }],
+  15: [[2, 64, 40], [0, 0, -2], { fov: 50 }], 16: () => { const xg = XG(); return [[xg - 4.8, 0, 12], [xg - 4.2, -.8, 6], { stalaY: 0, fov: 56 }]; },
+  17: () => { const xb = XB(); return [[xb + 4, 0, 4.4], [xb + .2, -.4, -2], { stalaY: 0, fov: 54 }]; },
+  18: [[-24, 10, 26], [-38, 0, 13], { fov: 48 }], 19: [[-12.6, -1.3, -3.6], [-16.5, -2.2, -9.6], { fov: 52 }], 20: [[10.4, -1.6, 14], [6.8, -2, 9.8], { fov: 56 }],
+  21: [[-6, 7, 24], [-14, 0, 4], { fov: 50 }], 22: [[-15.4, -1.05, 3.8], [-15.2, -1.1, .4], { fov: 52, koniec: [[-13.9, -1, 3.5], [-14.3, -1.1, .6]] }], 23: [[-12, 78, 46], [-13, 0, 0], { fov: 50 }],
+  24: [[-14.5, -1.08, 1.6], [-14.85, -1.15, .4], { fov: 40 }], 25: [[-12.4, -1.05, 2.4], [-12.4, -1.05, .4], { fov: 50 }], 26: [[-3.6, 1.6, 4.4], [-3.9, 1.5, -3.6], { fov: 48 }],
+  27: [[-14, -1.05, 3.4], [-14, -1.05, .4], { fov: 50 }], 28: [[-16.6, -1.05, 3.2], [-16.6, -1.05, .4], { fov: 52 }], 29: [[-14, -1.05, 4.6], [-14, -1.05, .4], { fov: 50 }],
+  30: () => { const [gx, gz] = GX(), ix = -Math.cos(2.66), iz = -Math.sin(2.66); return [[gx + ix * 3.2, 0, gz + iz * 3.2 + 1], [gx + .2, -.2, gz], { stalaY: 0, fov: 56 }]; },
+  31: [[-11.5, 9, 10], [-17, -1, -1], { fov: 50 }], 32: () => { const X0 = PX - 2.2, Z0 = -12, yb = lezy(X0, Z0, .35); return [[X0 - 7.4, 0, Z0 + 3.2], [X0 + .6, -.6, Z0 + 3.6], { fov: 62, koniec: pchnij([[X0 - 5.4, -2, Z0 + 1.4], [X0 - .4, -2.1, Z0 + 1]]) }]; },
+  33: [[8, 4.2, 19], [0, 0, 8], { fov: 50 }], 34: [[-14, -1.05, 4.2], [-14, -1.05, .4], { fov: 50 }], 35: [[-18.8, -1.05, 3.6], [-18.8, -1.05, .4], { fov: 50 }],
+  36: () => [LBa(1.9, -1.15, 5.6), LBa(1.0, -.55, 2.0), { fov: 56 }]   /* hol spod wody */, 37: () => [LBa(.4, 1.9, 3.7), LBa(-.55, .2, .7), { fov: 54 }], 38: () => [LBa(-2.9, 1.3, .25), LBa(-.8, .6, -.05), { fov: 54 }],
+  39: () => [LBa(.25, 2.3, 1.3), LBa(.25, .33, 0), { fov: 50 }], 40: () => [LBa(1.55, 1.25, .3), LBa(-.25, .5, -.02), { fov: 46 }], 41: [[-12, 18, 40], [-13, 0, 0], { fov: 50 }],
+  42: [[-23.6, 0, 6.6], [-26.6, -.45, 2.8], { fov: 56 }], 43: [[-12, 18, 40], [-13, 0, 0], { fov: 50 }],
+  44: [[-15.8, -1, 3.4], [-16.5, -1.2, .2], { fov: 50 }] };
+// kamera sceny n: w ujęciu ciągłym klucz 0 = koniec poprzedniej sceny, szybki przelot do nowego miejsca, potem powolny najazd
+const KONIEC = n => { const [p, c, o = {}] = kamD(KAMY[n]); return o.koniec || pchnij([p, c]); };
+function K(n) { if (PREV) return; const [p, c, o = {}] = kamD(KAMY[n]), E = DL[n - 1], kon = KONIEC(n), { stalaY, koniec, ...reszta } = o;
+  const kl = CIAGLA(n) ? [[0, ...KONIEC(n - 1)], [Math.min(1.8, E * .35), p, c], [E, ...kon]] : [[0, p, c], [E, ...kon]];
+  kam(p, c, { ...reszta, ...(CIAGLA(n) || stalaY === undefined ? {} : { stalaY }), najazd: [0, 0], orbita: 0, klucze: kl }); SWIST(n, p); }
+// świst przelotu kamery w ujęciu ciągłym (głośniej przy dłuższym przelocie); bez przelotu (to samo miejsce) – cisza
+function SWIST(n, p) { if (PREV || !CIAGLA(n)) return; const a = KONIEC(n - 1)[0], d = Math.hypot(p[0] - a[0], p[1] - a[1], p[2] - a[2]); if (d > 2) DZ(.08, 'przejscie', Math.min(.85, .35 + d / 50)); }
+
+// ---------- ruch ryb: płynnie, głową do przodu, bez zawracania (zasada użytkownika); szybki tylko zryw ataku ----------
+const faza = (x, z) => Math.abs(Math.sin(x * 12.9898 + z * 78.233)) * 6;
+// szczupak: powolne dryfowanie do przodu z lekkim falowaniem (płetwy pracują), v w m/s
+const ryba = (wys, x, y, z, o = {}) => { const r = postaw(szczupak(wys, { mina: o.mina || 'czujny', lewo: o.lewo }), x, y, z), k = o.lewo ? -1 : 1, v = o.v ?? .04, f = faza(x, z);
+  r.userData.ruch = t => ({ x: x + k * v * t, y: y + .03 * Math.sin(t * 1.1 + f), z: z + .02 * Math.sin(t * .6 + f) }); if (o.paszcza) r.userData.ryba.st.paszcza = 1; return r; };
+// ławica: wszystkie w jedną stronę, lekkie falowanie toru
+const lawica = (x, y, z, n = 6, lewo = true, rozrzut = .5, v = .2, gatunek = plotka3d, wys = .2) => { const r = [], k = lewo ? -1 : 1;
+  for (let i = 0; i < n; i++) { const x0 = x + (i % 3) * rozrzut * .9, y0 = y + .14 * Math.sin(i * 2.1), z0 = z + Math.floor(i / 3) * rozrzut, f = i * 1.7, m = postaw(gatunek(wys, { lewo }), x0, y0, z0);
+    m.userData.ruch = t => ({ x: x0 + k * v * t, y: y0 + .04 * Math.sin(t * 1.6 + f), z: z0 + .05 * Math.sin(t * .9 + f) }); r.push(m); } return r; };
+// zryw z zasadzki na ofiarę (bez żyłki): stoi → S-start → przyspieszenie (x²) → pysk na ofierze w ts → ofiara znika w pysku
+function zryw(dr, ofiara, ts, { zr = .22, pudlo = false, cicho = false } = {}) {
+  const R = dr.userData.ryba, k = R.kier, Lp = R.dl * .45, stara = dr.userData.ruch || (() => ({})), staraO = ofiara.userData.ruch || (() => ({}));
+  const P = (f, m, t) => { const r = f(t); return new THREE.Vector3(r.x ?? m.position.x, r.y ?? m.position.y, r.z ?? m.position.z); };
+  const a = ts - zr, start = P(stara, dr, a), cO = P(staraO, ofiara, ts), kv = cO.clone().sub(start).setY(0); if (kv.lengthSq() < 1e-6) kv.set(k, 0, 0); kv.normalize();   // kierunek zrywu: od ryby do ofiary (dowolny, nie tylko wzdłuż x)
+  const bok = new THREE.Vector3(-kv.z, 0, kv.x), cel = cO.clone().addScaledVector(kv, -Lp).add(new THREE.Vector3(0, pudlo ? -.22 : 0, 0)).addScaledVector(bok, pudlo ? .3 : 0);
+  dr.userData.ruch = t => { let p; if (t < a) p = P(stara, dr, t); else if (t < ts) { const x = (t - a) / zr; p = start.clone().lerp(cel, x * x); }
+    else { const s = t - ts; p = cel.clone().addScaledVector(kv, .3 * (1 - Math.exp(-s / .15)) + .05 * s).addScaledVector(bok, pudlo ? .2 * (1 - Math.exp(-s / .3)) : 0); } return { x: p.x, y: p.y, z: p.z }; };
+  R.esowanie = t => t < a - .3 || t > ts ? 0 : t < a ? sm((t - a + .3) / .3) : 1 - sm((t - a) / zr);
+  if (!pudlo) { R.atakTs = ts; ofiara.userData.ruch = t => { if (t < ts) { const r = P(staraO, ofiara, t); return { x: r.x, y: r.y, z: r.z }; } const pk = R.pysk(); return { x: pk.x, y: pk.y, z: pk.z }; };
+    anim.push(t => { ofiara.visible = t < ts + .2; }); }
+  if (!cicho) { DZ(a, 'ogon', .7); if (!pudlo) DZ(ts, 'lyk', .8); }
+}
+// „wędkarz” zastępczy dla żyłki z wędki bez postaci (uchwyt w łodzi): czubek() = punkt szczytówki w świecie
+const SZCZYT = f => ({ updateMatrixWorld() {}, userData: { postac: { czubek: f, st: {} } } });
+
+// łódź w scenach holu i wypuszczania (37–41): środek, obrót; LBw = punkt w układzie łodzi (x: rufa → dziób, z: burta od strony ryby)
+const BO = { x: 1.5, z: 9, r: .5 }, LBw = (lx, ly, lz) => new THREE.Vector3(BO.x + lx * Math.cos(BO.r) + lz * Math.sin(BO.r), ly, BO.z - lx * Math.sin(BO.r) + lz * Math.cos(BO.r)), LBa = (...a) => LBw(...a).toArray();
+const LX = new THREE.Vector3(Math.cos(BO.r), 0, -Math.sin(BO.r));   // oś łodzi (rufa → dziób) w świecie
+const A_W = [-.6, -.08], KA = { woda: BO.r, rufa: BO.r - Math.PI / 2, dziob: BO.r + Math.PI / 2 };   // wędkarz w łodzi (lokalnie x, z) i jego kierunki: do wody (+z), do rufy (−x), do dziobu (+x)
+const WLO = st => { const p = LBw(A_W[0], 0, A_W[1]); return WED(st, p.x, p.z, KA.woda, .1); };   // stoi między ławką rufową a środkową
+const LODZ = (zawsze = false) => { if (PREV && !zawsze) return null; const lb = lodka(BO.x, BO.z, BO.r, { wiosla: false }); lb.rotation.order = 'YXZ'; return lb; };   // bez wioseł (zasłaniały kadr); rotation.x = przechył na burtę
+const PRZOD = k => new THREE.Vector3(Math.sin(k), 0, Math.cos(k));   // kierunek patrzenia wędkarza o obrocie k
+// kolejne miejsca szczupaka w łodzi (te same punkty na granicach scen – bez przeskoków)
+const S_KONIEC37 = () => LBw(.45, -.3, 1.15), H0 = () => LBw(-.5, -.52, 1.15), H1 = () => LBw(-.75, .95, .7), H2 = () => LBw(-1.12, .42, .04);   // H0: obręcz zanurzona głęboko – ryba przepływa NAD nią
+const HOUT = () => LBw(-.55, .55, .95), HUP = () => LBw(-.5, -.08, 1.15);   // nad burtą przy wysuwaniu; obręcz uniesiona pod rybę
+const SZT = () => LBw(-1.85, .62, .42);   // tu sztyca odłożonego podbieraka opiera się o burtę – przy rufie, z dala od rąk wędkarza
+const W_SIATCE = (h, wk = 1) => h.clone().add(new THREE.Vector3(0, -.2 * wk, 0));   // ryba w worku pod obręczą
+const MATA = () => LBw(-.07, .33, 0), FK = BO.r - Math.PI / 2;   // mata w poprzek łodzi na środkowej ławce; FK – obrót ryby leżącej w poprzek łodzi
+const A2 = [-.37, .12];   // tu wędkarz klęczy przy macie (bliżej głowy ryby)
+const AP = f => LBw(lerp(A_W[0], A2[0], f), .1, lerp(A_W[1], A2[1], f));   // pozycja wędkarza: f = 0 przy podbieraku, 1 przy macie
+const TRZ = (k, f = 0) => AP(f).addScaledVector(PRZOD(k), .3).setY(.82);   // ryba trzymana oburącz przed piersią klęczącego wędkarza
+// dłonie pod rybą: pod pokrywą skrzelową i pod brzuchem (ryba lewa o obrocie fk); która dłoń gdzie – według strony ciała wędkarza
+const DLONIE = (w, c, fk, dl, wstecz = 0) => { w.updateMatrixWorld(true); const doW = w.getWorldPosition(new THREE.Vector3()).sub(c).setY(0).normalize().multiplyScalar(wstecz); c = c.clone().add(doW); const os = new THREE.Vector3(Math.cos(fk), 0, -Math.sin(fk)), a = c.clone().addScaledVector(os, -.24 * dl).add(new THREE.Vector3(0, -.075, 0)), b = c.clone().addScaledVector(os, .1 * dl).add(new THREE.Vector3(0, -.075, 0));   // obie dłonie na tej samej wysokości, pod rybą
+  w.updateMatrixWorld(true); return w.worldToLocal(a.clone()).x > w.worldToLocal(b.clone()).x ? [a, b] : [b, a]; };   // lewa ręka modelu jest po stronie +x – bez krzyżowania rąk
+// wędka odłożona wzdłuż łodzi (rękojeść przy wędkarzu, kołowrotek w dół) – ta sama w scenach 38–40
+const Q_WEDKI = (() => { const D = new THREE.Vector3(Math.cos(BO.r), 0, -Math.sin(BO.r)), dol = new THREE.Vector3(0, -1, 0); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(D, dol), D, dol)); })();
+const CHWYT_WEDKI = () => LBw(-.3, .44, -.47);   // przy burcie, za końcem maty
+const WEDKA_LEZY = () => { const wd = REKWIZYTY.wedkaUchwyt({ dl: 2.3 }); wd.quaternion.copy(Q_WEDKI); wd.position.copy(CHWYT_WEDKI()).addScaledVector(LX, -.44); window.__scene().add(wd); return wd; };
+const MATA_LEZY = () => { const M = MATA(), m = postaw(element(SPRZET.mata({ dl: .85 })), M.x, M.y, M.z); m.userData.pion = false; m.userData.kierunek = FK; m.userData.wnetrze.rotation.x = -Math.PI / 2; return m; };
+// szczypce 3D (oś +x: od końca rękojeści do czubka szczęk, 0,32 m) – leżą na końcu środkowej ławki obok maty od podebrania ryby (nic nie pojawia się nagle)
+const SZ_LS = .32, SZ_GR = .07, SZ_D0 = () => LBw(1, 0, .15).sub(LBw(0, 0, 0)).normalize(), SZ_TIP0 = () => LBw(.02, .31, .47);
+const SZCZYPCE3D = () => { const sz = new THREE.Group(), V3 = (x, y, z) => new THREE.Vector3(x, y, z), mS = c => new THREE.MeshLambertMaterial({ color: c });
+  const pr = (a, b, r0, r1, m) => { const v = b.clone().sub(a), c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, v.length(), 10), m); c.position.copy(a).add(b).multiplyScalar(.5); c.quaternion.setFromUnitVectors(V3(0, 1, 0), v.normalize()); sz.add(c); };
+  pr(V3(0, 0, .013), V3(.15, 0, .003), .0075, .005, mS('#e2452a')); pr(V3(0, 0, -.013), V3(.15, 0, -.003), .0075, .005, mS('#3b3f48'));   // rękojeści
+  { const os = new THREE.Mesh(new THREE.SphereGeometry(.008, 10, 8), mS('#9aa3ad')); os.position.x = .15; sz.add(os); }
+  pr(V3(.15, 0, .0025), V3(.32, 0, .0008), .0042, .0016, mS('#9aa3ad')); pr(V3(.15, 0, -.0025), V3(.32, 0, -.0008), .0042, .0016, mS('#9aa3ad'));   // długie szczęki
+  sz.traverse(m => m.layers.set(4)); window.__scene().add(sz); return sz; };
+const SZ_UNIES = () => { const T0 = SZ_TIP0(), a = AP(1).sub(T0).setY(0).normalize(); return T0.clone().addScaledVector(a, .08).add(new THREE.Vector3(0, .14, 0)); };   // szczypce uniesione tuż po chwyceniu
+// prawa dłoń i szczypce: przed tChwyt leżą na ławce (od tChwyt − 0,8 s dłoń po nie sięga), od tChwyt w dłoni (między kciukiem a palcem wskazującym, w linii z przedramieniem), od tPusc leżą znowu
+const SZ_PROWADZ = (w, st, sz, t, cel, tChwyt, tPusc, stan) => { const V3 = (x, y, z) => new THREE.Vector3(x, y, z), T0 = SZ_TIP0(), D0 = SZ_D0(), LS = SZ_LS, GR = SZ_GR, G0 = T0.clone().addScaledVector(D0, -(LS - GR));
+  const Rp = w.userData.wnetrze.userData.wedkarz.prawa, S = Rp.bark.getWorldPosition(V3()), pl = Rp.lokiec.getWorldPosition(V3()), pn = Rp.nadg.getWorldPosition(V3()), fa = pn.sub(pl).normalize();
+  const dc = fa.y < -.2 ? fa : cel.clone().sub(S).normalize();
+  if (!stan.dS) stan.dS = (stan.start && window.__szD ? window.__szD : dc).clone(); else if (Math.abs(t - stan.tS) > .3) stan.dS = dc.clone(); else stan.dS.lerp(dc, Math.min(1, (t - stan.tS) * 3)).normalize(); stan.tS = t; window.__szD = stan.dS.clone();   // wygładzony kierunek – bez drżenia; na początku sceny przejmuje kierunek z końca poprzedniej
+  const d = D0.clone().lerp(stan.dS, sm((t - tChwyt) / .6) * (1 - sm((t - tPusc + 1.5) / 1))).normalize(), trzyma = t >= tChwyt && t < tPusc;
+  // pozy: na ławce i w dłoni; przy chwycie i odłożeniu płynne przejście (0,3–0,4 s) zamiast przełączenia w jednej klatce
+  const wH = trzyma ? Math.min(sm((t - tChwyt) / .3), 1 - sm((t - tPusc + .4) / .4)) : 0, X1 = V3(1, 0, 0);
+  const Ga = Rp.kp.getWorldPosition(V3()), szczH = Ga.clone().addScaledVector(d, LS - GR), pH = Ga.clone().addScaledVector(d, -GR), pR = T0.clone().addScaledVector(D0, -LS);
+  sz.position.copy(pR).lerp(pH, wH); sz.quaternion.setFromUnitVectors(X1, D0).slerp(new THREE.Quaternion().setFromUnitVectors(X1, d), wH);
+  const szcz = T0.clone().lerp(szczH, wH);
+  st.chwytKP = true; st.osP = st.kciukP = undefined;
+  if (t < tChwyt) { if (t > tChwyt - .8) { st.celP = G0; st.wP = sm((t - tChwyt + .8) / .6); st.ulozP = 'wew'; st.zgiecieP = .3; st.chwytP = t > tChwyt - .15 ? 1 : .35; } }   // sięga po szczypce (dłoń wnętrzem w dół)
+  else if (trzyma) { st.celP = cel.clone().addScaledVector(d, -(LS - GR)); st.wP = 1; st.ulozP = 'gw'; st.zgiecieP = .65; st.chwytP = 1; }   // trzyma: kciuk między górą a środkiem, nadgarstek zgięty w dół
+  else { const r = sm((t - tPusc) / .9); st.celP = r < .999 ? G0 : undefined; st.wP = 1 - r; st.ulozP = 'wew'; st.zgiecieP = .3 * (1 - r); st.chwytP = .35; }   // odłożył – otwiera dłoń przy szczypcach i płynnie ją cofa
+  return szcz; };
+const SZCZYPCE_LEZA = () => { const sz = SZCZYPCE3D(), d = SZ_D0(); sz.position.copy(SZ_TIP0()).addScaledVector(d, -SZ_LS); sz.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), d); return sz; };
+const ANIM2 = f => { f.dwa = true; anim.push(f); };   // funkcja ustawiająca stan postaci: wywoływana przed i po animacji postaci (bez skoku w pierwszej klatce)
+const SC = {
+  // ===== WSTĘP =====
+  // 1. HOOK (skill ig-reel, wynik 84): przynęty w różnych kolorach przepływają przez pustą wodę – szczupak czeka w zasadzce i bierze płotkę
+  1: () => { JZ(); if (!PREV) { const P0 = [-21, -.6, 3.6], C0 = [-22.2, -.7, 1.6], [P1, C1] = KAMY[1];
+      kam(P0, C0, { fov: 52, najazd: [0, 0], orbita: 0, klucze: [[0, P0, C0], [4.6, pchnij([P0, C0], .04)[0], C0], [6.1, P1, C1], [DL[0], ...pchnij([P1, C1])]] }); }
+    POD(-21, 0, 4);
+    [['#ff5a1f', 0], ['#d8f040', 1], ['#e9ece6', 2]].forEach(([kolor, d], i) => { const m = PRZ('kopyto', { dl: .3, kolor }, -19.6, -.62 + i * .1, 1.6 + i * .2, true);
+      m.userData.ruch = t => ({ x: -19.6 - .95 * (t - d), y: -.62 + i * .1 + .03 * Math.sin(t * 3) }); WSK('kolor ' + (i + 1), 0, 0, 0, 0, -70, 'c', 1.6 + d, 3 + d); PRZYP(m, [0, .04, 0]); });
+    const o = ryba(.46, -20.6, -1, -1.2, { v: .02 });   // zasadzka w roślinach, głową w stronę płotki
+    const p = postaw(plotka3d(.2, { lewo: true }), -18.4, -.95, -1.2); p.userData.ruch = t => ({ x: -18.4 - .13 * t, y: -.95 + .03 * Math.sin(t * 2) });
+    zryw(o, p, 7.6); WSK('zasadzka', 0, 0, 0, -40, -150, 'z', 6.1, 7.3); PRZYP(o, [0, .1, 0]);
+    return `<h1 data-od=".1" data-do="5.8" style="top:250px">Przestań<br><span>zmieniać kolory</span></h1>` + KR('Łów miejscem', 'szczupak stoi w zasadzce i czeka', 1500, 'z', 6); },
+  2: () => { JZ(); K(2); POD(-16, -1); ryba(.5, -15.4, -1.25, .4, { lewo: true, v: .22 });
+    return `<div class="tytulowa" data-od=".1"><h2>SZCZUPAK<br><span>jak i gdzie</span> łowić?</h2></div><div class="kafle" data-od=".6">${R13.map((t, i) => `<div><b>${RN[i]}</b>${t}</div>`).join('')}</div>`; },
+  // ===== I. JAK POLUJE =====
+  3: () => { JZ(); K(3); POD(-16, 0); laka(-17.6, -.3, 1.4, 8);
+    const o = ryba(.46, -17.4, -1.15, 0, { v: .02 }), p = postaw(plotka3d(.2, { lewo: true }), -15.1, -1.1, .05); p.userData.ruch = t => ({ x: -15.1 - .14 * t, y: -1.1 + .03 * Math.sin(t * 2) });
+    zryw(o, p, 6.5);
+    
+    if (!PREV) anim.push(t => { const el = document.getElementById('dyst'); if (!el) return; const vis = t > 2 && t < 6.45; el.style.opacity = vis ? 1 : 0; if (!vis) return;
+      const A = o.userData.ryba.pysk(), Bp = p.position.clone(); Bp.x -= p.userData.ryba.dl * .45;   // głowa płotki (płynie w lewo, ku szczupakowi)
+      const a2 = A.clone().project(camera), b2 = Bp.clone().project(camera), X = v => (v.x + 1) / 2 * 1920, Y = v => (1 - v.y) / 2 * 1080, cm = Math.round(A.distanceTo(Bp) / o.userData.ryba.dl * 70);
+      for (const id of ['dl1', 'dl2']) { const l = document.getElementById(id); l.setAttribute('x1', X(a2)); l.setAttribute('y1', Y(a2) - 40); l.setAttribute('x2', X(b2)); l.setAttribute('y2', Y(b2) - 40); }
+      const tx = document.getElementById('dtx'); tx.setAttribute('x', (X(a2) + X(b2)) / 2); tx.setAttribute('y', (Y(a2) + Y(b2)) / 2 - 64); tx.textContent = cm + ' cm'; });
+    return RZ('I', 'JAK POLUJE') + KR('Atak z bardzo bliska', 'w pomiarach z 9–44 cm (Harper i Blake 1991)', 1520, '', 1)
+      + `<svg id="dyst" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none;opacity:0"><defs><marker id="grot" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#ffd400" stroke="#241726" stroke-width="1.5"/></marker></defs>`
+      + `<line id="dl1" stroke="#241726" stroke-width="14" stroke-linecap="round"/><line id="dl2" stroke="#ffd400" stroke-width="7" marker-start="url(#grot)" marker-end="url(#grot)"/><text id="dtx" font-family="Anton" font-size="58" fill="#fff" stroke="#241726" stroke-width="9" paint-order="stroke" text-anchor="middle"></text></svg>`; },
+  4: () => { JZ(); K(4); POD(-2, 2); lawica(-3, -1.4, 1, 9, true, .5, .2); const o = ryba(.5, -1.6, -1.5, 1.6, { lewo: true, v: .2 });
+    WSK('w środku ławicy', 0, 0, 0, 60, -180, 'c', .8); PRZYP(o, [0, .1, 0]);
+    return CH('🐟 zakrada się do ławicy') + KR('Wybiera duże ławice', 'i często atakuje z ich środka', 1520, 'z', 1.2); },
+  5: () => { JZ(); K(5); POD(-14, .4, 3); const o = ryba(.44, -13.2, -1.15, .3, { lewo: true, v: .03 });
+    const w = WED({ korba: true }); zylka(w, t => [-14.9 + .06 * t, -1.05 + .02 * Math.sin(t * 3), .4], false, { typ: 'kopyto', dl: .3 });
+    WSK('linia boczna – czuje drgania', 0, 0, 0, 80, -200, 'z', 1); PRZYP(o, [.1, 0, 0]);
+    return `<div class="metna" data-od="5"></div>` + CH('👁 wzrok + linia boczna') + KR('W mętnej wodzie', 'liczy się przynęta, która mocno pracuje', 1520, 'z', 5.4); },
+  6: () => { JZ(); K(6); return CH('📏 jaka ofiara?') + PL(SKALA, 330) + KR('Najczęściej 10–20% jego długości', 'większe rzadziej – połykanie trwa i jest ryzykowne', 1500, '', 2.5); },
+  7: () => { JZ(); K(7); POD(-21, -1); laka(-22.6, -.6, 1.6, 12);
+    const m = ryba(.16, -22.4, -.85, -.4, { v: .02 }), d = ryba(.55, -20.6, -1.1, -.2, { lewo: true, v: .1 }); zryw(d, m, 4.6);
+    WSK('mały – w gęstych roślinach', 0, 0, 0, -40, -230, 'n', .6, 4.4); PRZYP(m, [0, .05, 0]); WSK('duży – zjada mniejsze', 0, 0, 0, 60, -200, 'c', 1.4); PRZYP(d, [0, .05, 0]);
+    return CH('🦷 kanibalizm'); },
+  // ===== II. JEZIORO =====
+  8: () => { JZ(); K(8); return RZ('II', 'JEZIORO') + PL(PRZEKROJ2, 330, 1.8) + KR('Latem duży i mały stoją gdzie indziej', 'duże: chłodniej, ale nie niżej niż tlen', 1500, 'z', 3); },
+  9: () => { JZ(); K(9); POD(-15, -1);
+    const s = sciezka([[-17.8, -1.9, -5], [-16.8, -1.9, -1.5], [-16.2, -1.9, 2], [-16.4, -1.9, 5]], { kolor: '#ffd400', grub: .05 }); anim.push(t => s.ustaw(sm((t - 2) / 2.5)));
+    ryba(.5, -15.8, -1.6, .6, { lewo: true, v: .03 });
+    WSK('podwodna granica roślin', -16.6, -1.9, -1, 60, -260, 'z', 2.2); WTONI();
+    return CH('🌿 krawędź roślin') + KR('Strona głębszej wody', 'czasem daleko od trzcin', 1500, '', 3.4); },
+  10: () => { JZ(); K(10); POD(4, 6); ryba(.48, 2.9, -1.2, 6.4, { v: .04 });
+    return CH('🌱 okna i kępy') + KR('Pojedyncza kępa na otwartej wodzie', '', 1500, 'z', 2); },
+  11: () => { JZ(); K(11); const [gx, gz] = GX(); POD(gx, gz, 4); ryba(.42, gx + .5, -.6, gz + .3, { v: .03 });
+    return CH('🍃 grzybienie i grążele') + KR('Cień i kryjówka', 'widok spod liści', 1560, 'z', 2); },
+  12: () => { JZ(); K(12); WSK('wejście na głębszą wodę', ...(() => { const [x, z] = brzeg(ZAT.a, -2.4); return [x, 0, z]; })(), 120, -120, 'z', 2.2);
+    return CH('🏞 zatoka') + PZ('✓ zarośnięta, osłonięta, przy głębi', '✗ płytka i pusta'); },
+  13: () => { JZ(); K(13); POD(-16, -9, 4); ryba(.6, -14.6, -1.6, -8.4, { v: .03 });
+    const s = sciezka([[-13.4, -1.2, -12], [-13.9, -1.2, -9.6], [-14.2, -1.2, -7]], { kolor: '#9be27a', grub: .04 }); anim.push(t => s.ustaw(sm((t - 2) / 2)));
+    return CH('🌳 zatopione drzewo') + KR('✓ wzdłuż przeszkody', '✗ nie przez jej środek', 1500, 'z', 2.4); },
+  14: () => { JZ(); K(14); USTO(-13, 6); KREGI(6); MEWY(-16, 2, 3, { wys: 3 });
+    WSK('nawietrzny brzeg – drobnica', -22, 0, 2, 40, -150, 'z', 2.8);
+    const SW = (y, s) => `<g transform="translate(0 ${y}) scale(${s})"><path d="M900 60 C800 60 740 20 680 40 C620 60 640 125 690 115 C745 104 730 38 660 38 C560 38 470 70 330 62" fill="none" stroke="#241726" stroke-width="20" stroke-linecap="round"/><path d="M900 60 C800 60 740 20 680 40 C620 60 640 125 690 115 C745 104 730 38 660 38 C560 38 470 70 330 62" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M360 30 L300 62 L362 92Z" fill="#fff" stroke="#241726" stroke-width="6" stroke-linejoin="round"/></g>`;
+    return CH('🌬 wiatr') + `<div data-od="1.2" style="position:absolute;left:560px;top:420px;width:980px"><svg viewBox="0 0 980 420" style="width:100%">${SW(0, 1)}${SW(140, .85)}${SW(280, .7)}</svg></div>` + LI([['✓ przy wietrze więcej brań', 'g'], ['⚠ duża fala – bezpieczeństwo', 'c']], 1460, 4.2); },
+  // ===== III. RZEKA =====
+  15: () => { RZK(); K(15);
+    WSK('zatoka / starorzecze', ZATOKA.x, 0, ZATOKA.z, 80, -140, 'z', 1.5); WSK('za główką', rzekaX(4) + 7, 0, 6, 70, -150, 'z', 2.5); WSK('podmyty brzeg', brzegX(-2, -1), 0, -2, -60, -150, 'z', 3.5);
+    return RZ('III', 'RZEKA') + KR('Szczupak nie walczy z nurtem', 'szukaj spokojnej wody', 1560, '', .8); },
+  16: () => { RZK(); K(16); const xg = XG(); PODR(xg - 4, 6);
+    ryba(.45, xg - 3.4, -.9, 6.2, { lewo: true, v: .02 }); lawica(xg - 7.4, -.5, 6.4, 6, false, .35, .45, ukleja3d, .16);   // drobnica niesiona w stronę szczupaka   // z dala od kamieni główki
+    return CH('〰 granica nurtu') + KR('Szczupak po spokojnej stronie', 'nurt niesie mu drobnicę', 1500, 'z', 2.4); },
+  17: () => { RZK(LATO, -.45); K(17); const xb = XB(); PODR(xb, -2); ryba(.42, xb - .3, -.6, -2.2, { lewo: true, v: .03 });
+    return CH('🌊 wysoka / ☀ niska woda') + LI([['wysoka: zalane rośliny, cofki', 'n'], ['niska: rynny, podmyty brzeg', 'z']], 1460, 1); },
+  // ===== IV. KIEDY =====
+  18: () => { JZ(); K(18); SLON(-40, 40, -120, 9);
+    return RZ('IV', 'KIEDY ŁOWIĆ') + CH('🌤 maj', .4) + KR('Płytkie, nagrzane zatoki', 'prowadź wolno, z pauzami', 1560, 'z', 1.6); },
+  19: () => { JZ(); K(19); POD(-16, -9, 7); ryba(.55, -15.6, -2.4, -8.6, { v: .03 });
+    return CH('☀ lato') + LI([['upał i cisza = mniej brań', 'c'], ['🕖 rano i wieczorem', 'z'], ['cień i krawędzie']], 1460, 1.2); },
+  20: () => { JZ(JESIEN); K(20); POD(4, 6); lawica(6.4, -1.8, 9.6, 9, true, .45, .18); ryba(.6, 8.6, -2, 10.2, { lewo: true, v: .18 });
+    return CH('🍂 jesień') + KR('Duże za ławicami', 'spady i różne głębokości', 1540, 'z', 2); },
+  21: () => { JZ(); K(21); USTO(-13, 6); DESZ();
+    return CH('🧭 a ciśnienie?') + `<div class="karta" style="top:420px;text-align:center" data-od=".3"><span class="big">? hPa</span>badania z Niemiec: brak wpływu na brania</div>`
+      + IK([['💨', 'wiatr', 'v'], ['🌡', 'chłodniejsza woda', 'v'], ['🌅', 'świt i zmierzch', 'v']], 1000, 3.4); },
+  // ===== V. SZCZUPAK SIĘ UCZY: podpływa do gumy i w ostatniej chwili skręca (płynny łuk) =====
+  22: () => { JZ(); K(22); POD(-14, .4); const w = WED({ korba: true }), tor = t => [-15.6 + .12 * t, -1.02 + .03 * Math.sin(t * 2.4), .4];
+    zylka(w, tor, false, { typ: 'kopyto', dl: .3 });
+    const o = postaw(szczupak(.44, { mina: 'czujny' }), -17.4, -1.1, .36);
+    // płynie za gumą (coraz bliżej), w ostatniej chwili skręca łukiem w dół i odpływa – płynnie, głową do przodu
+    // podpływa za gumą, w 4 s dotyka jej nosem (guma wtedy w x ≈ −15,12) i zawraca łukiem w dół
+    const kr = new THREE.CatmullRomCurve3([[-17.4, -1.1, .36], [-16.6, -1.06, .38], [-15.8, -1.03, .4], [-15.75, -1.12, .78], [-16.3, -1.26, 1.4], [-17.5, -1.3, 1.8], [-18.8, -1.3, 1.9]].map(p => new THREE.Vector3(...p))), TK = [0, 2, 4, 5.1, 6.3, 7.9, 9.7];
+    o.userData.ruch = t => { const tt = Math.max(0, Math.min(TK[6], t)); let i = 0; while (i < 5 && tt > TK[i + 1]) i++; const p = kr.getPoint((i + (tt - TK[i]) / (TK[i + 1] - TK[i])) / 6); return { x: p.x, y: p.y, z: p.z }; };
+    return RZ('V', 'SZCZUPAK SIĘ UCZY') + `<div class="licz" data-od=".4"><span class="g">dzień 1: atak</span><span>dzień 2: odprowadza</span><span class="p">dzień 3: odwraca się</span></div>`; },
+  23: () => { JZ(); K(23); WSK('📍 nowe miejsce', 4, 0, 6, 60, -150, 'z', 2); WSK('📍 zatoka', ...(() => { const [x, z] = brzeg(ZAT.a, -1); return [x, 0, z]; })(), -60, -150, 'z', 2.6);
+    return CH('🔄 co z tym zrobić?') + LI([['zmieniaj miejsca'], ['daj łowisku odpocząć'], ['zmień typ przynęty, nie tylko kolor', 'z']], 1460, 3.2); },
+  // ===== VI. SPRZĘT =====
+  24: () => { JZ(); K(24); POD(-14.6, .4, 4);
+    const o = postaw(szczupak(.5, { mina: 'czujny', lewo: true }), -14.2, -1.15, .4); o.userData.ruch = t => ({ y: -1.15 + .015 * Math.sin(t * 1.2) }); o.userData.ryba.st.paszcza = 1;
+    for (const [m, y, od] of [['stal', -.62, 3], ['wolfram', -.5, 3.6], ['tytan', -.38, 4.2]]) pokaz(postaw(element(SPRZET.przypon({ dl: .4, material: m })), -14.5, y, .6), od);
+    return RZ('VI', 'SPRZĘT') + KR('Przypon obowiązkowy', 'stal, wolfram albo tytan – sprawdzaj po każdej rybie', 1560, 'c', 2.4); },
+  25: () => { JZ(); K(25); POD(-14, .4, 4);
+    PRZ('jerk', { dl: .3, malowanie: 'firetiger' }, -12.65, -.95, .4); pokaz(postaw(element(SPRZET.hakOffset({ dl: .2 })), -12.15, -.95, .4), 9);
+    return CH('⚖ przepis o hakach') + PL(KOLO, 300, 1) + KR('Do 3 haków – kotwica też się liczy', 'ostrza w kole 30 mm (Dz.U. 2023 poz. 1373); w części okręgów PZW najwyżej 2 – sprawdź regulamin', 1500, '', 2); },
+  26: () => { JZ(); K(26); postaw(wedkarz3d(1.9, { kierunek: 0, st: { mina: 'usmiech' } }), PX - .5, .65, -3.6);
+    const z = 1.2, X = -3.48, el = (g, x, y, od, st) => pokaz(postaw(element(g, st), x, y, z), od);
+    if (!PREV) { const tab = (w, h, kolor, dz) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: kolor })); m.position.set(X + .14, 1.58, z - dz); window.__scene().add(m); anim.push(t => { m.visible = t >= 1.1; }); };
+      tab(1.16, 1.66, '#241726', .2); tab(1.12, 1.62, '#fbf3dc', .19); }
+    el(SPRZET.wedka({ dl: 1.0 }), X + .14, 2.1, 1.2); el(SPRZET.kolowrotek({ dl: .3 }), X - .06, 1.74, 4.2, { obroty: 1 }); el(SPRZET.plecionka({ dl: .22 }), X + .34, 1.74, 6.2);
+    el(SPRZET.przypon({ dl: .44, material: 'stal' }), X - .12, 1.22, 8.4); el(SPRZET.przypon({ dl: .44, material: 'wolfram' }), X + .14, 1.37, 9.2); el(SPRZET.przypon({ dl: .44, material: 'fluorocarbon' }), X + .4, 1.52, 10);   // obok siebie, schodkami
+    if (!PREV) { etykieta('wędka 10–40 g', X + .14, 2.42, z, 'z', 1.8, 4); etykieta('duże przynęty: 40–150 g', X + .14, 2.42, z, 'c', 4.1); etykieta('kołowrotek 3000–4000', X + .14, 1.95, z, '', 4.6, 6.1); etykieta('plecionka 0,12–0,20 mm', X + .14, 1.95, z, 'z', 6.4);
+      etykieta('przypon: stal · wolfram · fluorocarbon od 1 mm', X + .14, .9, z, '', 8.6); DZ(4.4, 'korbka', .6); }
+    return CH('🎒 zestaw na szczupaka') + KR('Przypon obowiązkowy', 'fluorocarbon tylko bardzo gruby (od ok. 1 mm)', 1560, 'c', 10.4); },
+  // ===== VII. PRZYNĘTY =====
+  27: () => { JZ(); K(27); POD(-14, .4, 4);
+    ['kopyto', 'jaskolka', 'wobler', 'jerk', 'obrotowka', 'wahadlowka', 'zaba', 'popper'].forEach((k, i) => pokaz(PRZ(k, { dl: .24 }, -13.85 + (i % 4) * .36, (i < 4 ? -.82 : -1.22), .4), 1.2 + i * .7));
+    return RZ('VII', 'PRZYNĘTY') + LI([['gumy'], ['woblery'], ['jerki'], ['swimbaity'], ['obrotówki'], ['wahadłówki'], ['żaby i poppery', 'z']], 1520, 1.2); },
+  28: () => { JZ(); K(28); POD(-14, .4, 4);
+    const m = ryba(.26, -16, -.72, .4, { lewo: true, mina: 'zdziwiony', v: 0 }); m.userData.ruch = t => ({ x: -16 + .25 * sm((t - 2) / 2.5), y: -.72 + .02 * Math.sin(t * 1.4) });   // mały odpuszcza dużą gumę (cofa się płynnie)
+    zylka(WED({ korba: true }), t => [-17.4 + .07 * t, -.7 + .02 * Math.sin(t * 3), .4], false, { typ: 'kopyto', dl: .42 });
+    return CH('📏 duża przynęta') + KR('Nie łowi większych szczupaków', 'ale rzadziej łapią się na nią małe (Arlinghaus i in. 2008)', 1540, 'z', 1); },
+  // ===== VIII. PROWADZENIE: jerk – szarpnięcie (zygzak), pauza (zawis); atak w pauzie =====
+  29: () => { JZ(); K(29); POD(-14, .4); const w = WED({ korba: true });
+    const y = -1, z = .4, SZ = [1, 2.2, 3.4, 4.6], C = [.16, -.32, .32, -.32];   // szarpnięcia: krótki zryw do przodu i odjazd na bok (zygzak), potem zawis
+    const sz = (t, s) => { const x = Math.max(0, Math.min(1, (t - s) / .3)); return 1 - Math.pow(1 - x, 3); };
+    const CY = [.12, -.22, .22, -.22];   // odskok woblera: na bok (z) i w górę/dół (widać z boku)
+    const ex = (t, s, tau) => t <= s ? 0 : 1 - Math.exp(-(t - s) / tau);   // zryw do przodu gaśnie szybko, odjazd na bok narasta wolniej – przynęta wytraca prędkość i skręca
+    const tor = t => { let x = -15, zz = z, yy = y; SZ.forEach((s, i) => { const u = ex(t, s, .14), ub = ex(t, s + .05, .32); x += .32 * u; zz += C[i] * ub; yy += CY[i] * ub; }); return [x, yy + .02 * Math.sin(t * 2), zz]; };
+    const luz = t => { let s = -1, sn = 99; SZ.forEach(q => { if (q <= t) s = q; else if (sn === 99) sn = q; }); if (s < 0) return 0; return sm((t - s - .25) / .8) * (1 - sm((t - sn + .12) / .12)) * (1 - sm((t - 5.72) / .18)); };   // luz rośnie w pauzie, zwinięty tuż przed kolejnym szarpnięciem
+    const o = postaw(szczupak(.4, { mina: 'czujny' }), -16.4, -1.15, z);
+    atak(w, o, tor, { ts: 5.9, typ: 'jerk', dl: .3, odleglosc: .45, gladko: 1.6, przyneta: { luz }, potem: t => { const h = t - 5.9; return [-13.3 + .42 * h, -1.15 + .12 * Math.sin(h * 2.6), z + .3 * Math.sin(h * 1.7)]; }, walkaDo: 3.5 });
+    WSK('PAUZA – atak!', 0, 0, 0, 60, -220, 'c', 5.3, 7.5); PRZYP(o, [-.3, .1, 0]);
+    return RZ('VIII', 'PROWADZENIE') + `<div class="licz"><span data-od="1">szarp</span><span data-od="1.6">zwiń luz</span><span data-od="2.3">szarp</span><span class="p" data-od="5.2">PAUZA</span></div>`; },
+  30: () => { JZ(); K(30); const [gx, gz] = GX(); POD(gx, gz, 4); const [cP, cC] = kamD(KAMY[30]);
+    const f = new THREE.Vector3(cC[0] - cP[0], 0, cC[2] - cP[2]).normalize(), Rv = new THREE.Vector3(-f.z, 0, f.x), C = new THREE.Vector3(gx + .2, 0, gz);   // Rv: prawo kadru w świecie
+    const TS = 4.6, zaba = t => C.clone().addScaledVector(Rv, -1.5 + .3 * t).setY(.03), proxy = new THREE.Object3D(); proxy.userData.ruch = t => { const p = zaba(t); return { x: p.x, y: p.y, z: p.z }; };
+    const Dv = new THREE.Vector3(-gx, 0, -gz).normalize(), S0 = C.clone().addScaledVector(Rv, 1.1).addScaledVector(Dv, 1.1), Y0 = Math.max(-.75, TEREN(S0.x, S0.z) + .42);   // stanowisko trochę głębiej (płytkie dno podbijało rybę)
+    const o = postaw(szczupak(.42, { mina: 'czujny', lewo: true }), S0.x, Y0, S0.z);
+    o.userData.ruch = t => { const p = S0.clone().addScaledVector(Rv, -.06 * t).addScaledVector(Dv, -.12 * sm(t / 4)); return { x: p.x, y: Y0 + .02 * Math.sin(t * 1.3), z: p.z }; };
+    zryw(o, proxy, TS, { zr: .34 });
+    { const r0 = o.userData.ruch; o.userData.ruch = t => { o.userData.bezKolizji = t > TS - .5 && t < TS + 1; const p = r0(t); if (t > TS + .25) p.y = lerp(p.y, -.75, sm((t - TS - .25) / .9)); return p; }; }   // w ataku pysk na tafli, potem schodzi z żabą pod wodę
+    const tip = C.clone().addScaledVector(Rv, 7).setY(2.4);
+    zylka(SZCZYT(() => tip.clone()), t => { if (t < TS) return zaba(t).toArray(); const pk = o.userData.ryba.pysk(); return [pk.x, pk.y, pk.z]; }, false, { typ: 'zaba', dl: .3, swiat3d: true });
+    DZ(TS - .02, 'plusk', .7);
+    return CH('🐸 żaba nad grzybieniami') + KR('Szczupak uderza od spodu', 'zatnij, gdy poczujesz ciężar', 1540, 'z', 5.2); },
+  31: () => { JZ(); K(31);
+    const a = sciezka([[-17.6, .02, -6], [-16.6, .02, 4]], { kolor: '#ffd400', grub: .1 }), b = sciezka([[-18.5, .02, 1], [-15, .02, 2]], { kolor: '#9fe0ff', grub: .1 });
+    anim.push(t => { a.ustaw(sm((t - 2) / 1.5)); b.ustaw(sm((t - 3.6) / 1.5)); });
+    return CH('🌿 przy roślinach') + LI([['1 krawędź – równolegle', 'z'], ['2 okna'], ['3 nad roślinami']], 1500, 2); },
+  // ===== IX. MARTWA RYBKA, ŻYWIEC, TROLLING =====
+  32: () => { JZ(); POD(PX - 1.6, -12, 4); const X0 = PX - 2.2, Z0 = -12, TS = 6.2, w = WED({ mina: 'skupiony' }, PX, -3.6, Math.atan2(X0 - PX, Z0 + 3.6));   // wędkarz przodem do spławika
+    // kamera: szeroko (wędkarz, szczytówka, żyłka, spławik), potem pod wodę – od brania w kadrze i szczupak, i spławik
+    if (!PREV) { const [P1, C1, o1] = kamD(KAMY[32]), E = DL[31], k0 = CIAGLA(32) ? KONIEC(31) : [P1, C1], P2 = [X0 - 5.4, -2, Z0 + 1.4], C2 = [X0 - .4, -2.1, Z0 + 1];
+      SWIST(32, P1); kam(P1, C1, { fov: o1.fov, najazd: [0, 0], orbita: 0, klucze: [[0, ...k0], [CIAGLA(32) ? 1.6 : 0, P1, C1], [3.4, ...pchnij([P1, C1], .05)], [5.4, P2, C2], [E, ...o1.koniec]] }); }
+    const r = postaw(plotka3d(.24, { lewo: false }), X0, lezy(X0, Z0, .35), Z0);
+    const o = postaw(szczupak(.5, { mina: 'czujny' }), X0 - 1.9, lezy(X0 - 1.4, Z0, .5), Z0 - .1); const y0 = o.position.y;
+    o.userData.ruch = t => ({ x: X0 - 1.9 + .12 * Math.min(t, TS), y: y0 + .03 * Math.sin(t * 1.1), z: Z0 - .1 }); zryw(o, r, TS, { cicho: true });
+    // po braniu odpływa z rybką w głębszą wodę (płynnie, z zerowej prędkości), zawsze nad dnem
+    const zO = o.userData.ruch; o.userData.ruch = t => { const p = zO(t); if (t > TS + .5) { const h = t - TS - .5; p.z += .42 * (h - .4 * (1 - Math.exp(-h / .4))); p.x -= .15 * Math.sin(h * 1.6) * Math.min(1, h); } p.y = Math.max(p.y, TEREN(p.x, p.z) + .45); return p; };
+    // spławik: przed braniem kołysze się na tafli; po braniu nurkuje i płynie za rybą (jak ryba), żyłka wędka – spławik – rybka
+    const spl = new THREE.Group(), mat = c => new THREE.MeshLambertMaterial({ color: c });   // spławik: biały korpus (gruszka) pod wodą, czerwona czapka na tafli, antena z żółtym czubkiem
+    const korp = new THREE.Mesh(new THREE.SphereGeometry(.045, 16, 12), mat('#f4f1e8')); korp.scale.set(1, 1.9, 1); korp.position.y = -.07; const czap = new THREE.Mesh(new THREE.SphereGeometry(.046, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat('#e2452a')); czap.scale.set(1, 1.3, 1);
+    const ant = new THREE.Mesh(new THREE.CylinderGeometry(.008, .01, .2, 8), mat('#e2452a')); ant.position.y = .14; const czub = new THREE.Mesh(new THREE.SphereGeometry(.014, 10, 8), mat('#ffd23a')); czub.position.y = .245; const stopka = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .08, 6), mat('#3b3f48')); stopka.position.y = -.19;
+    spl.add(korp, czap, ant, czub, stopka); if (!PREV) window.__scene().add(spl);
+    const SP = t => { if (t < TS) return new THREE.Vector3(X0, .015 * Math.sin(t * 2.4), Z0); const pk = o.userData.ryba.pysk(), k = sm((t - TS) / .35);
+      return new THREE.Vector3(lerp(X0, pk.x + .15, k), lerp(.0, Math.max(-.35, pk.y + .9), k) + .04 * Math.sin(t * 11) * k, lerp(Z0, pk.z, k)); };
+    anim.push(t => { spl.position.copy(SP(t)); spl.rotation.z = t > TS ? .5 * Math.sin(t * 7) : 0; });
+    zylka(w, t => SP(t).toArray(), false);
+    zylka(SZCZYT(() => SP(TS > 0 ? -1 : 0).set(spl.position.x, spl.position.y - .06, spl.position.z)), t => { if (t < TS + .15) return r.position.toArray(); const pk = o.userData.ryba.pysk(); return [pk.x, pk.y, pk.z]; }, false);
+    WSK('tuż nad dnem', 0, 0, 0, -60, -150, 'z', 1.4, TS); PRZYP(r, [0, .05, 0]); DZ(TS + .1, 'plusk', .5);
+    return RZ('IX', 'MARTWA RYBKA') + KR('Zatnij, gdy spławik odpływa', 'na przynęty naturalne szczupak częściej połyka hak', 1520, 'c', TS + .4); },
+  // trolling: łódź płynie dziobem naprzód (w −x), wędka w uchwycie na rufie, wędkarz siedzi na środkowej ławce przodem do wędki
+  33: () => { JZ(); K(33); const lb = lodka(5, 8, Math.PI), v = .35;
+    const wd = REKWIZYTY.wedkaUchwyt({ dl: 2.3 }); wd.position.set(-1.45, .25, .35); wd.rotation.set(.3, 0, 1.0); lb.add(wd);   // rufa = lokalnie −x (łódź obrócona), wędka odchylona za łódź
+    anim.push(t => { lb.position.x = 5 - v * t; lb.position.y = .2 + .02 * Math.sin(t * 1.7); lb.rotation.z = .015 * Math.sin(t * 1.3); });
+    const wk = postaw(wedkarz3d(1.9, { siedzi: true, kierunek: Math.PI / 2, st: { mina: 'spokojny', bezWedki: true } }), 5.1, -.2, 8); wk.userData.ruch = t => ({ x: 5.1 - v * t, y: -.2 + .02 * Math.sin(t * 1.7), z: 8 });   // płynie razem z łodzią; wędka jest w uchwycie – wędkarz nie trzyma drugiej
+    const tip = () => { lb.updateMatrixWorld(true); return wd.localToWorld(wd.userData.czubek.clone()); };
+    zylka(SZCZYT(tip), t => [5 - v * t + 7.5, -1.1 + .05 * Math.sin(t * 2), 8.6], false, { typ: 'wobler', dl: .35, malowanie: 'plotka', swiat3d: true });
+    WSK('wędka w uchwycie', 0, 0, 0, 40, -160, 'z', 1.5); PRZYP(lb, [2.3, .78, -.5]); WSK('przynęta za łodzią', 0, 0, 0, 40, -150, 'z', 3); PRZYP(lb, [7.5, -1, .6]);   // strzałka na środek wędki w uchwycie na rufie
+    return CH('🚤 żywiec i trolling') + KR('Sprawdź regulamin łowiska', 'wiele regulaminów ogranicza albo zakazuje tych metod', 1500, 'c', 5); },
+  // ===== X. ODPROWADZENIE: przynęta płynie od lewej do prawej (do wędkarza), szczupak za nią, przynęta staje (zawis), atak =====
+  34: () => { JZ(); K(34); POD(-14, .4); const w = WED({ korba: true }), y = -1, z = .4;
+    const tor = t => [-16.4 + .5 * Math.min(t, 4.2) + .05 * Math.max(0, t - 4.2), y - .02 * Math.max(0, t - 4.2), z];
+    const o = postaw(szczupak(.46, { mina: 'czujny' }), -17.4, -1.05, z);
+    atak(w, o, tor, { ts: 6.6, typ: 'wobler', dl: .28, odleglosc: .35, potem: t => [-14.1 + .2 * (t - 6.6), -1.1, z], walkaDo: 2 });
+    WSK('STOP – przynęta zawisa', 0, 0, 0, -40, -200, 'c', 4.2, 6.4); PRZYP(o, [.6, .1, 0]);
+    return RZ('X', 'ODPROWADZENIE') + KR('Zatrzymaj albo zmień tempo', 'zanim ryba Cię zobaczy', 1540, 'z', 4.4); },
+  // pudło: żyłka z lewej (wędkarz z lewej), przynęta nosem w lewo, szczupak chybia
+  35: () => { JZ(); K(35); POD(-18.8, .4);
+    const tor = t => [-18.6 - .28 * t, -1 + .03 * Math.sin(t * 3), .4], proxy = new THREE.Object3D(); proxy.userData.ruch = t => { const [x, y, z] = tor(t); return { x, y, z }; };
+    zylka(SZCZYT(() => new THREE.Vector3(-25.5, 2.4, .4)), tor, false, { typ: 'ripper', dl: .28, swiat3d: true });
+    const o = ryba(.42, -17.8, -1.1, .4, { lewo: true, v: .1 }); zryw(o, proxy, 3.2, { pudlo: true, zr: .32 });
+    return CH('❌ pudło') + KR('Nie wyrywaj przynęty', 'prowadź dalej – potem sprawdź przypon', 1520, 'z', 3.6); },
+  // ===== XI. HOL z łodzi (spod wody): wędkarz stoi w łodzi i holuje, ryba szarpie się i podchodzi do burty =====
+  36: () => { JZ(); K(36); POD(BO.x, BO.z, 6); LODZ(); const w = WLO({ hol: true, korba: true, mina: 'skupiony' });
+    if (!PREV) { const A = LBw(2.4, -1.4, 3.1), B = S_KONIEC37(), E = DL[35];
+      const o = postaw(szczupak(.22, { mina: 'czujny', lewo: true }), A.x, A.y, A.z); o.userData.ryba.walka = t => .8 * (1 - sm((t - 5.5) / 3));
+      o.userData.ruch = t => { const k = sm(t / E), q = 1 - k, p = A.clone().lerp(B, k); return { x: p.x + q * .45 * Math.sin(t * .9), y: p.y + q * .2 * Math.sin(t * .7 + 1), z: p.z + q * .3 * Math.sin(t * .6) }; };
+      zylka(w, () => { const p = o.userData.ryba.pysk(); return [p.x, p.y, p.z]; }, false); DZ(2.3, 'hamulec', .6); DZ(5.2, 'hamulec', .5); }   // hamulec dopiero po przelocie kamery, gdy ryba odjeżdża w kadrze
+    return RZ('XI', 'HOL') + LI([['napięta linka'], ['odciągnij od roślin'], ['hamulec oddaje linkę', 'z']], 1480, 1); },
+  // podbierak: ryba wpływa głową do worka przy burcie, worek obciąża się, wędkarz podnosi go łukiem nad burtą (łódź lekko się przechyla,
+  // z siatki kapie woda) i kładzie w łodzi; ryba układa się w worku na boku, sztyca opiera się o burtę, żyłka luzuje
+  37: () => { JZ(); K(37); const lb = LODZ(), w = WLO({ trzyma: true, mina: 'skupiony' });
+    if (!PREV) { const sc = window.__scene(), pb = REKWIZYTY.podbierak3d(), P = w.userData.postac; sc.add(pb); MATA_LEZY(); SZCZYPCE_LEZA();   // mata i szczypce leżą w łodzi od początku
+      // 1–1,8 s (po przelocie kamery): sięga lewą dłonią po sztycę leżącego w łodzi podbieraka; 1,8–3,4 s: wysuwa go nad burtę i zanurza obręcz głęboko;
+      // 3,4–5,2 s: ryba (prowadzona wędką) przepływa nad obręczą; 5,2–5,9 s: obręcz idzie w górę – ryba wpada do worka OD GÓRY;
+      // 5,9–8,1 s: podbierak łukiem nad burtą do łodzi, sztyca opiera się o burtę
+      const H = t => H2().lerp(HOUT(), sm((t - 1.75) / .9)).lerp(H0(), sm((t - 2.6) / .8)).lerp(HUP(), sm((t - 5.25) / .7)).lerp(H1(), sm((t - 5.85) / 1.1)).lerp(H2(), sm((t - 6.9) / 1.2));
+      const WK = t => .55 + .45 * sm((t - 1.8) / .6) + .35 * sm((t - 5.3) / .5) - .8 * sm((t - 7.4) / .8);   // worek: złożony w łodzi → luźny w wodzie → obciążony rybą → złożony
+      const KOL = t => { const d = t - 5.8; if (d < 0) return [0, 0]; const a = .22 * Math.exp(-d / 1.3) * Math.sin(d * 5.2) * (1 - sm((t - 7.3) / .5)); return [a * LX.x, a * LX.z]; };
+      const R0 = H2(), rim = R0.clone().addScaledVector(SZT().sub(R0).setY(0).normalize(), .38), G0 = rim.clone().addScaledVector(SZT().sub(rim).normalize(), .95);   // punkt chwytu na sztycy leżącego podbieraka
+      const dl = () => { w.updateMatrixWorld(true); return P.dlon(); };
+      const SZ = t => t < 1.75 ? SZT() : dl().lerp(SZT(), sm((t - 7.5) / 1));   // przed chwyceniem sztyca leży oparta o burtę, potem biegnie przez dłoń
+      const B = S_KONIEC37(), NAD = H0().add(new THREE.Vector3(0, .34, 0)), o = postaw(szczupak(.22, { mina: 'czujny', lewo: true }), B.x, B.y, B.z); o.userData.bezKolizji = true;
+      o.userData.ruch = t => { const p = B.clone().add(new THREE.Vector3(0, .03 * Math.sin(t * 2), 0)).lerp(NAD, sm((t - 3.4) / 1.8)).lerp(W_SIATCE(H(t), WK(t)), sm((t - 5.3) / .6)); return { x: p.x, y: p.y, z: p.z }; };
+      ANIM2(t => { pb.userData.ustaw(H(t), SZ(t), { worek: WK(t), kolys: KOL(t) }); o.userData.ryba.zamroz = t > 5.3;
+        if (t > 5.4) { const yc = Math.atan2(camera.position.x - o.position.x, camera.position.z - o.position.z), q = sm((t - 5.4) / 1.6); let d = FK - yc; d = Math.atan2(Math.sin(d), Math.cos(d)); o.userData.kierunek = yc + d * q; } else delete o.userData.kierunek;   // głową do prawej ręki wędkarza
+        const rs = sm((t - 7.1) / 1); o.userData.ryba.przechyl = -Math.PI / 2 * rs; o.userData.ryba.st.luk = .5 * sm((t - 5.6) / 1) * (1 - .6 * rs); o.userData.ryba.st.tempo = 1 - .7 * rs;
+        P.st.celL = t > .95 && t < 1.85 ? G0 : undefined; P.st.chwytL = t > 1.5 && t < 7.6 ? 1 : .35; P.st.schyl = .35 * sm((t - .9) / .6) * (1 - sm((t - 1.75) / .6)); P.st.trzyma = t < 7.8;
+        if (lb) lb.rotation.x = .035 * sm((t - 2.6) / 1) * (1 - sm((t - 6.2) / 1.2)); });   // łódź przechyla się, gdy wędkarz wychyla się z podbierakiem
+      zylka(w, () => { const p = o.userData.ryba.pysk(); return [p.x, p.y, p.z]; }, false, null, { luz: t => sm((t - 6.2) / 1) });
+      anim.push(krople(sc, t => H(t).add(new THREE.Vector3(0, -.32, 0)), 6.1, 7.8), rozbryzg(sc, H0().setY(0), 5.8), rozbryzg(sc, H0().setY(0), 2.95, { n: 12, v: 1 })); DZ(2.95, 'plusk', .35); DZ(5.75, 'plusk', .6); }
+    return CH('🥅 podbierak') + LI([['✓ najlepiej gumowany podbierak bez węzłów', 'g']], 1460, .2); },
+  // ===== XII. WYPUSZCZANIE: wędkarz odkłada wędkę wzdłuż łodzi, obraca się do podbieraka, klęka, wsuwa obie dłonie pod rybę
+  // (pod pokrywą skrzelową i pod brzuchem) i wyjmuje ją z siatki; ryba trzymana poziomo, ogon lekko zwisa, kapie z niej woda =====
+  38: () => { JZ(); K(38); LODZ(); const w = WLO({ mina: 'usmiech' }), P = w.userData.postac;
+    if (!PREV) { const sc = window.__scene(), pb = REKWIZYTY.podbierak3d(); sc.add(pb); pb.userData.ustaw(H2(), SZT(), { worek: .55 }); MATA_LEZY(); SZCZYPCE_LEZA();
+      const wd = WEDKA_LEZY(); wd.visible = false; anim.push(t => { wd.visible = t >= 1.4; });
+      const KR = t => lerp(KA.woda, KA.rufa, sm((t - 1.3) / 1.2)), N = W_SIATCE(H2(), .55);
+      const o = postaw(szczupak(.22, { mina: 'spokojny', lewo: true }), N.x, N.y, N.z); o.userData.bezKolizji = true; o.userData.ryba.zamroz = true; o.userData.kierunek = FK;
+      const C = t => N.clone().lerp(TRZ(KR(t)), sm((t - 3.2) / 1.4)); o.userData.ruch = t => { const p = C(t).addScaledVector(PRZOD(KR(t)), .05 * sm((t - 3.2) / 1.4)); return { x: p.x, y: p.y, z: p.z }; };   // ryba 5 cm przed dłońmi – kciuki schowane za nią
+      ANIM2(t => { const st = P.st, u = sm((t - 3.2) / 1.4);
+        w.userData.kierunek = KR(t); st.kleczy = sm((t - .1) / 1); st.schyl = (.6 * sm(t / .8) * (1 - .35 * sm((t - 1.4) / .5)) + .15 * sm((t - 2.1) / .6)) * (1 - .65 * u);
+        st.wedkaQ = Q_WEDKI; st.wedkaW = sm((t - .2) / 1.1); st.bezWedki = t >= 1.4;
+        if (t < 1.45) { st.celP = CHWYT_WEDKI(); st.celL = undefined; }
+        else if (t > 2.3) { const [L, Pp] = DLONIE(w, C(t), FK, o.userData.ryba.dl); st.celL = L; st.celP = Pp; } else { st.celL = st.celP = undefined; } st.podRyba = t > 2.3;
+        st.chwytL = st.chwytP = t > 2.3 ? .55 : (t < 1.45 ? 1 : undefined); o.userData.ryba.przechyl = -Math.PI / 2 * (1 - u); o.userData.ryba.st.zwis = .6 * u; o.userData.ryba.st.luk = .2 * (1 - u); o.userData.ryba.st.tempo = .3 + .5 * u; });
+      anim.push(krople(sc, t => C(t), 4.4, 7.6, { n: 16, co: .14 })); }
+    return RZ('XII', 'WYPUSZCZANIE') + IK([['💧', 'mokre ręce', 'v'], ['✂', 'długie szczypce', 'v'], ['🔧', 'rozwierak', 'v'], ['🤲', 'podeprzyj brzuch', 'v']], 1180, 1.5); },
+  // klęcząc, obraca się z rybą do maty (w poprzek łodzi, na środkowej ławce) i kładzie ją na boku; puszcza – ryba leży spokojnie
+  39: () => { JZ(); K(39); if (PREV) return ''; LODZ(); const w = WLO({ mina: 'skupiony', kleczy: 1 }), P = w.userData.postac, F = t => sm((t - .2) / 1.6);
+    w.userData.ruch = t => { const p = AP(F(t)); return { x: p.x, y: p.y, z: p.z }; };
+    { const sc = window.__scene(), pb = REKWIZYTY.podbierak3d(); sc.add(pb); pb.userData.ustaw(H2(), SZT(), { worek: .55 }); WEDKA_LEZY(); MATA_LEZY(); const sz = SZCZYPCE3D(), stanSz = {}; sz.userData.szczypce = true;   // szczypce leżą na ławce – pod koniec sceny wędkarz po nie sięga
+      const KR = t => lerp(KA.rufa, KA.dziob, sm((t - .2) / 1.6)), M2 = MATA().add(new THREE.Vector3(0, .045, 0)), k2 = t => sm((t - 1.8) / 1.5);
+      const C = t => TRZ(KR(t), F(t)).lerp(M2, k2(t));
+      const o = postaw(szczupak(.22, { mina: 'spokojny', lewo: true }), 0, 0, 0); o.userData.bezKolizji = true; o.userData.ryba.zamroz = true; o.userData.ryba.st.tempo = .8;
+      o.userData.ruch = t => { const p = C(t).addScaledVector(PRZOD(KR(t)), .05 * (1 - k2(t))); return { x: p.x, y: p.y, z: p.z }; };   // ryba 5 cm przed dłońmi, na macie bez przesunięcia
+      ANIM2(t => { const st = P.st, k = k2(t); w.userData.kierunek = KR(t); o.userData.kierunek = KR(t); st.bezWedki = true; st.kleczy = 1;
+        st.schyl = .2 + .8 * sm((t - 1.6) / 1) * (1 - sm((t - 3.6) / .8));   // mocno pochylony przy odkładaniu na matę
+        if (t < 3.5) { const [L, Pp] = DLONIE(w, C(t), KR(t), o.userData.ryba.dl); st.celL = L; st.celP = Pp; } else st.celL = st.celP = undefined; st.podRyba = t < 3.5; st.chwytL = st.chwytP = t < 3.5 ? .55 : .3; st.ulozL = st.ulozP = t > 3.6 ? 'wew' : undefined;   // dłonie luźno przy macie: kciuk od wewnątrz = palce w dół (obrót dłoni, nie przekładanie kciuka)
+        o.userData.ryba.przechyl = -Math.PI / 2 * k; o.userData.ryba.st.zwis = .6 * (1 - k); o.userData.ryba.st.luk = .25 * k; o.userData.ryba.spokoj = t > 3.4; o.userData.ryba.st.tempo = .8 * (1 - k);
+        if (t > 6) SZ_PROWADZ(w, st, sz, t, SZ_TIP0().lerp(SZ_UNIES(), sm((t - 7.6) / .7)), 7.6, 99, stanSz); else SZ_PROWADZ(w, {}, sz, t, SZ_TIP0(), 99, 99, stanSz);
+        if (t > 7.9) { const [L] = DLONIE(w, o.position, KA.dziob, o.userData.ryba.dl); st.celL = L.clone().add(new THREE.Vector3(0, .13, 0)); st.wL = sm((t - 7.9) / .7); st.chwytL = .3; } }); }   // pod koniec lewa dłoń kładzie się na rybie (jak w następnej scenie)   // 6,8–7,6 s sięga po szczypce, chwyta i lekko unosi   // na macie bez ruchu (tempo 0: ogon i płetwy stoją)
+    return CH('⏱ jak najkrócej') + PL(STOPER, 360, 1.5); },
+  // hak głęboko: lewa dłoń przytrzymuje głowę na macie, prawa wkłada długie szczypce do pyska, chwyta przynętę i wyjmuje ją łukiem
+  40: () => { JZ(); K(40); LODZ(true); const pA = AP(1), w = WED({ mina: 'skupiony', kleczy: 1, bezWedki: true }, pA.x, pA.z, KA.dziob, .1), P = w.userData.postac, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    w.userData.kierunek = KA.dziob; const sc = window.__scene(), pb = REKWIZYTY.podbierak3d(); sc.add(pb); pb.userData.ustaw(H2(), SZT(), { worek: .55 }); WEDKA_LEZY(); MATA_LEZY();
+    const M2 = MATA().add(V3(0, .045, 0)), o = postaw(szczupak(.22, { mina: 'zdziwiony', lewo: true }), M2.x, M2.y, M2.z);
+    Object.assign(o.userData, { bezKolizji: true, kierunek: KA.dziob }); Object.assign(o.userData.ryba, { zamroz: true, spokoj: true, przechyl: -Math.PI / 2 }); Object.assign(o.userData.ryba.st, { tempo: 0, paszcza: 1, luk: .25 });   // leży bez ruchu   // ryba głową po stronie prawej ręki (prawa ręka modelu: −x), leży na boku bez ruchu
+    o.userData.ruch = () => ({ x: M2.x, y: M2.y, z: M2.z });
+    const wb = postaw(element(PRZYNETY.wobler({ dl: .16, malowanie: 'plotka' }), { predkosc: 0 }), M2.x, M2.y + .05, M2.z);
+    const sz = SZCZYPCE3D(), T0 = SZ_TIP0(), stanSz = { start: true }, cel = V3(); sz.userData.szczypce = true; wb.userData.wobler = true;
+    // od początku w dłoni (podniesione w poprzedniej scenie); 0,1–0,7 s: nad pysk; 0,9–1,7 s: szczęki do pyska; 2,2–2,55 s: chwyta woblera; 2,6–3,5 s: wyjmuje go; 5,8–7,0 s: odkłada na ławkę; 7,2 s: puszcza
+    ANIM2(t => { const pk = o.userData.ryba.pysk(), toA = pA.clone().sub(pk).setY(0).normalize();
+      const p0 = sm((t - .1) / .6), a = sm((t - .9) / .8), b = sm((t - 2.6) / .9), c = sm((t - 5.8) / 1.2);
+      const start = pk.clone().addScaledVector(toA, -.03).add(V3(0, .1, 0)), wyj = pk.clone().addScaledVector(toA, -.02).add(V3(0, .16, 0));
+      cel.copy(SZ_UNIES()).lerp(start, p0).lerp(pk, a).lerp(wyj, b).lerp(T0, c);   // czubek szczęk
+      const szcz = SZ_PROWADZ(w, P.st, sz, t, cel, -1, 7.2, stanSz);
+      wb.position.copy(pk).lerp(szcz, sm((t - 2.2) / .35));   // wobler płynnie przechodzi z pyska do szczęk (bez przeskoku)
+      const st = P.st, [L] = DLONIE(w, o.position, KA.dziob, o.userData.ryba.dl); st.celL = L.clone().add(V3(0, .13, 0)); st.wL = 1; st.chwytL = .3; st.ulozL = 'wew'; st.schyl = .2 + .6 * sm(t / 1);   // pochylenie narasta od wartości z poprzedniej sceny   // lewa dłoń na rybie
+      if (PARAM.get('dlon')) { const pr = PRZOD(KA.dziob), prawo = V3(-Math.cos(KA.dziob), 0, Math.sin(KA.dziob)), B = w.userData.wnetrze.userData.wedkarz.prawa.bark.getWorldPosition(V3());   // prawa ręka postaci = −x modelu
+        st.celP = B.clone().addScaledVector(pr, .42).addScaledVector(prawo, .04).add(V3(0, -.12, 0)); st.osP = st.kciukP = undefined; st.chwytP = .45; st.ulozP = t < 4 ? 'wew' : t < 8 ? 'gora' : 'zew'; st.schyl = 0; st.celL = undefined; sz.visible = false; wb.visible = false;
+        camera.position.copy(st.celP).addScaledVector(pr, .5).addScaledVector(prawo, .35).add(V3(0, .08, 0)); camera.lookAt(st.celP); return; }   // test ułożeń dłoni
+        /* szczypce: kciuk między pionowo w górę a do wewnątrz */   /* dłoń obrócona o 180° wokół przedramienia – palce w dół */ });   // prawa: pięść na rękojeści, szczypce wzdłuż przedramienia, kciuk w stronę szczęk
+    return CH('🩺 hak połknięty?') + KR('Średnio pada mniej niż 5%', 'najważniejsze: czy hak połknięty – szczypce albo obetnij przypon', 1520, 'c', 1.5); },
+  // ===== XIII. DUŻE SAMICE =====
+  41: () => { JZ(); K(41); return RZ('XIII', 'DUŻE SAMICE') + PL(IKRA, 340, 1.8) + KR('Górny wymiar w 11 z 14 okręgów PZW', 'najczęściej 80 albo 90 cm – wypuszczaj duże samice', 1500, 'z', 7); },
+  // tarło na zalanych roślinach: płytka, zarośnięta woda przy zachodnim brzegu tego samego jeziora (płynny przelot kamery)
+  42: () => { JZ(); K(42); POD(-26.4, 3, 4); laka(-27.2, .9, 1.6, 10);
+    [ryba(.36, -27, -.62, 2.7, { v: .05 }), ryba(.3, -24.7, -.45, 3.3, { lewo: true, v: .05 })].forEach(r => { r.userData.bezKolizji = true; });   // w toni nad roślinami
+    if (!PREV) { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: '#ffd75e' }), geo = new THREE.SphereGeometry(.026, 8, 6);   // ikra przyklejona do roślin
+      for (let i = 0; i < 90; i++) { const a = Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1, b = Math.abs(Math.sin(i * 78.233) * 12345.7) % 1, c = Math.abs(Math.sin(i * 39.17) * 9876.5) % 1;
+        const x = -28.2 + a * 2.2, z = .3 + b * 1.4, s = new THREE.Mesh(geo, m); s.position.set(x, TEREN(x, z) + .12 + c * .45, z); s.layers.set(3); g.add(s); }   // warstwa bez tuszu (drobne kulki)
+      window.__scene().add(g); }
+    return CH('🥚 tarło na zalanych roślinach') + LI([['ikra przykleja się do roślin'], ['wylęg po 10–14 dniach'], ['zarybianie nie pomoże – pomogą zarośnięte płycizny', 'z']], 1400, 1); },
+  // ===== KONIEC =====
+  43: () => { JZ(); K(43); return CH('⚠ najczęstsze błędy') + LI([['✗ wszędzie tak samo', 'c'], ['✗ za szybko', 'c'], ['✗ bez przyponu', 'c'], ['✗ ryba za długo poza wodą', 'c']], 600, 1); },
+  44: () => { JZ(); K(44); POD(-16, 0); laka(-17.6, -.3, 1.4, 8); ryba(.62, -15.8, -1.2, 0, { lewo: true, v: .22 });
+    return `<div class="koniec" data-od="4"><div class="k-pyt">Gdzie złowiłeś<br>największego szczupaka?</div><div class="k-atlas">🐟 Wymiar, rekordy, jak rozpoznać –<br><b style="white-space:nowrap">Atlas Ryb Polski</b> na profilu</div></div>
+      <div class="obserwuj" data-od="6"><span>OBSERWUJ</span><b>@wisnia_wedkuje</b><i>🎬 nowe filmy regularnie</i></div>`; },
+};
+// wędkarz trzyma szczupaka (ryba w dłoniach, płynnie za ruchem rąk)
+function TRZYMA(st) { const w = WED({ ...st, trzyma: true }), s = postaw(szczupak(.42, { mina: 'spokojny' }), PX, 1.2, -3.6); s.userData.bezKolizji = true;
+  s.userData.ruch = () => { w.updateMatrixWorld(true); const d = w.userData.postac.dlon(); return { x: d.x - .2, y: d.y + .05, z: d.z }; }; return w; }
+const PARAM = new URLSearchParams(location.search);
+const SCENY = Object.fromEntries(Object.keys(SC).map(k => [k, () => { WEDY.clear(); const n = Number(k); PO_PRZELOCIE = CIAGLA(n) ? Math.min(1.9, DL[n - 1] * .35 + .1) : 0;
+  let h = SC[n](); if (CIAGLA(n)) { zPoprzedniej(n - 1); h = h.replace(/data-od="([\d.]+)"/g, (m, v) => `data-od="${Math.max(+v, PO_PRZELOCIE)}"`); } return h; }]));
+uruchom({ sceny: SCENY, liczba: 44, tytul: 'SZCZUPAK <b>JAK ŁOWIĆ</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: CIAGLA,
+  dlugosc: n => DL[n - 1], tlo: n => SWIAT(n)[0] === 'R' ? 'rzeka' : 'jezioro', kadry: Array.from({ length: 44 }, (_, i) => [i + 1, Math.min(4.5, DL[i] - .5)]) });
+</script>
+</body>
+</html>

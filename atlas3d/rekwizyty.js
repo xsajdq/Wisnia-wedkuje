@@ -165,7 +165,7 @@ function kwiatGrzybienia(sk = 1) {
 }
 // grzybień biały (Nymphaea alba): okrągłe liście z wąskim wcięciem do ogonka (nie nachodzą na siebie), białe kwiaty na tafli, długie ogonki do dna
 export function grzybien({ n = 8, rozrzut = 1.6, glebia = 1.5, kwiaty = 2 } = {}) {
-  const g = new THREE.Group(), lisc = toon('#ffffff', { map: tekLiscGrzybienia(), side: THREE.DoubleSide }), spod = toon('#3a3a22', { side: THREE.DoubleSide }), ogonek = toon('#6b6a3a');
+  const g = new THREE.Group(), lisc = toon('#ffffff', { map: tekLiscGrzybienia(), side: THREE.DoubleSide }), spod = toon('#3a3a22', { side: THREE.BackSide }), ogonek = toon('#6b6a3a');
   const liscie = bezNakladania(n, rozrzut, () => .26 + R() * .2, 1.04);
   for (const { x, z, r } of liscie) { const rot = R() * 6;
     const l = new THREE.Mesh(geoLisciaPlywajacego(r), lisc); l.position.set(x, .02, z); l.rotation.y = rot; g.add(l);
@@ -173,6 +173,7 @@ export function grzybien({ n = 8, rozrzut = 1.6, glebia = 1.5, kwiaty = 2 } = {}
     g.add(lodygaDoDna(x, z, glebia, ogonek, .011)); }
   const wolne = bezNakladania(kwiaty, rozrzut * .8, () => .14, 1.02, liscie), kolysz = [];
   for (const { x, z } of wolne) { const kw = kwiatGrzybienia(1.6); kw.position.set(x, 0, z); kw.rotation.y = R() * 6; g.add(kw); g.add(lodygaDoDna(x, z, glebia, ogonek, .011)); }
+  g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [] }; return g;
 }
 const tekLiscGrazela = () => tekstura(512, 512, (g, w) => {
@@ -187,7 +188,7 @@ const tekLiscGrazela = () => tekstura(512, 512, (g, w) => {
 export function grazel({ n = 5, rozrzut = 1.4, glebia = 1.6, kwiaty = 2 } = {}) {
   const g = new THREE.Group(), lisc = toon('#ffffff', { map: tekLiscGrazela(), side: THREE.DoubleSide }), ogonek = toon('#7a8a3a'), zolty = toon('#f4c418'), zolty2 = toon('#e0a810'), kolysz = [];
   const liscie = bezNakladania(n, rozrzut, () => .32 + R() * .14, 1.05, []).map(q => ({ ...q, r: q.r }));
-  const spodG = toon('#33401f', { side: THREE.DoubleSide });
+  const spodG = toon('#33401f', { side: THREE.BackSide });   // spód widoczny tylko spod wody – z góry nie robi drugiej warstwy liścia
   for (const { x, z, r } of liscie) { const rot = R() * 6, geo = geoLisciaPlywajacego(r / 1.25, { wydl: 1.25, zatoka: .2 }), l = new THREE.Mesh(geo, lisc); l.position.set(x, .02, z); l.rotation.y = rot; g.add(l);
     const sp = new THREE.Mesh(geo, spodG); sp.position.set(x, -.018, z); sp.rotation.y = rot; sp.scale.setScalar(.995); g.add(sp); g.add(lodygaDoDna(x, z, glebia, ogonek, .013)); }
   const podwodny = toon('#7fb04a', { side: THREE.DoubleSide, transparent: true, opacity: .85 });   // „sałata” liści podwodnych
@@ -199,6 +200,7 @@ export function grazel({ n = 5, rozrzut = 1.4, glebia = 1.6, kwiaty = 2 } = {}) 
       pl.scale.set(.9, 1.15, .7); pl.position.set(.02 + Math.cos(a) * .035, .2, Math.sin(a) * .035); pl.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); kw.add(pl); }   // 5 mięsistych działek w kubek
     const sr = new THREE.Mesh(new THREE.CylinderGeometry(.03, .026, .03, 12), toon('#9aa83a')); sr.position.set(.02, .27, 0); kw.add(sr);
     kw.position.set(x, 0, z); g.add(kw); g.add(lodygaDoDna(x, z, glebia, ogonek, .013)); kolysz.push(kw); }
+  g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [] }; return g;
 }
 const tekLiscRdestu = () => tekstura(256, 128, (g, w, h) => {
@@ -234,6 +236,7 @@ export function rdest({ pedy = 5, rozrzut = 1.5, glebia = 1.2, klosy = 3 } = {})
       kl.position.copy(q); g.add(kl); kolysz.push(kl); }
   }
   g.add(lodygaDoDna(0, 0, glebia, ped, .008));
+  g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [] }; return g;
 }
 // rdestnica przeszyta (Potamogeton perfoliatus): zanurzone łodygi od dna, jajowate falujące liście obejmujące łodygę (naprzemiennie)
@@ -248,6 +251,7 @@ export function rdestnica({ n = 7, h = 1.6, rozrzut = .5 } = {}) {
     const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, .011, zielona));
     for (let j = 1; j < 20; j++) { const u = j / 20, q = krz.getPoint(u), l = new THREE.Mesh(geoL, lisc); l.position.copy(q); l.rotation.set((R() - .5) * .4, j * 2.4, (j % 2 ? 1 : -1) * (.35 + R() * .25)); l.scale.setScalar(.75 + .45 * Math.sin(u * 3)); pl.add(l); }
     pl.position.set(x, 0, z); g.add(pl); kolysz.push(pl); }
+  g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [{ x: 0, z: 0, r: rozrzut + .2, top: h * .5 }] }; return g;
 }
 // rogatek: gęste okółki cienkich widlastych liści na łodydze („lisi ogon”), ciemnozielony
@@ -260,6 +264,7 @@ export function rogatek({ n = 4, h = 1.2, rozrzut = .4 } = {}) {
     for (let j = 2; j < 26; j++) { const u = j / 26, q = krz.getPoint(u), dl = .55 + .45 * Math.sin(u * Math.PI);   // okółki gęstsze i dłuższe w środku
       for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + j, m = new THREE.Mesh(igla, k % 2 ? zielona : jasna); m.scale.y = dl; m.position.copy(q).add(V(Math.cos(a) * .06 * dl, 0, Math.sin(a) * .06 * dl)); m.rotation.set(Math.sin(a) * 1.2, 0, -Math.cos(a) * 1.2); pl.add(m); } }
     pl.position.set((R() - .5) * rozrzut * 2, 0, (R() - .5) * rozrzut); g.add(pl); kolysz.push(pl); }
+  g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [{ x: 0, z: 0, r: rozrzut + .2, top: h * .55 }] }; return g;
 }
 // liść taśmowaty (pałka, trzcina): płaska, lekko skręcona i wygięta wstęga
@@ -276,6 +281,7 @@ export function palka({ n = 8, h = 2, rozrzut = .5 } = {}) {
   for (let k = 0; k < Math.ceil(n / 3); k++) { const kl = new THREE.Group(), hh = h * (.85 + R() * .3); kl.add(walec(V(0, 0, 0), V(0, hh, 0), .02, .014, zielona));
     const kolba = new THREE.Mesh(new THREE.CapsuleGeometry(.055, .3, 4, 10), braz); kolba.position.y = hh - .02; kl.add(kolba); kl.add(walec(V(0, hh + .12, 0), V(0, hh + .3, 0), .006, .003, zielona));
     kl.position.set((R() - .5) * rozrzut * 1.5, 0, (R() - .5) * rozrzut); g.add(kl); kolysz.push(kl); }
+  g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [{ x: 0, z: 0, r: rozrzut + .2, top: .6 }] }; return g;
 }
 // liść trawiasty (trzcina, mozga): blaszka wychodzi z łodygi skośnie w górę i łukiem opada; szeroka u nasady, zwęża się do ostrego szczytu
@@ -303,6 +309,7 @@ export function trzcina({ n = 16, h = 2.6, rozrzut = .8 } = {}) {   // liście s
       b.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().add(V(Math.cos(a) * .5, -.9, Math.sin(a) * .5)).normalize().negate()); b.layers.set(3); wi.add(b); }   // bez tuszu – wiecha ma być miękka, puszysta   // kłoski zwisają w dół i na boki
     wi.rotation.y = wiatr - (i * .37 % 1 - .5) * .3; wi.position.set(0, 0, 0); pl.add(wi);
     pl.position.set((R() - .5) * rozrzut * 2, 0, (R() - .5) * rozrzut); pl.rotation.z = (R() - .5) * .1; g.add(pl); kolysz.push(pl); }
+  g.traverse(o => { if (o.isMesh) o.layers.set(4); });   // roślina na warstwie postaci: bez tuszu świata i z maską (tusz brzegu nie rysuje się po roślinie, bez podwójnego obrysu pod wodą)
   g.userData = { kolysz, kolizja: [{ x: 0, z: 0, r: rozrzut + .2, top: 1.2 }] }; return g;
 }
 // ważka (żagnica, np. Aeshna): model 3D – głowa z wielkimi oczami złożonymi, zielony tułów z paskami, nogi, długi odwłok
@@ -357,7 +364,7 @@ function mewaTekstura(rodzaj, uvObrys) {
     } else { x.strokeStyle = 'rgba(70,85,100,.22)'; x.lineWidth = 3; for (let u = .1; u < 1; u += .12) { x.beginPath(); x.moveTo(u * W, W); x.lineTo((u + .03) * W, W * .62); x.stroke(); } }
   }
   // obrys: krawędzie kształtu poza nasadą (u ≈ 0 – tam skrzydło łączy się z tułowiem / ramieniem)
-  x.strokeStyle = '#241726'; x.lineWidth = 16; x.lineCap = x.lineJoin = 'round';
+  x.strokeStyle = '#241726'; x.lineWidth = 7; x.lineCap = x.lineJoin = 'round';
   for (let i = 0; i < uvObrys.length; i++) { const [u1, v1] = uvObrys[i], [u2, v2] = uvObrys[(i + 1) % uvObrys.length]; if (u1 < .02 && u2 < .02) continue; if (rodzaj === 'ramie' && u1 > .98 && u2 > .98) continue;   // styk ramienia z dłonią – bez kreski w poprzek skrzydła
     x.beginPath(); x.moveTo(u1 * W, (1 - v1) * W); x.lineTo(u2 * W, (1 - v2) * W); x.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
@@ -384,8 +391,10 @@ export function mewa({ dl = .5 } = {}) {
   // płaskie części z wzorem i obrysem: obrys (X wzdłuż rozpiętości, Y wzdłuż tułowia) → wierzchołki (x = Y, z = ±X), lekko wygięte w łuk (profil skrzydła)
   const plaski = (obrys, dl, rodzaj, str, luk = .012) => { const sh = new THREE.Shape(); sh.moveTo(...obrys[0]); for (let i = 1; i < obrys.length; i++) obrys[i].length === 4 ? sh.quadraticCurveTo(...obrys[i]) : sh.lineTo(...obrys[i]); sh.closePath();
     const pk = sh.getPoints(24); let y0 = 1e9, y1 = -1e9; for (const p of pk) { y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
-    const geo = new THREE.ShapeGeometry(sh, 24), Q = geo.attributes.position, UV = geo.attributes.uv;
-    for (let i = 0; i < Q.count; i++) { const X = Q.getX(i), Y = Q.getY(i), v = (Y - y0) / (y1 - y0); UV.setXY(i, X / dl, v); Q.setXYZ(i, Y * k, luk * Math.sin(Math.PI * v) * k, str * X * k); }
+    const gr = (rodzaj === 'ogon' ? .006 : .016), geo = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false, curveSegments: 24, steps: 1 }), Q = geo.attributes.position, UV = geo.attributes.uv;
+    // bryła: góra i spód skrzydła rozsunięte o grubość profilu – najgrubsze przy krawędzi natarcia i przy tułowiu, cienkie na końcu i krawędzi spływu
+    for (let i = 0; i < Q.count; i++) { const X = Q.getX(i), Y = Q.getY(i), Zd = Q.getZ(i) - .5, v = (Y - y0) / (y1 - y0), u = Math.min(1, Math.abs(X) / dl), prof = Math.sin(Math.PI * Math.min(1, .15 + .85 * v)) * (1 - .75 * u);
+      UV.setXY(i, X / dl, v); Q.setXYZ(i, Y * k, (luk * Math.sin(Math.PI * v) + Zd * gr * prof) * k, str * X * k); }
     geo.computeVertexNormals(); return new THREE.Mesh(geo, toon('#ffffff', { map: mewaTekstura(rodzaj, pk.map(p => [p.x / dl, (p.y - y0) / (y1 - y0)])), side: THREE.DoubleSide })); };
   // ogon: wachlarz za tułowiem (X = połowa szerokości, symetrycznie po obu stronach)
   for (const str of [-1, 1]) { const o = plaski([[0, 0], [.05, -.004, .056, -.06], [.03, -.085, 0, -.088]], .06, 'ogon', str, .004); o.position.set(-.17 * k, .008 * k, 0); g.add(o); }
@@ -429,7 +438,8 @@ export function lodz({ dl = 3.6, szer = 1.35, gl = .48, kolor = '#2f6f5a', pas =
   const listwa = toon('#6b4a2e');
   for (const sg of [-1, 1]) { const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24, p = P(u, sg); p.y += .012; pts.push(p); } kad.add(lodyga(pts, .028, listwa)); }
   // ławki (rufowa, środkowa – wiosłowa, dziobowa)
-  for (const u of [.16, .48, .76]) { const w = W(u) * 1.86, l = new THREE.Mesh(new THREE.BoxGeometry(.24, .035, w), toon('#c79a62')); l.position.set((u - .5) * dl, TOP(u) - .14, 0); kad.add(l); }
+  // szerokość ławki = szerokość wnętrza kadłuba NA WYSOKOŚCI ławki (burta zwęża się ku dnu) – ławka nie wystaje za burty
+  for (const u of [.16, .48, .76]) { const D = (TOP(u) - DNO(u)) * .9, w = 2 * W(u) * .93 * Math.pow(Math.max(0, 1 - .14 / D), 1 / 2.6) * .97, l = new THREE.Mesh(new THREE.BoxGeometry(.24, .035, w), toon('#c79a62')); l.position.set((u - .5) * dl, TOP(u) - .14, 0); kad.add(l); }
   // dno: podłoga z listew
   const podl = new THREE.Mesh(new THREE.BoxGeometry(dl * .55, .02, W(.45) * .7), toon('#9a6e40')); podl.position.set(-.04 * dl, DNO(.4) + .13, 0); kad.add(podl);
   if (wiosla) for (const sg of [-1, 1]) { const u = .5, p = P(u, sg); const dul = walec(V(p.x, p.y, p.z), V(p.x, p.y + .09, p.z * 1.02), .018, .014, toon('#3a3a3a')); kad.add(dul);
@@ -439,4 +449,62 @@ export function lodz({ dl = 3.6, szer = 1.35, gl = .48, kolor = '#2f6f5a', pas =
   return g;
 }
 
-export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz };
+
+// ======================================================= WĘDKA W UCHWYCIE (trolling) ==========================================
+// wędka 3D do uchwytu na burcie: dolnik z korka, uchwyt kołowrotka z kołowrotkiem POD blankiem, blank zwężający się ku szczytówce,
+// przelotki pod blankiem (po stronie kołowrotka). Oś wędki = +Y układu (dolnik w 0). userData.czubek = punkt szczytówki (lokalnie).
+export function wedkaUchwyt({ dl = 2.4 } = {}) {
+  const g = new THREE.Group(), blank = toon('#3b3f48'), korek = toon('#c9a070'), metal = toon('#9aa3ad');
+  const wal = (r0, r1, h, m, y) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, h, 12), m); o.position.y = y + h / 2; g.add(o); return o; };
+  wal(.024, .022, .38, korek, 0);                      // dolnik
+  wal(.02, .018, .12, metal, .38);                     // uchwyt kołowrotka
+  wal(.018, .006, dl - .5, blank, .5);                 // blank do szczytówki
+  const kol = new THREE.Group(); kol.position.set(0, .44, .07); g.add(kol);   // kołowrotek pod blankiem (+z = spód wędki)
+  const stopka = new THREE.Mesh(new THREE.BoxGeometry(.016, .02, .06), metal); stopka.position.z = -.03; kol.add(stopka);
+  const korpus = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .06, 16), blank); korpus.rotation.x = Math.PI / 2; korpus.position.z = .03; kol.add(korpus);
+  const szpula = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .05, 16), toon('#7bc043')); szpula.position.set(0, .05, .03); kol.add(szpula);
+  for (let i = 1; i <= 5; i++) { const y = .5 + (dl - .55) * (1 - Math.pow(1 - i / 5.6, 1.4)), r = .03 * (1 - i / 7); const p = new THREE.Mesh(new THREE.TorusGeometry(r, .004, 6, 14), metal); p.position.set(0, y, .02 + r); g.add(p); }
+  g.userData.czubek = V(0, dl, 0); return g;
+}
+export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d };
+
+// ======================================================= PODBIERAK 3D ==========================================
+// obręcz (stal) z workiem z gumowanej siatki: oczka w romby (dwie rodziny linii śrubowych) + lekko przezroczyste wypełnienie worka.
+// Wszystko w układzie świata: ustaw(srodek, dlon) kładzie obręcz poziomo w punkcie srodek, a sztycę od obręczy przez dłoń wędkarza.
+export function podbierak3d({ r = .38, gl = .5, dlS = 1.75 } = {}) {
+  // ustaw(srodek, dlon, { worek, kolys }): worek – głębokość worka (1 = pusty i luźny, >1 – obciążony rybą, <1 – złożony na dnie łodzi);
+  // kolys = [kx, kz] – wychylenie worka (rad) po wyjęciu z wody; sztyca biegnie od obręczy przez punkt dlon (dłoń wędkarza)
+  const g = new THREE.Group(), kosz = new THREE.Group(), worek = new THREE.Group(), stal = toon('#3b3f48'), siatkaM = toon('#24282c');
+  const obr = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 8, 40), stal); obr.rotation.x = Math.PI / 2; kosz.add(obr, worek);
+  const rho = s => r * Math.pow(Math.cos(s * Math.PI / 2), .8), yy = s => -gl * Math.sin(s * Math.PI / 2);   // profil worka: s = 0 obręcz, 1 dno
+  const NK = 14;
+  for (const sg of [-1, 1]) for (let k = 0; k < NK; k++) { const pts = [];
+    for (let i = 0; i <= 14; i++) { const s = i / 14 * .97, a = k / NK * Math.PI * 2 + sg * s * 2.2; pts.push(V(Math.cos(a) * rho(s), yy(s), Math.sin(a) * rho(s))); }
+    worek.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, .0045, 4, false), siatkaM)); }
+  { const pts = []; for (let i = 0; i <= 12; i++) { const s = i / 12; pts.push(new THREE.Vector2(rho(s) * .995, yy(s))); }
+    const w = new THREE.Mesh(new THREE.LatheGeometry(pts.reverse(), 28), new THREE.MeshBasicMaterial({ color: '#2f3b3a', transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false })); w.renderOrder = 3; worek.add(w); }
+  const sztyca = new THREE.Mesh(new THREE.CylinderGeometry(.017, .02, dlS, 10), stal); const uchwyt = new THREE.Mesh(new THREE.CylinderGeometry(.024, .024, .34, 10), toon('#1d1f22')); uchwyt.position.y = dlS / 2 - .2; sztyca.add(uchwyt);
+  g.add(kosz, sztyca);
+  const d = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  g.userData = { kosz, worek, r, gl, ustaw(srodek, dlon, o = {}) { kosz.position.copy(srodek); const wk = o.worek ?? 1, [kx, kz] = o.kolys || [0, 0];
+    worek.scale.set(1 - .08 * Math.max(0, wk - 1), wk, 1 - .08 * Math.max(0, wk - 1)); worek.rotation.set(kx, 0, kz);   // obciążony worek wydłuża się i zwęża
+    d.set(dlon.x - srodek.x, 0, dlon.z - srodek.z); if (d.lengthSq() < 1e-6) d.set(1, 0, 0); d.normalize();
+    const rim = srodek.clone().addScaledVector(d, r); d.copy(dlon).sub(rim).normalize(); sztyca.position.copy(rim).addScaledVector(d, dlS / 2); sztyca.quaternion.setFromUnitVectors(up, d); } };
+  return g;
+}
+// krople wody: kapią z punktu zrodlo(t) w oknie [od, do] (deterministycznie od czasu – działa przy dowolnej kolejności klatek)
+export function krople(scena, zrodlo, od, do_, { n = 26, co = .09, rozrzut = .16, wodaY = 0 } = {}) {
+  const geo = new THREE.SphereGeometry(.011, 6, 4), mat = new THREE.MeshBasicMaterial({ color: '#d8f2ff' }), lista = [];
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(geo, mat); m.layers.set(3); m.visible = false; scena.add(m); lista.push(m); }
+  const los = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+  return t => lista.forEach((m, i) => { let best = -1;
+    for (let c = Math.floor((t - od) / (co * n)); c >= Math.floor((t - od) / (co * n)) - 1; c--) { const ts = od + (c * n + i) * co; if (ts >= od && ts <= do_ && ts <= t && t - ts < .55) { best = ts; break; } }
+    if (best < 0) { m.visible = false; return; } const dt = t - best, p = zrodlo(best);
+    m.position.set(p.x + (los(i, 1) - .5) * rozrzut, p.y - 4.9 * dt * dt, p.z + (los(i, 2) - .5) * rozrzut); m.visible = m.position.y > wodaY; m.scale.set(1, 1 + 3 * Math.min(1, dt * 4), 1); });
+}
+// rozbryzg: kropelki rozlatują się łukami z punktu p w chwili t0
+export function rozbryzg(scena, p, t0, { n = 22, v = 1.6 } = {}) {
+  const geo = new THREE.SphereGeometry(.014, 6, 4), mat = new THREE.MeshBasicMaterial({ color: '#e6f7ff' }), lista = [];
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(geo, mat); m.layers.set(3); m.visible = false; scena.add(m); const a = i / n * Math.PI * 2 + Math.sin(i * 7.1), s = .5 + .5 * Math.abs(Math.sin(i * 3.7)); lista.push([m, Math.cos(a) * v * s * .5, v * (.7 + .5 * Math.abs(Math.sin(i * 5.3))), Math.sin(a) * v * s * .5]); }
+  return t => lista.forEach(([m, vx, vy, vz]) => { const dt = t - t0; if (dt < 0 || dt > 1) { m.visible = false; return; } m.position.set(p.x + vx * dt, p.y + vy * dt - 4.9 * dt * dt, p.z + vz * dt); m.visible = m.position.y > -.02; });
+}

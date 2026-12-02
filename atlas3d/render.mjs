@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const SEK = Number(args.find(a => /^\d/.test(a)) || 5), FPS = 30;
 const podglad = args.includes('--podglad') ? args[args.indexOf('--podglad') + 1].split(',').map(Number) : null;

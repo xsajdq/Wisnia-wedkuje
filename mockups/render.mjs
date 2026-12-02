@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import path from 'node:path';
 import fs from 'node:fs';
 
-const dir = path.dirname(new URL(import.meta.url).pathname);
+const dir = path.dirname((await import('node:url')).fileURLToPath(import.meta.url));
 const guides = process.argv.includes('--guides');
 const out = path.join(dir, guides ? 'out-guides' : 'out');
 fs.mkdirSync(out, { recursive: true });
