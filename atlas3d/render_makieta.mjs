@@ -14,6 +14,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+const FF7 = (() => { try { const v = execFileSync('ffmpeg', ['-version']).toString().match(/ffmpeg version (\d+)/); return v ? +v[1] >= 7 : true; } catch { return true; } })();   /* ffmpeg 7+: -/filter_complex; starsze: -filter_complex_script */
 
 const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '..');
 const nazwa = process.argv[2] || 'okon_gdzie';
@@ -144,7 +145,7 @@ if (ANIM) {
     else fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]`);
     const wynik = path.join(ROOT, 'wideo', TEST ? `${nazwa}_test.mp4` : POZ ? `${nazwa}_youtube_${Math.round(1080 * SKALA)}p${FPS}.mp4` : SKALA !== 1 ? `${nazwa}_${Math.round(1080 * SKALA)}p${FPS}.mp4` : LEKTOR ? `${nazwa}.mp4` : `${nazwa}_bez_lektora.mp4`);
     const plikFil = path.join(OUT, 'filtr_audio.txt'); fs.writeFileSync(plikFil, fil.join(';\n'));   // filtr z pliku (długi filtr nie mieści się w poleceniu na Windowsie)
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', plik, ...we, '-/filter_complex', plikFil, '-map', '0:v:0', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', start.toFixed(3), '-movflags', '+faststart', wynik]);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', plik, ...we, ...(FF7 ? ['-/filter_complex', plikFil] : ['-filter_complex_script', plikFil]), '-map', '0:v:0', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', start.toFixed(3), '-movflags', '+faststart', wynik]);
     fs.writeFileSync(path.join(OUT, 'zdarzenia_audio.json'), JSON.stringify({ zdarzenia, tla }, null, 1));
     fs.unlinkSync(plik);   // sceny zostają w atlas3d/out/<nazwa>/sceny_* (wznawianie, poprawki pojedynczych scen)
     console.log(wynik);
