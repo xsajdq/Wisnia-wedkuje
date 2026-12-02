@@ -5,3 +5,8 @@ wideo/*.png
 atlas3d/out/*/film_obraz.mp4
 # sceny filmu (robocze, do wznawiania renderu) – za duże do repozytorium
 atlas3d/out/*/sceny_*/
+
+# szczupak_jak: duże pliki filmu (MP4 ponad limit GitHuba, WAV lektora odtwarzany skryptem, robocze kadry)
+wideo/szczupak_jak_*.mp4
+audio/szczupak_jak/*.wav
+atlas3d/out/szczupak_jak/
