@@ -16,7 +16,7 @@ const YW = LOD_G - .08;   // lustro wody w otworach
 let KL = null;
 const C1 = [-12, 2], C2 = [-2, 8.5], C3 = [21.6, -3.6];   // przekroje: czarny lód, biały (śnieg zamarznięty na wierzchu), szary nasiąknięty przy ujściu
 function klucze() {
-  const [lx, lz] = M.lowisko, [bx, bz] = M.brzeg, tb = TEREN(bx, bz), [px, pz] = M.p6, [dx, dz] = M.druga, [ax, az] = M.wypadek;
+  const [lx, lz] = M.lowisko, [bx, bz] = M.brzeg, tb = stoj(bx, bz), [px, pz] = M.p6, [dx, dz] = M.druga, [ax, az] = M.wypadek;
   const aWk = Math.atan2(M.brzegW[0] - ax, M.brzegW[1] - az), wF = [Math.sin(aWk), Math.cos(aWk)], wS = [-Math.cos(aWk), Math.sin(aWk)];
   const [mx, mz] = M.most, a6 = Math.atan2(-25.6 - px, -11.4 - pz), f6 = [Math.sin(a6), Math.cos(a6)], r6 = [-Math.cos(a6), Math.sin(a6)];
   return [
@@ -24,8 +24,8 @@ function klucze() {
     [4.4, [lx - .4, .01, lz + .06], [lx, -.025, lz]],
     [T(2, .7), [lx - .75, .5, lz + .35], [lx + .4, .2, lz]],                // najpierw w górę nad lód (przekrój jeszcze otwarty), dopiero potem odjazd
     [T(2, 1.9), [lx - 2.6, 1.3, lz + 2.2], [bx + 2, tb + .6, bz]],          // 2: odjazd – dwaj wędkarze na brzegu
-    [T(2, 4.1), [bx + 7.2, tb + 2.1, bz + 2.4], [bx, tb + .9, bz + .6]],
-    [T(2, 7.3), [bx + 6.7, tb + 2, bz + 2.1], [bx, tb + .9, bz + .6]],
+    [T(2, 4.1), [bx + 7.6, tb + 2.7, bz + 2.5], [bx, tb + .2, bz + .6]],   // postacie wyżej w kadrze – stopy nad kartami
+    [T(2, 7.3), [bx + 7.2, tb + 2.6, bz + 2.2], [bx, tb + .2, bz + .6]],
     [T(3, 1.3), [C1[0] - .95, .12, C1[1] + .1], [C1[0], -.03, C1[1]]],     // 3a: czarny lód
     [T(3, 3.8), [C1[0] - .9, .1, C1[1] + .05], [C1[0], -.03, C1[1]]],
     [T(3, 4.9), [C2[0] - .95, .12, C2[1] + .1], [C2[0], -.03, C2[1]]],     // 3b: biały
@@ -88,11 +88,13 @@ const ciecie = g => { for (const [[x, z], a, b, c, d, typ = 'czarny', k = KIER] 
 const fwd = a => [Math.sin(a), Math.cos(a)], prawo = a => [-Math.cos(a), Math.sin(a)];
 const katDo = ([x0, z0], [x1, z1]) => Math.atan2(x1 - x0, z1 - z0);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+// wysokość stóp: na wierzchu śniegu (lód ze śniegiem jest wyżej niż teren przy samym brzegu; siatka terenu bywa wyżej niż TEREN między wierzchołkami)
+const stoj = (x, z) => Math.max(LOD_G + .014, TEREN(x, z) + .035);
 
 function UJECIE(n) {
   ZIMOWE_JEZIORO_B(); ujecie(S0[n - 1]);
   KL = klucze();
-  const [lx, lz] = M.lowisko, [bx, bz] = M.brzeg, tb = TEREN(bx, bz), [dx, dz] = M.druga, [ax, az] = M.wypadek;
+  const [lx, lz] = M.lowisko, [bx, bz] = M.brzeg, tb = stoj(bx, bz), tb2 = stoj(bx, bz + 1.3), [dx, dz] = M.druga, [ax, az] = M.wypadek;
   CIECIA = [[M.lowisko, -1, 0, T(2, .7), T(2, 1.5)], [C1, T(3, .4), T(3, 1.1), T(3, 3.9), T(3, 4.5)], [C2, T(3, 4.5), T(3, 5.0), T(3, 12.3), T(3, 12.9), 'bialy'], [C3, T(3, 12.9), T(3, 13.4), T(3, 16.1), T(3, 17.0), 'szary'], [M.druga, T(7, 9.0), T(7, 9.6), T(7, 11.1), T(7, 11.9), 'czarny', Math.PI]];
   const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 54, sciezka: CAM });
   anim.push(g => przekrojLodu(ciecie(g)));
@@ -103,7 +105,7 @@ function UJECIE(n) {
 
   // ---- postacie: wędkarz i kolega – chodzą (st.chod/st.krok), nie znikają; w wodzie wędkarz pojawia się, gdy żadne z miejsc nie jest w kadrze ----
   const st = { mina: 'skupiony', bezWedki: true, chwytL: .35, chwytP: .35 }, st2 = { mina: 'spokojny', bezWedki: true };
-  const w = postaw(wedkarz3d(1.9, { zima: true, kierunek: 0, st }), bx, tb, bz), w2 = postaw(wedkarz3d(1.9, { zima: true, kierunek: 0, st: st2 }), bx, tb, bz + 1.3);
+  const w = postaw(wedkarz3d(1.9, { zima: true, kierunek: 0, st }), bx, tb, bz), w2 = postaw(wedkarz3d(1.9, { zima: true, kierunek: 0, st: st2 }), bx, tb2, bz + 1.3);
   const wn = w.userData.wnetrze; wn.rotation.order = w2.userData.wnetrze.rotation.order = 'XYZ';
   const aB = Math.PI / 2, [p6x, p6z] = M.p6, a6 = katDo(M.p6, [-25.6, -11.4]), aW = katDo(M.wypadek, M.brzegW);
   const P6b = [p6x - Math.sin(a6) * 2.4, p6z - Math.cos(a6) * 2.4], STAN = [dx + .55, dz], aS = -Math.PI / 2;   // kolega wierci od wschodu, twarzą na zachód
@@ -163,9 +165,9 @@ function UJECIE(n) {
       const a1 = odc(T_IDZ[0], g), a2 = odc(T_WRACA, g);
       if (g < tUd) {   // brzeg (sceny 2 i 5), potem idzie z pierzchnią na lód
         kier = katMix(aB, a1.kier, sm((g - T(5, 5.7)) / .6)); kier = katMix(kier, a6, sm((g - tUd + .5) / .5));
-        const y = g < T(5, 6.1) ? tb : Math.max(LOD_G + .012, TEREN(a1.x, a1.z)); ust(w, [a1.x, y, a1.z], kier); st.chod = a1.chod; st.krok = a1.krok; pierzPion(a1.x, a1.z, kier, y, a1.krok);
+        const y = stoj(a1.x, a1.z); ust(w, [a1.x, y, a1.z], kier); st.chod = a1.chod; st.krok = a1.krok; pierzPion(a1.x, a1.z, kier, y, a1.krok);
       } else if (g < T_WRACA[0]) {   // scena 6: uderzenia pierzchnią przed sobą, przebicie (woda, pęknięcia), obrót
-        const u = g - tUd, obrot = sm((u - 4.9) / 1.4); kier = a6 + Math.PI * obrot; ust(w, [p6x, LOD_G, p6z], kier);
+        const u = g - tUd, obrot = sm((u - 4.9) / 1.4); kier = a6 + Math.PI * obrot; ust(w, [p6x, stoj(p6x, p6z), p6z], kier);
         const cyk = Math.max(0, u - .5) % 1.2, nr = Math.floor(Math.max(0, u - .5) / 1.2), uder = u > .5 && nr < 3;
         const podn = uder ? (cyk < .7 ? sm(cyk / .7) : 1 - sm((cyk - .7) / .18)) : 0, wbity = nr === 2 && cyk > .88 ? .06 : 0;
         // jedna ręka (prawa) przy boku, na wysokości bioder: ruch w łokciu i lekko w barku – jak przy trzymaniu wędki; lewa wolna
@@ -177,7 +179,7 @@ function UJECIE(n) {
         pz.position.copy(grot); pz.quaternion.setFromUnitVectors(V3(0, 1, 0), os);
         st.celP = grot.clone().addScaledVector(os, 1.05); st.chwytP = .95; st.wL = 0; st.schyl = .1 * m;
       } else {   // wraca po własnych śladach
-        kier = a6 + Math.PI; ust(w, [a2.x, LOD_G, a2.z], kier); st.chod = a2.chod; st.krok = a2.krok; pierzPion(a2.x, a2.z, kier, LOD_G, a2.krok);
+        kier = a6 + Math.PI; ust(w, [a2.x, stoj(a2.x, a2.z), a2.z], kier); st.chod = a2.chod; st.krok = a2.krok; pierzPion(a2.x, a2.z, kier, LOD_G, a2.krok);
       }
       const wo = sm((g - tUd - 3.35) / .5); plama.material.opacity = .85 * wo; plama.scale.setScalar(.4 + .9 * wo); pekn.material.opacity = .9 * sm((g - tUd - 3.3) / .25);
     } else {   // scena 8: w wodzie – woła o pomoc, ręce szeroko; odwraca się w stronę, z której przyszedł; kolce w krawędź, praca nóg, wysunięcie na brzuchu; nie wstaje – odturlewa się
@@ -205,7 +207,7 @@ function UJECIE(n) {
     if (g < tP2) {
       const seg = g < T_K[1][0] ? T_K[0] : T_K[1], a = odc(seg, g); let k = g < T(6, -.3) ? aB + .5 : katMix(aB + .5, a.kier, sm((g - T(6, -.3)) / .5));
       if (g > T_K[1][0] + 1) k = katMix(a.kier, aS, sm((g - T_K[1][0] - 1) / .5));
-      const y = g < T(6, .1) ? tb : Math.max(LOD_G + .012, TEREN(a.x, a.z)); ust(w2, [a.x, y, a.z], k); st2.chod = a.chod; st2.krok = a.krok;
+      const y = stoj(a.x, a.z); ust(w2, [a.x, y, a.z], k); st2.chod = a.chod; st2.krok = a.krok;
       // wiercenie: obie dłonie na korbie świdra; świder wyjęty i odstawiony; potem lewa dłoń bierze miarkę z lodu i wkłada ją do otworu
       const u = g - tWier, kat = Math.max(0, Math.min(u, 4.5)) * 6.5, wsun = .3 * sm(u / 4.4) - .45 * sm((u - 4.6) / .8) + .15 * sm((u - 5.6) / .45), bok = .38 * sm((u - 5.2) / .7);
       const sx0 = dx - .6 * bok, sz0 = dz + bok, yk = LOD_G - wsun; sw.position.set(sx0, yk, sz0); sw.rotation.y = kat;
@@ -215,7 +217,7 @@ function UJECIE(n) {
         mi2.position.copy(lezy.clone().lerp(wOtw, wloz)); mi2.rotation.set(-Math.PI / 2 * (1 - wloz), 0, Math.PI / 2 * (1 - wloz));
         st2.celL = sieg < 1 && wloz <= 0 ? V3(dx + .25, LOD_G + .03, dz + .32) : mi2.position.clone().add(V3(0, .3 * wloz + .02, 0)); st2.wL = sieg; st2.chwytL = .95; }
     } else if (g < tS9 + 4.8) {   // stoi daleko od przerębli i dzwoni pod 112 (telefon przy uchu)
-      const [f2x, f2z] = fwd(k2), [r2x, r2z] = prawo(k2); ust(w2, [PS[0], LOD_G, PS[1]], k2);
+      const [f2x, f2z] = fwd(k2), [r2x, r2z] = prawo(k2); ust(w2, [PS[0], stoj(PS[0], PS[1]), PS[1]], k2);
       w2.updateMatrixWorld(true); const ucho = w2.userData.wnetrze.localToWorld(V3(-.13, 1.66, .04)); st2.celP = ucho; st2.chwytP = .95; tel2.visible = true; tel2.position.copy(ucho).add(V3(0, -.1, 0)); tel2.rotation.set(0, k2 + Math.PI / 2, .3);
       mi2.position.set(dx + .02, LOD_D - .004, dz + .012); mi2.rotation.set(0, 0, 0);
     } else {   // kładzie się i czołga na brzuchu do bezpiecznej odległości, podaje linę z rzutki
