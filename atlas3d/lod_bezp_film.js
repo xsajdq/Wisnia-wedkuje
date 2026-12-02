@@ -47,6 +47,7 @@ function klucze() {
     [T(5, 2.0), [bx + 7.6, tb + 2.6, bz + 2.7], [bx, tb + .25, bz + .5]],   // postacie wyżej w kadrze – stopy nad kartami    // 5: sprzęt na brzegu
     [T(5, 6.4), [bx + 7.2, tb + 2.5, bz + 1.3], [bx, tb + .25, bz + .3]],
     [T(5, 9.6), [px + 1.4, 2.1, pz - 5.2], [px - 1.6, .7, pz + .6]],        // 6: idzie z pierzchnią (od południa)
+    [T(6, .2), [px - f6[0] * 2.6 + r6[0] * 2.8, 2.9, pz - f6[1] * 2.6 + r6[1] * 2.8], [px + f6[0] * .5, .5, pz + f6[1] * .5]],   // łukiem z boku za plecy (nie przy głowie wędkarza)
     [T(6, 1.4), [px - f6[0] * 1.6 + r6[0] * 1.5, 2.7, pz - f6[1] * 1.6 + r6[1] * 1.5], [px + f6[0] * .9 + r6[0] * .2, .1, pz + f6[1] * .9 + r6[1] * .2]],   // POV zza ramienia: uderzenia przed sobą
     [T(6, 5.4), [px - f6[0] * 1.5 + r6[0] * 1.5, 2.65, pz - f6[1] * 1.5 + r6[1] * 1.5], [px + f6[0] * .9 + r6[0] * .2, .1, pz + f6[1] * .9 + r6[1] * .2]],
     [T(6, 6.8), [px + 1.6, 1.9, pz - 4.6], [px + .2, .55, pz - .3]],        // z boku: zawraca po śladach
@@ -138,7 +139,7 @@ function UJECIE(n) {
   const kolL = rKol(), kolP = rKol();
   // przebicie lodu pierzchnią: woda wychodzi na lód i promieniste pęknięcia
   const plama = new THREE.Mesh(new THREE.CircleGeometry(.14, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#3b6878', transparent: true, opacity: 0, depthWrite: false })); plama.layers.set(NOINK);
-  const pkt6 = [p6x + Math.sin(a6) * .95, p6z + Math.cos(a6) * .95]; add(plama, pkt6[0], LOD_G + .014, pkt6[1]);
+  const pkt6 = [p6x + Math.sin(a6) * .95 - Math.cos(a6) * .26, p6z + Math.cos(a6) * .95 + Math.sin(a6) * .26];   // dokładnie tam, gdzie uderza grot pierzchni add(plama, pkt6[0], LOD_G + .014, pkt6[1]);
   const pekn = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const q = c.getContext('2d'); q.strokeStyle = 'rgba(30,50,60,.9)'; q.lineCap = 'round';
     let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 9; i++) { let x = 128, y = 128, a = i / 9 * 6.283 + r() * .4; q.lineWidth = 3; q.beginPath(); q.moveTo(x, y); for (let k = 0; k < 8; k++) { a += (r() - .5) * .6; x += Math.cos(a) * 14; y += Math.sin(a) * 14; q.lineTo(x, y); q.lineWidth = 3 - k * .3; } q.stroke(); }
@@ -187,7 +188,10 @@ function UJECIE(n) {
       } else {   // wraca po własnych śladach
         kier = a6 + Math.PI; ust(w, [a2.x, stoj(a2.x, a2.z), a2.z], kier); st.chod = a2.chod; st.krok = a2.krok; pierzPion(a2.x, a2.z, kier, LOD_G, a2.krok);
       }
-      const wo = sm((g - tUd - 3.35) / .5); plama.material.opacity = .85 * wo; plama.scale.setScalar(.4 + .9 * wo); pekn.material.opacity = .9 * sm((g - tUd - 3.3) / .25);
+      // lód pęka w miejscu uderzeń: po każdym uderzeniu (u ≈ 1,38 / 2,58 / 3,78 s) pęknięcia większe; po trzecim przebicie i woda
+      const uu = g - tUd, ud = k => sm((uu - (1.38 + 1.2 * k)) / .08), pk = .32 * ud(0) + .3 * ud(1) + .38 * ud(2);
+      pekn.material.opacity = Math.min(.95, 1.6 * pk); pekn.scale.setScalar(Math.max(.05, pk));
+      const wo = sm((uu - 3.8) / .5); plama.material.opacity = .85 * wo; plama.scale.setScalar(.4 + .9 * wo);
     } else {   // scena 8: w wodzie – woła o pomoc, ręce szeroko; odwraca się w stronę, z której przyszedł; kolce w krawędź, praca nóg, wysunięcie na brzuchu; nie wstaje – odturlewa się
       const u = g - tS8, zwrot = sm((u - 6.0) / 1.6), wys = sm((u - 8.2) / 4.4), turl = sm((u - 14.0) / 2.3), rozl = sm((u - 12.4) / .8) * (1 - sm((u - 13.6) / .4)) + .6 * sm((u - 16.5) / .8);
       kier = aW + Math.PI * .75 * (1 - zwrot);
