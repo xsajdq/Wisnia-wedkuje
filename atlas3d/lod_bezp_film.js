@@ -58,7 +58,7 @@ function klucze() {
     [T(7, 9.0), [dx - 1.3, .6, dz - 1.5], [dx, 0, dz]],                    // dojazd do przekroju od południowego zachodu (nie przez nogi kolegi)
     [T(7, 9.7), [dx - .06, .03, dz - .72], [dx, -.02, dz]],                 // przekrój od południa: miarka w otworze
     [T(7, 10.9), [dx - .08, .04, dz - .76], [dx, -.02, dz]],
-    [T(8, .3), [dx - 1.2, 1.4, dz - 2.2], [dx, .2, dz]],                     // odjazd do tyłu i w górę (nie przez miarkę)
+    [T(8, .5), [dx - .9, 3.6, dz - 2.6], [dx, .3, dz]],                      // odjazd do tyłu i wysoko w górę – nad kolegą i świdrem, nie obok nich
     [T(8, 2.5), [ax + 2.4, 1.5, az - 2.6], [ax - .6, .1, az]],              // 8: wpadłeś
     [T(8, 17.3), [ax + 2.6, 2.2, az - 3.6], [ax + wF[0] * 1.4 + wS[0] * 1.1, .1, az + wF[1] * 1.4 + wS[1] * 1.1]],
     [T(9, 2.2), [ax + 9, 6.5, az - 13], [ax + 1.5, 0, az - 3.5]],           // 9: kolega dzwoni, kładzie się i czołga z liną
