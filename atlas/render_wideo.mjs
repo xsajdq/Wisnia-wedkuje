@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';
 
-const dir = path.dirname(new URL(import.meta.url).pathname);
+const dir = path.dirname((await import('node:url')).fileURLToPath(import.meta.url));
 const root = path.join(dir, '..');
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const gatunek = process.argv[2] || 'szczupak';

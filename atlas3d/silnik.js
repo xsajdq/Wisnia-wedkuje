@@ -75,7 +75,7 @@ const kompozycja = new THREE.ShaderMaterial({
       float w = mix(4.4, 2.4, smoothstep(4., 60., z)) * sk;
       float e = raw < 1. ? edge(vUv, w) : 0.;
       e *= 1. - smoothstep(fogR.x, fogR.y, z) * .75;
-      e *= 1. - maska;
+      e *= 1. - maska * step(rawM, raw + 1e-6);   // tusz świata gaszony tylko pod postacią/rośliną stojącą PRZED nim
       col = mix(col, mix(ink, fogC, smoothstep(fogR.x, fogR.y, z) * .3), e);
 
       // odległość do pierwszej powierzchni (postać 2D przed światem ma pierwszeństwo)
@@ -326,7 +326,7 @@ function laka(x, z, r = 3, n = 9) { const lista = [];
 function grzybienie(x, z, n = 8, r = 3) { return wstaw(REKWIZYTY.grzybien({ n, rozrzut: r / 2, glebia: Math.max(.3, -TEREN(x, z)), kwiaty: Math.max(1, Math.round(n / 4)) }), x, z, { y: 0, cienie: false }); }
 function grazele(x, z, n = 5, r = 2.5) { return wstaw(REKWIZYTY.grazel({ n, rozrzut: r / 2, glebia: Math.max(.3, -TEREN(x, z)) }), x, z, { y: 0, cienie: false }); }
 function rdestPlat(x, z, n = 12, r = 2.5) { return wstaw(REKWIZYTY.rdest({ n, rozrzut: r / 2, glebia: Math.max(.3, -TEREN(x, z)) }), x, z, { y: 0, cienie: false }); }
-function konar(x, z, dl = 5, kat = .4) { return wstaw(REKWIZYTY.kloda({ dl, r: .22 + dl * .02 }), x, z, { rot: kat }); }   // zatopiona kłoda
+function konar(x, z, dl = 5, kat = .4) { const g = wstaw(REKWIZYTY.kloda({ dl, r: .22 + dl * .02 }), x, z, { rot: kat }); g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); return g; }   // zatopiona kłoda
 // zatopione drzewo: pień od brzegu w głąb wody, konary i gałązki (część wystaje nad wodę); pień blokuje ryby
 function zatopioneDrzewo(x0, z0, kat = 0, dl = 7) {
   const g = new THREE.Group(), kora = toon('#5a3d2a'), ciemna = toon('#46301f'), V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -343,9 +343,15 @@ function zatopioneDrzewo(x0, z0, kat = 0, dl = 7) {
     for (let j = 0; j < 2; j++) { const m = p.clone().lerp(q, .5 + .3 * j); galaz(m, m.clone().add(V((R() - .5) * .9, .3 + R() * .4, (R() - .5) * .9)), .04, .015); }
   }
   for (let i = 0; i <= 6; i++) { const p = a.clone().lerp(b, i / 6); kamienie.push({ x: p.x, z: p.z, r: .55, top: p.y + .4 }); }
-  return cien(add(g));
+  g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); return cien(add(g));
 }
-function pomost(x, z0, z1) {   // pomost od brzegu (z0) w głąb jeziora (z1), deski na 0,6 m
+// obrys bryły (czarna otoczka od tyłu, jak w kreskówce) dla rekwizytów na warstwie POSTACIE (bez tuszu świata – pod wodą nie dubluje się)
+const tuszOtoczki = new THREE.MeshBasicMaterial({ color: '#060506', side: THREE.BackSide, toneMapped: false });
+function otoczka(g, gr = .025) { const lista = []; g.traverse(o => { if (o.isMesh && !o.userData.otoczka) lista.push(o); });
+  for (const m of lista) { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+    const o = new THREE.Mesh(m.geometry, tuszOtoczki); o.userData.otoczka = true; o.scale.set(...['x', 'y', 'z'].map(k => (s[k] + 2 * gr) / Math.max(s[k], 1e-4)));
+    o.position.copy(c).multiply(new THREE.Vector3(1, 1, 1).sub(o.scale)); o.renderOrder = m.renderOrder; m.add(o); } return g; }
+function pomost(x, z0, z1, { tuszSwiata = false } = {}) {   // tuszSwiata: zwykły tusz świata (ujęcia nad wodą z bliska, gdzie otoczka desek zlewa się w czerń)   // pomost od brzegu (z0) w głąb jeziora (z1), deski na 0,6 m
   const g = new THREE.Group(), dl = Math.abs(z1 - z0), kier = Math.sign(z1 - z0), n = Math.round(dl / .35);
   for (let i = 0; i < n; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(1.6, .1, .3), toon(i % 3 ? '#b07a45' : '#a06c3b')); d.position.set(0, .6, z0 + kier * i * .35); g.add(d); }
   const pal = toon('#7a5030'), palMokry = toon('#6b4a2c');
@@ -354,7 +360,7 @@ function pomost(x, z0, z1) {   // pomost od brzegu (z0) w głąb jeziora (z1), d
     const gora = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .72, 7), pal); gora.position.set(s, .34, zz); g.add(gora);
     if (yb < -.02) { const h = -yb, pod = new THREE.Mesh(new THREE.CylinderGeometry(.085, .095, h, 7), palMokry); pod.position.set(s, yb + h / 2 - .02, zz); g.add(pod);
       const glony = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .35, 7), toon('#3f5a2a')); glony.position.set(s, -.2, zz); g.add(glony); } }   // pale pełne (z konturem), pas glonów pod taflą
-  return cien(add(g, x, 0, 0));
+  if (!tuszSwiata) { otoczka(g, .012); g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); } return cien(add(g, x, 0, 0));
 }
 function chmura(x, y, z, s = 1, k = '#ffffff') {
   const gr = new THREE.Group(); for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry((.9 + R() * .6) * s, 12, 8), new THREE.MeshBasicMaterial({ color: k, fog: false })); m.position.set((i - 2) * 1.1 * s, Math.sin(i) * .3 * s, 0); m.scale.y = .6; gr.add(m); }
@@ -436,13 +442,15 @@ function nawis(H0, p) {   // darń nad podmyciem: przekrój profilu wyciągnięt
   const g = new THREE.Group(), nz = Math.ceil((p.z1 - p.z0) * 12), w = p.wysun;
   // profil (u, y): darń nisko nad taflą (wierzch ok. 0,4 m), spód tuż przy wodzie, w głębi łączy się z brzegiem
   const prof = [[-w - .9, null], [-w * .6, .42], [-.1, .4], [.12, .38], [.25, .33], [.32, .24], [.34, .14], [.3, .06], [.2, .01], [.05, -.04], [-w * .45, -.08], [-w - .2, -.1], [-w - .9, null]];
-  const pos = [], kol = [], idx = [], trawa = C('#6fae45'), trawa2 = C('#5d9a3a'), ziemia = C('#6a5238'), spod = C('#3e2c1f');
-  for (let i = 0; i <= nz; i++) { const z = p.z0 + (p.z1 - p.z0) * i / nz, xb = brzegX(z, p.strona), yIn = H0(xb + p.strona * (w + .9), z);
+  const pos = [], kol = [], idx = [], trawa = C(PORA.trawa || '#79b84a'), trawa2 = C(PORA.trawa || '#79b84a').offsetHSL(0, 0, -.03), ziemia = C('#6a5238'), spod = C('#3e2c1f');
+  const zA = p.z0 - 1.2, zB = p.z1 + 1.2, nzz = Math.ceil((zB - zA) * 12);   // nawis dłuższy o strefy przejścia: na końcach płynnie chowa się w skarpę (jak podkopanie terenu w zPodmyciami) – bez urwanej jaskini
+  for (let i = 0; i <= nzz; i++) { const z = zA + (zB - zA) * i / nzz, xb = brzegX(z, p.strona), yIn = H0(xb + p.strona * (w + .9), z), fz = sm((z - p.z0 + 1.2) / 1.2) * sm((p.z1 + 1.2 - z) / 1.2);
     const wy = .16 * szum(z * .9, 3, 1) + .05 * Math.sin(z * 2.3);       // nieregularna, ale łagodna krawędź nawisu (bez kanciastych załamań)
-    prof.forEach(([u, y], k) => { const uu = u > -.2 ? u + wy : u; pos.push(xb - p.strona * uu, y === null ? (k ? yIn - .5 : yIn - .02) : y + .03 * Math.sin(z * 3 + k), z);
+    prof.forEach(([u, y], k) => { const uu = lerp(-w - .9, u > -.2 ? u + wy : u, fz), yT = H0(xb - p.strona * uu, z);   // wierzch darni przechodzi w teren brzegu (bez progu)
+      pos.push(xb - p.strona * uu, y === null ? (k ? yIn - .5 : yIn - .02) : k === 1 ? Math.max(yT - .01, lerp(yIn - .08, y, fz)) : lerp(yIn - .08, y + .03 * Math.sin(z * 3 + k), fz), z);
       const c = k <= 1 ? trawa.clone().lerp(trawa2, R()) : k <= 3 ? trawa.clone().lerp(ziemia, .5) : ziemia.clone().lerp(spod, Math.min(1, (k - 4) / 5)); c.offsetHSL(0, 0, (R() - .5) * .05); kol.push(c.r, c.g, c.b); }); }
   const K = prof.length;
-  for (let i = 0; i < nz; i++) for (let k = 0; k < K - 1; k++) { const a = i * K + k, b = a + K; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  for (let i = 0; i < nzz; i++) for (let k = 0; k < K - 1; k++) { const a = i * K + k, b = a + K; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(kol, 3)); geo.setIndex(idx); geo.computeVertexNormals();
   g.add(new THREE.Mesh(geo, toon('#ffffff', { vertexColors: true, side: THREE.DoubleSide })));
   const kor = toon('#4a3222'), V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -459,6 +467,7 @@ function nawis(H0, p) {   // darń nad podmyciem: przekrój profilu wyciągnięt
   for (let i = 0; i < (p.z1 - p.z0) * 5; i++) { const z = p.z0 + R() * (p.z1 - p.z0), xb = brzegX(z, p.strona), x = xb - p.strona * (-.05 + R() * .3), y = .42;   // trawa na krawędzi nawisu
     for (let j = 0; j < 4; j++) { const h = .2 + R() * .3, l = new THREE.Mesh(new THREE.ConeGeometry(.025, h, 3), toon('#5d9a3a')); l.position.set(x + (R() - .5) * .25, y + h / 2 - .05, z + (R() - .5) * .25); l.rotation.set((R() - .5) * .5, 0, (R() - .5) * .7); g.add(l); } }
   for (let z = p.z0; z <= p.z1; z += .8) kamienie.push({ x: brzegX(z, p.strona) + p.strona * (w + .6), z, r: .5, top: .3 });   // tylna ściana jaskini; sufit = spód darni (-0,1)
+  g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); });   // 24.11: bez konturu tuszu świata – nawis jest częścią brzegu, nie osobnym płatem
   return cien(add(g));
 }
 function swiatRzeka(o = {}) {
@@ -479,8 +488,12 @@ function glowka(xb, z, dl = 6, kier = 1, szer = 1.6) {
   const g = new THREE.Group(), kol = ['#8b877c', '#7d786c', '#9a958a', '#6f6a60'];
   for (let i = 0; i <= dl * 3; i++) { const u = i / (dl * 3), x = xb + kier * u * dl, gora = lerp(.7, -.5, u), dno = TEREN(x, z);
     for (let j = 0; j < 3; j++) { const zz = z + (R() - .5) * szer, y = lerp(dno, gora, (j + .5) / 3) + (R() - .5) * .2, sc = .45 + R() * .35;
-      const m = new THREE.Mesh(new THREE.DodecahedronGeometry(sc, 0), toon(kol[(i + j) % 4])); m.scale.set(1.2, .8, 1); m.rotation.set(R(), R() * 6, R()); m.position.set(x + (R() - .5) * .4, y, zz); g.add(m); }
+      const gk = new THREE.SphereGeometry(sc, 14, 10), pk = gk.attributes.position, f1 = R() * 9, f2 = R() * 9;   // gładki, nieregularny kamień (płaskie ścianki dawały tusz na każdej krawędzi – siatka linii pod wodą)
+      for (let q = 0; q < pk.count; q++) { const x0 = pk.getX(q), y0 = pk.getY(q), z0 = pk.getZ(q), d = 1 + .16 * Math.sin(x0 * 5 / sc + f1) * Math.cos(z0 * 4 / sc + f2) + .08 * Math.sin(y0 * 7 / sc + f1); pk.setXYZ(q, x0 * d, y0 * d, z0 * d); }
+      gk.computeVertexNormals();
+      const m = new THREE.Mesh(gk, toon(kol[(i + j) % 4])); m.scale.set(1.2, .8, 1); m.rotation.set(R(), R() * 6, R()); m.position.set(x + (R() - .5) * .4, y, zz); g.add(m); }
     kamienie.push({ x, z, r: szer * .8, top: gora + .3 }); }
+  otoczka(g, .018); g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); });   // 24.11: obrys jak reszta (tusz świata z bliska był za gruby)
   return cien(add(g));
 }
 // most na filarach w poprzek rzeki w punkcie z (przęsło na wysokości wys), filary w nurcie i przyczółki na brzegach
@@ -580,7 +593,7 @@ function mewy(x0, z0, n = 3, { r = 2.2, wys = 3, nurki = [], dzw = true } = {}) 
   return lista;
 }
 function wazka(x0, y0, z0, { dl = .34, zakres = [1.3, .25, .5] } = {}) {   // ważka 3D (rekwizyty.js): lot z zawisami i szybkimi przeskokami, głową w kierunku ruchu
-  const m = REKWIZYTY.wazka({ dl }); scene.add(m); const f = R() * 6, poz = t => {
+  const m = REKWIZYTY.wazka({ dl }); scene.add(m); m.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); const f = R() * 6, poz = t => {
     const T = t * .55 + f, k = Math.floor(T), u = T - k, sk = sm(Math.min(1, u / .35));   // co ok. 1,8 s: przeskok (0,6 s) i zawis
     const pkt = n => [x0 + zakres[0] * Math.sin(n * 2.3 + f), y0 + zakres[1] * Math.sin(n * 1.7), z0 + zakres[2] * Math.sin(n * 1.3 + f)];
     const a = pkt(k), b = pkt(k + 1); return [lerp(a[0], b[0], sk), lerp(a[1], b[1], sk) + .03 * Math.sin(t * 5), lerp(a[2], b[2], sk)]; };
@@ -604,17 +617,19 @@ function snieg() {
 function atak(w, ryba, tor, o = {}) {
   const R = ryba.userData.ryba, ts = o.ts, Lp = R.dl * .84 * .5, gap0 = o.odleglosc ?? .3, zryw = o.zryw ?? .18, tau = .14;   // pomiary (Harper i Blake 1991): dystans ataku 0,09–0,44 m, ok. 3,1 m/s
   const L = t => new THREE.Vector3(...tor(Math.min(t, ts)));
-  const kier = t => { const d = L(Math.min(t, ts)).sub(L(Math.min(t, ts) - .3)); d.y = 0; if (d.lengthSq() < 1e-8) d.set(R.kier, 0, 0); return d.normalize(); };
+  const k0 = L(ts).sub(L(Math.min(ts - 3, o.od ?? ts - 3))); k0.y = 0; if (k0.lengthSq() < 1e-6) k0.set(R.kier, 0, 0); k0.normalize();   // ogólny kierunek prowadzenia
+  const kier = t => { const d = L(Math.min(t, ts)).sub(L(Math.min(t, ts) - 1.5)); d.y = 0; return d.addScaledVector(k0, 1.2).normalize(); };   // mocniej kierunek ogólny: zygzak jerka nie obraca ryby (nie zarzuca jej na boki)   // płynnie: przy pionowym opadzie kierunek ogólny, bez przeskoków
   const sledzOdl = o.sledz ?? gap0 + .5, zas = o.zasadzka ? new THREE.Vector3(...o.zasadzka) : null, od = o.od ?? -99, doj = o.dojscie ?? 1.2, dk = kier(ts), vUd = 2 * gap0 / zryw;
   const sledz = t => {   // środek ryby: za przynętą, pysk w odległości gap od niej
     const x = Math.max(0, Math.min(1, (t - (ts - zryw)) / zryw)), zb = sm((t - (ts - zryw - 1.5)) / 1.2);   // zb: powolne dochodzenie z odległości śledzenia do odległości ataku
     const gap = lerp(sledzOdl, gap0, zb) * (1 - x * x) - .03 * Lp * x;   // zryw: przyspieszenie (x²), na końcu pysk na przynęcie
-    const k = kier(t), p = L(t).addScaledVector(k, -(Lp + gap)); p.y -= .1 * (1 - x) * (1 - .5 * zb);   // przed zrywem lekko niżej, w zrywie w górę do przynęty
+    const Ls = new THREE.Vector3(); for (let j = 0; j < 7; j++) Ls.add(L(t - j * (o.gladko ?? .6) / 6)); Ls.multiplyScalar(1 / 7).lerp(L(t), sm((t - (ts - zryw - 1.2)) / 1));   // wygładzony tor, tuż przed zrywem dokładnie za przynętą   // o.gladko: okno wygładzania toru (s) – ryba nie powtarza zrywów przynęty
+    const k = kier(t), p = Ls.addScaledVector(k, -(Lp + gap)); p.y -= .1 * (1 - x) * (1 - .5 * zb); p.y += .07 * Math.sin(t * 1.9) * (1 - zb);   // przed zrywem lekko niżej, w zrywie w górę do przynęty
     p.addScaledVector(new THREE.Vector3(-k.z, 0, k.x), .04 * Math.sin(t * 2.3) * (1 - x)); return p; };   // lekkie wahanie toru przy śledzeniu
   const centrum = t => {
     if (t >= ts) { const s = t - ts, p = sledz(ts).addScaledVector(dk, vUd * tau * (1 - Math.exp(-s / tau)));   // po chwyceniu: wytraca prędkość
       if (o.potem) { const k = sm((s - .3) / .8); if (k > 0) p.lerp(new THREE.Vector3(...o.potem(t)), k); } return p; }
-    const p = sledz(t); if (zas && t < od + doj) p.copy(zas).lerp(p, sm((t - od) / doj)); return p; };
+    const p = sledz(t); return zas && t < od + doj ? zas.clone().lerp(p, sm((t - od) / doj)) : p; };   // z zasadzki płynnie do śledzenia (wcześniej lerp do samej siebie = ryba stała i skakała przy zrywie)
   ryba.userData.ruch = t => { const p = centrum(t); return { x: p.x, y: p.y, z: p.z }; };
   // S-start: 0,3 s przed zrywem ciało wygina się w „S”, w zrywie prostuje (ruch ogona pcha rybę) – płynnie, waga 0..1
   R.esowanie = t => { const a = ts - zryw; return t < a - .3 || t > ts ? 0 : t < a ? sm((t - a + .3) / .3) : 1 - sm((t - a) / zryw); };
@@ -626,7 +641,7 @@ function atak(w, ryba, tor, o = {}) {
   const kwat = () => ryba.userData.wnetrze.getWorldQuaternion(new THREE.Quaternion());   // w pysku przynęta obraca się razem z głową ryby (bez przeskoku przy zawracaniu)
   return zylka(w, t => tor(Math.min(t, ts)), false, { typ: o.typ || 'ripper', dl: o.dl ?? .35, predkosc: o.predkosc ?? 1, ...(o.przyneta || {}), atak: { ts, wPysku, strona, kwat } });
 }
-function zylka(postac, cel, splawik = true, przyneta = null) {
+function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // opc.luz(t) 0..1: żyłka luźna (np. po podebraniu ryby)
   // przyneta.branie = { od, ryba }: od chwili `od` przynęta znika (połknięta), żyłka biegnie do pyska ryby, wędkarz holuje.
   // przyneta.skala = t => mnożnik wielkości przynęty (np. zmiana na mniejszą).
   // Żyłka: 25 punktów. Przy przynęcie wychodzi z oczka POZIOMO w stronę nosa przynęty (w bok), potem łukiem do szczytówki.
@@ -676,7 +691,8 @@ function zylka(postac, cel, splawik = true, przyneta = null) {
       kier.set(1, 0, 0).applyQuaternion(sp.quaternion).multiplyScalar(Math.sign(sp.scale.x)); kier.y = 0; kier.normalize();
       const L = Math.max(1.2, .45 * Math.hypot(tip.x - end.x, tip.z - end.z));
       c2.copy(end).addScaledVector(kier, L); c1.copy(c2).lerp(tip, .5); c1.y = Math.max(end.y + .4, (tip.y + end.y) / 2);
-    } else { c1.copy(tip).lerp(end, .33); c2.copy(tip).lerp(end, .66); c1.y -= .2; c2.y -= .25; }
+    } else { const lz = opc.luz ? opc.luz(t) : 0; c1.copy(tip).lerp(end, .33); c2.copy(tip).lerp(end, .66); c1.y -= .2 + .55 * lz; c2.y -= .25 + .5 * lz; }
+    if (przyneta?.luz && !(wziela || zlapana)) { const lz = przyneta.luz(t); c1.y -= .55 * lz; c2.y -= .4 * lz; }   // luz w pauzie: żyłka delikatnie zwisa
     for (let i = 0; i < N; i++) { const u = i / (N - 1); if (pionowo) { (u < .5 ? p.copy(tip).lerp(c1, u * 2) : p.copy(c1).lerp(end, (u - .5) * 2)); } else bezier(tip, c1, c2, end, u); pkt[i].copy(p); }
     l.geometry.dispose(); l.geometry = new THREE.TubeGeometry(krzywa, 60, .011, 5, false); });
 }
@@ -763,13 +779,15 @@ window.zbuduj = n => {
   etykiety.forEach((e, i) => { ht += `<div class="etk ${e.klasa}" id="etk${i}" data-od="${e.od}" data-do="${e.do}">${e.tekst}</div>`; });
   ht += `<div id="przej" style="position:absolute;inset:0;display:none"><img id="przejImg" style="position:absolute;inset:0;width:100%;height:100%"><svg width="${W}" height="${H}" style="position:absolute;inset:0"><path id="przejFala" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/><path id="przejFala2" fill="none" stroke="#9fe0ff" stroke-width="8"/></svg></div>`;
   ui.innerHTML = ht; if (POZIOM) poziomUklad();
-  przejscie = null; T0 = 0;
+  przejscie = null; T0 = 0; PRZENIK = false;
   if (MAPA) { const dlR = MAPA[MAPA.length - 1][0]; if (REAL) DLUGOSC = dlR; return dlR; }
   return DLUGOSC;
 };
 // przejście „fala”: ostatnia klatka poprzedniej sceny odpływa w górę, odsłaniana falą z dołu
-window.ustawPrzejscie = url => { if (CIAGLA) return Promise.resolve(); przejscie = url; T0 = .35; const i = document.getElementById('przejImg'); i.src = url; document.getElementById('przej').style.display = 'block'; return new Promise(r => { if (i.complete) r(); else i.onload = r; }); };
-const DLP = .6;
+window.ustawPrzejscie = url => { if (CIAGLA && CFG.bezPrzenikania) { PRZENIK = false; przejscie = null; T0 = 0; document.getElementById('przej').style.display = 'none'; return Promise.resolve(); }   // ten sam świat: tylko przelot kamery, bez przenikania
+  PRZENIK = CIAGLA; przejscie = url; T0 = CIAGLA ? 0 : .35;   // ujęcie ciągłe: bez fali – ostatnia klatka poprzedniej sceny płynnie wygasa (przenikanie), obiekty nie znikają w jednej klatce
+  const i = document.getElementById('przejImg'); i.src = url; document.getElementById('przej').style.display = 'block'; return new Promise(r => { if (i.complete) r(); else i.onload = r; }); };
+const DLP = .6, DLPR = .8; let PRZENIK = false;
 // układ napisów w poziomie: pozycje pionowe z kadru 1920 px przeskalowane do 1080 px, karty węższe (lewa kolumna), nic poza kadrem
 function poziomUklad() {
   for (const el of ui.querySelectorAll('[style*="top"]')) { if (el.classList.contains('etk') || el.id === 'przej') continue; const t = parseFloat(el.style.top); if (!isNaN(t)) el.style.top = Math.round(t * H / 1920) + 'px'; }
@@ -787,8 +805,11 @@ function poziomUklad() {
 }
 function rysujPrzejscie(t) {
   const el = document.getElementById('przej'); if (!przejscie) { el.style.display = 'none'; return; }
-  const p = Math.min(1, t / DLP); if (p >= 1) { el.style.display = 'none'; return; }
+  const p = Math.min(1, t / (PRZENIK ? DLPR : DLP)); if (p >= 1) { el.style.display = 'none'; return; }
   el.style.display = 'block';
+  const img0 = document.getElementById('przejImg'), fale = [document.getElementById('przejFala'), document.getElementById('przejFala2')];
+  if (PRZENIK) { img0.style.clipPath = 'none'; img0.style.transform = 'none'; img0.style.filter = 'none'; el.style.opacity = String(1 - p * p * (3 - 2 * p)); fale.forEach(f => f.style.display = 'none'); return; }
+  el.style.opacity = '1'; fale.forEach(f => f.style.display = '');
   const e = p * p * (3 - 2 * p), Y = x => H * (1.08 - 1.25 * e) + 55 * Math.sin(x / 130 + p * 9) + 25 * Math.sin(x / 47 - p * 14);
   const poly = []; let d = '';
   for (let x = 0; x <= W; x += 40) { poly.push(`${x}px ${Y(x)}px`); d += (x ? 'L' : 'M') + x + ' ' + Y(x).toFixed(1); }
@@ -813,6 +834,7 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
     const pz = K[Math.min(i + 1, K.length - 1)][3]; if (pz && u < 1) camera.position.copy(pa).multiplyScalar((1 - u) ** 2).addScaledVector(pz, 2 * u * (1 - u)).addScaledVector(pb, u * u); else camera.position.copy(pa).lerp(pb, u); camera.lookAt(la.clone().lerp(lb, u)); camera.updateMatrixWorld();
   } else { camera.lookAt(cel); camera.updateMatrixWorld(); }
   const sufit = SUFIT;
+  for (const fn of anim) if (fn.dwa) fn(t);   // fn.dwa: funkcja sceny ustawiająca stan postaci (np. cele dłoni) – także PRZED animacją postaci, bez opóźnienia o klatkę
   for (const m of karty) {
     const u = m.userData; m.position.copy(u.p0);
     let v = 0;
@@ -820,8 +842,8 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
     if (u.wejscie) { const [od, dl, x0] = u.wejscie, q = (t - chwila(od)) / dl; m.position.x += x0 * (1 - sm(q)); if (q > 0 && q < 1) v += -x0 * 6 * q * (1 - q) / dl; }
     // prędkość z ruch(t − 1/30): poprawny zwrot ryby także w pojedynczej klatce makiety
     // kierunek z ruchu w oknie 0,35 s – bez nagłych zwrotów od drobnych drgań
-    let vz = 0;
-    if (u.ruch) { const r = u.ruch(t); if (r.x !== undefined) { const r0 = u.ruch(t - .3), r1 = u.ruch(t + .05); v += ((r1.x ?? r.x) - (r0.x ?? r.x)) / .35; if (r.z !== undefined && r0.z !== undefined && r1.z !== undefined) vz = (r1.z - r0.z) / .35; m.position.x = r.x; } if (r.y !== undefined) m.position.y = r.y; if (r.z !== undefined) m.position.z = r.z; if (u.ryba) { u.ryba.kierWymuszony = r.kier; u.ryba.patrzNa = r.patrzNa; } }
+    let vz = 0, vy = 0;
+    if (u.ruch) { const r = u.ruch(t); if (r.x !== undefined) { const r0 = u.ruch(t - .3), r1 = u.ruch(t + .05); v += ((r1.x ?? r.x) - (r0.x ?? r.x)) / .35; if (r.z !== undefined && r0.z !== undefined && r1.z !== undefined) vz = (r1.z - r0.z) / .35; if (r.y !== undefined && r0.y !== undefined && r1.y !== undefined) vy = (r1.y - r0.y) / .35; m.position.x = r.x; } if (r.y !== undefined) m.position.y = r.y; if (r.z !== undefined) m.position.z = r.z; if (u.ryba) { u.ryba.kierWymuszony = r.kier; u.ryba.patrzNa = r.patrzNa; } }
     if (u.nurt !== undefined) { const f2 = (u.nurt + t / 2) % 1, z = 1 + 9 * f2; m.position.set(u.nurtX, -.6, z); m.material.opacity = 1; m.scale.setScalar(Math.min(1, Math.min(f2, 1 - f2) * 6)); }
     if (u.pion) m.rotation.set(0, Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z), 0);
     if (u.kierunek !== undefined) m.rotation.set(0, u.kierunek, 0);   // postać 3D z własnym kierunkiem (nie obraca się do kamery) – ujęcia z różnych stron
@@ -846,7 +868,7 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
       const thCel = u.ryba.ostTh ?? (u.ryba.kier < 0 ? Math.PI : 0);
       // obrót płynny: najwyżej ok. 200°/s (pełny zwrot ok. 0,9 s); przy przeskoku czasu (makieta, nowa scena) od razu na cel
       const dtK = u.ryba.tPrev === undefined ? 1 : t - u.ryba.tPrev; u.ryba.tPrev = t;
-      let th = u.ryba.thAkt ?? thCel; if (dtK <= 0 || dtK > .2) th = thCel; else { let d = thCel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); th += Math.sign(d) * Math.min(Math.abs(d), 3.5 * dtK); }
+      let th = u.ryba.thAkt ?? thCel; if (u.ryba.zamroz && u.ryba.thAkt !== undefined) th = u.ryba.thAkt; else if (dtK <= 0 || dtK > .2) th = thCel; else { let d = thCel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); th += Math.sign(d) * Math.min(Math.abs(d), 3.5 * dtK); }
       u.ryba.thAkt = th;
       u.wnetrze.rotation.y = th;
       if (u.ryba.branieOd !== undefined) u.ryba.st.paszcza = t > u.ryba.branieOd - .62 && t < u.ryba.branieOd ? 1 : 0;   // paszcza otwiera się ok. 0,6 s przed połknięciem i zamyka się od razu
@@ -857,9 +879,11 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
       m.traverse(o => { if (o.isMesh && !o.userData.otoczka) tintuj(o.material, tmpC); });
       const zwrot = Math.abs(Math.atan2(Math.sin(thCel - th), Math.cos(thCel - th)));   // w trakcie zawracania przechyły walki słabną (inaczej ryba staje pionowo)
       const wal = (u.ryba.walka ? u.ryba.walka(t) : 0) * (1 - .5 * Math.min(1, zwrot / .8));   // walka w holu: gwałtowne potrząsanie łbem, przechyły, szybka praca ogona
-      m.rotateZ(.035 * Math.sin(t * 1.3 + u.p0.x) + wal * (.22 * Math.sin(t * 13) + .1 * Math.sin(t * 7.7)));
+      const pCel = Math.max(-.4, Math.min(.4, .8 * Math.atan2(vy, Math.max(Math.hypot(vR, vC), .3)))) * (1 - wal);   // pochylenie: nos w górę przy wznoszeniu, w dół przy opadaniu
+      u.ryba.pochyl = dtK <= 0 || dtK > .2 ? pCel : (u.ryba.pochyl ?? pCel) + (pCel - (u.ryba.pochyl ?? pCel)) * Math.min(1, dtK * 5);
+      if (!u.ryba.spokoj) m.rotateZ(.035 * Math.sin(t * 1.3 + u.p0.x) + u.ryba.pochyl * Math.cos(th) + wal * (.22 * Math.sin(t * 13) + .1 * Math.sin(t * 7.7)));   // spokoj: ryba leży nieruchomo (np. na macie) – bez kołysania i pochylania
       u.wnetrze.rotation.order = 'YXZ';   // przechył walki wokół osi ciała ryby (po zwrocie), a nie osi kamery – inaczej przy zawracaniu ryba stawała pionowo
-      if (wal) { u.wnetrze.rotation.x = .35 * Math.sin(t * 9.5); u.ryba.anim(t, { tempo: 3.2, ...u.ryba.st, kolce: 1.05 }); } else u.wnetrze.rotation.x = 0;
+      if (wal) { u.wnetrze.rotation.x = .35 * Math.sin(t * 9.5); u.ryba.anim(t, { tempo: 3.2, ...u.ryba.st, kolce: 1.05 }); } else u.wnetrze.rotation.x = u.ryba.przechyl ?? 0;   // przechyl: ryba leżąca na boku (np. na macie)
     }
     if (u.animuj) u.animuj(t);
     if (u.postac) { u.postac.anim(t, u.postac.st); m.traverse(o => { if (o.isMesh && !o.userData.otoczka) tintuj(o.material, TINT); }); }
@@ -888,11 +912,16 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
     const sk = p <= 0 ? .6 : backOut(p);
     if (el.classList.contains('etk')) {
       const e = etykiety[Number(el.id.slice(3))]; if (e.za) e.v.copy(e.za.position).add(e.zaOff);   // etykieta przypięta do ruchomego obiektu (np. ryby)
+      // przypięta do ryby: pionowe falowanie ryby wygładzone (inaczej napis drga o 1–2 px w rytm ruchu ryby)
+      const dtE = e.tPrev === undefined ? -1 : tk - e.tPrev; e.tPrev = tk;
+      if (e.za) { if (dtE > 0 && dtE < .3) e.yS += (e.v.y - e.yS) * (1 - Math.exp(-dtE / 1.2)); else e.yS = e.v.y; e.v.y = e.yS; }
       const s = e.v.clone().project(camera);
       e.ekran = [(s.x + 1) / 2 * W, (1 - s.y) / 2 * H, s.z < 1];
-      el.style.left = e.ekran[0] + (e.wsk ? e.wsk[0] : 0) + 'px'; el.style.top = e.ekran[1] + (e.wsk ? e.wsk[1] : 0) + 'px';
-      el.style.transform = el.classList.contains('dymek') ? `translate(-20%,calc(-100% - 40px)) scale(${sk})` : e.wsk ? `translate(-50%,-50%) scale(${sk})` : `translate(-50%,-100%) scale(${sk})`; el.style.transformOrigin = el.classList.contains('dymek') ? '20% 100%' : '50% 50%';
-    } else el.style.transform = `translateY(${(1 - p) * 40}px) scale(${.85 + .15 * sk})`;
+      el._bx = e.ekran[0] + (e.wsk ? e.wsk[0] : 0); el._by = e.ekran[1] + (e.wsk ? e.wsk[1] : 0); el._dt = dtE;
+      el._tr = el.classList.contains('dymek') ? `translate(-20%,calc(-100% - 40px)) scale(${sk})` : e.wsk ? `translate(-50%,-50%) scale(${sk})` : `translate(-50%,-100%) scale(${sk})`; el.style.transformOrigin = el.classList.contains('dymek') ? '20% 100%' : '50% 50%';
+      el.style.left = '0px'; el.style.top = '0px'; el.style.willChange = 'transform';   // pozycja przez transform – płynnie, bez zaokrąglania do pełnych pikseli
+      etkUstaw(el);
+    } else { const q = 1 - Math.pow(1 - p, 3); el.style.transform = p >= 1 ? 'none' : `translateY(${((1 - q) * 28).toFixed(2)}px)`; }   // karty i napisy: płynne wysunięcie bez sprężynowania; po wejściu bez transformacji (stoją idealnie w miejscu)
     const lz = el.querySelector('[data-licz]'); if (lz) lz.textContent = Math.round(Number(lz.dataset.licz) * sm(wd(Number(el.dataset.od)) / .8)) + ' cm';
   }
   rozsunNapisy(); rysujWskazniki();
@@ -900,8 +929,10 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
   rysujPrzejscie(REAL ? tr : t);
 };
 // napisy nie mogą na siebie nachodzić: etykiety przesuwane w pionie poza tytuły, karty i inne etykiety
+// pozycja etykiety: baza (rzut punktu świata) + przesunięcie odsuwające od innych napisów (płynne)
+function etkUstaw(el) { el.style.transform = `translate3d(${(el._bx + (el._dx || 0)).toFixed(2)}px,${(el._by + (el._dy || 0)).toFixed(2)}px,0) ${el._tr}`; }
 function rozsunNapisy() {
-  // każda etykieta trafia w najbliższe wolne miejsce (najmniejsze przesunięcie w pionie i poziomie), w granicach bezpiecznej strefy
+  // każda etykieta w najbliższym wolnym miejscu; obecne miejsce zostaje, dopóki jest wolne (bez przeskakiwania), a przejście do nowego jest płynne
   const widoczne = e => Number(e.style.opacity || 1) > .05, pad = 10;
   const zajete = [...ui.querySelectorAll('.top, .postep, .chip, h1, .opis, .karta')].filter(e => !e.classList.contains('etk') && widoczne(e)).map(e => e.getBoundingClientRect());
   const lista = [...ui.querySelectorAll('.etk')].filter(widoczne).sort((a, b) => Number(a.dataset.od) - Number(b.dataset.od));
@@ -909,12 +940,15 @@ function rozsunNapisy() {
   for (let dy = 0; dy <= 520; dy += 20) for (const sy of dy ? [1, -1] : [1]) for (let dx = 0; dx <= 360; dx += 60) for (const sx of dx ? [1, -1] : [1]) kandydaci.push([sx * dx, sy * dy]);
   kandydaci.sort((a, b) => Math.hypot(a[0] * 1.6, a[1]) - Math.hypot(b[0] * 1.6, b[1]));
   for (const el of lista) {
-    const r = el.getBoundingClientRect();
+    const r0 = el.getBoundingClientRect(), ox = el._dx || 0, oy = el._dy || 0;
+    const r = { left: r0.left - ox, right: r0.right - ox, top: r0.top - oy, bottom: r0.bottom - oy };   // prostokąt bez obecnego przesunięcia
     const wolne = ([dx, dy]) => r.left + dx > 16 && r.right + dx < W - 16 && r.top + dy > 140 && r.bottom + dy < H - (POZIOM ? 110 : 230) &&
       !zajete.some(z => r.left + dx < z.right + pad && r.right + dx > z.left - pad && r.top + dy < z.bottom + pad && r.bottom + dy > z.top - pad);
-    const [dx, dy] = kandydaci.find(wolne) || [0, 0];
-    if (dx || dy) { el.style.left = parseFloat(el.style.left) + dx + 'px'; el.style.top = parseFloat(el.style.top) + dy + 'px'; }
-    zajete.push(el.getBoundingClientRect());
+    const cel = el._cel && wolne(el._cel) && !(el._cel[0] || el._cel[1]) ? el._cel : (el._cel && wolne(el._cel) && !wolne([0, 0]) ? el._cel : (kandydaci.find(wolne) || [0, 0]));
+    el._cel = cel;
+    const dt = el._dt, k = dt > 0 && dt < .3 ? 1 - Math.exp(-dt / .15) : 1;   // płynne przejście do nowego miejsca (ok. 0,15 s)
+    el._dx = ox + (cel[0] - ox) * k; el._dy = oy + (cel[1] - oy) * k; etkUstaw(el);
+    zajete.push({ left: r.left + cel[0], right: r.right + cel[0], top: r.top + cel[1], bottom: r.bottom + cel[1] });
   }
 }
 // strzałki wskaźników: od krawędzi etykiety do wskazanego miejsca
@@ -953,16 +987,19 @@ window.zdarzeniaAudio = () => {
   const z = numer === 1 ? (dzwieki.length ? [] : [{ t: 0, typ: 'plusk' }]) : CIAGLA ? [] : [{ t: 0, typ: 'przejscie' }];   // ujęcie ciągłe: bez szumu przejścia (scena dodaje świst przelotu kamery)   // scena 1 z własnymi dźwiękami (rzut, plusk) – bez drugiego plusku
   if (numer > 1 && !CIAGLA && camera.position.y < .2) z.push({ t: T0 + .25, typ: 'zanurzenie', gl: .55 });   // ujęcie pod wodą / pół na pół: bąbelki zanurzenia
   for (const el of ui.querySelectorAll('[data-od]')) {
-    const t = Number(el.dataset.od) + T0, k = el.classList;
+    const t = Number(el.dataset.od) + T0, k = el.classList; if (k.contains('etk')) continue;   // etykiety ze strzałką bez popu (seria popów brzmiała jak bąbelki)
     z.push({ t, typ: k.contains('karta') || k.contains('opis') ? 'slizg' : 'pop' });
     if (el.querySelector('[data-licz]')) z.push({ t: t + .05, typ: 'licznik' });
   }
   for (const k of karty) if (k.userData.wejscie) z.push({ t: k.userData.wejscie[0] + .3, typ: 'plusk' });
   for (const d of dzwieki) z.push({ ...d, t: d.t + T0 });
-  return z.map(e => ({ ...e, t: naRzecz(e.t) }));
+  // pop przy wejściu napisów: kilka napisów w krótkim odstępie = jeden pop (seria popów brzmiała jak bulgotanie)
+  z.sort((a, b) => a.t - b.t); let ostPop = -9; const z2 = z.filter(e => { if (e.typ !== 'pop') return true; if (e.t - ostPop < .35) return false; ostPop = e.t; return true; });
+  return z2.map(e => ({ ...e, t: naRzecz(e.t) }));
 };
 window.tloAudio = () => CFG.tlo(numer);
 window.scena = (n, t) => { window.zbuduj(n); window.klatka(t ?? DLUGOSC - .3); };
+window.__dzwiekiDl = () => dzwieki.length; window.__dzwiekiUtnij = n => { dzwieki.length = n; };   // ujęcie ciągłe: obiekty poprzedniej sceny bez jej dźwięków
 window.__scene = () => scene; window.__cam = () => camera; window.__THREE = THREE;
 // narzędzie kontrolne: rzut punktu świata na ekran (x, y w zakresie -1…1 = w kadrze)
 window.__scena = () => ({ scene, camera });   // diagnostyka (testy kadrów)
@@ -1015,7 +1052,7 @@ export function uruchom(cfg) {
   window.gotowe = true;
 }
 
-export { THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, wedkarz, wedkarz3d,
+export { otoczka, THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };

@@ -8,7 +8,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+export const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '..');
 const CHROMIUM = fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
 const SWIFT = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 
@@ -33,7 +33,19 @@ process.on('exit', () => { if (xvfb) xvfb.kill(); });
 
 // start: { przegladarka, silnik: 'llvmpipe' | 'swiftshader' }. SILNIK=swiftshader wymusza starą ścieżkę.
 export async function przegladarka() {
-  if (process.env.SILNIK !== 'swiftshader' && startXvfb()) {
+  // Windows: karta graficzna przez ANGLE/DirectX 11 (np. GTX 1060) – wielokrotnie szybciej niż SwiftShader na CPU.
+  // Okno przeglądarki ustawione poza ekranem (GPU działa tylko w zwykłym oknie). SILNIK=swiftshader wymusza starą ścieżkę.
+  if (process.platform === 'win32' && process.env.SILNIK !== 'swiftshader') {
+    try {
+      const b = await chromium.launch({ ...CHROMIUM, headless: false, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization',
+        '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--window-position=-2400,-2400', '--window-size=2000,2000'] });
+      const p = await b.newPage(), r = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return ''; const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; });
+      await p.close();
+      if (r && !/swiftshader|llvmpipe|basic render/i.test(r)) { console.log('silnik GPU:', r); return { przegladarka: b, silnik: 'gpu' }; }
+      await b.close();
+    } catch (e) { console.log('GPU niedostępne:', e.message); }
+  }
+  if (process.env.SILNIK !== 'swiftshader' && process.platform !== 'win32' && startXvfb()) {
     process.env.GALLIUM_DRIVER = 'llvmpipe';
     const b = await chromium.launch({ ...CHROMIUM, headless: false, args: ['--use-angle=gl', '--ignore-gpu-blocklist', '--enable-gpu', '--window-size=2000,2000'] });
     const p = await b.newPage(), r = await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return ''; const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; });
