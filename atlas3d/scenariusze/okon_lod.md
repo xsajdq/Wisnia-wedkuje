@@ -65,3 +65,22 @@ ATLAS 3D – OKOŃ SPOD LODU. Jak znaleźć i złowić okonia zimą: gdzie szuka
 1. Hook A v2 – OK?
 2. Długość ok. 72 s – OK?
 3. Zakończenie przepisów „Zawsze sprawdź regulamin i zezwolenie na konkretną wodę.” – stosować też w kolejnych filmach (zamiast „Zawsze sprawdź swoje zezwolenie.”)?
+
+## Lektor v3 – dopasowany do filmu testowego (11 scen, 96,5 s → ok. 98,5 s), tempo jak „Bezpieczny lód” (×1,10 ≈ 2,8 słowa/s)
+| # | Scena (czas obrazu) | Tekst | słowa / potrzeba |
+|---|---|---|---|
+| 1 | Hook: jedna dziura, ławica dalej (4,5 s → 5,3) | Siedzisz nad jedną dziurą i nic? A kilka metrów dalej może przepływać cała ławica. | 14 / 5,3 s |
+| 2 | Duży okoń, tytuł (5 s → 5,4) | To okoń. Zimą często chodzi stadami. Pokażę ci, jak go znaleźć i złowić. | 13 / 5,0 s |
+| 3 | Bezpieczeństwo – ikony (6 s) | Zanim wejdziesz na lód: kolce, kamizelka i nigdy sam. Wszystko o bezpieczeństwie masz w poprzednim filmie. | 16 / 6,0 s |
+| 4 | Pod lodem: spad, górka, rośliny (7 s → 7,2) | Szukaj go na spadach, podwodnych górkach i przy resztkach roślin. Na pierwszym lodzie zwykle płycej, w środku zimy głębiej. | 19 / 7,1 s |
+| 5 | Z góry: rząd otworów, licznik 1-2-3 (8 s → 8,5) | Wywierć kilka otworów i chodź między nimi. Nie ma brań? Najpierw zmień głębokość, potem tempo, a dopiero na końcu przynętę albo otwór. | 23 / 8,5 s |
+| 6 | Sprzęt przy przerębli (8 s) | Sprzęt: krótka wędka z kiwokiem i cienka żyłka. Śryż z otworu wybierzesz czerpakiem, a jak go nie masz – cedzakiem z kuchni. | 21 / 7,8 s |
+| 7 | Pokaz przynęt u drugiego wędkarza (24 s) | (0–3 s) Każdą przynętę trzymaj około dziesięciu centymetrów nad dnem. (3,2–8,6 s) Blaszkę podbij o dwadzieścia, trzydzieści centymetrów. Opada z trzepotaniem w bok i wraca. Potem pauza. (10,3–16,6 s) Balanser szarpnij w górę. Idzie prawie pionowo, potem opada po skosie i kręci szerokie ósemki. Pauza. (18,2–23,9 s) Diabełek prowadź drobnymi, szybkimi drganiami i powoli unoś. Na koniec chwila pauzy. | 58 / 3 okna |
+| 8 | Mormyszka: szukanie dna i kiwok (13 s) | Mormyszkę opuść do dna – żyłka napięta, kiwok ugięty. Kiwok się prostuje, żyłka luźna? Mormyszka leży na dnie. Podwiń pięć, dziesięć centymetrów i kiwaj drobno. Brak brań? Spróbuj wyżej nad dnem. | 32 / 11,7 s |
+| 9 | Atak, zacięcie, hol (8 s) | Kiwok drgnął albo się uniósł? Zatnij krótko i trzymaj napiętą żyłkę. Złowiłeś jednego? Zostań – stado może być tuż obok. | 20 / 7,4 s |
+| 10 | Przepisy (9 s → 9,3) | Często żeruje rano i przed zmrokiem, ale nocą spod lodu łowić nie wolno. Liczba wędek i wymiar zależą od łowiska. Zawsze sprawdź swoje zezwolenie. | 25 / 9,2 s |
+| 11 | Zakończenie (4 s) | Zapisz przed wyjazdem na lód i obserwuj Wiśnia Wędkuje. | 9 / 3,6 s |
+
+Uwagi: koniec przepisów zgodnie z zasadą projektu („Zawsze sprawdź swoje zezwolenie.”); scena 3 odsyła do filmu o bezpieczeństwie (publikowany jako pierwszy);
+w scenie 7 każde zdanie o przynęcie mieści się w oknie, w którym ta przynęta pracuje (karty BLASZKA / BALANSER / DIABEŁEK); w scenie 8 zdania idą razem z kartami 1–4.
+Po nagraniu (1 generacja) – transkrypcja i cięcie w ciszy między scenami, jak w „Bezpieczny lód”.
