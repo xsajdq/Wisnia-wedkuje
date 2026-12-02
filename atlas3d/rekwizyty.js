@@ -584,7 +584,79 @@ export function swider({ kolor = '#2f6fb3', lezy = true } = {}) {
   if (lezy) { const w = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.y = RR * 1.08; w.add(g); w.userData = { kolysz: [], kolizja: [] }; return w; }   // leży na boku (oparty na głowicy i spirali)
   g.userData = { kolysz: [], kolizja: [] }; return g;
 }
-export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka, swider };
+// ======================================================= SPRZĘT BEZPIECZEŃSTWA NA LODZIE ==========================================
+// pierzchnia: stalowy pręt ok. 1,4 m z płaskim dłutem na dole, u góry gumowy uchwyt i pętla na nadgarstek (oś +Y, dłuto w y = 0)
+export function pierzchnia({ dl = 1.4, lezy = false } = {}) {
+  const g = new THREE.Group(), stal = toon('#c3ccd3'), farba = toon('#3a4a5c'), guma = toon('#222222'), petla = toon('#e8622a');
+  const nz = new THREE.Shape(); nz.moveTo(-.022, 0); nz.lineTo(.022, 0); nz.lineTo(.016, .13); nz.lineTo(-.016, .13); nz.closePath();   // dłuto: klin z ostrzem na dole
+  const ost = new THREE.ExtrudeGeometry(nz, { depth: .006, bevelEnabled: true, bevelThickness: .004, bevelSize: .002, bevelSegments: 1 }); ost.translate(0, 0, -.003);
+  { const pp = ost.attributes.position; for (let i = 0; i < pp.count; i++) { const y = pp.getY(i); pp.setZ(i, pp.getZ(i) * (.25 + .75 * Math.min(1, y / .08))); } ost.computeVertexNormals(); }   // ostrze zbiega się do krawędzi
+  g.add(new THREE.Mesh(ost, stal));
+  g.add(walec(V(0, .12, 0), V(0, .17, 0), .016, .013, stal, 10));   // tuleja
+  g.add(walec(V(0, .17, 0), V(0, dl - .16, 0), .013, .013, farba, 10));   // pręt
+  g.add(walec(V(0, dl - .17, 0), V(0, dl, 0), .02, .02, guma, 12));   // uchwyt
+  for (let i = 0; i < 5; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.0205, .0025, 5, 16), guma); t.rotation.x = Math.PI / 2; t.position.y = dl - .15 + i * .03; g.add(t); }
+  const pt = new THREE.Mesh(new THREE.TorusGeometry(.07, .005, 6, 24), petla); pt.position.set(0, dl + .06, 0); pt.scale.set(.6, 1, 1); g.add(pt);   // pętla na nadgarstek
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { kolysz: [], kolizja: [], dlon: V(0, dl - .08, 0), grot: V(0, 0, 0) };
+  if (lezy) { const w = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.y = .02; w.add(g); w.userData = { kolysz: [], kolizja: [] }; return w; }
+  return g;
+}
+// kolce asekuracyjne: dwie rączki z ostrym kolcem, połączone linką. uklad: 'szyja' – wiszą na linkce (pętla w górę, rączki na piersi),
+// 'lezy' – leżą na lodzie, kolce schowane jeden w drugim (zatrzaśnięte), linka luźno obok
+export function kolce({ uklad = 'lezy', kolor = '#ff7a1a', linka = '#2f6fd0' } = {}) {
+  const g = new THREE.Group(), plast = toon(kolor), stal = toon('#d5dde3'), lk = toon(linka), ciem = toon('#b8501a');
+  const raczka = () => { const r = new THREE.Group(); r.add(walec(V(0, 0, 0), V(0, .1, 0), .014, .016, plast, 12));
+    const k1 = new THREE.Mesh(new THREE.SphereGeometry(.014, 10, 8), plast); r.add(k1); const k2 = new THREE.Mesh(new THREE.SphereGeometry(.016, 10, 8), plast); k2.position.y = .1; r.add(k2);
+    for (let i = 1; i < 4; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.0155, .0022, 5, 16), ciem); t.rotation.x = Math.PI / 2; t.position.y = .02 + i * .02; r.add(t); }   // karby pod palce
+    const kol = new THREE.Mesh(new THREE.ConeGeometry(.0045, .03, 8), stal); kol.position.y = -.026; kol.rotation.x = Math.PI; r.add(kol);   // kolec stalowy, ostry
+    return r; };
+  const A = raczka(), B = raczka(); g.add(A, B);
+  let pts;
+  if (uklad === 'szyja') { A.position.set(-.07, 0, 0); A.rotation.z = .25; B.position.set(.07, 0, 0); B.rotation.z = -.25;
+    pts = [V(-.095, .1, 0), V(-.12, .3, -.05), V(-.08, .48, -.12), V(0, .52, -.14), V(.08, .48, -.12), V(.12, .3, -.05), V(.095, .1, 0)]; }
+  else { A.rotation.z = -Math.PI / 2; A.position.set(.042, .016, 0); B.rotation.z = Math.PI / 2; B.position.set(-.042, .016, 0);   /* kolce skierowane do siebie (schowane) */
+    pts = [V(.15, .016, 0), V(.22, .012, .07), V(.16, .01, .2), V(0, .01, .25), V(-.16, .01, .2), V(-.22, .012, .07), V(-.15, .016, 0)]; }
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .003, 5), lk));
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { kolysz: [], kolizja: [] }; return g;
+}
+// rzutka ratownicza: worek z liną pływającą (żółta), odblaskowy pas, ściągacz u góry, koniec liny z pętlą wystaje z worka
+export function rzutka({ kolor = '#d9342b' } = {}) {
+  const g = new THREE.Group(), worek = toon(kolor), odbl = toon('#e9eef0'), lina = toon('#f2d021'), czarny = toon('#222222');
+  const prof = []; for (let i = 0; i <= 10; i++) { const u = i / 10; prof.push(new THREE.Vector2(.07 * (1 - .12 * (u - .5) ** 2 * 4) * (u > .9 ? 1 - (u - .9) * 4 : 1), u * .26)); }
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 24), worek));
+  const pas = new THREE.Mesh(new THREE.CylinderGeometry(.0705, .0705, .025, 24, 1, true), odbl); pas.position.y = .12; g.add(pas);
+  const sc = new THREE.Mesh(new THREE.CylinderGeometry(.009, .009, .03, 8), czarny); sc.position.set(.02, .27, 0); g.add(sc);   // stoper ściągacza
+  const lin = [V(0, .24, 0), V(0, .3, .01), V(.03, .33, .04), V(.08, .28, .07), V(.11, .1, .08), V(.14, .015, .12)];
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lin), 30, .005, 6), lina));
+  const pet = new THREE.Mesh(new THREE.TorusGeometry(.035, .005, 6, 20), lina); pet.rotation.x = Math.PI / 2; pet.position.set(.17, .008, .15); g.add(pet);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { kolysz: [], kolizja: [] }; return g;
+}
+// miarka do lodu: żółta taśma z podziałką (cm), kreska 10 cm zaznaczona; stoi pionowo (0 na dole), z hakiem zaczepianym o spód lodu
+export function miarka({ dl = .3, znacznik = .1 } = {}) {
+  const g = new THREE.Group();
+  const t = tekstura(64, 512, (c, w, h) => { c.fillStyle = '#f5d02a'; c.fillRect(0, 0, w, h); c.fillStyle = '#1b1b1b';
+    const cm = h / (dl * 100); for (let i = 0; i <= dl * 100; i++) { const y = h - i * cm, L = i % 5 ? 16 : 30; c.fillRect(0, y - 1, L, 2); if (i % 5 === 0 && i) { c.font = 'bold 15px Inter, sans-serif'; c.fillText(String(i), 34, y + 5); } }
+    const yz = h - znacznik * 100 * cm; c.fillStyle = '#e0261b'; c.fillRect(0, yz - 3, w, 6); });
+  const tas = new THREE.Mesh(new THREE.BoxGeometry(.03, dl, .002), [toon('#c9a81e'), toon('#c9a81e'), toon('#c9a81e'), toon('#c9a81e'), toon('#ffffff', { map: t }), toon('#c9a81e')]);
+  tas.position.y = dl / 2; g.add(tas);
+  const hak = new THREE.Mesh(new THREE.BoxGeometry(.03, .004, .025), toon('#9aa4ad')); hak.position.set(0, .002, .0125); g.add(hak);   // hak na dole: zaczepia o spód lodu
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { kolysz: [], kolizja: [] }; return g;
+}
+// telefon w wodoszczelnym woreczku (przezroczysty, z zamknięciem u góry i smyczą)
+export function telefonWoreczek() {
+  const g = new THREE.Group();
+  const tel = new THREE.Mesh(new THREE.BoxGeometry(.075, .15, .009), [toon('#1f2226'), toon('#1f2226'), toon('#1f2226'), toon('#1f2226'), toon('#2b6fb3'), toon('#1f2226')]); tel.position.y = .085; g.add(tel);
+  const wor = new THREE.Mesh(new THREE.BoxGeometry(.1, .2, .016), new THREE.MeshToonMaterial({ color: '#dff1f8', gradientMap: grad, transparent: true, opacity: .35 })); wor.position.y = .1; g.add(wor);
+  const zam = new THREE.Mesh(new THREE.BoxGeometry(.104, .02, .02), toon('#2f6fd0')); zam.position.y = .2; g.add(zam);
+  const sm = new THREE.Mesh(new THREE.TorusGeometry(.05, .003, 5, 20, Math.PI), toon('#2f6fd0')); sm.position.y = .21; g.add(sm);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { kolysz: [], kolizja: [] }; return g;
+}
+export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka, swider, pierzchnia, kolce, rzutka, miarka, telefonWoreczek };
 
 // ======================================================= PODBIERAK 3D ==========================================
 // obręcz (stal) z workiem z gumowanej siatki: oczka w romby (dwie rodziny linii śrubowych) + lekko przezroczyste wypełnienie worka.

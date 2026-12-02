@@ -1,4 +1,4 @@
-# Bezpieczny lód – rolka TikTok/Reels (Atlas 3D, scenariusz v1 do akceptacji)
+# Bezpieczny lód – rolka TikTok/Reels (Atlas 3D, scenariusz v2)
 
 - **Kolejność:** to pierwszy film zimowy, „Okoń spod lodu” będzie drugi (odsyła do tego filmu w scenie bezpieczeństwa).
 - **Format:** pion 1080×1920, ok. **75 s**. Ten sam zimowy świat (`atlas3d/swiat_lod.js`): brzeg z trzcinami, ścieżka na lód, przeręble.
@@ -21,10 +21,10 @@ Proponuję **A** (konkretna liczba, stawka, pada od razu, obraz: miarka na kraw�
 | # | Czas | Obraz | Napis | Lektor | Źródło |
 |---|---|---|---|---|---|
 | 1 | 0–4 | Zbliżenie: miarka przy krawędzi przerębli, przekrój lodu, kreska na 10 cm. | **10 CM** | Dziesięć centymetrów. Tyle musi mieć lód, zanim w ogóle na niego wejdziesz. | Wody Polskie, PSP, MN DNR |
-| 2 | 4–10 | Odjazd: wędkarz na brzegu, przed nim zamarznięte jezioro. Tytuł. | BEZPIECZNY LÓD · cieńszy niż 10 cm – nie wchodź | Mniej to ryzyko, że lód się pod tobą załamie. Pokażę ci, jak to sprawdzić. | PSP Mogilno |
+| 2 | 4–10 | Odjazd: wędkarz na brzegu, przed nim zamarznięte jezioro. Tytuł. | BEZPIECZNY LÓD · cieńszy niż 10 cm – nie wchodź | Cieńszy może się pod tobą załamać. Pokażę ci, jak to sprawdzić. | PSP Mogilno |
 | 3 | 10–20 | Przekrój trzech tafli obok siebie: przezroczysta, biała z pęcherzykami, szara nasiąknięta. | przezroczysty – najmocniejszy · biały – ok. 2× słabszy · szary – zawróć | Patrz na kolor. Przezroczysty lód jest najmocniejszy. Biały, pełen pęcherzyków, jest mniej więcej dwa razy słabszy, więc musi być dwa razy grubszy. Szary i nasiąknięty wodą – zawróć. | MN DNR, PSP |
-| 4 | 20–29 | Przelot nad jeziorem z czerwonymi strefami: trzciny, ujście strumienia, pomost, środek jeziora, gruby śnieg. | trzciny · ujścia · pomosty · środek · pod śniegiem | Lód nie jest wszędzie taki sam. Cieńszy bywa przy trzcinach, ujściach, pomostach, na środku jeziora i pod grubym śniegiem. | Wody Polskie, PSP, MN DNR |
-| 5 | 29–40 | Wędkarz przy brzegu: kolce na szyi, kamizelka, rzutka, pierzchnia, świder, telefon w woreczku. Drugi wędkarz obok. Karty z własnymi ikonami. | kolce na szyi · kamizelka · lina · pierzchnia · telefon w woreczku · nie sam | Sprzęt: kolce asekuracyjne na szyi, kamizelka albo kombinezon wypornościowy, lina ratunkowa i telefon w wodoszczelnym woreczku. I nigdy nie wchodź na lód sam. | PSP, Wody Polskie, FishUSA |
+| 4 | 20–29 | Przelot w jednym ujęciu: ujście rzeki z połynią i ciemnym cienkim lodem → rzeka z otwartym nurtem → dopływ (strumień) → trzciny → pomost. | dopływy i ujścia · rzeki · trzciny · pomosty | Lód nie jest wszędzie taki sam. Najcieńszy bywa tam, gdzie woda płynie: przy dopływach, ujściach i na rzekach. Słabszy jest też przy trzcinach i pomostach. | Wody Polskie, PSP |
+| 5 | 29–40 | Wędkarz przy brzegu: kolce na szyi, kamizelka, rzutka, pierzchnia, świder, telefon w woreczku. Drugi wędkarz obok. Karty z własnymi ikonami. | kolce na szyi · kamizelka · lina · telefon w woreczku · nie sam + powiedz komuś | Sprzęt: kolce asekuracyjne na szyi, kamizelka albo kombinezon wypornościowy, lina ratunkowa i telefon w wodoszczelnym woreczku. Nigdy nie wchodź na lód sam i powiedz komuś, gdzie idziesz. | PSP, Wody Polskie, FishUSA |
 | 6 | 40–48 | Wędkarz idzie po lodzie i uderza pierzchnią przed sobą. Przy trzcinach pierzchnia przebija lód – woda. Wraca po śladach. | uderzaj przed sobą · przebija = wracaj po śladach | Idąc, uderzaj pierzchnią w lód przed sobą. Przebija albo wychodzi woda? Wracaj po własnych śladach. | PSP Rzeszów, Lake-Link |
 | 7 | 48–55 | Świder: otwór, miarka w otworze, przekrój lodu z liczbą. Drugi otwór dalej od brzegu – lód cieńszy. | wierć i mierz · sprawdzaj po drodze | Na miejscu wywierć otwór i zmierz grubość. Sprawdzaj co kawałek – dalej od brzegu lód bywa cieńszy. | PSP Mogilno |
 | 8 | 55–67 | Przekrój: postać w przerębli, ręce rozłożone. Licznik 1–10–1. Odwraca się w stronę śladów, wbija kolce, wysuwa się na brzuchu, odturlewa. | 1 min – oddech · 10 min – ruch · ręce szeroko · w stronę śladów · kolce · nie wstawaj | Wpadłeś? Pierwszą minutę opanuj oddech. Masz około dziesięciu minut sił. Odwróć się tam, skąd przyszedłeś, wbijaj kolce, pracuj nogami i wysuń się na brzuchu. Nie wstawaj – odturlaj się. | KGPSP, Giesbrecht 1-10-1 |
@@ -33,15 +33,22 @@ Proponuję **A** (konkretna liczba, stawka, pada od razu, obraz: miarka na kraw�
 
 ## Pełny tekst lektora (do przeczytania)
 Dziesięć centymetrów. Tyle musi mieć lód, zanim w ogóle na niego wejdziesz.
-Mniej to ryzyko, że lód się pod tobą załamie. Pokażę ci, jak to sprawdzić.
+Cieńszy może się pod tobą załamać. Pokażę ci, jak to sprawdzić.
 Patrz na kolor. Przezroczysty lód jest najmocniejszy. Biały, pełen pęcherzyków, jest mniej więcej dwa razy słabszy, więc musi być dwa razy grubszy. Szary i nasiąknięty wodą – zawróć.
-Lód nie jest wszędzie taki sam. Cieńszy bywa przy trzcinach, ujściach, pomostach, na środku jeziora i pod grubym śniegiem.
-Sprzęt: kolce asekuracyjne na szyi, kamizelka albo kombinezon wypornościowy, lina ratunkowa i telefon w wodoszczelnym woreczku. I nigdy nie wchodź na lód sam.
+Lód nie jest wszędzie taki sam. Najcieńszy bywa tam, gdzie woda płynie: przy dopływach, ujściach i na rzekach. Słabszy jest też przy trzcinach i pomostach.
+Sprzęt: kolce asekuracyjne na szyi, kamizelka albo kombinezon wypornościowy, lina ratunkowa i telefon w wodoszczelnym woreczku. Nigdy nie wchodź na lód sam i powiedz komuś, gdzie idziesz.
 Idąc, uderzaj pierzchnią w lód przed sobą. Przebija albo wychodzi woda? Wracaj po własnych śladach.
 Na miejscu wywierć otwór i zmierz grubość. Sprawdzaj co kawałek – dalej od brzegu lód bywa cieńszy.
 Wpadłeś? Pierwszą minutę opanuj oddech. Masz około dziesięciu minut sił. Odwróć się tam, skąd przyszedłeś, wbijaj kolce, pracuj nogami i wysuń się na brzuchu. Nie wstawaj – odturlaj się.
 Ratujesz kogoś? Nie biegnij. Połóż się, podaj linę albo kij i dzwoń sto dwanaście.
 Zapisz i wyślij temu, z kim jeździsz na ryby – zanim wejdzie na lód cieńszy niż dziesięć centymetrów.
+
+## v2 – poprawki po przeglądzie
+- Scena 4: zamiast „środka jeziora i śniegu” (mniej pewne, środek pokazujemy w scenie 7) – **woda płynąca**: dopływy, ujścia, rzeki (Wody Polskie: „lód na ciekach jest zawsze cieńszy”), plus trzciny i pomosty. Świat ma te miejsca w jednym ujęciu.
+- Scena 5: dodane „powiedz komuś, gdzie idziesz” (PSP).
+- Scena 2: krótsze i prostsze zdanie po hooku.
+- Świat: `atlas3d/swiat_lod_bezp.js` – jezioro z rzeką (wschód), ujściem z połynią, strumieniem (południe), pomostem i trzcinami; podgląd `atlas3d/out/lod_bezp/_plansza.jpg`.
+- Sprzęt 3D: `rekwizyty.js` – pierzchnia, kolce (na szyi / złożone), rzutka, miarka, telefon w woreczku; karta `atlas3d/out/karta_karta_bezp.png`.
 
 ## Do zrobienia w świecie 3D (po akceptacji)
 - Modele: **pierzchnia**, **kolce asekuracyjne 3D** (na linkę na szyi), **kamizelka** na wędkarzu, **rzutka** (worek z liną), **miarka**, telefon w woreczku,
