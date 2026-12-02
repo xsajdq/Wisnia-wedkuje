@@ -9,7 +9,7 @@ import { GRUBOSC_B } from './swiat_lod_bezp.js';
 const LOD_D = LOD_G - GRUBOSC_B;   // spód lodu (lód 10 cm)
 
 // ---------- czasy scen (s) – pod tekst lektora v4 (scenariusz użytkownika); wszystkie chwile liczone od początku sceny: T(n, t) ----------
-const D = [5.2, 7.5, 16.2, 14, 10.6, 10, 11, 17, 12.5, 10];   // lektor przyspieszony ok. ×1,2 (ok. 3,2 słowa/s) – bez wydłużania na siłę
+const D = [5.2, 7.5, 16.5, 14, 11.0, 10, 11, 17, 12.5, 10];   // lektor ×1,15   // lektor przyspieszony ok. ×1,2 (ok. 3,2 słowa/s) – bez wydłużania na siłę
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
 const YW = LOD_G - GRUBOSC_B * .5;   // lustro wody w otworach (połowa grubości lodu)
