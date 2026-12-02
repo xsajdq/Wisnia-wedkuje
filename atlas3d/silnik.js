@@ -47,9 +47,17 @@ const normMat = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide, clippingP
 // spód lodu widziany z góry (przez otwór w przekroju) nie daje tuszu. Wnętrze otworu (ścianka, woda) jest w warstwie POSTACIE:
 // daje głębię do mgły wody (maska), ale bez tuszu świata – żadnych kresek wewnątrz przerębli
 const PRZEREBLE = { value: Array.from({ length: 32 }, () => new THREE.Vector3(9999, 9999, 0)) }, PRZEREBLE_Y = { value: new THREE.Vector2(1e6, 1e6) }, NORM_KAMY = { value: 0 };   /* NORM_KAMY: wysokość kamery (MeshNormalMaterial nie dostaje cameraPosition) */
-normMat.onBeforeCompile = sh => { sh.uniforms.uDziury = PRZEREBLE; sh.uniforms.uLodY = PRZEREBLE_Y; sh.uniforms.uKamY = NORM_KAMY;
+// połynie (otwarta woda w lodzie: ujście dopływu, nurt rzeki) – odcinki [x1, z1, x2, z2] z promieniem; brzeg nieregularny (szum)
+const OTWARTE = { value: Array.from({ length: 16 }, () => new THREE.Vector4(9999, 9999, 9999, 9999)) }, OTW_R = { value: new Array(16).fill(0) };
+const GLSL_OTW = `uniform vec4 uOtw[16]; uniform float uOtwR[16];
+float dOtw(vec2 p) { float d = 1e5; for (int i = 0; i < 16; i++) { vec2 a = uOtw[i].xy, ab = uOtw[i].zw - a; float h = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-4), 0., 1.); d = min(d, length(p - a - ab * h) - uOtwR[i]); }
+  return d + .22 * sin(p.x * 1.7 + p.y * .9) + .14 * sin(p.x * 3.1 - p.y * 2.3) + .06 * sin(p.x * 7.3 + p.y * 5.9); }
+`;
+const dOtw = (x, z) => { let d = 1e5; for (let i = 0; i < 16; i++) { const o = OTWARTE.value[i]; if (o.x > 9000) continue; const abx = o.z - o.x, abz = o.w - o.y, L = Math.max(abx * abx + abz * abz, 1e-4), h = Math.max(0, Math.min(1, ((x - o.x) * abx + (z - o.y) * abz) / L));
+  d = Math.min(d, Math.hypot(x - o.x - abx * h, z - o.y - abz * h) - OTW_R.value[i]); } return d + .22 * Math.sin(x * 1.7 + z * .9) + .14 * Math.sin(x * 3.1 - z * 2.3) + .06 * Math.sin(x * 7.3 + z * 5.9); };
+normMat.onBeforeCompile = sh => { sh.uniforms.uDziury = PRZEREBLE; sh.uniforms.uLodY = PRZEREBLE_Y; sh.uniforms.uKamY = NORM_KAMY; sh.uniforms.uOtw = OTWARTE; sh.uniforms.uOtwR = OTW_R;
   sh.vertexShader = 'varying vec3 vWl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWl = (modelMatrix * vec4(transformed, 1.)).xyz;');
-  sh.fragmentShader = 'uniform vec3 uDziury[32]; uniform vec2 uLodY; uniform float uKamY; varying vec3 vWl;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (vWl.y > uLodY.x && vWl.y < uLodY.y) { for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z * .995) discard;\n    if (vWl.y < uLodY.x + .02 && uKamY > vWl.y + .001) discard; }'); };
+  sh.fragmentShader = GLSL_OTW + 'uniform vec3 uDziury[32]; uniform vec2 uLodY; uniform float uKamY; varying vec3 vWl;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (vWl.y > uLodY.x && vWl.y < uLodY.y) { for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z * .995) discard;\n    if (dOtw(vWl.xz) < 0.) discard;\n    if (vWl.y < uLodY.x + .02 && uKamY > vWl.y + .001) discard; }'); };
 normMat.customProgramCacheKey = () => 'normPrzereble';   // obustronnie: cienkie płaty (skrzydła mew, liście) zasłaniają tło także w przebiegu głębi – tusz tła nie prześwituje
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const kompozycja = new THREE.ShaderMaterial({
@@ -423,9 +431,9 @@ function deszcz(n = 1400, sila = 1) {
 // Przeręble (x, z, r ≈ 0,1 m – RAPR: średnica do 20 cm): otwór w obu warstwach, rant lodu, woda w otworze, wióry i rozmoczony śnieg dookoła,
 // pod wodą smuga światła z otworu. Ślady butów (o.sciezki: łamane [[x,z],…]) wydeptane w śniegu.
 function wytnijPrzereble(m) { const w = m.onBeforeCompile;
-  m.onBeforeCompile = (sh, r) => { if (w) w(sh, r); sh.uniforms.uDziury = PRZEREBLE;
+  m.onBeforeCompile = (sh, r) => { if (w) w(sh, r); sh.uniforms.uDziury = PRZEREBLE; sh.uniforms.uOtw = OTWARTE; sh.uniforms.uOtwR = OTW_R;
     sh.vertexShader = 'varying vec3 vWl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWl = (modelMatrix * vec4(transformed, 1.)).xyz;');
-    sh.fragmentShader = 'uniform vec3 uDziury[32];\nvarying vec3 vWl;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z) discard;'); };
+    sh.fragmentShader = GLSL_OTW + 'uniform vec3 uDziury[32];\nvarying vec3 vWl;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z) discard;\n  if (dOtw(vWl.xz) < 0.) discard;'); };
   m.customProgramCacheKey = () => 'przereble'; return m; }
 const tnij = m => Object.assign(m, { clippingPlanes: CIECIE, clipIntersection: true });   // materiał lodu cięty przekrojem
 // rekwizyty leżące na lodzie (czerpak, świder…) znikają w przekroju razem z lodem i wracają, gdy przekrój się zamyka (nie wiszą w powietrzu)
@@ -437,6 +445,10 @@ function lodJeziora(o = {}) {
   const GR = o.grubosc ?? .16, yG = .055, yD = yG - GR, yW = yG - GR * (o.lustro ?? .5),   /* yW: lustro wody w przerębli (część grubości lodu od wierzchu) */ przereble = o.przereble || [], S = 130, N = 300;
   kompozycja.uniforms.wodaY.value = yD; CIECIE[1].constant = yD - .004; PRZEREBLE_Y.value.set(yD - .01, yG + .03); CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6);
   przereble.forEach(([x, z, r = .1], i) => PRZEREBLE.value[i].set(x, z, r)); for (let i = przereble.length; i < 32; i++) PRZEREBLE.value[i].set(9999, 9999, 0);
+  for (let i = 0; i < 16; i++) { const p = (o.otwarte || [])[i]; if (p) { OTWARTE.value[i].set(p[0], p[1], p[2], p[3]); OTW_R.value[i] = p[4]; } else { OTWARTE.value[i].set(9999, 9999, 9999, 9999); OTW_R.value[i] = 0; } }
+  const cienki = (x, z) => { let m = 0; for (const p of o.otwarte || []) { const abx = p[2] - p[0], abz = p[3] - p[1], h = Math.max(0, Math.min(1, ((x - p[0]) * abx + (z - p[1]) * abz) / Math.max(abx * abx + abz * abz, 1e-4)));
+    const d = Math.hypot(x - p[0] - abx * h, z - p[1] - abz * h) - p[4] + .22 * Math.sin(x * 1.7 + z * .9) + .14 * Math.sin(x * 3.1 - z * 2.3) + .5 * Math.sin(x * .6 - z * .45);
+    m = Math.max(m, 1 - sm(d / (p[5] ?? o.strefaCienka ?? 3))); } return m; };   /* przy połyni: cienki, ciemny, mokry lód bez śniegu (woda wolniej zamarza); p[5] – szerokość strefy */   /* przy połyni: cienki, ciemny, mokry lód bez śniegu (woda wolniej zamarza) */
   // płaty: czysty lód (wywiany śnieg) i zaspy – ten sam szum na wierzchu i od spodu
   // płaty wywianego lodu: wydłużone z wiatrem (wzdłuż x), nieregularne (kilka oktaw), miękkie brzegi przechodzące w cienki nawiany śnieg
   const plat = (x, z) => { const a = .55 * Math.sin(x * .09 + z * .03) * Math.cos(z * .21 - 1) + .3 * Math.sin(x * .23 - z * .41 + 2) + .2 * Math.sin(x * .61 + z * .53 + 1)
@@ -452,8 +464,9 @@ function lodJeziora(o = {}) {
   const gw = new THREE.PlaneGeometry(S, S, N, N).rotateX(-Math.PI / 2), pw = gw.attributes.position, kw = [];
   const cS = C('#f4f8fc'), cZ = C('#e2eaf2'), cL = C('#c4dce6'), cLc = C('#9cbfcf');
   const wysLodu = (x, z) => yG + .012 * zaspa(x, z) * (1 - plat(x, z));   // wierzch śniegu na lodzie (zaspy minimalnie wyżej)
-  for (let i = 0; i < pw.count; i++) { const x = pw.getX(i), z = pw.getZ(i), l = plat(x, z), zs = zaspa(x, z); pw.setY(i, .012 * zs * (1 - l));
-    const c = cS.clone().lerp(cZ, .5 * (1 - zs)).lerp(cL.clone().lerp(cLc, sm((l - .6) / .4)), l * .8); kw.push(c.r, c.g, c.b); }
+  const cCi = C('#a7c2cc'), cCi2 = C('#6d909e');
+  for (let i = 0; i < pw.count; i++) { const x = pw.getX(i), z = pw.getZ(i), l = plat(x, z), zs = zaspa(x, z), ci = cienki(x, z); pw.setY(i, .012 * zs * (1 - l) * (1 - ci));
+    const c = cS.clone().lerp(cZ, .5 * (1 - zs)).lerp(cL.clone().lerp(cLc, sm((l - .6) / .4)), l * .8).lerp(cCi.clone().lerp(cCi2, sm((ci - .55) / .45)), sm(ci / .6)); kw.push(c.r, c.g, c.b); }
   gw.setAttribute('color', new THREE.Float32BufferAttribute(kw, 3)); gw.computeVertexNormals();
   const wierzch = new THREE.Mesh(gw, tnij(wytnijPrzereble(toon('#ffffff', { map: ft, vertexColors: true })))); wierzch.receiveShadow = true; add(wierzch, 0, yG, 0); wierzch.userData.lodWierzch = true;
   // spód: jasny sufit widziany spod wody – delikatne pęknięcia i pęcherzyki powietrza uwięzione w lodzie
@@ -466,7 +479,13 @@ function lodJeziora(o = {}) {
   const sJ = C('#d4eef4'), sC = C('#6a95aa');
   for (let i = 0; i < ps.count; i++) { const l = plat(ps.getX(i), ps.getZ(i)), c = sC.clone().lerp(sJ, .3 + .7 * l); ks.push(c.r, c.g, c.b); }
   gs.setAttribute('color', new THREE.Float32BufferAttribute(ks, 3));
-  const spod = new THREE.Mesh(gs, tnij(wytnijPrzereble(new THREE.MeshBasicMaterial({ map: kt, vertexColors: true })))); add(spod, 0, yD, 0); spod.userData.lodSpod = true; spod.userData.bezZanurzenia = true;   // spód lodu: nie „zanurzony” obiekt (zachowuje otwory i kolejność)
+  const spod = new THREE.Mesh(gs, tnij(wytnijPrzereble(new THREE.MeshBasicMaterial({ map: kt, vertexColors: true })))); add(spod, 0, yD, 0); spod.userData.lodSpod = true; spod.userData.bezZanurzenia = true;
+  if (o.otwarte && o.otwarte.length) {   // lustro otwartej wody w połyniach (pod lodem niewidoczne – zasłania je lód; w przekroju cięte jak lód)
+    const oc = document.createElement('canvas'); oc.width = oc.height = 256; const og = oc.getContext('2d'); og.fillStyle = '#2f5f71'; og.fillRect(0, 0, 256, 256);
+    og.strokeStyle = 'rgba(190,225,235,.35)'; og.lineCap = 'round'; for (let i = 0; i < 60; i++) { const x = R() * 256, y = R() * 256; og.lineWidth = 1 + R() * 1.5; og.beginPath(); og.moveTo(x, y); og.lineTo(x + 10 + R() * 26, y + (R() - .5) * 3); og.stroke(); }
+    const ot = new THREE.CanvasTexture(oc); ot.colorSpace = THREE.SRGBColorSpace; ot.wrapS = ot.wrapT = THREE.RepeatWrapping; ot.repeat.set(S / 5, S / 5);
+    const lw = new THREE.Mesh(new THREE.PlaneGeometry(S, S).rotateX(-Math.PI / 2), tnij(new THREE.MeshBasicMaterial({ map: ot, transparent: true, opacity: .93 })));
+    lw.layers.set(NOINK); lw.layers.enable(POSTACIE); add(lw, 0, yW - .004, 0); tafle.push([ot, o.nurt?.[0] ?? -.05, o.nurt?.[1] ?? .02, lw]); }   // spód lodu: nie „zanurzony” obiekt (zachowuje otwory i kolejność)
   // przeręble
   const wodaM = tnij(new THREE.MeshBasicMaterial({ color: '#2b5466', transparent: true, opacity: .9 })),
     wodaSlupM = tnij(new THREE.MeshBasicMaterial({ color: '#3c7487', transparent: true, opacity: .85, side: THREE.BackSide, depthWrite: false }));
@@ -579,6 +598,7 @@ function swiatJezioro(o = {}) {
   // naturalny profil brzegu (płycizna, plaża, skarpa) zostaje, bo teren jest próbkowany bliżej środka; las sam omija wodę (y < 0,4)
   if (o.zatoka) { const H0 = H, { a: a0, szer = .45, ext = .25 } = o.zatoka; H = (x, z) => { let dA = Math.atan2(z / 24, x / 32) - a0; dA = Math.atan2(Math.sin(dA), Math.cos(dA));
     const k = sm(1 - Math.abs(dA) / szer); if (k <= 0) return H0(x, z); const f = 1 / (1 + ext * k); return H0(x * f, z * f); }; }
+  if (o.teren) H = o.teren(H);   // własne zmiany terenu (koryto rzeki, strumień)
   teren(H, { snieg: o.snieg, trawa: o.zlota ? '#7f9a46' : undefined, tafla: o.zlota ? '#e8a27a' : o.snieg ? '#cfe3ef' : undefined, taflaOp: o.snieg ? 0 : .6 });
   const el = (a, d) => [Math.cos(a) * 32 * d, Math.sin(a) * 24 * d];
   las(H, 1.12, 2.1, 70, el, { snieg: o.snieg, pomin: (x, z) => z > 16 && Math.abs(x) < 16 });
