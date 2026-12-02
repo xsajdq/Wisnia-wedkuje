@@ -7,7 +7,7 @@ import { ZIMOWE_JEZIORO_B, MIEJSCA_B as M } from './swiat_lod_bezp.js';
 import { LOD_G, LOD_D } from './swiat_lod.js';
 
 // ---------- czasy scen (s) – pod tekst lektora v4 (scenariusz użytkownika); wszystkie chwile liczone od początku sceny: T(n, t) ----------
-const D = [5, 7.5, 15, 14, 10, 10, 11, 17, 12.5, 10];   // lektor przyspieszony ok. ×1,2 (ok. 3,2 słowa/s) – bez wydłużania na siłę
+const D = [5.2, 7.5, 16.2, 14, 10.6, 10, 11, 17, 12.5, 10];   // lektor przyspieszony ok. ×1,2 (ok. 3,2 słowa/s) – bez wydłużania na siłę
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
 const YW = LOD_G - .08;   // lustro wody w otworach
@@ -22,31 +22,32 @@ function klucze() {
   return [
     [0, [lx - .34, .0, lz + .05], [lx, -.025, lz]],                         // 1: mocne zbliżenie – miarka w przerębli, kreska 10 cm
     [4.4, [lx - .4, .01, lz + .06], [lx, -.025, lz]],
+    [T(2, .7), [lx - .75, .5, lz + .35], [lx + .4, .2, lz]],                // najpierw w górę nad lód (przekrój jeszcze otwarty), dopiero potem odjazd
     [T(2, 1.9), [lx - 2.6, 1.3, lz + 2.2], [bx + 2, tb + .6, bz]],          // 2: odjazd – dwaj wędkarze na brzegu
     [T(2, 4.1), [bx + 7.2, tb + 2.1, bz + 2.4], [bx, tb + .9, bz + .6]],
     [T(2, 7.3), [bx + 6.7, tb + 2, bz + 2.1], [bx, tb + .9, bz + .6]],
-    [T(3, 1.7), [C1[0] - .95, .12, C1[1] + .1], [C1[0], -.03, C1[1]]],     // 3a: czarny lód
-    [T(3, 4.6), [C1[0] - .9, .1, C1[1] + .05], [C1[0], -.03, C1[1]]],
-    [T(3, 5.8), [C2[0] - .95, .12, C2[1] + .1], [C2[0], -.03, C2[1]]],     // 3b: biały
-    [T(3, 9.4), [C2[0] - .9, .1, C2[1] + .05], [C2[0], -.03, C2[1]]],
-    [T(3, 10.8), [C3[0] - .95, .12, C3[1] + .1], [C3[0], -.03, C3[1]]],    // 3c: szary
-    [T(3, 14.6), [C3[0] - .9, .14, C3[1] + .05], [C3[0], -.03, C3[1]]],
-    [T(4, 1.6), [34, 7, -2], [45, 0, -15]],                                  // 4: rzeka – pauza
-    [T(4, 3.2), [33.3, 6.7, -1.3], [45, 0, -15]],
-    [T(4, 4.6), [19, 6, 4], [27, 0, -2]],                                    // ujście
-    [T(4, 6.2), [18.5, 5.8, 4.5], [27, 0, -2]],
-    [T(4, 7.8), [1.5, 7.5, -12], [10, 0, -25]],                              // dopływ i kładka nad nim (mosty)
-    [T(4, 10.0), [1, 7.3, -11.5], [10, 0, -25]],
-    [T(4, 11.3), [-13, 5, 9], [-20, .3, 16.5]],                              // pomost
-    [T(4, 12.3), [-13.5, 4.8, 9.5], [-20, .3, 16.5]],
-    [T(4, 13.2), [-21.5, 4, 1.5], [-28, .3, -1]],                            // trzciny
+    [T(3, 1.3), [C1[0] - .95, .12, C1[1] + .1], [C1[0], -.03, C1[1]]],     // 3a: czarny lód
+    [T(3, 3.8), [C1[0] - .9, .1, C1[1] + .05], [C1[0], -.03, C1[1]]],
+    [T(3, 4.9), [C2[0] - .95, .12, C2[1] + .1], [C2[0], -.03, C2[1]]],     // 3b: biały
+    [T(3, 12.2), [C2[0] - .9, .1, C2[1] + .05], [C2[0], -.03, C2[1]]],
+    [T(3, 13.4), [C3[0] - .95, .12, C3[1] + .1], [C3[0], -.03, C3[1]]],    // 3c: szary
+    [T(3, 15.9), [C3[0] - .9, .14, C3[1] + .05], [C3[0], -.03, C3[1]]],
+    [T(4, 2.0), [34, 7, -2], [45, 0, -15]],                                  // 4: rzeka – pauza
+    [T(4, 4.2), [33.3, 6.7, -1.3], [45, 0, -15]],
+    [T(4, 5.2), [19, 6, 4], [27, 0, -2]],                                    // ujście
+    [T(4, 6.4), [18.5, 5.8, 4.5], [27, 0, -2]],
+    [T(4, 7.4), [1.5, 7.5, -12], [10, 0, -25]],                              // dopływ i kładka nad nim (mosty)
+    [T(4, 10.2), [1, 7.3, -11.5], [10, 0, -25]],
+    [T(4, 10.9), [-13, 5, 9], [-20, .3, 16.5]],                              // pomost
+    [T(4, 11.9), [-13.5, 4.8, 9.5], [-20, .3, 16.5]],
+    [T(4, 12.6), [-21.5, 4, 1.5], [-28, .3, -1]],                            // trzciny
     [T(4, 14.0), [-21.9, 3.9, 1.9], [-28, .3, -1]],
-    [T(5, 2.0), [bx + 7.2, tb + 2.1, bz + 2.6], [bx, tb + .8, bz + .5]],    // 5: sprzęt na brzegu
-    [T(5, 8.2), [bx + 6.8, tb + 2, bz + 1.2], [bx, tb + .8, bz + .3]],
-    [T(6, 1.2), [px + 1.4, 2.1, pz - 5.2], [px - 1.6, .7, pz + .6]],        // 6: idzie z pierzchnią (od południa)
-    [T(6, 3.7), [px - f6[0] * 1.6 + r6[0] * 1.5, 2.7, pz - f6[1] * 1.6 + r6[1] * 1.5], [px + f6[0] * .9 + r6[0] * .2, .1, pz + f6[1] * .9 + r6[1] * .2]],   // POV zza ramienia: uderzenia przed sobą
-    [T(6, 7.7), [px - f6[0] * 1.5 + r6[0] * 1.5, 2.65, pz - f6[1] * 1.5 + r6[1] * 1.5], [px + f6[0] * .9 + r6[0] * .2, .1, pz + f6[1] * .9 + r6[1] * .2]],
-    [T(6, 9.1), [px + 1.6, 1.9, pz - 4.6], [px + .2, .55, pz - .3]],        // z boku: zawraca po śladach
+    [T(5, 2.0), [bx + 7.6, tb + 2.6, bz + 2.7], [bx, tb + .25, bz + .5]],   // postacie wyżej w kadrze – stopy nad kartami    // 5: sprzęt na brzegu
+    [T(5, 6.4), [bx + 7.2, tb + 2.5, bz + 1.3], [bx, tb + .25, bz + .3]],
+    [T(5, 9.6), [px + 1.4, 2.1, pz - 5.2], [px - 1.6, .7, pz + .6]],        // 6: idzie z pierzchnią (od południa)
+    [T(6, 1.4), [px - f6[0] * 1.6 + r6[0] * 1.5, 2.7, pz - f6[1] * 1.6 + r6[1] * 1.5], [px + f6[0] * .9 + r6[0] * .2, .1, pz + f6[1] * .9 + r6[1] * .2]],   // POV zza ramienia: uderzenia przed sobą
+    [T(6, 5.4), [px - f6[0] * 1.5 + r6[0] * 1.5, 2.65, pz - f6[1] * 1.5 + r6[1] * 1.5], [px + f6[0] * .9 + r6[0] * .2, .1, pz + f6[1] * .9 + r6[1] * .2]],
+    [T(6, 6.8), [px + 1.6, 1.9, pz - 4.6], [px + .2, .55, pz - .3]],        // z boku: zawraca po śladach
     [T(6, 9.9), [px + 1.3, 1.9, pz - 4.8], [px + .1, .55, pz]],
     [T(7, 1.8), [dx - 3.8, 1.9, dz + 2.5], [dx + .4, .75, dz]],             // 7: kolega wierci (od zachodu)
     [T(7, 6.0), [dx - 3.0, 1.6, dz + 2.0], [dx + .3, .6, dz]],             // bliżej: wiercenie i pomiar
@@ -92,7 +93,7 @@ function UJECIE(n) {
   ZIMOWE_JEZIORO_B(); ujecie(S0[n - 1]);
   KL = klucze();
   const [lx, lz] = M.lowisko, [bx, bz] = M.brzeg, tb = TEREN(bx, bz), [dx, dz] = M.druga, [ax, az] = M.wypadek;
-  CIECIA = [[M.lowisko, -1, 0, T(2, .2), T(2, 1.2)], [C1, T(3, .7), T(3, 1.5), T(3, 4.7), T(3, 5.3)], [C2, T(3, 5.3), T(3, 5.9), T(3, 9.5), T(3, 10.1), 'bialy'], [C3, T(3, 10.1), T(3, 10.7), T(3, 14.7), T(3, 15.6), 'szary'], [M.druga, T(7, 9.0), T(7, 9.6), T(7, 11.1), T(7, 11.9), 'czarny', Math.PI]];
+  CIECIA = [[M.lowisko, -1, 0, T(2, .7), T(2, 1.5)], [C1, T(3, .4), T(3, 1.1), T(3, 3.9), T(3, 4.5)], [C2, T(3, 4.5), T(3, 5.0), T(3, 12.3), T(3, 12.9), 'bialy'], [C3, T(3, 12.9), T(3, 13.4), T(3, 16.1), T(3, 17.0), 'szary'], [M.druga, T(7, 9.0), T(7, 9.6), T(7, 11.1), T(7, 11.9), 'czarny', Math.PI]];
   const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 54, sciezka: CAM });
   anim.push(g => przekrojLodu(ciecie(g)));
   ustawSufit(LOD_D); ustawObszar(lx, lz); babelki(20, LOD_D); ustawObszar(bx + 6, bz); snieg();
@@ -108,8 +109,8 @@ function UJECIE(n) {
   const P6b = [p6x - Math.sin(a6) * 2.4, p6z - Math.cos(a6) * 2.4], STAN = [dx + .55, dz], aS = -Math.PI / 2;   // kolega wierci od wschodu, twarzą na zachód
   const [fx, fz] = fwd(aW), [sx, sz] = prawo(aW), tS8 = S0[7], tS9 = S0[8];
   const tWoda = przenies(T(7, 3.0), [P6b[0], LOD_G, P6b[1]], [ax, YW, az]);
-  const PS = [ax + 6, az - 8], PE = [ax - .2, az - 4.4], k2 = katDo(PS, PE), tP2 = przenies(T(8, .3), [STAN[0], LOD_G, STAN[1]], [PS[0], LOD_G, PS[1]]);
-  const T_IDZ = [[T(5, 8.4), [bx, bz], M.p6, 5.5]], tUd = T(6, 3.9), T_WRACA = [T(6, 10.3), M.p6, P6b, 2.5], T_K = [[T(6, .1), [bx, bz + 1.3], [dx + .3, dz + 1.2], 9.2], [T(6, 9.3), [dx + .3, dz + 1.2], STAN, 1.4]], tWier = T(7, 1.0);
+  const PS = [ax + 4, az - 6.6], PE = [ax - .2, az - 4.4], k2 = katDo(PS, PE), tP2 = przenies(T(8, .3), [STAN[0], LOD_G, STAN[1]], [PS[0], LOD_G, PS[1]]);
+  const T_IDZ = [[T(5, 6.1), [bx, bz], M.p6, 5.5]], tUd = T(6, 1.0), T_WRACA = [T(6, 7.4), M.p6, P6b, 2.5], T_K = [[T(6, .1), [bx, bz + 1.3], [dx + .3, dz + 1.2], 9.2], [T(6, 9.3), [dx + .3, dz + 1.2], STAN, 1.4]], tWier = T(7, 1.0);
   // chód po odcinku: [t0, [x0,z0], [x1,z1], czas] – płynny start i stop, faza kroków z przebytej drogi (krok ok. 0,72 m)
   const odc = ([t0, A, B, Tt], g) => { const u = Math.max(0, Math.min(1, (g - t0) / Tt)), s = sm(u), L = Math.hypot(B[0] - A[0], B[1] - A[1]);
     return { x: lerp(A[0], B[0], s), z: lerp(A[1], B[1], s), kier: katDo(A, B), chod: g > t0 && g < t0 + Tt ? Math.min(1, (g - t0) / .35, (t0 + Tt - g) / .35) : 0, krok: L * s / .72 * Math.PI, w: g > t0 && g < t0 + Tt }; };
@@ -161,8 +162,8 @@ function UJECIE(n) {
     if (g < tWoda) {
       const a1 = odc(T_IDZ[0], g), a2 = odc(T_WRACA, g);
       if (g < tUd) {   // brzeg (sceny 2 i 5), potem idzie z pierzchnią na lód
-        kier = katMix(aB, a1.kier, sm((g - T(5, 8.0)) / .6)); kier = katMix(kier, a6, sm((g - tUd + .5) / .5));
-        const y = g < T(5, 8.4) ? tb : Math.max(LOD_G, TEREN(a1.x, a1.z)); ust(w, [a1.x, y, a1.z], kier); st.chod = a1.chod; st.krok = a1.krok; pierzPion(a1.x, a1.z, kier, y, a1.krok);
+        kier = katMix(aB, a1.kier, sm((g - T(5, 5.7)) / .6)); kier = katMix(kier, a6, sm((g - tUd + .5) / .5));
+        const y = g < T(5, 6.1) ? tb : Math.max(LOD_G + .012, TEREN(a1.x, a1.z)); ust(w, [a1.x, y, a1.z], kier); st.chod = a1.chod; st.krok = a1.krok; pierzPion(a1.x, a1.z, kier, y, a1.krok);
       } else if (g < T_WRACA[0]) {   // scena 6: uderzenia pierzchnią przed sobą, przebicie (woda, pęknięcia), obrót
         const u = g - tUd, obrot = sm((u - 4.9) / 1.4); kier = a6 + Math.PI * obrot; ust(w, [p6x, LOD_G, p6z], kier);
         const cyk = Math.max(0, u - .5) % 1.2, nr = Math.floor(Math.max(0, u - .5) / 1.2), uder = u > .5 && nr < 3;
@@ -195,7 +196,7 @@ function UJECIE(n) {
         kolL.visible = kolP.visible = kol > .02; kolL.position.copy(st.celL).y += .01; kolP.position.copy(st.celP).y += .01;
         kolL.rotation.set(Math.PI / 2 - .5, kier, 0); kolP.rotation.set(Math.PI / 2 - .5, kier, 0); }
       else { st.wL = st.wP = 0; }
-      if (g > tS9 + 8.8) { st.celP = V3(Wx + fx * .9 + sx * .1, LOD_G + .04, Wz + fz * .9 + sz * .1); st.wP = sm((g - tS9 - 9.1) / .6); }   // sięga po linę
+      if (g > tS9 + 9.8) { st.celP = V3(Wx + fx * .9 + sx * .1, LOD_G + .04, Wz + fz * .9 + sz * .1); st.wP = sm((g - tS9 - 10.1) / .6); }   // sięga po linę
       wodaCialo(u, Wx, Wz);
     }
     if (ks.visible) { w.updateMatrixWorld(true); ks.position.copy(wn.localToWorld(V3(0, .64 * H, .112 * H))); ks.quaternion.copy(wn.getWorldQuaternion(new THREE.Quaternion())); }   // kolce wiszą na piersi, linka wokół szyi
@@ -204,7 +205,7 @@ function UJECIE(n) {
     if (g < tP2) {
       const seg = g < T_K[1][0] ? T_K[0] : T_K[1], a = odc(seg, g); let k = g < T(6, -.3) ? aB + .5 : katMix(aB + .5, a.kier, sm((g - T(6, -.3)) / .5));
       if (g > T_K[1][0] + 1) k = katMix(a.kier, aS, sm((g - T_K[1][0] - 1) / .5));
-      const y = g < T(6, .1) ? tb : Math.max(LOD_G, TEREN(a.x, a.z)); ust(w2, [a.x, y, a.z], k); st2.chod = a.chod; st2.krok = a.krok;
+      const y = g < T(6, .1) ? tb : Math.max(LOD_G + .012, TEREN(a.x, a.z)); ust(w2, [a.x, y, a.z], k); st2.chod = a.chod; st2.krok = a.krok;
       // wiercenie: obie dłonie na korbie świdra; świder wyjęty i odstawiony; potem lewa dłoń bierze miarkę z lodu i wkłada ją do otworu
       const u = g - tWier, kat = Math.max(0, Math.min(u, 4.5)) * 6.5, wsun = .3 * sm(u / 4.4) - .45 * sm((u - 4.6) / .8) + .15 * sm((u - 5.6) / .45), bok = .38 * sm((u - 5.2) / .7);
       const sx0 = dx - .6 * bok, sz0 = dz + bok, yk = LOD_G - wsun; sw.position.set(sx0, yk, sz0); sw.rotation.y = kat;
@@ -213,19 +214,19 @@ function UJECIE(n) {
       if (sieg > 0) { st2.schyl = .9 * sieg * (1 - .4 * wloz); const lezy = V3(dx + .25, LOD_G + .004, dz + .32), wOtw = V3(dx + .02, LOD_D - .004, dz + .012);
         mi2.position.copy(lezy.clone().lerp(wOtw, wloz)); mi2.rotation.set(-Math.PI / 2 * (1 - wloz), 0, Math.PI / 2 * (1 - wloz));
         st2.celL = sieg < 1 && wloz <= 0 ? V3(dx + .25, LOD_G + .03, dz + .32) : mi2.position.clone().add(V3(0, .3 * wloz + .02, 0)); st2.wL = sieg; st2.chwytL = .95; }
-    } else if (g < tS9 + 3.5) {   // stoi daleko od przerębli i dzwoni pod 112 (telefon przy uchu)
+    } else if (g < tS9 + 4.8) {   // stoi daleko od przerębli i dzwoni pod 112 (telefon przy uchu)
       const [f2x, f2z] = fwd(k2), [r2x, r2z] = prawo(k2); ust(w2, [PS[0], LOD_G, PS[1]], k2);
       w2.updateMatrixWorld(true); const ucho = w2.userData.wnetrze.localToWorld(V3(-.13, 1.66, .04)); st2.celP = ucho; st2.chwytP = .95; tel2.visible = true; tel2.position.copy(ucho).add(V3(0, -.1, 0)); tel2.rotation.set(0, k2 + Math.PI / 2, .3);
       mi2.position.set(dx + .02, LOD_D - .004, dz + .012); mi2.rotation.set(0, 0, 0);
     } else {   // kładzie się i czołga na brzuchu do bezpiecznej odległości, podaje linę z rzutki
-      const kl = sm((g - tS9 - 3.5) / 1.0), cz = Math.max(0, Math.min(g, tS9 + 9.5) - tS9 - 4.5), u = sm(cz / 5), kr = cz > 0 && cz < 5 ? Math.sin(cz * 4) : 0;
+      const kl = sm((g - tS9 - 4.8) / 1.0), cz = Math.max(0, Math.min(g, tS9 + 10.0) - tS9 - 5.8), u = sm(cz / 4.2), kr = cz > 0 && cz < 4.2 ? Math.sin(cz * 4) : 0;
       const px = lerp(PS[0], PE[0], u), pzz = lerp(PS[1], PE[1], u), f2 = fwd(k2), [s2x, s2z] = prawo(k2);
       ust(w2, [px, lerp(LOD_G, LOD_G + .13, kl), pzz], k2, Math.PI / 2 * kl, .06 * kr);
       tel2.visible = true; tel2.position.set(PS[0] + s2x * .5, LOD_G + .01, PS[1] + s2z * .5); tel2.rotation.set(-Math.PI / 2, 0, 0);
       if (kl > .95) { const reka = d => V3(px + f2[0] * (2.2 + d), LOD_G + .05, pzz + f2[1] * (2.2 + d));
         st2.celP = reka(.15 * kr).add(V3(s2x * .25, 0, s2z * .25)); st2.celL = reka(-.15 * kr).add(V3(-s2x * .25, 0, -s2z * .25)); st2.chwytP = .95;
         rz2.visible = true; rz2.position.set(px + s2x * .45 + f2[0] * .9, LOD_G, pzz + s2z * .45 + f2[1] * .9); }
-      if (g > tS9 + 9.5) { const cel = V3(ax + fx * 2.25 + sx * 1.4, LOD_G + .03, az + fz * 2.25 + sz * 1.4), u9 = sm((g - tS9 - 9.7) / 1.4), r0 = st2.celP.clone(), kon = r0.clone().lerp(cel, u9), sr = r0.clone().lerp(kon, .5); sr.y += .04 * u9;
+      if (g > tS9 + 10.0) { const cel = V3(ax + fx * 2.25 + sx * 1.4, LOD_G + .03, az + fz * 2.25 + sz * 1.4), u9 = sm((g - tS9 - 10.1) / 1.2), r0 = st2.celP.clone(), kon = r0.clone().lerp(cel, u9), sr = r0.clone().lerp(kon, .5); sr.y += .04 * u9;
         lina.visible = true; lina.geometry.dispose(); lina.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([r0, sr, kon]), 16, .006, 5); }
     }
   };
@@ -234,26 +235,26 @@ function UJECIE(n) {
 }
 
 // ---------- napisy: kolorowe boxy (żółty – informacja, czerwony – uwaga, zielony – najmocniejszy lód); karty pokazywane razem stoją w kolumnie (nie nachodzą) ----------
-const IK = (el, top, od) => `<div class="ikony" style="top:${top}px">${el.map(([s, t], k) => `<div data-od="${(od + k * .7).toFixed(2)}"><img src="/atlas3d/ikony/${s}.svg">${t}</div>`).join('')}</div>`;
+const IK = (el, top, od) => `<div class="ikony" style="top:${top}px">${el.map(([s, t, odK], k) => `<div data-od="${(odK ?? od + k * .7).toFixed(2)}"><img src="/atlas3d/ikony/${s}.svg">${t}</div>`).join('')}</div>`;
 const K = (t, s, od, doT, kl = 'z', top = 1250) => `<div class="karta ${kl}" style="top:${top}px" data-od="${od}" data-do="${doT}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
 const KOL = (el, top) => `<div class="kolumna" style="top:${top}px">${el.map(([t, s, od, kl = 'z', doT]) => `<div class="karta ${kl}" data-od="${od}"${doT ? ` data-do="${doT}"` : ''}>${t}${s ? `<small>${s}</small>` : ''}</div>`).join('')}</div>`;
 const SC = {
-  1: () => { UJECIE(1); wskaz('min. 10 cm', M.lowisko[0] + .012, LOD_D + .1, M.lowisko[1], 230, -40, 'z', .6);
+  1: () => { UJECIE(1);
     return `<div class="hookbox" data-od=".2">10 CM</div>`; },
   2: () => { UJECIE(2); return `<div class="tytulowa" data-od=".4"><h2>BEZPIECZNY<br><span>LÓD</span></h2></div>` + KOL([['10 cm = umowne minimum', 'nie gwarancja', .6], ['na lodzie zawsze uważaj', '', 2.4, 'c']], 1150); },
-  3: () => { UJECIE(3); return K('CZARNY', 'sama zamarznięta woda – najmocniejszy', 1.4, 4.8, 'g', 1180) + K('BIAŁY', 'nawet o połowę słabszy', 5.9, 9.6, 'z', 1180) + K('2× grubszy ≠ bezpieczny', '', 8.2, 9.6, 'c', 1380) + K('SZARY, NASIĄKNIĘTY', 'zawróć!', 12.2, 99, 'c', 1180); },
-  4: () => { UJECIE(4); wskaz('rzeka', 44, 0, -13, 0, -120, 'z', 1.4, 4.0); wskaz('ujście', 26.5, 0, -2, 0, -120, 'z', 4.4, 7.0); wskaz('dopływ', 9.4, 0, -21.5, 0, -120, 'z', 7.5, 10.5); wskaz('most', M.most[0], 1.3, M.most[1], 0, -120, 'z', 8.6, 10.6);
-    wskaz('pomost', -20, .6, 16.5, 0, -120, 'z', 11, 12.8); wskaz('trzciny', -28.4, 1, -2, 0, -120, 'z', 12.9, 14.2);
-    return K('nurt utrudnia zamarzanie', '', 1.4, 4.2, 'c', 1300) + K('ujścia i dopływy', '', 4.4, 7.4, 'c', 1300) + K('mosty, kanały, ujęcia wody', '', 7.6, 11, 'c', 1300) + K('pomosty i trzciny', '', 11.1, 99, 'c', 1300); },
-  5: () => { UJECIE(5); return IK([['kolce', 'kolce na szyi'], ['kamizelka', 'kamizelka'], ['lina', 'lina'], ['gwizdek', 'gwizdek'], ['telefon', 'telefon w woreczku'], ['nie_sam', 'nie sam']], 1120, 1.6); },
-  6: () => { UJECIE(6); return KOL([['uderzaj pierzchnią przed sobą', '', 1.2], ['przebija, pęka albo woda?', 'natychmiast zawróć tą samą drogą', 6.0, 'c']], 1150); },
+  3: () => { UJECIE(3); return K('CZARNY', 'sama zamarznięta woda – najmocniejszy', 1.3, 4.4, 'g', 1180) + K('BIAŁY', 'nawet o połowę słabszy', 4.8, 12.6, 'z', 1180) + K('2× grubszy ≠ bezpieczny', '', 10.4, 12.6, 'c', 1380) + K('SZARY, NASIĄKNIĘTY', 'zawróć!', 13.5, 99, 'c', 1180); },
+  4: () => { UJECIE(4); wskaz('rzeka', 44, 0, -13, 0, -120, 'z', 2.2, 4.8); wskaz('ujście', 26.5, 0, -2, 0, -120, 'z', 5.3, 7.0); wskaz('dopływ', 9.4, 0, -21.5, 0, -120, 'z', 7.2, 10.2); wskaz('most', M.most[0], 1.3, M.most[1], 0, -120, 'z', 8.9, 10.4);
+    wskaz('pomost', -20, .6, 16.5, 0, -120, 'z', 10.8, 12.4); wskaz('trzciny', -28.4, 1, -2, 0, -120, 'z', 12.5, 14.2);
+    return K('nurt utrudnia zamarzanie', '', 2.2, 5.0, 'c', 1300) + K('ujścia i dopływy', '', 5.1, 7.3, 'c', 1300) + K('mosty, kanały, ujęcia wody', '', 7.4, 10.6, 'c', 1300) + K('pomosty i trzciny', '', 10.7, 99, 'c', 1300); },
+  5: () => { UJECIE(5); return IK([['kolce', 'kolce na szyi', 1.0], ['kamizelka', 'kamizelka', 2.4], ['lina', 'lina', 4.4], ['gwizdek', 'gwizdek', 5.2], ['telefon', 'telefon w woreczku', 5.9], ['nie_sam', 'nie sam', 7.6]], 1120, 1); },
+  6: () => { UJECIE(6); return KOL([['uderzaj pierzchnią przed sobą', '', .8], ['przebija, pęka albo woda?', 'natychmiast zawróć tą samą drogą', 3.9, 'c']], 1150); },
   7: () => { UJECIE(7); wskaz('16 cm', M.druga[0] + .02, LOD_G, M.druga[1] + .012, 220, -60, 'z', 9.8);
-    return KOL([['wywierć i zmierz', '', .6], ['lód nie zamarza równo', 'sprawdzaj regularnie', 5.0, 'c'], ['grubość to nie wszystko', '', 8.0]], 1150); },
+    return KOL([['wywierć i zmierz', '', .5], ['lód nie zamarza równo', 'sprawdzaj regularnie', 2.8, 'c'], ['grubość to nie wszystko', '', 5.3]], 1150); },
   8: () => { UJECIE(8); return K('opanuj oddech, wołaj o pomoc', 'ręce szeroko na lodzie', 2.0, 5.9, 'c', 1180) + K('w stronę, z której przyszedłeś', '', 6.0, 7.9, 'z', 1180) + K('kolce w krawędź lodu', 'pomagaj sobie nogami', 8.0, 12.3, 'z', 1180)
-      + `<div class="hookbox c" style="top:1100px" data-od="12.4" data-do="14.2">NIE WSTAWAJ</div>` + K('odsuń się: czołgaj lub turlaj', '', 14.3, 99, 'c', 1180); },
-  9: () => { UJECIE(9); return K('nie biegnij do niego!', '', .4, 99, 'c', 330) + `<div class="hookbox c" style="top:520px" data-od="1.3" data-do="4.6">112</div>`
-      + K('połóż się, podczołgaj', 'do bezpiecznej odległości', 4.7, 99, 'z', 1150) + K('podaj linę, kij albo gałąź', '', 7.6, 99, 'z', 1330) + K('nie wchodź do wody!', '', 10.6, 99, 'c', 1510); },
-  10: () => { UJECIE(10); return KOL([['pamiętaj o bezpieczeństwie', '', .3, 'c', 7.6], ['w kolejnych filmach:', 'jak łowić ryby spod lodu', 1.6, 'z', 7.6], ['ZAPISZ i wyślij', 'osobie, z którą jeździsz na ryby', 4.2, 'z', 7.6]], 330)
+      + `<div class="hookbox c" style="top:1100px" data-od="12.4" data-do="14.2">NIE WSTAWAJ</div>` + K('odsuń się: czołgaj lub turlaj', '', 14.2, 99, 'c', 1180); },
+  9: () => { UJECIE(9); return K('nie biegnij do niego!', '', .4, 99, 'c', 330) + `<div class="hookbox c" style="top:520px" data-od="1.9" data-do="5.0">112</div>`
+      + K('połóż się, podczołgaj', 'do bezpiecznej odległości', 5.3, 99, 'z', 1150) + K('podaj linę, kij albo gałąź', '', 8.0, 99, 'z', 1330) + K('nie wchodź do wody!', '', 10.0, 99, 'c', 1510); },
+  10: () => { UJECIE(10); return KOL([['pamiętaj o bezpieczeństwie', '', .3, 'c', 7.6], ['w kolejnych filmach:', 'jak łowić ryby spod lodu', 1.4, 'z', 7.6], ['ZAPISZ i wyślij', 'osobie, z którą jeździsz na ryby', 4.0, 'z', 7.6]], 330)
       + `<div class="koniec" data-od="7.8"><b>NIE MA W 100% BEZPIECZNEGO LODU.</b>Nawet gruba pokrywa może załamać się bez ostrzeżenia.</div>`; },
 };
 uruchom({ sceny: SC, liczba: 10, tytul: 'BEZPIECZNY <b>LÓD</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
