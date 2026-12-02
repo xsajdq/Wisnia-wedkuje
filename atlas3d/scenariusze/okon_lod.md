@@ -84,3 +84,18 @@ ATLAS 3D – OKOŃ SPOD LODU. Jak znaleźć i złowić okonia zimą: gdzie szuka
 Uwagi: koniec przepisów zgodnie z zasadą projektu („Zawsze sprawdź swoje zezwolenie.”); scena 3 odsyła do filmu o bezpieczeństwie (publikowany jako pierwszy);
 w scenie 7 każde zdanie o przynęcie mieści się w oknie, w którym ta przynęta pracuje (karty BLASZKA / BALANSER / DIABEŁEK); w scenie 8 zdania idą razem z kartami 1–4.
 Po nagraniu (1 generacja) – transkrypcja i cięcie w ciszy między scenami, jak w „Bezpieczny lód”.
+
+## Lektor v4 – pełny poradnik „Jak łowić okonie spod lodu” (zastępuje v3: bez odsłaniania gatunku – to nie odcinek Atlasu), ok. 100 s
+| # | Scena (czas obrazu → po dopasowaniu) | Tekst |
+|---|---|---|
+| 1 | Hook (4,5 → 5,7 s) | Siedzisz nad jedną dziurą i nic? A kilka metrów dalej może przepływać całe stado okoni. |
+| 2 | Tytuł OKOŃ SPOD LODU (5 s) | Tak łowi się okonie spod lodu. Pokażę ci wszystko krok po kroku. |
+| 3 | Bezpieczeństwo (6 → 6,4 s) | Zanim wejdziesz na lód, sprawdź jego grubość i weź kolce oraz kamizelkę. Szczegóły masz w poprzednim filmie. |
+| 4 | Pod lodem: spad, górka, rośliny (7 → 7,2 s) | Zimą okonie trzymają się spadów, podwodnych górek i resztek roślin. Na pierwszym lodzie szukaj płycej, w środku zimy głębiej. |
+| 5 | Rząd otworów, licznik 1-2-3 (8 → 8,5 s) | Wywierć kilka otworów i przechodź między nimi. Gdy nie ma brań, zmieniaj po kolei: głębokość, tempo, a na końcu przynętę albo otwór. |
+| 6 | Sprzęt (8 s) | Wystarczy krótka wędka z kiwokiem i cienka żyłka. Śryż wybierzesz czerpakiem – a jak go nie masz, pożycz cedzak z kuchni. |
+| 7 | Pokaz przynęt (24 s) | Przynętę zawsze trzymaj około dziesięciu centymetrów nad dnem. / Blaszkę podbij o dwadzieścia, trzydzieści centymetrów i opuść – opada z trzepotaniem w bok i wraca. Potem pauza. / Balanser szarpnij w górę. Idzie prawie pionowo, potem opada po skosie i kręci szerokie ósemki. Pauza. / Diabełek prowadź drobnymi, szybkimi drganiami, powoli go unosząc. I znowu pauza – w niej okonie biorą najczęściej. |
+| 8 | Mormyszka i kiwok (13 s) | Mormyszkę z ochotką opuść do dna – kiwok jest ugięty. Gdy się prostuje, a żyłka luzuje, mormyszka leży na dnie. Podwiń ją kilka centymetrów i kiwaj drobno. Nie bierze? Spróbuj wyżej nad dnem. |
+| 9 | Atak, zacięcie, hol (8 s) | Kiwok drgnął albo się uniósł? Zatnij krótko i holuj na napiętej żyłce. Złowiłeś jednego? Zostań – stado jest pewnie tuż obok. |
+| 10 | Przepisy (9 → 10 s) | Okonie często żerują rano i przed zmrokiem. Nocą spod lodu łowić nie wolno, a liczba wędek i wymiar zależą od łowiska. Zawsze sprawdź swoje zezwolenie. |
+| 11 | Zakończenie (4 → 4,4 s) | Zapisz ten film przed wyjazdem na lód i obserwuj Wiśnia Wędkuje. |
