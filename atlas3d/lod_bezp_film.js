@@ -7,7 +7,7 @@ import { ZIMOWE_JEZIORO_B, MIEJSCA_B as M } from './swiat_lod_bezp.js';
 import { LOD_G, LOD_D } from './swiat_lod.js';
 
 // ---------- czasy scen (s) ----------
-const D = [4.5, 6, 14, 16, 10, 10, 9, 12, 6.5, 4.5];
+const D = [4.5, 6, 14, 16, 10, 10, 9, 12, 6.5, 7.5];
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const YW = LOD_G - .08;   // lustro wody w otworach
 
@@ -36,8 +36,9 @@ function klucze() {
     [35.6, [2.5, 5.8, -12.5], [9.5, 0, -22]],
     [37.4, [-13, 5, 9], [-20, .3, 16.5]],                                    // pomost – pauza
     [39.0, [-13.5, 4.8, 9.5], [-20, .3, 16.5]],
-    [40.6, [-21.5, 4, 1.5], [-28, .3, -1]],                                  // trzciny
-    [42.4, [bx + 7.2, tb + 2.1, bz + 2.6], [bx, tb + .8, bz + .5]],         // 5: sprzęt na brzegu
+    [40.6, [-21.5, 4, 1.5], [-28, .3, -1]],                                  // trzciny – pauza
+    [41.9, [-21.9, 3.9, 1.9], [-28, .3, -1]],
+    [44.0, [bx + 7.2, tb + 2.1, bz + 2.6], [bx, tb + .8, bz + .5]],         // 5: sprzęt na brzegu
     [50.2, [bx + 6.6, tb + 2, bz - 1.6], [bx + 2, tb + .6, bz - 1]],        // idzie z pierzchnią na lód
     [53.6, [px + 1.6, 1.9, pz - 4.6], [px + .4, .55, pz - .5]],              // 6: pierzchnia (kamera od południa – kolega idzie w tle)
     [60.0, [px + 1.2, 1.9, pz - 4.8], [px + .2, .55, pz - .3]],
@@ -49,7 +50,7 @@ function klucze() {
     [81.2, [ax + 2.1, 1.7, az - 2.9], [ax - 1.2, .1, az + .3]],
     [83.8, [ax + 2.4, 4.4, az - 9.8], [ax - .9, .1, az - 2.6]],                           // 9: kolega czołga się z liną
     [87.8, [ax + 2.1, 4.6, az - 10.1], [ax - .9, .1, az - 2.6]],
-    [92.5, [ax + 8, 20, az - 16], [ax - 4, 0, az + 2]],                     // 10: odjazd w górę
+    [95.5, [ax + 8, 20, az - 16], [ax - 4, 0, az + 2]],                     // 10: odjazd w górę
   ];
 }
 const herm = (K, g, j) => {
@@ -148,14 +149,16 @@ function UJECIE(n) {
         const y = g < 48.0 ? tb : Math.max(LOD_G, TEREN(a1.x, a1.z)); ust(w, [a1.x, y, a1.z], kier); st.chod = a1.chod; st.krok = a1.krok; pierzPion(a1.x, a1.z, kier, y, a1.krok);
       } else if (g < 59.9) {   // scena 6: uderzenia pierzchnią przed sobą, przebicie (woda), obrót
         const u = g - 53.5, obrot = sm((u - 4.9) / 1.4); kier = a6 + Math.PI * obrot; ust(w, [p6x, LOD_G, p6z], kier);
-        const cyk = Math.max(0, u - .3) % 1.3, nr = Math.floor(Math.max(0, u - .3) / 1.3), uder = u > .3 && nr < 3;
-        const podn = uder ? (cyk < .75 ? sm(cyk / .75) : 1 - sm((cyk - .75) / .2)) : 0, wbity = nr === 2 && cyk > .95 ? .06 : 0, wstep = sm(u / .4);
-        const [f0x, f0z] = fwd(a6), dalej = lerp(.22, .95, wstep) * (1 - obrot) + .22 * obrot, [r0x, r0z] = prawo(a6), bokP = lerp(.32, 0, wstep) * (1 - obrot) + .32 * obrot;
-        // lewa dłoń stoi w miejscu (prowadnica), pierzchnia ślizga się w niej wzdłuż własnej osi; prawa dłoń na górze podnosi i uderza
-        const pochyl = .45 * wstep * (1 - obrot), nach = new THREE.Vector3(-f0x * pochyl, 1, -f0z * pochyl).normalize();
-        const baza = V3(p6x + f0x * dalej + r0x * bokP, LOD_G, p6z + f0z * dalej + r0z * bokP), grot = baza.clone().addScaledVector(nach, .35 * podn - wbity);
-        pz.position.copy(grot); pz.quaternion.setFromUnitVectors(V3(0, 1, 0), nach);
-        st.celP = grot.clone().addScaledVector(nach, 1.08); st.celL = baza.clone().addScaledVector(nach, .82); st.wL = wstep * (1 - obrot); st.chwytP = st.chwytL = .95; st.schyl = .25 * wstep * (1 - obrot);
+        const cyk = Math.max(0, u - .5) % 1.2, nr = Math.floor(Math.max(0, u - .5) / 1.2), uder = u > .5 && nr < 3;
+        const podn = uder ? (cyk < .7 ? sm(cyk / .7) : 1 - sm((cyk - .7) / .18)) : 0, wbity = nr === 2 && cyk > .88 ? .06 : 0;
+        // jedna ręka (prawa) przy boku, na wysokości bioder: ruch w łokciu i lekko w barku – jak przy trzymaniu wędki; lewa wolna
+        const m = sm(u / .5) * (1 - sm((u - 4.3) / .6)), [f0x, f0z] = fwd(a6), [r0x, r0z] = prawo(a6), [fkx, fkz] = fwd(kier), [rkx, rkz] = prawo(kier);
+        const nosG = V3(p6x + rkx * .32 + fkx * .22, LOD_G + .03, p6z + rkz * .32 + fkz * .22), nosR = nosG.clone().add(V3(0, 1.05, 0));   // niesie pionowo przy boku
+        const udR = V3(p6x + r0x * .24 + f0x * (.32 - .05 * podn), LOD_G + .98 + .16 * podn, p6z + r0z * .24 + f0z * (.32 - .05 * podn));
+        const udG = V3(p6x + r0x * .26 + f0x * (.95 - .04 * podn), LOD_G + .3 * podn - wbity, p6z + r0z * .26 + f0z * (.95 - .04 * podn));
+        const grot = nosG.clone().lerp(udG, m), reka = nosR.clone().lerp(udR, m), os = reka.clone().sub(grot).normalize();
+        pz.position.copy(grot); pz.quaternion.setFromUnitVectors(V3(0, 1, 0), os);
+        st.celP = grot.clone().addScaledVector(os, 1.05); st.chwytP = .95; st.wL = 0; st.schyl = .1 * m;
         const wo = sm((u - 3.35) / .6); plama.material.opacity = .85 * wo; plama.scale.setScalar(.4 + .9 * wo);
       } else {   // wraca po własnych śladach
         kier = a6 + Math.PI; ust(w, [a2.x, LOD_G, a2.z], kier); st.chod = a2.chod; st.krok = a2.krok; pierzPion(a2.x, a2.z, kier, LOD_G, a2.krok);
@@ -167,7 +170,7 @@ function UJECIE(n) {
       const pitch = lerp(.35, Math.PI / 2, wys), naprz = lerp(-.2, 1.4, wys), boki = 1.3 * turl;
       const Wx = ax + fx * naprz + sx * boki, Wz = az + fz * naprz + sz * boki;
       const stopy = [Wx - fx * YP * Math.sin(pitch), lerp(YW - .04 - YP * Math.cos(.35), LOD_G + .13, wys) + odd, Wz - fz * YP * Math.sin(pitch)];
-      ust(w, stopy, kier, pitch, -Math.PI * 2 * turl); ks.visible = false; pz.visible = false;
+      ust(w, stopy, kier, pitch, Math.PI * 2 * turl);   /* obrót zgodny z kierunkiem toczenia */ ks.visible = false; pz.visible = false;
       st.kopanie = u < 4.4 ? .25 : u < 9 ? 1 - sm((u - 8.4) / .6) : 0; st.nogiRoz = rozl;
       if (u < 9.2) { const kol = sm((u - 3.6) / .8), krok = u > 4.4 && u < 8.8 ? Math.sin((u - 4.4) * 4.2) : 0, przod = lerp(.35, .5 + .3 * wys, kol), bok = lerp(.62, .24, kol), hx = Wx + fx * .2, hz = Wz + fz * .2;
         st.celL = V3(hx + fx * (przod + .14 * krok) - sx * bok, LOD_G + .04, hz + fz * (przod + .14 * krok) - sz * bok);
@@ -205,22 +208,24 @@ function UJECIE(n) {
   return { tb };
 }
 
-// ---------- napisy ----------
+// ---------- napisy: kolorowe boxy (żółty – informacja, czerwony – uwaga, zielony – najmocniejszy lód); karty pokazywane razem stoją w kolumnie (nie nachodzą) ----------
 const IK = (el, top, od) => `<div class="ikony" style="top:${top}px">${el.map(([s, t], k) => `<div data-od="${(od + k * .7).toFixed(2)}"><img src="/atlas3d/ikony/${s}.svg">${t}</div>`).join('')}</div>`;
-const K = (t, s, od, doT, kl = '', top = 1250) => `<div class="karta ${kl}" style="top:${top}px" data-od="${od}" data-do="${doT}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
+const K = (t, s, od, doT, kl = 'z', top = 1250) => `<div class="karta ${kl}" style="top:${top}px" data-od="${od}" data-do="${doT}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
+const KOL = (el, top) => `<div class="kolumna" style="top:${top}px">${el.map(([t, s, od, kl = 'z']) => `<div class="karta ${kl}" data-od="${od}">${t}${s ? `<small>${s}</small>` : ''}</div>`).join('')}</div>`;
 const SC = {
-  1: () => { UJECIE(1); return `<div class="pyt" style="top:1100px" data-od=".3">10 CM</div>`; },
-  2: () => { UJECIE(2); return `<div class="tytulowa" data-od=".4"><h2>BEZPIECZNY<br><span>LÓD</span></h2></div>` + K('10 cm = umowne minimum', 'nie gwarancja', 2, 99, 'z', 1180) + K('na lodzie zawsze uważaj', '', 3.2, 99, '', 1330); },
-  3: () => { UJECIE(3); return K('CZARNY LÓD', 'sama zamarznięta woda – najmocniejszy', 1.2, 4.6, 'g', 1180) + K('BIAŁY LÓD', 'śnieg podtopiony i zamarznięty – ok. 2× słabszy', 5.4, 9.2, 'n', 1180) + K('SZARY, NASIĄKNIĘTY', 'zawróć', 9.9, 99, 'c', 1180); },
+  1: () => { UJECIE(1); wskaz('min. 10 cm', M.lowisko[0] + .012, LOD_D + .1, M.lowisko[1], 230, -40, 'z', .8);
+    return `<div class="hookbox" data-od=".3">10 CM</div>`; },
+  2: () => { UJECIE(2); return `<div class="tytulowa" data-od=".4"><h2>BEZPIECZNY<br><span>LÓD</span></h2></div>` + KOL([['10 cm = umowne minimum', 'nie gwarancja', 2], ['na lodzie zawsze uważaj', '', 3.2, 'c']], 1150); },
+  3: () => { UJECIE(3); return K('CZARNY LÓD', 'sama zamarznięta woda – najmocniejszy', 1.2, 4.6, 'g', 1180) + K('BIAŁY LÓD', 'śnieg podtopiony i zamarznięty – ok. 2× słabszy', 5.4, 9.2, 'z', 1180) + K('SZARY, NASIĄKNIĘTY', 'zawróć', 9.9, 99, 'c', 1180); },
   4: () => { UJECIE(4); wskaz('rzeka – nurt', 44, 0, -13, 0, -120, 'z', 1.2, 4.6); wskaz('ujście', 26.5, 0, -2, 0, -120, 'z', 5.2, 8.2); wskaz('dopływ', 9.4, 0, -21.5, 0, -120, 'z', 9, 11.8);
-    wskaz('pomost', -20, .6, 16.5, 0, -120, 'z', 12.7, 15.2); wskaz('trzciny', -28.4, 1, -2, 0, -120, 'z', 15.6, 17);
+    wskaz('pomost', -20, .6, 16.5, 0, -120, 'z', 12.7, 15.2); wskaz('trzciny', -28.4, 1, -2, 0, -120, 'z', 15.6, 17.4);
     return K('tu lód jest cieńszy', 'woda płynie albo coś go przebija', .8, 99, 'c', 1300); },
-  5: () => { UJECIE(5); return IK([['kolce', 'kolce na szyi'], ['kamizelka', 'kamizelka'], ['lina', 'lina'], ['telefon', 'telefon w woreczku'], ['nie_sam', 'nie sam']], 1180, .6); },
-  6: () => { UJECIE(6); return K('uderzaj pierzchnią przed sobą', '', 2.6, 99, '', 1180) + K('przebija albo woda?', 'wracaj po własnych śladach', 6.6, 99, 'c', 1330); },
-  7: () => { UJECIE(7); return K('wywierć i zmierz', '', .6, 99, '', 1180) + K('sprawdzaj co kawałek', 'dalej od brzegu bywa cieniej', 5.6, 99, 'z', 1330); },
-  8: () => { UJECIE(8); return K('1 min – opanuj oddech', '~10 min sił', .6, 4.2, 'z', 1180) + K('w stronę, skąd przyszedłeś', 'wbijaj kolce, pracuj nogami', 4.3, 9.1, '', 1180) + K('nie wstawaj – turlaj się', '', 9.2, 99, 'c', 1180); },
+  5: () => { UJECIE(5); return IK([['kolce', 'kolce na szyi'], ['kamizelka', 'kamizelka'], ['lina', 'lina'], ['telefon', 'telefon w woreczku'], ['nie_sam', 'nie sam']], 1180, 3.6); },
+  6: () => { UJECIE(6); return KOL([['uderzaj pierzchnią przed sobą', '', 2.6], ['przebija albo woda?', 'wracaj po własnych śladach', 6.6, 'c']], 1150); },
+  7: () => { UJECIE(7); return KOL([['wywierć i zmierz', '', .6], ['sprawdzaj co kawałek', 'dalej od brzegu bywa cieniej', 5.6, 'c']], 1150); },
+  8: () => { UJECIE(8); return K('1 min – opanuj oddech', 'masz ok. 10 min sił', .6, 4.2, 'z', 1180) + K('w stronę, skąd przyszedłeś', 'wbijaj kolce, pracuj nogami', 4.3, 9.1, 'z', 1180) + K('nie wstawaj – turlaj się', '', 9.2, 99, 'c', 1180); },
   9: () => { UJECIE(9); return IK([['nie_sam', 'połóż się'], ['lina', 'podaj linę'], ['telefon', 'dzwoń 112']], 330, .4); },
-  10: () => { UJECIE(10); return `<div class="cta" data-od=".4">ZAPISZ<br><span>wyślij temu, z kim jeździsz na ryby</span></div>`; },
+  10: () => { UJECIE(10); return KOL([['pamiętaj o bezpieczeństwie', '', .3, 'c'], ['w kolejnych filmach:', 'jak łowić ryby spod lodu', 1.3]], 330) + `<div class="cta" style="top:900px" data-od="3.4">ZAPISZ<br><span>wyślij temu, z kim jeździsz na ryby</span></div>`; },
 };
-uruchom({ sceny: SC, liczba: 10, tytul: 'BEZPIECZNY <b>LÓD</b>', ruchRzeczywisty: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
-  kadry: [[1, 3], [2, 4], [3, 2.5], [3, 7], [3, 12], [4, 3], [4, 6.5], [4, 10], [4, 13.5], [5, 5], [5, 9], [6, 2], [6, 5.5], [6, 8.5], [7, 2.5], [7, 8], [8, 2], [8, 5.5], [8, 8.2], [8, 10.5], [9, 3.5], [10, 3]] });
+uruchom({ sceny: SC, liczba: 10, tytul: 'BEZPIECZNY <b>LÓD</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
+  kadry: [[1, 3], [2, 4], [3, 2.5], [3, 7], [3, 12], [4, 3], [4, 6.5], [4, 10], [4, 13.5], [5, 5], [5, 9], [6, 2], [6, 5.5], [6, 8.5], [7, 2.5], [7, 8], [8, 2], [8, 5.5], [8, 8.2], [8, 10.5], [9, 3.5], [10, 2], [10, 5.5]] });

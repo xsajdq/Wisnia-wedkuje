@@ -640,7 +640,7 @@ export function miarka({ dl = .3, znacznik = .1 } = {}) {
   const g = new THREE.Group();
   const t = tekstura(64, 512, (c, w, h) => { c.fillStyle = '#f5d02a'; c.fillRect(0, 0, w, h); c.fillStyle = '#1b1b1b';
     const cm = h / (dl * 100); for (let i = 0; i <= dl * 100; i++) { const y = h - i * cm, L = i % 5 ? 16 : 30; c.fillRect(0, y - 1, L, 2); if (i % 5 === 0 && i) { c.font = 'bold 15px Inter, sans-serif'; c.fillText(String(i), 34, y + 5); } }
-    const yz = h - znacznik * 100 * cm; c.fillStyle = '#e0261b'; c.fillRect(0, yz - 3, w, 6); });
+    const yz = h - znacznik * 100 * cm; c.fillStyle = '#e0261b'; c.fillRect(0, yz - 5, w, 10); });   // wyraźna czerwona kreska
   const tas = new THREE.Mesh(new THREE.BoxGeometry(.03, dl, .002), [toon('#c9a81e'), toon('#c9a81e'), toon('#c9a81e'), toon('#c9a81e'), toon('#ffffff', { map: t }), toon('#c9a81e')]);
   tas.position.y = dl / 2; g.add(tas);
   const hak = new THREE.Mesh(new THREE.BoxGeometry(.03, .004, .025), toon('#9aa4ad')); hak.position.set(0, .002, .0125); g.add(hak);   // hak na dole: zaczepia o spód lodu

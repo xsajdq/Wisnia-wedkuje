@@ -29,7 +29,7 @@ Proponuję **A** (konkretna liczba, stawka, pada od razu, obraz: miarka na kraw�
 | 7 | 48–55 | Świder: otwór, miarka w otworze, przekrój lodu z liczbą. Drugi otwór dalej od brzegu – lód cieńszy. | wierć i mierz · sprawdzaj po drodze | Na miejscu wywierć otwór i zmierz grubość. Sprawdzaj co kawałek – dalej od brzegu lód bywa cieńszy. | PSP Mogilno |
 | 8 | 55–67 | Przekrój: postać w przerębli, ręce rozłożone. Licznik 1–10–1. Odwraca się w stronę śladów, wbija kolce, wysuwa się na brzuchu, odturlewa. | 1 min – oddech · 10 min – ruch · ręce szeroko · w stronę śladów · kolce · nie wstawaj | Wpadłeś? Pierwszą minutę opanuj oddech. Masz około dziesięciu minut sił. Odwróć się tam, skąd przyszedłeś, wbijaj kolce, pracuj nogami i wysuń się na brzuchu. Nie wstawaj – odturlaj się. | KGPSP, Giesbrecht 1-10-1 |
 | 9 | 67–72 | Drugi wędkarz leży na lodzie, rzuca linę, telefon: 112. | połóż się · podaj linę · 112 | Ratujesz kogoś? Nie biegnij. Połóż się, podaj linę albo kij i dzwoń sto dwanaście. | Wody Polskie, PSP |
-| 10 | 72–76 | Odjazd w górę: dwaj wędkarze przy przeręblach, ślady od brzegu. | ZAPISZ · wyślij temu, z kim jeździsz na ryby | Zapisz i wyślij temu, z kim jeździsz na ryby – zanim wejdzie na lód cieńszy niż dziesięć centymetrów. | — |
+| 10 | 72–76 | Odjazd w górę: dwaj wędkarze przy przeręblach, ślady od brzegu. | pamiętaj o bezpieczeństwie · w kolejnych filmach: jak łowić ryby spod lodu · ZAPISZ | Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby spod lodu. Zapisz i wyślij temu, z kim jeździsz na ryby – zanim wejdzie na lód cieńszy niż dziesięć centymetrów. | — |
 
 ## Pełny tekst lektora (do przeczytania)
 Dziesięć centymetrów. Tyle musi mieć lód, zanim w ogóle na niego wejdziesz.
@@ -41,7 +41,7 @@ Idąc, uderzaj pierzchnią w lód przed sobą. Przebija albo wychodzi woda? Wrac
 Na miejscu wywierć otwór i zmierz grubość. Sprawdzaj co kawałek – dalej od brzegu lód bywa cieńszy.
 Wpadłeś? Pierwszą minutę opanuj oddech. Masz około dziesięciu minut sił. Odwróć się tam, skąd przyszedłeś, wbijaj kolce, pracuj nogami i wysuń się na brzuchu. Nie wstawaj – odturlaj się.
 Ratujesz kogoś? Nie biegnij. Połóż się, podaj linę albo kij i dzwoń sto dwanaście.
-Zapisz i wyślij temu, z kim jeździsz na ryby – zanim wejdzie na lód cieńszy niż dziesięć centymetrów.
+Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby spod lodu. Zapisz i wyślij temu, z kim jeździsz na ryby – zanim wejdzie na lód cieńszy niż dziesięć centymetrów.
 
 ## v2 – poprawki po przeglądzie
 - Scena 4: zamiast „środka jeziora i śniegu” (mniej pewne, środek pokazujemy w scenie 7) – **woda płynąca**: dopływy, ujścia, rzeki (Wody Polskie: „lód na ciekach jest zawsze cieńszy”), plus trzciny i pomosty. Świat ma te miejsca w jednym ujęciu.
