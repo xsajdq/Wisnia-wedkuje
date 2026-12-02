@@ -72,8 +72,10 @@ Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby 
 | 5 | Sprzęt na brzegu (40,5–50,5 s) | Zanim wejdziesz: kolce asekuracyjne na szyi, kamizelka albo kombinezon wypornościowy, lina ratunkowa i telefon w wodoszczelnym woreczku. Nigdy nie wchodź na lód sam i powiedz komuś, gdzie idziesz. |
 | 6 | Pierzchnia (50,5–60,5 s) | Idąc po lodzie, co kilka kroków uderzaj pierzchnią przed sobą. Jeśli przebije lód albo wyjdzie woda – nie idź dalej. Zawróć i wracaj po własnych śladach. |
 | 7 | Świder i przekrój (60,5–69,5 s) | Na miejscu wywierć otwór świdrem i zmierz grubość lodu. Sprawdzaj ją co kawałek, bo dalej od brzegu lód często bywa cieńszy. |
-| 8 | Wpadnięcie i wyjście (69,5–81,5 s) | A jeśli wpadniesz? Pierwszą minutę opanuj oddech – potem masz około dziesięciu minut sił. Odwróć się tam, skąd przyszedłeś, wbijaj kolce w lód i pracuj nogami, aż wysuniesz się na brzuchu. Nie wstawaj – odturlaj się od przerębli. |
+| 8 | Wpadnięcie i wyjście (69,5–81,5 s) – v3.1: bez „minuty na oddech” i „dziesięciu minut sił” (uwaga użytkownika; PSP: wołaj o pomoc, ręce szeroko, wydostań się na lód, poruszaj się leżąc) | A jeśli wpadniesz? Od razu wołaj o pomoc i rozłóż ręce szeroko na lodzie. Odwróć się tam, skąd przyszedłeś, wbijaj kolce, pracuj nogami i wysuń się na brzuchu. Nie wstawaj – odczołgaj się albo odturlaj. |
 | 9 | Ratowanie (81,5–88 s) | Ratujesz kogoś? Nie biegnij do niego. Połóż się na lodzie, podaj linę albo kij i dzwoń pod sto dwanaście. |
 | 10 | Zakończenie (88–95,5 s) | Pamiętaj o bezpieczeństwie. W kolejnych filmach pokażę ci, jak łowić ryby spod lodu. Zapisz i wyślij temu, z kim jeździsz na ryby. |
 
 Po nagraniu (1 generacja, „JA Paweł”, eleven_v4, ×1,1) transkrypcja → przypięcie wejść napisów do pierwszych słów fraz; jeśli zdanie nie zmieści się w scenie, wydłużam scenę (pauza w ruchu), nie przyspieszam akcji.
+
+- v3.1 (uwaga użytkownika): zasada 1-10-1 przeniesiona do „Celowo pominięte” – to pomoc pamięciowa, nie czas dla każdego; nie sugerujemy czekania minutę przed działaniem.

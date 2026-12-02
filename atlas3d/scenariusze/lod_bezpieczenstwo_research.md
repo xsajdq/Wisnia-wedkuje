@@ -59,6 +59,7 @@ Każdy fakt w rolce ma źródło z tej listy. Wartości różnią się między �
 - **Nie biegnij** do przerębli; **połóż się i czołgaj**, podaj gałąź, szalik, linę; wezwij **112** (998 – straż) (Wody Polskie / PSP).
 
 ## Celowo pominięte
+- **Zasada 1-10-1** (1 min oddech, 10 min sił, 1 h do utraty przytomności) – pomoc pamięciowa, nie czas, który ma każdy; nie mówimy w filmie ani „opanuj oddech przez minutę”, ani „masz dziesięć minut”. Zamiast tego zalecenia PSP: od razu wołaj o pomoc, ręce szeroko na lodzie, wydostań się na lód, poruszaj się w pozycji leżącej.
 - Dokładna liczba uderzeń pierzchnią „na bezpieczny lód” – źródła się różnią (1–2 uderzenia), w filmie tylko: przebija / woda / trzeszczy → wracaj.
 - Progi dla pojazdów i bojerów.
 - „Lód 5–7 cm wystarczy dla jednej osoby” – część komend PSP tak pisze, ale z dopiskiem o ryzyku; mówimy **minimum 10 cm**.

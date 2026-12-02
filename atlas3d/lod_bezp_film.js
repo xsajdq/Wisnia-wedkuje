@@ -223,7 +223,7 @@ const SC = {
   5: () => { UJECIE(5); return IK([['kolce', 'kolce na szyi'], ['kamizelka', 'kamizelka'], ['lina', 'lina'], ['telefon', 'telefon w woreczku'], ['nie_sam', 'nie sam']], 1180, 3.6); },
   6: () => { UJECIE(6); return KOL([['uderzaj pierzchnią przed sobą', '', 2.6], ['przebija albo woda?', 'wracaj po własnych śladach', 6.6, 'c']], 1150); },
   7: () => { UJECIE(7); return KOL([['wywierć i zmierz', '', .6], ['sprawdzaj co kawałek', 'dalej od brzegu bywa cieniej', 5.6, 'c']], 1150); },
-  8: () => { UJECIE(8); return K('1 min – opanuj oddech', 'masz ok. 10 min sił', .6, 4.2, 'z', 1180) + K('w stronę, skąd przyszedłeś', 'wbijaj kolce, pracuj nogami', 4.3, 9.1, 'z', 1180) + K('nie wstawaj – turlaj się', '', 9.2, 99, 'c', 1180); },
+  8: () => { UJECIE(8); return K('wołaj o pomoc', 'ręce szeroko na lodzie', .6, 4.2, 'c', 1180) + K('w stronę, skąd przyszedłeś', 'wbijaj kolce, pracuj nogami', 4.3, 9.1, 'z', 1180) + K('nie wstawaj – turlaj się', '', 9.2, 99, 'c', 1180); },
   9: () => { UJECIE(9); return IK([['nie_sam', 'połóż się'], ['lina', 'podaj linę'], ['telefon', 'dzwoń 112']], 330, .4); },
   10: () => { UJECIE(10); return KOL([['pamiętaj o bezpieczeństwie', '', .3, 'c'], ['w kolejnych filmach:', 'jak łowić ryby spod lodu', 1.3]], 330) + `<div class="cta" style="top:900px" data-od="3.4">ZAPISZ<br><span>wyślij temu, z kim jeździsz na ryby</span></div>`; },
 };
