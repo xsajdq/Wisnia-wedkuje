@@ -76,7 +76,7 @@ function UJECIE(n) {
   ustawObszar(gx, gz); snieg();
   // wędkarze: siedzą przy przerębli, twarzą do kamery (na zachód); szczytówka nad otworem
   // wędkarz siedzi na sześciokątnej skrzynce, wędka podlodowa nisko w stronę przerębli, kiwok nad otworem (żyłka pionowo w dół)
-  const PODLOD = () => ({ mina: 'skupiony', korba: true, obrotyKorby: 0, chwytWedki: [-.04, .44, .2], kierWedki: [-.05, -.35, 1] });
+  const PODLOD = () => ({ mina: 'skupiony', korba: true, obrotyKorby: 0, chwytWedki: [-.04, .43, .24], kierWedki: [-.05, -.16, 1] });   /* wędka prawie poziomo: wędkarz siedzi ok. 0,9 m od przerębli, kiwok pionowo nad otworem */
   const usiadz = (w, [hx, hz]) => { w.rotation.set(0, KIER, 0); const P = w.userData.postac; for (let t = 0; t <= 4; t += .05) P.anim(t, P.st);   /* poza ustalona przed pomiarem */
     w.updateMatrixWorld(true); const tip = P.czubek(); w.position.x += hx - tip.x; w.position.z += hz - tip.z;
     const sk = skrzynka(); sk.rotation.y = KIER; wstaw(sk, w.position.x + .08, w.position.z, { y: LOD_G, cienie: false });   /* skrzynka pod siedzeniem (za stopami) */
@@ -101,15 +101,15 @@ function UJECIE(n) {
   // PRZYNĘTY POD LODEM – zawsze spoczywają ok. 10 cm nad dnem (R). Każda wchodzi z przerębli, pracuje i wraca w górę (wymiana poza kadrem).
   const B = TEREN(gx, gz), R = B + .10, GORA = LOD_D - .3, t7 = S0[6], t8 = S0[7], ts = S0[8] + .9;
   const opusc = (g, a, b) => lerp(GORA, R, sm((g - a) / (b - a)));
-  const zestaw = (P, praca) => g => { if (g < P[1]) return [gx, opusc(g, P[0], P[1]), gz]; if (g <= P[2]) return praca(g);
+  const zestaw = (P, praca, odPoczatku = false) => g => { if (g < P[1]) return [gx, odPoczatku ? R : opusc(g, P[0], P[1]), gz];   /* odPoczatku: zestaw już w wodzie od startu ujęcia */ if (g <= P[2]) return praca(g);
     const p0 = praca(P[2]), k = sm((g - P[2]) / (P[3] - P[2])); return [lerp(p0[0], gx, k), lerp(p0[1], GORA, k), lerp(p0[2], gz, k)]; };   /* wyciąganie od bieżącej pozycji – bez skoku */
   const cykl = (g, od, T) => ((g - od) % T + T) % T;
   // BLASZKA podlodowa: płynne podbicie ok. 25 cm, opad z trzepotaniem – odchodzi łukiem w bok od osi przerębli i wraca, pauza w 10 cm nad dnem
   const BL = [t7 + .5, t7 + 2.5, t7 + 7.7, t7 + 8.5], blT = 2.6;
-  const blaszka = zestaw(BL, g => {
+  const blaszka = zestaw(BL, g => {   /* blaszka wisi pod przeręblą od początku filmu – żyłka zawsze schodzi z kiwoka do otworu */
     const u = cykl(g, BL[1], blT); if (u < .35) return [gx, R + .25 * sm(u / .35), gz];
-    const v = (u - .35) / .65; return [gx + .14 * Math.sin(Math.PI * Math.min(1, v * 1.25)), R + .25 * (1 - sm(Math.min(1, v * 1.3))), gz]; });
-  zylka(w2, blaszka, false, { typ: 'blaszka', dl: .16, otwor: G, okno: g => g >= BL[0] - .05 && g <= BL[3] + .05,
+    const v = (u - .35) / .65; return [gx + .14 * Math.sin(Math.PI * Math.min(1, v * 1.25)), R + .25 * (1 - sm(Math.min(1, v * 1.3))), gz]; }, true);
+  zylka(w2, blaszka, false, { typ: 'blaszka', dl: .16, otwor: G, okno: g => g <= BL[3] + .05,
     stan: g => { const u = cykl(g, BL[1], blT); return { opad: g > BL[1] && g < BL[2] && u > .35 && u < 1.2 ? 1 : 0 }; } });
   // BALANSER (poziomka): podbicie ok. 20 cm, po opuszczeniu szybuje szeroką ósemką pod przeręblą i wraca na oś, pauza
   const BA = [t7 + 8.7, t7 + 10.3, t7 + 15.7, t7 + 16.5], baT = 2.8;
