@@ -39,7 +39,7 @@ function klucze(S, G, rb) {   // rb: wysokość przynęty w spoczynku (10 cm nad
     [42, [gx + .1, rb + .14, gz + 1.05], [gx + .02, rb + .03, gz]],     // widok wzdłuż spadu (od północy): toń pod przeręblą, dno, 10 cm nad dnem
     [62.3, [gx + .1, rb + .15, gz + 1.08], [gx + .02, rb + .04, gz]],
     [64, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],                   // 8: przekrój – kiwok nad lodem i mormyszka opadająca do dna
-    [65.2, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],
+    [64.6, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],
     [65.9, [gx + .12, .78, gz + .9], [gx, .64, gz]],                    // zbliżenie kiwoka: dotyk dna – kiwok się prostuje, żyłka luźna; podwinięcie – znów ugięty
     [68.5, [gx + .12, .78, gz + .92], [gx, .64, gz]],
     [70.2, [gx + .1, rb + .16, gz + 1.05], [gx + .02, rb + .05, gz]],   // mormyszka przy dnie: kiwanie
