@@ -876,13 +876,13 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
 }
 
 // detrytus na dnie: opadłe liście (brunatne, różne odcienie), patyki i gałązki, ciemne plamy mułu – naturalne dno jeziora zimą
-function detrytus(x0, z0, r = 3, n = 120) {
+function detrytus(x0, z0, r = 3, n = 120, patyki = true) {   // patyki=false: tylko liście i muł (przy kamerze patyki wyglądały jak czarne kreski)
   const lg = new THREE.PlaneGeometry(.07, .045).rotateX(-Math.PI / 2), lm = new THREE.InstancedMesh(lg, toon('#ffffff', { side: THREE.DoubleSide }), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), kol = new THREE.Color();
   const K = ['#6b5532', '#7c6038', '#594a2c', '#86703f', '#4c4127'];
   for (let i = 0; i < n; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r, x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, y = TEREN(x, z) + .006, s = .7 + R() * .9;
     Q.setFromEuler(E.set((R() - .5) * .5, R() * 6.28, (R() - .5) * .5)); lm.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), Q, new THREE.Vector3(s, 1, s * (.6 + R() * .5)))); lm.setColorAt(i, kol.set(K[i % K.length]).offsetHSL(0, 0, (R() - .5) * .08)); }
   lm.layers.set(NOINK); scene.add(lm);
-  const np = Math.round(n / 10), pm = toon('#4a3b26');
+  const np = patyki ? Math.round(n / 10) : 0, pm = toon('#6a5636');
   for (let i = 0; i < np; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r, x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, dl = .12 + R() * .35, k = R() * 6.28;
     const p1 = new THREE.Vector3(x, TEREN(x, z) + .012, z), p2 = new THREE.Vector3(x + Math.cos(k) * dl, 0, z + Math.sin(k) * dl); p2.y = TEREN(p2.x, p2.z) + .012;
     const m = new THREE.Mesh(new THREE.CylinderGeometry(.005, .008, dl, 5), pm); m.position.copy(p1).lerp(p2, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize()); m.layers.set(NOINK); scene.add(m);

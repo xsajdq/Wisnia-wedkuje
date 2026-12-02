@@ -46,6 +46,6 @@ export function ZIMOWE_JEZIORO(pora = ZIMA_LOD, o = {}) {
   kamien(gx + 1.6, gz - 1.2, .8); kamien(gx + 2.3, gz + .4, .6); kamien(gx + 1.1, gz + 1.8, .7);
   /* kłoda usunięta: na stromym spadzie sterczała w toni */
   // detrytus: opadłe liście, patyki, plamy mułu na półce, przy spadzie i pod główną przeręblą
-  detrytus(gx, gz, 2.2, 160); detrytus(gx + 2.5, gz - 1, 2.5, 120); detrytus(-17, 1, 4, 160); detrytus(MIEJSCA.samotna[0] + 2, MIEJSCA.samotna[1], 3, 120);
+  detrytus(gx, gz, 2.2, 160, false); detrytus(gx + 3.5, gz - 2, 2.5, 120); detrytus(-17, 1, 4, 160); detrytus(MIEJSCA.samotna[0] + 2, MIEJSCA.samotna[1], 3, 120);
   return MIEJSCA;
 }

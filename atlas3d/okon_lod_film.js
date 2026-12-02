@@ -176,9 +176,9 @@ const SC = {
       + K('DIABEŁEK', 'szybkie drgania i powolne unoszenie → pauza', 18, 23.9)
       + `<div class="chip" style="top:1700px" data-od="1">przynęta zawsze ok. 10 cm nad dnem</div>`; },
   8: () => { const { G, B } = UJECIE(8); wskaz('kiwok', G[0], .7, G[1], 150, 40, 'z', .8, 9); wskaz('mormyszka', G[0], B + .1, G[1], 70, -120, 'z', 1.2, 9);
-    const K = (t, s, od, doT, kl = '') => `<div class="karta ${kl}" style="top:960px" data-od="${od}" data-do="${doT}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
+    const K = (t, s, od, doT, kl = '', top = 960) => `<div class="karta ${kl}" style="top:${top}px" data-od="${od}" data-do="${doT}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
     return K('1. Opuść do dna', 'żyłka napięta, kiwok ugięty', .8, 3.5) + K('Kiwok się prostuje, żyłka luźna', '= mormyszka leży na dnie', 3.6, 5.5, 'z')
-      + K('2. Podwiń 5–10 cm', 'kiwok znów się ugina', 5.6, 6.2) + K('3. Kiwaj góra–dół', 'drobno, tuż nad dnem', 6.2, 9.3) + K('Brak brań? 4. Wyżej nad dnem', 'ryby mogą stać wyżej', 9.4, 13, 'z'); },
+      + K('2. Podwiń 5–10 cm', 'kiwok znów się ugina', 5.6, 6.2) + K('3. Kiwaj góra–dół', 'drobno, tuż nad dnem', 6.2, 9.3) + K('Brak brań? 4. Wyżej nad dnem', 'ryby mogą stać wyżej', 9.4, 13, 'z', 250); },
   9: () => { UJECIE(9); return LI([['krótkie zacięcie', 'z'], ['napięta żyłka'], ['złowiłeś? zostań – stado blisko']], 1380, 1.2); },
   10: () => { UJECIE(10); return `<div class="przep" data-od="2.6"><h3>Przepisy <span>zależą od łowiska</span></h3><div>🌙 nocą spod lodu – <b>zakaz</b></div><div>🐟 bez ryby jako przynęty</div><div>🎣 liczba wędek wg regulaminu</div><div>📏 wymiar okonia na wodach PZW: <b>18–25 cm</b> (zależnie od okręgu)</div><div style="font-size:32px;margin-top:14px">Zawsze sprawdź regulamin i zezwolenie na konkretną wodę.</div></div>`; },
   11: () => { UJECIE(11); return `<div class="cta" data-od=".4">ZAPISZ<br><span>przed wyjazdem na lód</span></div><div class="opis" style="top:1500px;text-align:center" data-od="1.4">obserwuj @wisnia_wedkuje</div>`; },
