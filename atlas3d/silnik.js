@@ -590,6 +590,9 @@ function lodJeziora(o = {}) {
 }
 // przekrój lodu: { x, z } – punkt na płaszczyźnie cięcia, kier – kąt (rad) kierunku patrzenia kamery w poziomie (0 = -z); null – wyłącz.
 // Po stronie kamery lód znika (do spodu lodu), na linii cięcia stoi ściana przekroju z otworem przerębli, jeśli cięcie przez nią przechodzi.
+// głębokość bryły przekroju (m w stronę kamery) przy otwieraniu (a→b) i zamykaniu (c→d): bryła rośnie i maleje od płaszczyzny przy przerębli,
+// płaszczyzna stoi w miejscu – przy szybkim przelocie kamery nie zostaje „dziura” w lodzie z widokiem na dno (wcześniej płaszczyzna odjeżdżała z bryłą 9 m)
+function przekrojGl(g, a, b, c, d, gl = 9) { const f = g < b ? sm((g - a) / (b - a)) : g > c ? 1 - sm((g - c) / (d - c)) : 1; return gl * f; }
 function przekrojLodu(p) {
   if (!LOD_PRZEKROJ) return;
   const { yG, yD, sciana } = LOD_PRZEKROJ;
@@ -597,7 +600,7 @@ function przekrojLodu(p) {
   if (!p) { CIECIE[0].set(new THREE.Vector3(0, 0, 1), 1e6); for (const k of [2, 3, 4]) CIECIE[k].set(new THREE.Vector3(1, 0, 0), -1e6); sciana.visible = false; return; }
   const n = new THREE.Vector3(-Math.sin(p.kier ?? 0), 0, -Math.cos(p.kier ?? 0)), P = new THREE.Vector3(p.x, 0, p.z);
   CIECIE[0].setFromNormalAndCoplanarPoint(n, P);
-  { const tg = new THREE.Vector3(-n.z, 0, n.x), szer = p.szer ?? 6, gl = p.gl ?? 9;   /* cięcie tylko w pobliżu przerębli – dalej lód zostaje (przelot pod lodem bez „dziury w niebo”) */
+  { const tg = new THREE.Vector3(-n.z, 0, n.x), szer = p.szer ?? 6, zaKamera = camera ? n.dot(P) - n.dot(camera.position) + .6 : 9, gl = Math.max(.02, Math.min(p.gl ?? 9, zaKamera));   /* bryła cięcia sięga najwyżej tuż za kamerę: lód dalej (np. przy brzegu, gdy kamera odlatuje) zostaje – bez „dziury” z widokiem na dno */   /* cięcie tylko w pobliżu przerębli – dalej lód zostaje (przelot pod lodem bez „dziury w niebo”) */
     CIECIE[2].set(tg.clone(), -tg.dot(P) - szer); CIECIE[3].set(tg.clone().negate(), tg.dot(P) - szer); CIECIE[4].set(n.clone().negate(), n.dot(P) - gl); }
   { const tk = LOD_PRZEKROJ.TEK_LODU[p.typ || 'czarny']; if (sciana.material.map !== tk) { sciana.material.map = tk; sciana.material.needsUpdate = true; } }
   sciana.visible = true; sciana.position.set(p.x + n.x * .004, (yG + yD) / 2 + .003, p.z + n.z * .004);   /* ściana tuż ZA płaszczyzną cięcia: nie jest cięta, więc jest w przebiegu tuszu i głębi (mgła wody) */ sciana.rotation.set(0, p.kier ?? 0, 0);   // ściana zwrócona do kamery
@@ -1290,7 +1293,7 @@ export function uruchom(cfg) {
   window.gotowe = true;
 }
 
-export { otoczka, THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, wedkarz, wedkarz3d,
+export { przekrojGl, otoczka, THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };

@@ -2,7 +2,7 @@
 // Cały film to JEDNO ciągłe ujęcie w zimowym świecie (swiat_lod.js): kamera płynie po torze CAM(g) (g – czas ujęcia, s),
 // pod lód i nad lód przechodzi przez przekrój lodu przy przerębli (płaszczyzna cięcia wsuwa się i wysuwa płynnie, nic nie „wyskakuje”).
 // Czasy scen są szacunkowe (D) – po nagraniu lektora przypniemy do słów tylko chwile (napisy, start akcji), ruch zostaje w czasie rzeczywistym.
-import { THREE, add, NOINK, kam, postaw, okon3d, wedkarz3d, atak, zylka, babelki, mul, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu, anim, sm, lerp, ujecie, wstaw, wskaz, tnijZLodem } from './silnik.js';
+import { THREE, add, NOINK, kam, postaw, okon3d, wedkarz3d, atak, zylka, babelki, mul, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu, przekrojGl, anim, sm, lerp, ujecie, wstaw, wskaz, tnijZLodem } from './silnik.js';
 import { czerpak, skrzynka, swider } from './rekwizyty.js';
 import { ZIMOWE_JEZIORO, MIEJSCA, LOD_D, LOD_G } from './swiat_lod.js';
 
@@ -68,7 +68,7 @@ const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 54];
 const KIER = -Math.PI / 2;   // kamera patrzy na +x
 let CIECIA = [];
 const ciecie = g => { for (const [[x, z], a, b, c, d, k = KIER] of CIECIA) if (g >= a && g <= d) {   /* k: kierunek patrzenia kamery (domyślnie na wschód) */
-  const off = g < b ? -8 * (1 - sm((g - a) / (b - a))) : g > c ? -8 * sm((g - c) / (d - c)) : 0; return { x: x - Math.sin(k) * off, z: z - Math.cos(k) * off, kier: k }; } return null; };
+  return { x, z, kier: k, gl: przekrojGl(g, a, b, c, d) }; } return null; };
 
 // ---------- świat i aktorzy (budowane tak samo w każdej scenie – ujęcie ciągłe) ----------
 function UJECIE(n) {

@@ -1,7 +1,7 @@
 // FILM „Bezpieczny lód” – wersja testowa (scenariusz v2: atlas3d/scenariusze/lod_bezpieczenstwo.md), bez lektora.
 // Jedno ciągłe ujęcie w zimowym świecie z rzeką i dopływami (swiat_lod_bezp.js). Kamera CAM(g) – monotoniczny Hermite przez klucze.
 // Postacie nie chodzą (brak animacji chodu): przenoszą się tylko wtedy, gdy ani stare, ani nowe miejsce nie jest w kadrze (przenies()).
-import { THREE, add, NOINK, kam, postaw, wedkarz3d, snieg, ustawObszar, ustawSufit, babelki, uruchom, POSTACIE, TEREN, przekrojLodu, anim, sm, lerp, ujecie, wstaw, wskaz, tnijZLodem } from './silnik.js';
+import { THREE, add, NOINK, kam, postaw, wedkarz3d, snieg, ustawObszar, ustawSufit, babelki, uruchom, POSTACIE, TEREN, przekrojLodu, przekrojGl, anim, sm, lerp, ujecie, wstaw, wskaz, tnijZLodem } from './silnik.js';
 import { pierzchnia, kolce, rzutka, miarka, telefonWoreczek, swider, gwizdek } from './rekwizyty.js';
 import { ZIMOWE_JEZIORO_B, MIEJSCA_B as M } from './swiat_lod_bezp.js';
 import { LOD_G } from './swiat_lod.js';
@@ -22,16 +22,19 @@ function klucze() {
   const aWk = Math.atan2(M.brzegW[0] - ax, M.brzegW[1] - az), wF = [Math.sin(aWk), Math.cos(aWk)], wS = [-Math.cos(aWk), Math.sin(aWk)];
   const [mx, mz] = M.most, a6 = Math.atan2(-25.6 - px, -11.4 - pz), f6 = [Math.sin(a6), Math.cos(a6)], r6 = [-Math.cos(a6), Math.sin(a6)];
   return [
-    [0, [lx - .72, .03, lz + .06], [lx, -.02, lz + .02]],   // dalej od przekroju – mniej zniekształceń perspektywy (taśma i ścianka lodu w tej samej skali)                         // 1: mocne zbliżenie – miarka w przerębli, kreska 10 cm
-    [4.4, [lx - .76, .04, lz + .07], [lx, -.02, lz + .02]],
+    [0, [lx - .72, .085, lz + .06], [lx, -.015, lz + .02]],   // tuż nad lodem (nie w jego grubości) – przekrój może się zamknąć bez wejścia kamery w lód   // dalej od przekroju – mniej zniekształceń perspektywy (taśma i ścianka lodu w tej samej skali)                         // 1: mocne zbliżenie – miarka w przerębli, kreska 10 cm
+    [4.4, [lx - .76, .09, lz + .07], [lx, -.015, lz + .02]],
     [T(2, .7), [lx - .75, .5, lz + .35], [lx + .4, .2, lz]],                // najpierw w górę nad lód (przekrój jeszcze otwarty), dopiero potem odjazd
     [T(2, 1.9), [lx - 2.6, 1.3, lz + 2.2], [bx + 2, tb + .6, bz]],          // 2: odjazd – dwaj wędkarze na brzegu
     [T(2, 4.1), [bx + 7.6, tb + 2.7, bz + 2.5], [bx, tb + .2, bz + .6]],   // postacie wyżej w kadrze – stopy nad kartami
     [T(2, 7.3), [bx + 7.2, tb + 2.6, bz + 2.2], [bx, tb + .2, bz + .6]],
+    [T(3, .3), [C1[0] - 4, 1.6, C1[1] + .6], [C1[0] + 8, .2, C1[1]]],         // przelot nad lodem, nie tuż przy śniegu
     [T(3, 1.3), [C1[0] - .95, .12, C1[1] + .1], [C1[0], -.03, C1[1]]],     // 3a: czarny lód
     [T(3, 3.8), [C1[0] - .9, .1, C1[1] + .05], [C1[0], -.03, C1[1]]],
+    [T(3, 4.35), [(C1[0] + C2[0]) / 2 - .6, .7, (C1[1] + C2[1]) / 2 + .2], [C2[0], -.03, C2[1]]],
     [T(3, 4.9), [C2[0] - .95, .12, C2[1] + .1], [C2[0], -.03, C2[1]]],     // 3b: biały
     [T(3, 13.0), [C2[0] - .9, .1, C2[1] + .05], [C2[0], -.03, C2[1]]],
+    [T(3, 13.7), [(C2[0] + C3[0]) / 2 - .8, 1.6, (C2[1] + C3[1]) / 2 + .2], [C3[0], -.03, C3[1]]],   // przelot nad lodem, nie tuż przy powierzchni
     [T(3, 14.4), [C3[0] - .95, .12, C3[1] + .1], [C3[0], -.03, C3[1]]],    // 3c: szary
     [T(3, 17.3), [C3[0] - .9, .14, C3[1] + .05], [C3[0], -.03, C3[1]]],
     [T(4, 2.0), [34, 7, -2], [45, 0, -15]],                                  // 4: rzeka – pauza
@@ -56,8 +59,8 @@ function klucze() {
     [T(7, 6.0), [dx - 3.0, 1.6, dz + 2.0], [dx + .3, .6, dz]],             // bliżej: wiercenie i pomiar
     [T(7, 8.2), [dx - 2.7, 1.45, dz + 1.7], [dx + .25, .45, dz]],
     [T(7, 9.0), [dx - 1.3, .6, dz - 1.5], [dx, 0, dz]],                    // dojazd do przekroju od południowego zachodu (nie przez nogi kolegi)
-    [T(7, 9.7), [dx - .06, .03, dz - .72], [dx, -.02, dz]],                 // przekrój od południa: miarka w otworze
-    [T(7, 10.9), [dx - .08, .04, dz - .76], [dx, -.02, dz]],
+    [T(7, 9.7), [dx - .06, .085, dz - .72], [dx, -.015, dz]],                 // przekrój od południa: miarka w otworze
+    [T(7, 10.9), [dx - .08, .09, dz - .76], [dx, -.015, dz]],
     [T(8, .5), [dx - .9, 3.6, dz - 2.6], [dx, .3, dz]],                      // odjazd do tyłu i wysoko w górę – nad kolegą i świdrem, nie obok nich
     [T(8, 2.5), [ax + 2.4, 1.5, az - 2.6], [ax - .6, .1, az]],              // 8: wpadłeś
     [T(8, 17.3), [ax + 2.6, 2.2, az - 3.6], [ax + wF[0] * 1.4 + wS[0] * 1.1, .1, az + wF[1] * 1.4 + wS[1] * 1.1]],
@@ -88,7 +91,7 @@ const przenies = (T, stare, nowe) => { for (let g = T; g < T + 4; g += 1 / 24) i
 const KIER = -Math.PI / 2;
 let CIECIA = [];
 const ciecie = g => { for (const [[x, z], a, b, c, d, typ = 'czarny', k = KIER] of CIECIA) if (g >= a && g <= d) {
-  const off = g < b ? -8 * (1 - sm((g - a) / (b - a))) : g > c ? -8 * sm((g - c) / (d - c)) : 0; return { x: x - Math.sin(k) * off, z: z - Math.cos(k) * off, kier: k, typ }; } return null; };
+  return { x, z, kier: k, typ, gl: przekrojGl(g, a, b, c, d) }; } return null; };
 
 const fwd = a => [Math.sin(a), Math.cos(a)], prawo = a => [-Math.cos(a), Math.sin(a)];
 const katDo = ([x0, z0], [x1, z1]) => Math.atan2(x1 - x0, z1 - z0);
@@ -100,7 +103,7 @@ function UJECIE(n) {
   ZIMOWE_JEZIORO_B(); ujecie(S0[n - 1]);
   KL = klucze();
   const [lx, lz] = M.lowisko, [bx, bz] = M.brzeg, tb = stoj(bx, bz), tb2 = stoj(bx, bz + 1.3), [dx, dz] = M.druga, [ax, az] = M.wypadek;
-  CIECIA = [[M.lowisko, -1, 0, T(2, .7), T(2, 1.5)], [C1, T(3, .4), T(3, 1.1), T(3, 3.9), T(3, 4.5)], [C2, T(3, 4.5), T(3, 5.0), T(3, 13.1), T(3, 13.7), 'bialy'], [C3, T(3, 13.7), T(3, 14.2), T(3, 17.5), T(3, 18.4), 'szary'], [M.druga, T(7, 9.0), T(7, 9.6), T(7, 11.1), T(7, 11.9), 'czarny', Math.PI]];
+  CIECIA = [[M.lowisko, -1, 0, 4.5, 5.4], [C1, T(3, 1.1), T(3, 1.5), T(3, 3.8), T(3, 4.3)], [C2, T(3, 4.9), T(3, 5.3), T(3, 13.0), T(3, 13.5), 'bialy'], [C3, T(3, 14.4), T(3, 14.8), T(3, 17.3), T(3, 17.9), 'szary'], [M.druga, T(7, 9.7), T(7, 10.0), T(7, 10.4), T(7, 10.9), 'czarny', Math.PI]];
   const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 54, sciezka: CAM });
   anim.push(g => przekrojLodu(ciecie(g)));
   ustawSufit(LOD_D); ustawObszar(lx, lz); babelki(20, LOD_D); ustawObszar(bx + 6, bz); snieg();
