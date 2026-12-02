@@ -5,7 +5,7 @@
 //  – rząd otworów wzdłuż spadu (miejsce okonia zimą), jedna „samotna” przerębel z hooka na płyciźnie, ślady butów od brzegu,
 //  – suche trzciny wystające z lodu przy brzegu (tam lód cieńszy – scena bezpieczeństwa), zaśnieżony las, niskie zimowe słońce,
 //  – pod lodem: spad, górka, obumarłe resztki roślin i kamienie przy dnie.
-import { nowaScena, swiatJezioro, trzciny, laka, kamien, konar, TEREN, ZIMA } from './silnik.js';
+import { nowaScena, swiatJezioro, trzciny, laka, kamien, konar, TEREN, ZIMA, detrytus } from './silnik.js';
 
 export const LOD_G = .055, LOD_D = LOD_G - .16;   // wierzch i spód lodu (16 cm)
 // punkt na danym z, w którym dno schodzi do głębokości gl (szukanie od zachodniego brzegu na wschód) – spad półki
@@ -44,6 +44,8 @@ export function ZIMOWE_JEZIORO(pora = ZIMA_LOD, o = {}) {
   laka(-17, -2, 3.2, 14, true); laka(-15.5, 3.5, 2.8, 12, true); laka(-19, 6, 3, 10, true);
   const [gx, gz] = MIEJSCA.glowna;
   kamien(gx + 1.6, gz - 1.2, .8); kamien(gx + 2.3, gz + .4, .6); kamien(gx + 1.1, gz + 1.8, .7);
-  konar(gx + 2.6, gz - 2.4, 3.2, .7);
+  /* kłoda usunięta: na stromym spadzie sterczała w toni */
+  // detrytus: opadłe liście, patyki, plamy mułu na półce, przy spadzie i pod główną przeręblą
+  detrytus(gx, gz, 2.2, 160); detrytus(gx + 2.5, gz - 1, 2.5, 120); detrytus(-17, 1, 4, 160); detrytus(MIEJSCA.samotna[0] + 2, MIEJSCA.samotna[1], 3, 120);
   return MIEJSCA;
 }

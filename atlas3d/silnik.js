@@ -866,12 +866,31 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
     } else { const lz = opc.luz ? opc.luz(t) : 0; c1.copy(tip).lerp(end, .33); c2.copy(tip).lerp(end, .66); c1.y -= .2 + .55 * lz; c2.y -= .25 + .5 * lz; }
     if (przyneta?.luz && !(wziela || zlapana)) { const lz = przyneta.luz(t); c1.y -= .55 * lz; c2.y -= .4 * lz; }   // luz w pauzie: żyłka delikatnie zwisa
     for (let i = 0; i < N; i++) { const u = i / (N - 1); if (pionowo) { (u < .5 ? p.copy(tip).lerp(c1, u * 2) : p.copy(c1).lerp(end, (u - .5) * 2)); } else bezier(tip, c1, c2, end, u); pkt[i].copy(p); }
+    if (pionowo && przyneta?.luz) { const lz = przyneta.luz(t); if (lz > .001) {   /* luz: przynęta leży na dnie – żyłka przestaje być napięta, wygina się łagodnie w bok (dolna połowa) */
+      const bok = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion); bok.y = 0; bok.normalize();
+      for (let i = 0; i < N; i++) { const u = i / (N - 1); if (u <= .5) continue; const w = Math.sin(Math.PI * (u - .5) * 2), wk = (u - .5) * 2; pkt[i].addScaledVector(bok, lz * (.07 * w + .03 * Math.sin(wk * 9) * wk)); } } }
     // grubość żyłki stała NA EKRANIE (ok. ZYLKA_PX px w pełnej rozdzielczości), liczona od najbliższego kamerze punktu – cienka jak prawdziwa żyłka
     let dmin = 1e9; for (const q of pkt) dmin = Math.min(dmin, q.distanceTo(camera.position));
     const rz = Math.max(.0004, ZYLKA_PX / 2 * dmin * 2 * Math.tan(camera.fov * Math.PI / 360) / H);
     l.geometry.dispose(); l.geometry = new THREE.TubeGeometry(krzywa, 60, rz, 5, false); });
 }
 
+// detrytus na dnie: opadłe liście (brunatne, różne odcienie), patyki i gałązki, ciemne plamy mułu – naturalne dno jeziora zimą
+function detrytus(x0, z0, r = 3, n = 120) {
+  const lg = new THREE.PlaneGeometry(.07, .045).rotateX(-Math.PI / 2), lm = new THREE.InstancedMesh(lg, toon('#ffffff', { side: THREE.DoubleSide }), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), kol = new THREE.Color();
+  const K = ['#6b5532', '#7c6038', '#594a2c', '#86703f', '#4c4127'];
+  for (let i = 0; i < n; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r, x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, y = TEREN(x, z) + .006, s = .7 + R() * .9;
+    Q.setFromEuler(E.set((R() - .5) * .5, R() * 6.28, (R() - .5) * .5)); lm.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), Q, new THREE.Vector3(s, 1, s * (.6 + R() * .5)))); lm.setColorAt(i, kol.set(K[i % K.length]).offsetHSL(0, 0, (R() - .5) * .08)); }
+  lm.layers.set(NOINK); scene.add(lm);
+  const np = Math.round(n / 10), pm = toon('#4a3b26');
+  for (let i = 0; i < np; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r, x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, dl = .12 + R() * .35, k = R() * 6.28;
+    const p1 = new THREE.Vector3(x, TEREN(x, z) + .012, z), p2 = new THREE.Vector3(x + Math.cos(k) * dl, 0, z + Math.sin(k) * dl); p2.y = TEREN(p2.x, p2.z) + .012;
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(.005, .008, dl, 5), pm); m.position.copy(p1).lerp(p2, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize()); m.layers.set(NOINK); scene.add(m);
+    if (R() < .5) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.003, .004, dl * .4, 4), pm), q = p1.clone().lerp(p2, .4); b.position.copy(q).add(new THREE.Vector3(0, .01, 0)); b.rotation.set(.3, k + 1, 1.2); b.layers.set(NOINK); scene.add(b); } }   // odgałęzienie
+  const mm = new THREE.MeshBasicMaterial({ color: '#2c2a1c', transparent: true, opacity: .28, depthWrite: false });
+  for (let i = 0; i < Math.round(n / 12); i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r, x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, c = new THREE.Mesh(new THREE.CircleGeometry(.15 + R() * .35, 12).rotateX(-Math.PI / 2), mm);
+    c.scale.set(1, 1, .5 + R() * .6); c.position.set(x, TEREN(x, z) + .004, z); c.layers.set(NOINK); scene.add(c); }   // ciemniejsze plamy mułu
+}
 // pierwszy plan pod wodą: rośliny i kamienie między kamerą a akcją (głębia kadru)
 function przedplan(n = 4) {
   const cz = camera.position.z, ox = OBSZAR.x;
@@ -1232,4 +1251,4 @@ export function uruchom(cfg) {
 export { otoczka, THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
-  LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };
+  LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };

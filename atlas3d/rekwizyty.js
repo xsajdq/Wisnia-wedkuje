@@ -557,7 +557,34 @@ export function skrzynka({ kolor = '#3d5236', lamowka = '#20261d', wieko = '#2b2
   g.userData = { wys: Hs + .055, kolysz: [], kolizja: [] };
   return g;
 }
-export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka };
+// ---------- ŚWIDER DO LODU (ręczny, ok. 130 mm) ----------
+// Pionowo (y w górę): głowica z dwoma nożami w czerwonej osłonie, malowana spirala ok. 60 cm (skok ok. 9 cm), rura, na górze korba
+// (wysięgnik z dwiema gumowymi rączkami: górna gałka i boczny uchwyt). Długość ok. 1,4 m. lezy=true – położony na lodzie (wzdłuż +x).
+export function swider({ kolor = '#2f6fb3', lezy = true } = {}) {
+  const g = new THREE.Group(), stal = toon('#c3ccd3'), farba = toon(kolor, { side: THREE.DoubleSide }), guma = toon('#232323'), oslona = toon('#d8352a');
+  const RS = .011, Y0 = .06, Y1 = .66, RR = .065, SKOK = .09;
+  g.add(walec(V(0, .02, 0), V(0, 1.18, 0), RS, RS, stal, 10));   // rura
+  // spirala: helikoida (wstęga od rury do promienia RR), z grubością przez DoubleSide
+  { const N = Math.round((Y1 - Y0) / SKOK * 40), pos = [], idx = [];
+    for (let i = 0; i <= N; i++) { const t = i / N, a = t * (Y1 - Y0) / SKOK * Math.PI * 2, y = Y0 + t * (Y1 - Y0);
+      for (const r of [RS, RR]) pos.push(Math.cos(a) * r, y + (r > RS ? -.004 : 0), Math.sin(a) * r); }
+    for (let i = 0; i < N; i++) { const a0 = i * 2; idx.push(a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); g.add(new THREE.Mesh(geo, farba));
+    const kraw = []; for (let i = 0; i <= N; i++) { const t = i / N, a = t * (Y1 - Y0) / SKOK * Math.PI * 2; kraw.push(V(Math.cos(a) * RR, Y0 + t * (Y1 - Y0) - .004, Math.sin(a) * RR)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(kraw), N, .003, 4), stal)); }   // krawędź spirali
+  // głowica z nożami w osłonie (transport)
+  const gl = new THREE.Mesh(new THREE.CylinderGeometry(RR * 1.08, RR * 1.08, .07, 20), oslona); gl.position.y = .025; g.add(gl);
+  const pas = new THREE.Mesh(new THREE.TorusGeometry(RR * 1.08, .004, 4, 24), guma); pas.rotation.x = Math.PI / 2; pas.position.y = .045; g.add(pas);
+  // korba: kolano u góry rury, wysięgnik w bok, uchwyt boczny i gałka na końcu
+  const P1 = V(0, 1.18, 0), P2 = V(.17, 1.24, 0), P3 = V(.17, 1.44, 0), P4 = V(0, 1.5, 0);
+  g.add(walec(P1, P2, RS, RS, stal, 8)); g.add(walec(P2, P3, RS, RS, stal, 8)); g.add(walec(P3, P4, RS, RS, stal, 8));
+  g.add(walec(V(.17, 1.27, 0), V(.17, 1.41, 0), .019, .019, guma, 12));   // boczny uchwyt (guma)
+  const gal = new THREE.Mesh(new THREE.SphereGeometry(.026, 12, 8), guma); gal.scale.set(1, 1.3, 1); gal.position.copy(P4).add(V(0, .03, 0)); g.add(gal);   // górna gałka
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  if (lezy) { const w = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.y = RR * 1.08; w.add(g); w.userData = { kolysz: [], kolizja: [] }; return w; }   // leży na boku (oparty na głowicy i spirali)
+  g.userData = { kolysz: [], kolizja: [] }; return g;
+}
+export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka, swider };
 
 // ======================================================= PODBIERAK 3D ==========================================
 // obręcz (stal) z workiem z gumowanej siatki: oczka w romby (dwie rodziny linii śrubowych) + lekko przezroczyste wypełnienie worka.
