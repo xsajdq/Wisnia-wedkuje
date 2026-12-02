@@ -2,7 +2,7 @@
 // Cały film to JEDNO ciągłe ujęcie w zimowym świecie (swiat_lod.js): kamera płynie po torze CAM(g) (g – czas ujęcia, s),
 // pod lód i nad lód przechodzi przez przekrój lodu przy przerębli (płaszczyzna cięcia wsuwa się i wysuwa płynnie, nic nie „wyskakuje”).
 // Czasy scen są szacunkowe (D) – po nagraniu lektora przypniemy do słów tylko chwile (napisy, start akcji), ruch zostaje w czasie rzeczywistym.
-import { kam, postaw, okon3d, wedkarz3d, atak, zylka, babelki, mul, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu, anim, sm, lerp, ujecie, wstaw, wskaz } from './silnik.js';
+import { THREE, add, NOINK, kam, postaw, okon3d, wedkarz3d, atak, zylka, babelki, mul, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu, anim, sm, lerp, ujecie, wstaw, wskaz } from './silnik.js';
 import { czerpak, skrzynka, swider } from './rekwizyty.js';
 import { ZIMOWE_JEZIORO, MIEJSCA, LOD_D, LOD_G } from './swiat_lod.js';
 
@@ -35,20 +35,20 @@ function klucze(S, G, rb, D, rd) {   // rb, rd: przynęta w spoczynku (10 cm nad
     [32.5, [gx + .5, 1.25, gz + 2.9], [gx + .6, .3, gz]],               // 6: przy przerębli – sprzęt, czerpak
     [38.3, [gx + .3, 1.2, gz + 2.7], [gx + .5, .28, gz]],
     [40, [dx - 1.9, 1.25, dz + .5], [dx + .2, .15, dz]],                // 7: przelot nad lodem do drugiego wędkarza (płaska półka)
-    [41.4, [dx - 1.05, rd + .12, dz + .3], [dx, rd + .02, dz]],          // pod lód: widok z boku na toń i równe dno
-    [61.9, [dx - 1.1, rd + .12, dz + .32], [dx, rd + .02, dz]],
-    [63.2, [-17, -.6, -.5], [gx, -1.2, gz + 2]],                        // przelot pod lodem nad półką do głównej przerębli
-    [64.6, [gx + .3, -1.3, gz + 4.8], [gx, -1.3, gz]],
-    [65.9, [gx + .12, .78, gz + .9], [gx, .64, gz]],                    // zbliżenie kiwoka: dotyk dna – kiwok się prostuje, żyłka luźna; podwinięcie – znów ugięty
-    [68.5, [gx + .12, .78, gz + .92], [gx, .64, gz]],
-    [70.2, [gx + .1, rb + .16, gz + 1.05], [gx + .02, rb + .05, gz]],   // mormyszka przy dnie: kiwanie
-    [71.9, [gx + .1, rb + .16, gz + 1.05], [gx + .02, rb + .05, gz]],
-    [74.5, [gx + .1, rb + .5, gz + 1.1], [gx + .02, rb + .38, gz]],     // wyżej nad dnem
-    [76.6, [gx + .1, rb + .5, gz + 1.12], [gx + .02, rb + .38, gz]],    // 9: branie i hol
-    [80.5, [gx - 1.4, -1, gz + 1], [gx, -.6, gz]],
-    [83.3, [gx - 1.4, -1, gz + 1], [gx, -.5, gz]],
-    [85.5, [gx - 3.6, 1.4, gz + 1.2], [gx + .5, .4, gz]],              // 10: nad lód – przepisy
-    [92.3, [gx - 3.7, 1.45, gz + 1.25], [gx + .5, .4, gz]],
+    [41.4, [dx - 1.15, rd + .32, dz + .35], [dx, rd - .02, dz]],        // pod lód: z boku i lekko z góry – widać przynętę, jej cień i równe dno 10 cm niżej
+    [61.9, [dx - 1.2, rd + .34, dz + .37], [dx, rd - .02, dz]],
+    [64.4, [dx + .2, -.45, dz + 3], [dx, -.45, dz]],                     // 8: przekrój przy drugim wędkarzu – kiwok nad lodem i mormyszka przy dnie w jednym kadrze
+    [64.9, [dx + .2, -.45, dz + 3], [dx, -.45, dz]],
+    [65.9, [dx + .12, .78, dz + .9], [dx, .64, dz]],                     // zbliżenie kiwoka: dotyk dna – kiwok się prostuje, żyłka luźna; podwinięcie – znów ugięty
+    [68.5, [dx + .12, .78, dz + .92], [dx, .64, dz]],
+    [70.2, [dx + .1, rd + .32, dz + 1.1], [dx + .02, rd, dz]],           // mormyszka przy dnie: kiwanie
+    [71.9, [dx + .1, rd + .32, dz + 1.1], [dx + .02, rd, dz]],
+    [74.5, [dx + .1, rd + .55, dz + 1.15], [dx + .02, rd + .35, dz]],    // wyżej nad dnem
+    [76.6, [dx + .1, rd + .55, dz + 1.17], [dx + .02, rd + .35, dz]],    // 9: branie i hol
+    [80.5, [dx - 1.3, -.75, dz + .9], [dx, -.5, dz]],
+    [83.3, [dx - 1.3, -.75, dz + .9], [dx, -.45, dz]],
+    [85.5, [dx - 3.6, 1.4, dz + 1.2], [dx + .5, .4, dz]],               // 10: nad lód – przepisy
+    [92.3, [dx - 3.7, 1.45, dz + 1.25], [dx + .5, .4, dz]],
     [96.5, [gx - 7, 12, gz + 11], [gx + .5, 0, gz + .5]],              // 11: odjazd w górę – rząd otworów (pętla do hooka)
   ];
 }
@@ -73,7 +73,7 @@ function UJECIE(n) {
   ZIMOWE_JEZIORO(); ujecie(S0[n - 1]);
   const S = MIEJSCA.samotna, G = MIEJSCA.glowna, [gx, gz] = G, [sx, sz] = S;
   KL = klucze(S, G, TEREN(G[0], G[1]) + .10, MIEJSCA.druga, TEREN(MIEJSCA.druga[0], MIEJSCA.druga[1]) + .10);
-  CIECIA = [[S, -1, 0, 7.0, 8.4], [G, 10.6, 11.6, 12.9, 13.9], [G, 15.5, 16.3, 17.7, 18.6], [G, 23.0, 23.9, 26.0, 27.0], [MIEJSCA.druga, 39.5, 40.3, 41.5, 42.4], [G, 62.4, 63.4, 72.2, 73.2, 0], [G, 83.3, 84.2, 85.9, 86.9]];
+  CIECIA = [[S, -1, 0, 7.0, 8.4], [G, 10.6, 11.6, 12.9, 13.9], [G, 15.5, 16.3, 17.7, 18.6], [G, 23.0, 23.9, 26.0, 27.0], [MIEJSCA.druga, 39.5, 40.3, 41.5, 42.4], [MIEJSCA.druga, 62.3, 63.3, 72.2, 73.2, 0], [MIEJSCA.druga, 83.3, 84.2, 85.9, 86.9]];
   const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 54, sciezka: CAM });
   anim.push(g => przekrojLodu(ciecie(g)));
   ustawSufit(LOD_D);
@@ -129,36 +129,39 @@ function UJECIE(n) {
   const diabelek = zestaw(DI, g => { const u = cykl(g, DI[1], diT); if (u < 2.4) return [dx, RD + .4 * sm(u / 2.4) + .012 * Math.sin(2 * Math.PI * 5 * g), dz];
     if (u < 3) return [dx, RD + .4, dz]; return [dx, RD + .4 * (1 - sm((u - 3) / .6)), dz]; });
   zylka(wD, diabelek, false, { typ: 'diabelek', dl: .12, otwor: D, okno: g => g >= DI[0] - .05 && g <= DI[3] + .05 });
-  // kiwok i nadgarstek drugiego wędkarza
+  // cień przynęty na dnie (pod lodem światło z przerębli pada z góry): pokazuje, że przynęta wisi ok. 10 cm nad dnem; im wyżej, tym słabszy i szerszy
+  const cien = (tor, okno) => { const m = new THREE.Mesh(new THREE.CircleGeometry(.05, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#1d2a22', transparent: true, opacity: .35, depthWrite: false }));
+    m.layers.set(NOINK); add(m, dx, TEREN(dx, dz) + .006, dz);
+    anim.push(g => { const v = okno(g); m.visible = v; if (!v) return; const [x, y, z] = tor(g), yb = TEREN(x, z), h = Math.max(0, y - yb);
+      m.position.set(x, yb + .006, z); m.scale.setScalar(1 + h * 2.5); m.material.opacity = .4 * Math.max(0, 1 - h / .8); }); };
+  cien(blaszka, g => g <= BL[3]); cien(balanser, g => g >= BA[0] && g <= BA[3]); cien(diabelek, g => g >= DI[0] && g <= DI[3]);
   const yDemo = g => g <= BL[3] ? blaszka(g)[1] : g <= BA[3] ? balanser(g)[1] : diabelek(g)[1];
-  anim.push(g => { const st = wD.userData.postac.st, uD = cykl(g, DI[1], diT), drz = g > DI[1] && g < DI[2] && uD < 2.4 ? 1 : 0;
-    st.kiwokDrz = drz; st.kiwok = .65; st.kierWedki = [-.05, -.16 + Math.max(-.02, Math.min(.12, (yDemo(g) - RD) * .25)) + .012 * drz * Math.sin(2 * Math.PI * 2.4 * g), 1]; });
   // główny wędkarz: do sceny 8 trzyma mormyszkę w spoczynku 10 cm nad dnem (żyłka widoczna nad lodem), przed sceną 8 wyciąga ją (kamera daleko)
-  zylka(w2, g => [gx, lerp(R, GORA, sm((g - t8 + 1.6) / 1.2)), gz], false, { typ: 'mormyszka', dl: .12, ochotka: 3, otwor: G, okno: g => g < t8 - .3 });
+  zylka(w2, [gx, R, gz], false, { typ: 'mormyszka', dl: .12, ochotka: 3, otwor: G });   /* główny wędkarz łowi na mormyszkę cały czas */
   // MORMYSZKA z ochotką (scena 8): opad do 10 cm nad dnem, krótka pauza, unoszenie z drobnym drżeniem, pauza – w pauzie branie (scena 9)
   // MORMYSZKA – szukanie dna (scena 8): opad z napiętą żyłką (kiwok ugięty) → dotyk dna: kiwok się prostuje, żyłka łapie luz → podwinięcie 5–10 cm
   // (kiwok znów ugięty) → kiwanie góra-dół przy dnie → brak brań: wyżej nad dnem (ryby mogą stać wyżej) → pauza, w niej branie (scena 9)
-  const DNO = B + .02, F = { opad: [t8 + .8, t8 + 3.6], lezy: t8 + 5.6, podwin: t8 + 6.2, kiwaj: t8 + 9.4, wyzej: t8 + 12.2 };
+  const BD = TEREN(dx, dz), DNO = BD + .02, F = { opad: [t8 + .8, t8 + 3.6], lezy: t8 + 5.6, podwin: t8 + 6.2, kiwaj: t8 + 9.4, wyzej: t8 + 12.2 };
   const mY = g => { if (g < F.opad[0]) return GORA;
     if (g < F.opad[1]) return lerp(GORA, DNO, sm((g - F.opad[0]) / (F.opad[1] - F.opad[0])));
     if (g < F.lezy) return DNO;
-    if (g < F.podwin) return lerp(DNO, R, sm((g - F.lezy) / (F.podwin - F.lezy)));
-    if (g < F.kiwaj) return R + .03 * Math.sin(2 * Math.PI * 2.4 * (g - F.podwin)) + .006 * Math.sin(g * 40);
-    if (g < F.wyzej) return R + .45 * sm((g - F.kiwaj) / (F.wyzej - F.kiwaj)) + .01 * Math.sin(g * 36);
-    return R + .45; };
+    if (g < F.podwin) return lerp(DNO, RD, sm((g - F.lezy) / (F.podwin - F.lezy)));
+    if (g < F.kiwaj) return RD + .03 * Math.sin(2 * Math.PI * 2.4 * (g - F.podwin)) + .006 * Math.sin(g * 40);
+    if (g < F.wyzej) return RD + .45 * sm((g - F.kiwaj) / (F.wyzej - F.kiwaj)) + .01 * Math.sin(g * 36);
+    return RD + .45; };
+  cien(g => [dx, mY(g), dz], g => g >= t8 && g < ts);
   const luzM = g => sm((g - F.opad[1]) / .3) * (1 - sm((g - F.lezy) / .35));   /* luz żyłki: tylko gdy mormyszka leży na dnie */
-  const yPrzynety = g => g < t8 ? R : mY(g);
-  anim.push(g => { const st = w2.userData.postac.st;
-    const drz = g > F.podwin && g < F.wyzej ? 1 : 0;   /* mormyszka i diabełek: drobne drgania widać na kiwoku */
+  anim.push(g => { const st = wD.userData.postac.st, uD = cykl(g, DI[1], diT);
+    const drz = (g > DI[1] && g < DI[2] && uD < 2.4) || (g > F.podwin && g < F.wyzej) ? 1 : 0;   /* mormyszka i diabełek: drobne drgania widać na kiwoku */
     const dno = luzM(g);   /* mormyszka na dnie: kiwok się prostuje */
     const bran = sm((g - ts + .35) / .2) * (1 - sm((g - ts - .1) / .1));                           /* branie w pauzie: kiwok się unosi (prostuje) */
     const hol = sm((g - ts - .15) / .3);
     st.kiwokDrz = drz * (1 - hol); st.kiwok = lerp(.65 - .55 * Math.max(bran, dno), 1.25, hol);
-    const dy = Math.max(-.02, Math.min(.12, (yPrzynety(g) - R) * .25)) + .012 * drz * Math.sin(2 * Math.PI * 2.4 * g);   /* nadgarstek: podbicie przynęty = uniesienie szczytówki */
+    const dy = Math.max(-.02, Math.min(.12, ((g < t8 ? yDemo(g) : mY(g)) - RD) * .25)) + .012 * drz * Math.sin(2 * Math.PI * 2.4 * g);   /* nadgarstek: podbicie przynęty = uniesienie szczytówki */
     st.kierWedki = [-.05, -.16 + dy, 1]; st.obrotyKorby = g > ts + .4 && g < ts + 5 ? 1.1 : 0; });
-  const atakujacy = postaw(okon3d(.34, { mina: 'czujny' }), gx + 1.5, R + .45, gz + .6);
-  atak(w2, atakujacy, g => [gx, mY(g), gz], { ts, typ: 'mormyszka', dl: .12, przyneta: { ochotka: 3, otwor: G, okno: g => g >= t8, luz: luzM, skala: g => 1 + sm((g - t8 - .3) / .6) * (1 - sm((g - t8 - 2.8) / .5)) },   /* w przekroju (z daleka) mormyszka 2× większa, przy zbliżeniu wraca */ odleglosc: .16, zryw: .14, sledz: .55, zasadzka: [gx + 1.7, R + .3, gz + .9], od: t8 + 10.5, dojscie: 1.6,   /* czeka z boku, podpływa przy pracy mormyszki */
-    potem: g => { const u = sm((g - ts - .6) / 3.5); return [lerp(gx + .3, gx + .15, u), lerp(R + .45, LOD_D - .35, u), lerp(gz + .2, gz, u)]; }, walkaDo: 3.5 });
+  const atakujacy = postaw(okon3d(.34, { mina: 'czujny' }), dx + 1.5, RD + .4, dz + .6);
+  atak(wD, atakujacy, g => [dx, mY(g), dz], { ts, typ: 'mormyszka', dl: .12, przyneta: { ochotka: 3, otwor: D, okno: g => g >= t8, luz: luzM, skala: g => 1 + sm((g - t8 - .3) / .6) * (1 - sm((g - t8 - 2.8) / .5)) },   /* w przekroju (z daleka) mormyszka 2× większa, przy zbliżeniu wraca */ odleglosc: .16, zryw: .14, sledz: .55, zasadzka: [dx + 1.7, RD + .25, dz + .9], od: t8 + 10.5, dojscie: 1.6,   /* czeka z boku, podpływa przy pracy mormyszki */
+    potem: g => { const u = sm((g - ts - .6) / 3.5); return [lerp(dx + .3, dx + .15, u), lerp(RD + .45, LOD_D - .35, u), lerp(dz + .2, dz, u)]; }, walkaDo: 3.5 });
   // sprzęt przy głównej przerębli: czerpak i (żartem) kuchenny cedzak leżą na lodzie
   wstaw(czerpak(), gx - .32, gz + .34, { y: LOD_G + .014, rot: 2.3, cienie: false });
   wstaw(czerpak({ kuchenny: true }), gx - .5, gz - .3, { y: LOD_G + .016, rot: -2.6, cienie: false });
@@ -182,7 +185,7 @@ const SC = {
       + K('BALANSER', 'szarpnięcie w górę → opad po skosie i szerokie ósemki → pauza', 10.3, 16.6)
       + K('DIABEŁEK', 'szybkie drgania i powolne unoszenie → pauza', 18.2, 23.9)
       + `<div class="chip" style="top:1700px" data-od="1">przynęta zawsze ok. 10 cm nad dnem</div>`; },
-  8: () => { const { G, B } = UJECIE(8); wskaz('kiwok', G[0], .7, G[1], 150, 40, 'z', .8, 3.2); wskaz('mormyszka', G[0], B + .1, G[1], 70, -120, 'z', 1.2, 3.3);
+  8: () => { const { D, BD } = UJECIE(8); wskaz('kiwok', D[0], .7, D[1], 150, 40, 'z', .8, 3.2); wskaz('mormyszka', D[0], BD + .1, D[1], 70, -120, 'z', 1.2, 3.3);
     const K = (t, s, od, doT, kl = '', top = 960) => `<div class="karta ${kl}" style="top:${top}px" data-od="${od}" data-do="${doT}">${t}${s ? `<small>${s}</small>` : ''}</div>`;
     return K('1. Opuść do dna', 'żyłka napięta, kiwok ugięty', .8, 3.5) + K('Kiwok się prostuje, żyłka luźna', '= mormyszka leży na dnie', 3.6, 5.5, 'z', 1400)
       + K('2. Podwiń 5–10 cm', 'kiwok znów się ugina', 5.6, 7.6, '', 1400) + K('3. Kiwaj góra–dół', 'drobno, tuż nad dnem', 7.7, 9.3, '', 1400) + K('Brak brań? 4. Wyżej nad dnem', 'ryby mogą stać wyżej', 9.4, 13, 'z', 250); },
