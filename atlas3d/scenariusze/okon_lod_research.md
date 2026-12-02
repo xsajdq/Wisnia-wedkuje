@@ -47,6 +47,24 @@ Oznaczenia: **[fakt]** – źródło urzędowe, regulamin lub nauka; **[por.]** 
   W rolce tylko krótko (nie sam, kolce, kamizelka) + odesłanie do osobnego filmu o bezpieczeństwie na lodzie na profilu.
 - [por.] Telefon w wodoodpornym etui i gwizdek – przydatne, w rolce pominięte (jest osobny film).
 
+## 4b. Prowadzenie przynęt pod lodem (research 12.2026) – [por.]
+- **Pozycja spoczynkowa**: ok. 10 cm nad dnem (decyzja użytkownika; okoń zimą stoi przy dnie, por. Eckmann i Imbrock 1996).
+- **Mormyszka (z ochotką)**: bardzo szybkie, drobne drgania (ok. 200–300 na minutę) przy powolnym unoszeniu zestawu; w środku zimy spokojniej;
+  mormyszka wisi pod kątem 45–90° do żyłki, kiwok ugina się ok. 30–45° (Decathlon). Branie często w pauzie (sportmaster, rambler).
+- **Diabełek** (odmiana mormyszki z kotwiczką): ta sama technika wysokiej częstotliwości z powolnym unoszeniem; schemat „podnieś ok. 40 cm,
+  opuść, podnieś ok. 10 cm, pauza ok. 10 s” przy biernym okoniu (rambler).
+- **Blaszka pionowa**: krótkie podbicia i pauzy przy dnie, ruchy wolne i kontrolowane (fishingworldguide); po zwolnieniu z górnego punktu
+  blaszka odchodzi łukiem w bok od osi przerębli i wraca, planuje z rysowaniem i kołysaniem (sportmaster); okoń bierze często w pauzie.
+- **Balanser**: płynne podbicie i pauza, w której balanser szybuje szeroką poziomą ósemką pod przeręblą; przy biernej rybie łagodniej
+  i dłuższe pauzy, przy aktywnej częściej i ostrzej (in-fisherman, sportmaster, fish-master).
+- **Spławik**: przynęta naturalna (ochotka) nieruchomo przy dnie; ustawienie gruntu decyduje o głębokości (poradnik Zalewski).
+- Liczby (cm, częstotliwość) to wartości poradnikowe – w rolce jako „por.”, dobierane na łowisku.
+- Źródła: https://www.decathlon.pl/c/disc/jak-lowic-na-mormyszke-techniki-polowu-w-wedkarstwie_3ed7a6fa-85b7-4243-9ce9-4e7244e00a04 ·
+  https://www.sportmaster.ru/media/articles/luchshie-primanki-balansiry/ · https://www.sportmaster.ru/media/articles/luchshie-primanki-vertikalnye-zimnie-blyosny/ ·
+  https://weekend.rambler.ru/crazy-world/55882216-kak-lovit-okunya-zimoy-snasti-sposoby-lovli-tehnika-mesta-obitaniya/ ·
+  https://in-fisherman.com/editorial/balance-lures-big-panfish/358057 · https://fish-master.com.ua/en-gb/balansiry/rapala ·
+  https://www.fishingworldguide.com/pl/techniques/ice-fishing
+
 ## 5. Celowo pominięte
 - **Konkretne głębokości (3–6 m, 6–12 m)**: tylko jedno źródło poradnikowe, zależne od łowiska. W rolce: „na pierwszym lodzie płycej, w środku zimy głębiej” jako rada.
 - **„Wysokie ciśnienie = lepsze brania”**: brak dowodu (por. research szczupaka: wpływ ciśnienia niepotwierdzony).

@@ -809,6 +809,8 @@ function atak(w, ryba, tor, o = {}) {
   const kwat = () => ryba.userData.wnetrze.getWorldQuaternion(new THREE.Quaternion());   // w pysku przynęta obraca się razem z głową ryby (bez przeskoku przy zawracaniu)
   return zylka(w, t => tor(Math.min(t, ts)), false, { typ: o.typ || 'ripper', dl: o.dl ?? .35, predkosc: o.predkosc ?? 1, ...(o.przyneta || {}), atak: { ts, wPysku, strona, kwat } });
 }
+let ZYLKA_PX = 3.2, LOD_ZW = -.12;   /* LOD_ZW: wyjście żyłki spod lodu */   /* grubość żyłki w px przy pełnej wysokości kadru (w 480p ok. 1,4 px) */
+export function ustawZylke(px) { ZYLKA_PX = px; }
 function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // opc.luz(t) 0..1: żyłka luźna (np. po podebraniu ryby)
   // przyneta.branie = { od, ryba }: od chwili `od` przynęta znika (połknięta), żyłka biegnie do pyska ryby, wędkarz holuje.
   // przyneta.skala = t => mnożnik wielkości przynęty (np. zmiana na mniejszą).
@@ -822,11 +824,12 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
   else if (przyneta) { sp = PRZYNETY[przyneta.typ]({ dl: przyneta.dl ?? .45, ...przyneta }); scene.add(sp); }
   else { sp = new THREE.Mesh(new THREE.SphereGeometry(.045, 10, 8), toon('#d9a43a')); scene.add(sp); }
   if (przyneta?.branie) przyneta.branie.ryba.userData.ryba.branieOd = przyneta.branie.od;   // atak: ryba otwiera paszczę (ustawiane przed animacją ryby, w tej samej klatce)
-  const pionowo = przyneta?.typ === 'mormyszka';
+  const pionowo = przyneta?.pionowo || ['mormyszka', 'blaszka', 'diabelek', 'poziomka', 'balanser', 'splawik'].includes(przyneta?.typ);   // przynęty podlodowe: żyłka z przerębli pionowo w dół
   const nos = new THREE.Vector3(), kier = new THREE.Vector3(), c1 = new THREE.Vector3(), c2 = new THREE.Vector3(), p = new THREE.Vector3();
   const bezier = (a, b, c, d, u) => p.set(0, 0, 0).addScaledVector(a, (1 - u) ** 3).addScaledVector(b, 3 * u * (1 - u) ** 2).addScaledVector(c, 3 * u * u * (1 - u)).addScaledVector(d, u ** 3);
   const at = przyneta?.atak;   // atak(): przynęta kończy w pysku ryby i tam zostaje (żyłka od jej oczka), wędkarz zacina i holuje
-  anim.push(t => { const br = przyneta?.branie, wziela = br && t >= br.od, zlapana = at && t >= at.ts;
+  anim.push(t => { if (przyneta?.okno) { const v = przyneta.okno(t); l.visible = v; sp.visible = v; if (!v) return; }   /* okno: zestaw istnieje tylko w tym czasie (wymiana przynęty – poza kadrem) */
+    const br = przyneta?.branie, wziela = br && t >= br.od, zlapana = at && t >= at.ts;
     if (br) postac.userData.postac.st.hol = wziela;
     if (at) postac.userData.postac.st.hol = t >= at.ts + .15;
     postac.updateMatrixWorld(true); const tip = postac.userData.postac.czubek(), q = typeof cel === 'function' ? cel(t) : cel;
@@ -836,16 +839,17 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
     if (splawik) end.y = .02 * Math.sin(t * 2.4);
     if (sp.userData.przyneta) {   // przynęta: zwrócona do kamery, nosem w stronę wędkarza; oczko dokładnie na końcu żyłki
       if (zlapana) sp.quaternion.copy(at.kwat()); else if (przyneta.swiat3d) sp.rotation.set(0, Math.atan2(-(tip.z - end.z), tip.x - end.x), 0);   // świat 3D: przynęta nosem do wędkarza, niezależnie od kamery
-      else sp.rotation.set(0, pionowo ? 0 : Math.atan2(camera.position.x - end.x, camera.position.z - end.z), 0);
+      else sp.rotation.set(0, Math.atan2(camera.position.x - end.x, camera.position.z - end.z), 0);   /* także podlodowe: zwrócone do kamery */
       const sk = przyneta.skala ? przyneta.skala(t) : 1, kZ = zlapana || przyneta.swiat3d ? 1 : (pionowo || tip.x > end.x ? 1 : -1); sp.scale.set(kZ * sk, sk, sk);   // w pysku: nosem (oczkiem) na zewnątrz paszczy, w stronę głowy ryby sp.position.copy(end); sp.updateMatrixWorld(true);
       nos.copy(sp.userData.przyneta.nos); sp.localToWorld(nos); sp.position.add(end.clone().sub(nos));
       if (br && t > br.od - .3 && t < br.od) {   // połknięcie: w ostatnich 0,3 s przynęta wsuwa się w otwartą paszczę i maleje (znika w pysku)
         const k = sm((t - br.od + .3) / .3), pk = br.ryba.userData.ryba.pysk().lerp(br.ryba.position, .22); pk.z -= .06;   // cel: wnętrze paszczy, za szczęką
         sp.position.lerp(pk, k); sp.scale.multiplyScalar(1 - .8 * k); end.lerp(pk, k); }
-      sp.userData.przyneta.anim(t, { predkosc: przyneta.predkosc ?? 1 });
+      sp.userData.przyneta.anim(t, { predkosc: przyneta.predkosc ?? 1, ...(przyneta.stan ? przyneta.stan(t) : {}) });   /* stan: faza prowadzenia (opad, podbicie) */
     } else sp.position.copy(end);
     if (pionowo) {                                   // pion z przerębli: szczytówka → przerębel → mormyszka
-      c1.set(end.x, Math.min(tip.y, .1), end.z); c2.set(end.x, (end.y + c1.y) / 2, end.z);
+      const ox = przyneta?.otwor ? przyneta.otwor[0] : end.x, oz = przyneta?.otwor ? przyneta.otwor[1] : end.z;   /* żyłka zawsze przez środek przerębli, także gdy przynęta odchodzi w bok (balanser, blaszka) */
+      c1.set(ox, Math.min(tip.y, .1), oz); c2.set(ox, LOD_ZW, oz).lerp(end, .15);
     } else if (wziela || zlapana) {                  // hol: żyłka napięta, lekko wygięta od pyska (oczka przynęty) do szczytówki
       c1.copy(tip).lerp(end, .35); c2.copy(tip).lerp(end, .7); c1.y -= .05; c2.y -= .04;
       if (zlapana && t < at.ts + .25) {              // zacięcie: żyłka płynnie przechodzi z łuku prowadzenia w napiętą (ok. 0,25 s), bez przeskoku
@@ -862,7 +866,10 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
     } else { const lz = opc.luz ? opc.luz(t) : 0; c1.copy(tip).lerp(end, .33); c2.copy(tip).lerp(end, .66); c1.y -= .2 + .55 * lz; c2.y -= .25 + .5 * lz; }
     if (przyneta?.luz && !(wziela || zlapana)) { const lz = przyneta.luz(t); c1.y -= .55 * lz; c2.y -= .4 * lz; }   // luz w pauzie: żyłka delikatnie zwisa
     for (let i = 0; i < N; i++) { const u = i / (N - 1); if (pionowo) { (u < .5 ? p.copy(tip).lerp(c1, u * 2) : p.copy(c1).lerp(end, (u - .5) * 2)); } else bezier(tip, c1, c2, end, u); pkt[i].copy(p); }
-    l.geometry.dispose(); l.geometry = new THREE.TubeGeometry(krzywa, 60, .011, 5, false); });
+    // grubość żyłki stała NA EKRANIE (ok. ZYLKA_PX px w pełnej rozdzielczości), liczona od najbliższego kamerze punktu – cienka jak prawdziwa żyłka
+    let dmin = 1e9; for (const q of pkt) dmin = Math.min(dmin, q.distanceTo(camera.position));
+    const rz = Math.max(.0004, ZYLKA_PX / 2 * dmin * 2 * Math.tan(camera.fov * Math.PI / 360) / H);
+    l.geometry.dispose(); l.geometry = new THREE.TubeGeometry(krzywa, 60, rz, 5, false); });
 }
 
 // pierwszy plan pod wodą: rośliny i kamienie między kamerą a akcją (głębia kadru)

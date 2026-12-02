@@ -118,6 +118,11 @@
   start akcji: `T(czas projektu)`). Gdy akcja się nie mieści – wydłuż scenę (pauza w lektorze), zamiast ją ściskać.
 - **Kolejne miejsca w tym samym świecie = jedno ciągłe ujęcie bez cięć (decyzja użytkownika)**: kamera szybko przelatuje z miejsca
   na miejsce (`ciagla`, `ujecie(off)`, klucze kamery z łukiem `przez`), obiekty żyją w czasie całego ujęcia, bez fali między scenami.
+- **Przynęty pod lodem (decyzja użytkownika)**: pozycja spoczynkowa zawsze ok. 10 cm nad dnem (nie na dnie). Każda przynęta prowadzona
+  zgodnie z researchem (`atlas3d/scenariusze/okon_lod_research.md`, sekcja „Prowadzenie przynęt”): mormyszka i diabełek – drobne szybkie drgania
+  przy powolnym unoszeniu, pauza; blaszka – podbicie 20–30 cm, opad z trzepotaniem łukiem w bok i powrót na oś, pauza; balanser – podbicie ok. 20 cm,
+  szeroka ósemka pod przeręblą, pauza. Wymiana przynęty zawsze poza kadrem (przynęta wraca w górę do przerębli).
+- **Żyłka bardzo cienka (decyzja użytkownika)**: ok. 1–2 px na ekranie (`zylka` liczy grubość w pikselach, `ustawZylke(px)`), nigdy gruba rura.
 - **Ataki na przynętę – dokładnie jak w naturze (decyzja użytkownika)**: każdy atak kończy się przynętą W PYSKU ryby (nie znika, nie mija pyska),
   żyłka biegnie naturalnie od oczka przynęty (przy zacięciu płynnie się napina, bez przeskoku), paszcza otwiera się szybko (ok. 0,05 s) tuż przed
   chwyceniem i zamyka na przynęcie, zryw krótki i szybki (ok. 0,2 s), wszystko w czasie rzeczywistym. Używaj `atak(wedkarz, ryba, tor, { ts, ... })`
