@@ -77,6 +77,7 @@
   i przepuść tekst przez zasady `ig-human` (bez „AI-owych” zwrotów, krótkie zdania mówione).
 - **Opis posta**: zasady `ig-caption` (pierwsza linia przed „… więcej” niesie hook, jedno wezwanie do działania),
   lint `python3 .claude/skills/ig-caption/caption.py` na angielskim tłumaczeniu. Nadal dokładnie 5 hashtagów (nasza zasada).
+- **Ikony w napisach: zawsze własne, proste SVG (decyzja użytkownika)** – bez emoji (emoji bywają mylące, np. łyżwy zamiast kolców). Ikony w `atlas3d/ikony/*.svg` (czarny kontur, pomarańcz/niebieski), wielokrotnego użytku; nowa ikona → podgląd użytkownikowi.
 - Napisy na ekranie: max ok. 6 słów na kartę, strefa bezpieczna (nic powyżej y=230, poniżej y=1440, prawe 230 px wolne).
 - Nic nie publikujemy – skille tylko piszą i oceniają.
 
