@@ -1598,11 +1598,14 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     klatka.rotation.set(S.pochyl * .5, (S.skret + .05 * Math.sin(t * .4 + faza)) * .5, -kol * .012);
     klatka.position.y = (.1 + .002 * odd) * H;
     nogi.forEach(({ biodro, kolano, kostka, sx }) => { if (siedzi) { biodro.rotation.set(-1.45, 0, 0); kolano.rotation.x = 1.45; kostka.rotation.x = 0; }
-      else { biodro.rotation.set(lerp(-S.kolana * .9, -.08, kl), 0, sx * (.035 + .008 * kol * sx) * (1 - kl) + sx * .06 * kl); kolano.rotation.x = lerp(S.kolana * 1.8, 1.62, kl); kostka.rotation.x = lerp(-S.kolana * .9, .9, kl); } });
+      else { biodro.rotation.set(lerp(-S.kolana * .9, -.08, kl), 0, sx * (.035 + .008 * kol * sx) * (1 - kl) + sx * .06 * kl); kolano.rotation.x = lerp(S.kolana * 1.8, 1.62, kl); kostka.rotation.x = lerp(-S.kolana * .9, .9, kl);
+        if (st.chod) { const f = (st.krok ?? 0) + (sx > 0 ? 0 : Math.PI), c = st.chod; biodro.rotation.x += -.42 * c * Math.sin(f); const zg = .75 * c * Math.max(0, Math.cos(f)); kolano.rotation.x += zg; kostka.rotation.x += -.35 * zg + .15 * c * Math.sin(f); } } });   // chód: st.krok – faza kroku (rad), st.chod – waga 0..1 (płynne ruszanie i zatrzymanie)
+    if (st.chod && !siedzi) miednica.position.y += .012 * H * st.chod * Math.cos(2 * (st.krok ?? 0));   // lekkie bujanie bioder w rytmie kroków
     glowa.rotation.set(S.gX + .025 * odd, .14 * Math.sin(t * .35 + faza) * (1 - S.ugiecie * .6), .03 * Math.sin(t * 1.1 + faza) + (st.glowa ?? 0));
     const pod = st.podrywanie ? Math.max(0, Math.sin(t * 5)) ** 6 : 0;
     Pr.bark.rotation.set(S.pSx - .08 * pod + .02 * Math.sin(t * 1.4 + faza), 0, -S.pSz); Pr.lokiec.rotation.x = S.pE - .25 * pod; Pr.nadg.rotation.set(-.35 * pod + drz - (st.reka ?? 0) + (S.pWx ?? 0), 0, S.pWz ?? 0);   // pWx/pWz: nadgarstek prawej ręki (kąt wędki w dłoni)
     L.bark.rotation.set(S.lSx + .03 * Math.sin(t * 1.4 + faza + 1), 0, -S.lSz); L.lokiec.rotation.x = S.lE; L.nadg.rotation.x = -.1;
+    if (st.chod) { const k = st.krok ?? 0; L.bark.rotation.x += .32 * st.chod * Math.sin(k); Pr.bark.rotation.x += .32 * st.chod * Math.sin(k + Math.PI); }   // ręce w rytmie kroków (przeciwnie do nóg); cele IK nadpisują
     // kręcenie kołowrotkiem (st.korba): korbka obraca się (ok. 1,1 obr./s), lewa dłoń trzyma gałkę – ręka liczona z IK dwóch kości, płynnie wchodzi i schodzi (waga kw)
     kw += ((st.korba ? 1 : 0) - kw) * k; const wK = 2 * Math.PI * (st.obrotyKorby ?? 1.1);   // korbka kręci się tylko, gdy wędkarz kręci (waga kw), inaczej stoi
     katKorby = dt <= 0 || dt > .5 ? wK * t * kw : katKorby + wK * dt * kw; korbaRam.rotation.x = katKorby;   // kierunek jak przy zwijaniu: górą do przodu (od wędkarza)
