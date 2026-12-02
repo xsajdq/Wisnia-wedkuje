@@ -2,7 +2,7 @@
 // Cały film to JEDNO ciągłe ujęcie w zimowym świecie (swiat_lod.js): kamera płynie po torze CAM(g) (g – czas ujęcia, s),
 // pod lód i nad lód przechodzi przez przekrój lodu przy przerębli (płaszczyzna cięcia wsuwa się i wysuwa płynnie, nic nie „wyskakuje”).
 // Czasy scen są szacunkowe (D) – po nagraniu lektora przypniemy do słów tylko chwile (napisy, start akcji), ruch zostaje w czasie rzeczywistym.
-import { THREE, add, NOINK, kam, postaw, okon3d, wedkarz3d, atak, zylka, babelki, mul, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu, anim, sm, lerp, ujecie, wstaw, wskaz } from './silnik.js';
+import { THREE, add, NOINK, kam, postaw, okon3d, wedkarz3d, atak, zylka, babelki, mul, snieg, ustawObszar, ustawSufit, uruchom, TEREN, przekrojLodu, anim, sm, lerp, ujecie, wstaw, wskaz, tnijZLodem } from './silnik.js';
 import { czerpak, skrzynka, swider } from './rekwizyty.js';
 import { ZIMOWE_JEZIORO, MIEJSCA, LOD_D, LOD_G } from './swiat_lod.js';
 
@@ -15,7 +15,9 @@ let KL = null;
 function klucze(S, G, rb, D, rd) {   // rb, rd: przynęta w spoczynku (10 cm nad dnem) pod główną przeręblą i u drugiego wędkarza
   const [sx, sz] = S, [gx, gz] = G, [dx, dz] = D;
   return [
-    [0, [sx - 4.6, .95, sz + 1.3], [sx + .6, -.3, sz]],
+    [0, [sx - .8, .44, sz + .32], [sx + .15, .24, sz]],                   // 1: start z bliska na nieruchomym kiwoku…
+    [1.1, [sx - 1, .48, sz + .38], [sx + .2, .2, sz]],
+    [3.3, [sx - 4.4, .92, sz + 1.25], [sx + .6, -.3, sz]],              // …i szybki odjazd: pół na pół, za nim ławica pod lodem
     [4.3, [sx - 4.3, .9, sz + 1.2], [sx + .6, -.32, sz]],                       // 1: pół na pół – wędkarz nad jedną dziurą, za nim ławica pod lodem
     [6.3, [sx - .9, -.85, sz + .2], [sx + 3, -1.05, sz - .5]],         // 2: zejście pod lód
     [8.0, [sx + .3, -1, sz - .2], [sx + 2.4, -1.05, sz - .7]],
@@ -45,9 +47,9 @@ function klucze(S, G, rb, D, rd) {   // rb, rd: przynęta w spoczynku (10 cm nad
     [71.9, [dx + .1, rd + .32, dz + 1.1], [dx + .02, rd, dz]],
     [74.5, [dx + .1, rd + .55, dz + 1.15], [dx + .02, rd + .35, dz]],    // wyżej nad dnem
     [76.6, [dx + .1, rd + .55, dz + 1.17], [dx + .02, rd + .35, dz]],    // 9: branie i hol
-    [80.5, [dx - 1.3, -.75, dz + .9], [dx, -.5, dz]],
-    [83.3, [dx - 1.3, -.75, dz + .9], [dx, -.45, dz]],
-    [85.5, [dx - 3.6, 1.4, dz + 1.2], [dx + .5, .4, dz]],               // 10: nad lód – przepisy
+    [78.6, [dx - 1.3, -.75, dz + .9], [dx, -.5, dz]],
+    [80.4, [dx - 2.2, .25, dz + 1.1], [dx + .2, -.1, dz]],               // okoń pod otworem – kamera od razu wyjeżdża w górę (pół na pół)
+    [82.4, [dx - 3.6, 1.4, dz + 1.2], [dx + .5, .4, dz]],               // 10: nad lód – przepisy
     [92.3, [dx - 3.7, 1.45, dz + 1.25], [dx + .5, .4, dz]],
     [96.5, [gx - 7, 12, gz + 11], [gx + .5, 0, gz + .5]],              // 11: odjazd w górę – rząd otworów (pętla do hooka)
   ];
@@ -73,7 +75,7 @@ function UJECIE(n) {
   ZIMOWE_JEZIORO(); ujecie(S0[n - 1]);
   const S = MIEJSCA.samotna, G = MIEJSCA.glowna, [gx, gz] = G, [sx, sz] = S;
   KL = klucze(S, G, TEREN(G[0], G[1]) + .10, MIEJSCA.druga, TEREN(MIEJSCA.druga[0], MIEJSCA.druga[1]) + .10);
-  CIECIA = [[S, -1, 0, 7.0, 8.4], [G, 10.6, 11.6, 12.9, 13.9], [G, 15.5, 16.3, 17.7, 18.6], [G, 23.0, 23.9, 26.0, 27.0], [MIEJSCA.druga, 39.5, 40.3, 41.5, 42.4], [MIEJSCA.druga, 62.3, 63.3, 72.2, 73.2, 0], [MIEJSCA.druga, 83.3, 84.2, 85.9, 86.9]];
+  CIECIA = [[S, -1, 0, 7.0, 8.4], [G, 10.6, 11.6, 12.9, 13.9], [G, 15.5, 16.3, 17.7, 18.6], [G, 23.0, 23.9, 26.0, 27.0], [MIEJSCA.druga, 39.5, 40.3, 41.5, 42.4], [MIEJSCA.druga, 62.3, 63.3, 72.2, 73.2, 0], [MIEJSCA.druga, 78.9, 79.7, 81.6, 82.6]];
   const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 54, sciezka: CAM });
   anim.push(g => przekrojLodu(ciecie(g)));
   ustawSufit(LOD_D);
@@ -85,7 +87,7 @@ function UJECIE(n) {
   const usiadz = (w, [hx, hz]) => { w.rotation.set(0, KIER, 0); const P = w.userData.postac; for (let t = 0; t <= 4; t += .05) P.anim(t, P.st);   /* poza ustalona przed pomiarem */
     w.updateMatrixWorld(true); const tip = P.czubek(); w.position.x += hx - tip.x; w.position.z += hz - tip.z;
     const sk = skrzynka(); sk.rotation.y = KIER; wstaw(sk, w.position.x + .08, w.position.z, { y: LOD_G, cienie: false });   /* skrzynka pod siedzeniem (za stopami) */
-    wstaw(swider(), w.position.x + .05, w.position.z + .75, { y: LOD_G, rot: .25, cienie: false });   /* świder leży obok – otwory skądś się wzięły */
+    wstaw(tnijZLodem(swider()), w.position.x + .05, w.position.z + .75, { y: LOD_G, rot: .25, cienie: false });   /* świder leży obok – otwory skądś się wzięły */
     return w; };
   const w1 = usiadz(postaw(wedkarz3d(1.9, { zima: true, siedzi: true, dlWedki: .3, kiwok: true, kierunek: KIER, st: PODLOD() }), sx + 1.6, LOD_G, sz), S);
   const w2 = usiadz(postaw(wedkarz3d(1.9, { zima: true, siedzi: true, dlWedki: .3, kiwok: true, kierunek: KIER, st: PODLOD() }), gx + 1.6, LOD_G, gz), G);
@@ -158,13 +160,13 @@ function UJECIE(n) {
     const hol = sm((g - ts - .15) / .3);
     st.kiwokDrz = drz * (1 - hol); st.kiwok = lerp(.65 - .55 * Math.max(bran, dno), 1.25, hol);
     const dy = Math.max(-.02, Math.min(.12, ((g < t8 ? yDemo(g) : mY(g)) - RD) * .25)) + .012 * drz * Math.sin(2 * Math.PI * 2.4 * g);   /* nadgarstek: podbicie przynęty = uniesienie szczytówki */
-    st.kierWedki = [-.05, -.16 + dy, 1]; st.obrotyKorby = g > ts + .4 && g < ts + 5 ? 1.1 : 0; });
+    st.kierWedki = [-.05, -.16 + dy, 1]; st.obrotyKorby = g > ts + .4 && g < ts + 3.2 ? 1.1 : 0; });
   const atakujacy = postaw(okon3d(.34, { mina: 'czujny' }), dx + 1.5, RD + .4, dz + .6);
   atak(wD, atakujacy, g => [dx, mY(g), dz], { ts, typ: 'mormyszka', dl: .12, przyneta: { ochotka: 3, otwor: D, okno: g => g >= t8, luz: luzM, skala: g => 1 + sm((g - t8 - .3) / .6) * (1 - sm((g - t8 - 2.8) / .5)) },   /* w przekroju (z daleka) mormyszka 2× większa, przy zbliżeniu wraca */ odleglosc: .16, zryw: .14, sledz: .55, zasadzka: [dx + 1.7, RD + .25, dz + .9], od: t8 + 10.5, dojscie: 1.6,   /* czeka z boku, podpływa przy pracy mormyszki */
-    potem: g => { const u = sm((g - ts - .6) / 3.5); return [lerp(dx + .3, dx + .15, u), lerp(RD + .45, LOD_D - .35, u), lerp(dz + .2, dz, u)]; }, walkaDo: 3.5 });
+    potem: g => { const u = sm((g - ts - .6) / 2.4); return [lerp(dx + .3, dx + .15, u), lerp(RD + .45, LOD_D - .35, u), lerp(dz + .2, dz, u)]; }, walkaDo: 2.4 });
   // sprzęt przy głównej przerębli: czerpak i (żartem) kuchenny cedzak leżą na lodzie
-  wstaw(czerpak(), gx - .32, gz + .34, { y: LOD_G + .014, rot: 2.3, cienie: false });
-  wstaw(czerpak({ kuchenny: true }), gx - .5, gz - .3, { y: LOD_G + .016, rot: -2.6, cienie: false });
+  wstaw(tnijZLodem(czerpak()), gx - .32, gz + .34, { y: LOD_G + .014, rot: 2.3, cienie: false });
+  wstaw(tnijZLodem(czerpak({ kuchenny: true })), gx - .5, gz - .3, { y: LOD_G + .016, rot: -2.6, cienie: false });
   return { S, G, B, D, BD: TEREN(dx, dz) };
 }
 

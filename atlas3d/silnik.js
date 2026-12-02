@@ -428,6 +428,8 @@ function wytnijPrzereble(m) { const w = m.onBeforeCompile;
     sh.fragmentShader = 'uniform vec3 uDziury[32];\nvarying vec3 vWl;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  for (int i = 0; i < 32; i++) if (distance(vWl.xz, uDziury[i].xy) < uDziury[i].z) discard;'); };
   m.customProgramCacheKey = () => 'przereble'; return m; }
 const tnij = m => Object.assign(m, { clippingPlanes: CIECIE, clipIntersection: true });   // materiał lodu cięty przekrojem
+// rekwizyty leżące na lodzie (czerpak, świder…) znikają w przekroju razem z lodem i wracają, gdy przekrój się zamyka (nie wiszą w powietrzu)
+export function tnijZLodem(o) { o.traverse(c => { if (!c.material) return; c.material = (Array.isArray(c.material) ? c.material : [c.material]).map(m => tnij(m.clone())); if (c.material.length === 1) c.material = c.material[0]; }); return o; }
 let LOD_PRZEKROJ = null;
 let _posw = null; const POSWIATA = () => _posw || (_posw = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
   gr.addColorStop(0, 'rgba(235,250,255,1)'); gr.addColorStop(.33, 'rgba(220,245,255,.75)'); gr.addColorStop(1, 'rgba(220,245,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })());
