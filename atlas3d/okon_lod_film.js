@@ -7,51 +7,55 @@ import { czerpak, skrzynka, swider } from './rekwizyty.js';
 import { ZIMOWE_JEZIORO, MIEJSCA, LOD_D, LOD_G } from './swiat_lod.js';
 
 // ---------- czasy scen (s) ----------
-const D = [4.5, 5, 6, 7, 8, 8, 24, 13, 8, 9, 4];   // scena 8: szukanie dna kiwokiem (przekrój lodu)   // scena 7: prowadzenie trzech przynęt pod lodem (blaszka, balanser, diabełek)
+const D_STARE = [4.5, 5, 6, 7, 8, 8, 24, 13, 8, 9, 4];   // czasy, pod które ustawiono klucze kamery i przekroje
+const D = [5.2, 5, 7, 7.2, 8, 8, 24, 13, 8, 9, 4];   // pod lektora (×1,10): sceny 1, 3 i 4 dłuższe
+const S0_STARE = [0]; for (const d of D_STARE) S0_STARE.push(S0_STARE[S0_STARE.length - 1] + d);   // scena 8: szukanie dna kiwokiem (przekrój lodu)   // scena 7: prowadzenie trzech przynęt pod lodem (blaszka, balanser, diabełek)
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);   // S0[n-1] = start sceny n w ujęciu
+// stary czas ujęcia → nowy: chwila w scenie n przesuwa się o tyle, o ile wydłużyły się sceny przed nią (wydłużenie = dłuższy koniec sceny)
+const PT = t => { let n = 0; while (n < D_STARE.length - 1 && t >= S0_STARE[n + 1]) n++; return t + S0[n] - S0_STARE[n]; };
 
 // ---------- tor kamery: klucze [g, pozycja, cel], interpolacja Hermite'a (Catmull-Rom w czasie) – ciągła prędkość ----------
 let KL = null;
 function klucze(S, G, rb, D, rd) {   // rb, rd: przynęta w spoczynku (10 cm nad dnem) pod główną przeręblą i u drugiego wędkarza
   const [sx, sz] = S, [gx, gz] = G, [dx, dz] = D;
   return [
-    [0, [sx - .8, .44, sz + .32], [sx + .15, .24, sz]],                   // 1: start z bliska na nieruchomym kiwoku…
-    [1.1, [sx - 1, .48, sz + .38], [sx + .2, .2, sz]],
-    [3.3, [sx - 4.4, .92, sz + 1.25], [sx + .6, -.3, sz]],              // …i szybki odjazd: pół na pół, za nim ławica pod lodem
-    [4.3, [sx - 4.3, .9, sz + 1.2], [sx + .6, -.32, sz]],                       // 1: pół na pół – wędkarz nad jedną dziurą, za nim ławica pod lodem
-    [6.3, [sx - .9, -.85, sz + .2], [sx + 3, -1.05, sz - .5]],         // 2: zejście pod lód
-    [8.0, [sx + .3, -1, sz - .2], [sx + 2.4, -1.05, sz - .7]],
-    [9.4, [sx + 1.2, -1, sz - .3], [sx + 3.2, -1.1, sz - .9]],
-    [11.0, [gx - 3, -1, gz], [gx, -.6, gz]],                           // 3: przelot pod lodem do głównej przerębli i wynurzenie
-    [11.6, [gx - 3, -.95, gz], [gx, -.5, gz]],
-    [12.8, [gx - 4.2, 1.5, gz + .8], [gx + .6, .45, gz]],
-    [15.3, [gx - 4, 1.45, gz + .7], [gx + .6, .45, gz]],
-    [16.4, [gx - 2.6, 1, gz + .3], [gx, .1, gz]],                       // 4: zejście pod lód i przelot nad spadem
-    [17.6, [gx - 2.2, -1.2, gz + .2], [gx + 1, -1.8, gz]],
-    [18.6, [gx - 2.4, -1.2, gz + .6], [gx + 1, -2, gz]],
-    [22.0, [gx - 2.5, -.6, gz + 6], [gx + 1, -2.4, gz - 1]],
-    [23.8, [gx - 3, -1, gz], [gx, -.6, gz]],                           // 5: wynurzenie i widok z góry na rząd otworów
-    [25.6, [gx - 4, 3, gz + 3], [gx, 0, gz]],
-    [27.5, [gx - 7, 11, gz + 10], [gx + .5, 0, gz]],
-    [30.2, [gx - 6.5, 10.5, gz + 9.5], [gx + .5, 0, gz]],
-    [32.5, [gx + .5, 1.25, gz + 2.9], [gx + .6, .3, gz]],               // 6: przy przerębli – sprzęt, czerpak
-    [38.3, [gx + .3, 1.2, gz + 2.7], [gx + .5, .28, gz]],
-    [40, [dx - 1.9, 1.25, dz + .5], [dx + .2, .15, dz]],                // 7: przelot nad lodem do drugiego wędkarza (płaska półka)
-    [41.4, [dx - 1.15, rd + .32, dz + .35], [dx, rd - .02, dz]],        // pod lód: z boku i lekko z góry – widać przynętę, jej cień i równe dno 10 cm niżej
-    [61.9, [dx - 1.2, rd + .34, dz + .37], [dx, rd - .02, dz]],
-    [64.4, [dx + .2, -.45, dz + 3], [dx, -.45, dz]],                     // 8: przekrój przy drugim wędkarzu – kiwok nad lodem i mormyszka przy dnie w jednym kadrze
-    [64.9, [dx + .2, -.45, dz + 3], [dx, -.45, dz]],
-    [65.9, [dx + .12, .78, dz + .9], [dx, .64, dz]],                     // zbliżenie kiwoka: dotyk dna – kiwok się prostuje, żyłka luźna; podwinięcie – znów ugięty
-    [68.5, [dx + .12, .78, dz + .92], [dx, .64, dz]],
-    [70.2, [dx + .1, rd + .32, dz + 1.1], [dx + .02, rd, dz]],           // mormyszka przy dnie: kiwanie
-    [71.9, [dx + .1, rd + .32, dz + 1.1], [dx + .02, rd, dz]],
-    [74.5, [dx + .1, rd + .55, dz + 1.15], [dx + .02, rd + .35, dz]],    // wyżej nad dnem
-    [76.6, [dx + .1, rd + .55, dz + 1.17], [dx + .02, rd + .35, dz]],    // 9: branie i hol
-    [78.6, [dx - 1.3, -.75, dz + .9], [dx, -.5, dz]],
-    [80.4, [dx - 2.2, .25, dz + 1.1], [dx + .2, -.1, dz]],               // okoń pod otworem – kamera od razu wyjeżdża w górę (pół na pół)
-    [82.4, [dx - 3.6, 1.4, dz + 1.2], [dx + .5, .4, dz]],               // 10: nad lód – przepisy
-    [92.3, [dx - 3.7, 1.45, dz + 1.25], [dx + .5, .4, dz]],
-    [96.5, [gx - 7, 12, gz + 11], [gx + .5, 0, gz + .5]],              // 11: odjazd w górę – rząd otworów (pętla do hooka)
+    [PT(0), [sx - .8, .44, sz + .32], [sx + .15, .24, sz]],                   // 1: start z bliska na nieruchomym kiwoku…
+    [PT(1.1), [sx - 1, .48, sz + .38], [sx + .2, .2, sz]],
+    [PT(3.3), [sx - 4.4, .92, sz + 1.25], [sx + .6, -.3, sz]],              // …i szybki odjazd: pół na pół, za nim ławica pod lodem
+    [PT(4.3), [sx - 4.3, .9, sz + 1.2], [sx + .6, -.32, sz]],                       // 1: pół na pół – wędkarz nad jedną dziurą, za nim ławica pod lodem
+    [PT(6.3), [sx - .9, -.85, sz + .2], [sx + 3, -1.05, sz - .5]],         // 2: zejście pod lód
+    [PT(8.0), [sx + .3, -1, sz - .2], [sx + 2.4, -1.05, sz - .7]],
+    [PT(9.4), [sx + 1.2, -1, sz - .3], [sx + 3.2, -1.1, sz - .9]],
+    [PT(11.0), [gx - 3, -1, gz], [gx, -.6, gz]],                           // 3: przelot pod lodem do głównej przerębli i wynurzenie
+    [PT(11.6), [gx - 3, -.95, gz], [gx, -.5, gz]],
+    [PT(12.8), [gx - 4.2, 1.5, gz + .8], [gx + .6, .45, gz]],
+    [PT(15.3), [gx - 4, 1.45, gz + .7], [gx + .6, .45, gz]],
+    [PT(16.4), [gx - 2.6, 1, gz + .3], [gx, .1, gz]],                       // 4: zejście pod lód i przelot nad spadem
+    [PT(17.6), [gx - 2.2, -1.2, gz + .2], [gx + 1, -1.8, gz]],
+    [PT(18.6), [gx - 2.4, -1.2, gz + .6], [gx + 1, -2, gz]],
+    [PT(22.0), [gx - 2.5, -.6, gz + 6], [gx + 1, -2.4, gz - 1]],
+    [PT(23.8), [gx - 3, -1, gz], [gx, -.6, gz]],                           // 5: wynurzenie i widok z góry na rząd otworów
+    [PT(25.6), [gx - 4, 3, gz + 3], [gx, 0, gz]],
+    [PT(27.5), [gx - 7, 11, gz + 10], [gx + .5, 0, gz]],
+    [PT(30.2), [gx - 6.5, 10.5, gz + 9.5], [gx + .5, 0, gz]],
+    [PT(32.5), [gx + .5, 1.25, gz + 2.9], [gx + .6, .3, gz]],               // 6: przy przerębli – sprzęt, czerpak
+    [PT(38.3), [gx + .3, 1.2, gz + 2.7], [gx + .5, .28, gz]],
+    [PT(40), [dx - 1.9, 1.25, dz + .5], [dx + .2, .15, dz]],                // 7: przelot nad lodem do drugiego wędkarza (płaska półka)
+    [PT(41.4), [dx - 1.15, rd + .32, dz + .35], [dx, rd - .02, dz]],        // pod lód: z boku i lekko z góry – widać przynętę, jej cień i równe dno 10 cm niżej
+    [PT(61.9), [dx - 1.2, rd + .34, dz + .37], [dx, rd - .02, dz]],
+    [PT(64.4), [dx + .2, -.45, dz + 3], [dx, -.45, dz]],                     // 8: przekrój przy drugim wędkarzu – kiwok nad lodem i mormyszka przy dnie w jednym kadrze
+    [PT(64.9), [dx + .2, -.45, dz + 3], [dx, -.45, dz]],
+    [PT(65.9), [dx + .12, .78, dz + .9], [dx, .64, dz]],                     // zbliżenie kiwoka: dotyk dna – kiwok się prostuje, żyłka luźna; podwinięcie – znów ugięty
+    [PT(68.5), [dx + .12, .78, dz + .92], [dx, .64, dz]],
+    [PT(70.2), [dx + .1, rd + .32, dz + 1.1], [dx + .02, rd, dz]],           // mormyszka przy dnie: kiwanie
+    [PT(71.9), [dx + .1, rd + .32, dz + 1.1], [dx + .02, rd, dz]],
+    [PT(74.5), [dx + .1, rd + .55, dz + 1.15], [dx + .02, rd + .35, dz]],    // wyżej nad dnem
+    [PT(76.6), [dx + .1, rd + .55, dz + 1.17], [dx + .02, rd + .35, dz]],    // 9: branie i hol
+    [PT(78.6), [dx - 1.3, -.75, dz + .9], [dx, -.5, dz]],
+    [PT(80.4), [dx - 2.2, .25, dz + 1.1], [dx + .2, -.1, dz]],               // okoń pod otworem – kamera od razu wyjeżdża w górę (pół na pół)
+    [PT(82.4), [dx - 3.6, 1.4, dz + 1.2], [dx + .5, .4, dz]],               // 10: nad lód – przepisy
+    [PT(92.3), [dx - 3.7, 1.45, dz + 1.25], [dx + .5, .4, dz]],
+    [PT(96.5), [gx - 7, 12, gz + 11], [gx + .5, 0, gz + .5]],              // 11: odjazd w górę – rząd otworów (pętla do hooka)
   ];
 }
 const herm = (K, g, j) => {   // monotoniczna krzywa Hermite'a: między kluczami bez przestrzeleń (kamera nie przebija lodu), prędkość ciągła
@@ -75,7 +79,7 @@ function UJECIE(n) {
   ZIMOWE_JEZIORO(); ujecie(S0[n - 1]);
   const S = MIEJSCA.samotna, G = MIEJSCA.glowna, [gx, gz] = G, [sx, sz] = S;
   KL = klucze(S, G, TEREN(G[0], G[1]) + .10, MIEJSCA.druga, TEREN(MIEJSCA.druga[0], MIEJSCA.druga[1]) + .10);
-  CIECIA = [[S, -1, 0, 7.0, 8.4], [G, 10.6, 11.6, 12.9, 13.9], [G, 15.5, 16.3, 17.7, 18.6], [G, 23.0, 23.9, 26.0, 27.0], [MIEJSCA.druga, 39.5, 40.3, 41.5, 42.4], [MIEJSCA.druga, 62.3, 63.3, 72.2, 73.2, 0], [MIEJSCA.druga, 78.9, 79.7, 81.6, 82.6]];
+  CIECIA = [[S, -1, 0, PT(7.0), PT(8.4)], [G, PT(10.6), PT(11.6), PT(12.9), PT(13.9)], [G, PT(15.5), PT(16.3), PT(17.7), PT(18.6)], [G, PT(23.0), PT(23.9), PT(26.0), PT(27.0)], [MIEJSCA.druga, PT(39.5), PT(40.3), PT(41.5), PT(42.4)], [MIEJSCA.druga, PT(62.3), PT(63.3), PT(72.2), PT(73.2), 0], [MIEJSCA.druga, PT(78.9), PT(79.7), PT(81.6), PT(82.6)]];
   const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 54, sciezka: CAM });
   anim.push(g => przekrojLodu(ciecie(g)));
   ustawSufit(LOD_D);
@@ -98,15 +102,15 @@ function UJECIE(n) {
   zylka(w1, g => [sx, yS + .03 * Math.sin(g * 6) * sm(g - 1), sz], false, { typ: 'mormyszka', dl: .1, ochotka: 3 });
   // ŁAWICA: w hooku przepływa kilka metrów za samotną przeręblą, potem wzdłuż półki do spadu przy głównej przerębli i tam krąży
   const lawica = g => {
-    if (g < 9.5) return [sx + 3.2, -1.0, lerp(sz + 5, sz - 4, sm(g / 9.5) * .6 + g / 9.5 * .4)];
-    if (g < 17) { const u = sm((g - 9.5) / 7.5); return [lerp(sx + 3.2, gx + 1.2, u), lerp(-1.0, -2.0, u), lerp(sz - 4, gz + 1, u)]; }
-    const a = (g - 17) * .25; return [gx + 1.2 + .6 * (Math.cos(a) - 1) + 1.4 * sm((g - 17) / 3), -2.0 + .15 * Math.sin(a * 1.7), gz + 1 + 1.3 * Math.sin(a)]; };   /* krąg nad spadem (głębiej), wejście w krąg płynne */
+    const T1 = PT(9.5), T2 = PT(17); if (g < T1) return [sx + 3.2, -1.0, lerp(sz + 5, sz - 4, sm(g / T1) * .6 + g / T1 * .4)];
+    if (g < T2) { const u = sm((g - T1) / (T2 - T1)); return [lerp(sx + 3.2, gx + 1.2, u), lerp(-1.0, -2.0, u), lerp(sz - 4, gz + 1, u)]; }
+    const a = (g - T2) * .25; return [gx + 1.2 + .6 * (Math.cos(a) - 1) + 1.4 * sm((g - T2) / 3), -2.0 + .15 * Math.sin(a * 1.7), gz + 1 + 1.3 * Math.sin(a)]; };   /* krąg nad spadem (głębiej), wejście w krąg płynne */
   for (let i = 0; i < 8; i++) { const ox = ((i * 37) % 7 - 3) * .22, oy = ((i * 13) % 5 - 2) * .12, oz = ((i * 29) % 9 - 4) * .2;
     const r = postaw(okon3d(.26 + (i % 3) * .03, { mina: 'czujny' }), sx, -1, sz);
     r.userData.ruch = g => { const [x, y, z] = lawica(g - i * .12), X = x + ox + .06 * Math.sin(g * 1.3 + i), Z = z + oz; return { x: X, y: Math.max(y + oy, TEREN(X, Z) + .32), z: Z }; }; }   /* nad dnem płynnie (bez podbijania przez kolizję) */
   // scena 2: duży okoń przepływa przed kamerą
   const duzy = postaw(okon3d(.5, { mina: 'czujny' }), sx + 1.8, -1, sz - .6);
-  duzy.userData.ruch = g => ({ x: sx + .6 + .5 * (g - 4.5), y: -1.02 + .04 * Math.sin(g * 1.5), z: sz - .6 - .05 * (g - 4.5) });
+  duzy.userData.ruch = g => ({ x: sx + .6 + .5 * (g - S0[1]), y: -1.02 + .04 * Math.sin(g * 1.5), z: sz - .6 - .05 * (g - S0[1]) });
   // PRZYNĘTY POD LODEM – zawsze spoczywają ok. 10 cm nad dnem. Pokaz trzech przynęt u DRUGIEGO wędkarza na płaskim dnie (RD), mormyszka u głównego (R).
   const B = TEREN(gx, gz), R = B + .10, GORA = LOD_D - .3, t7 = S0[6], t8 = S0[7], ts = S0[8] + .8, RD = TEREN(dx, dz) + .10;
   const cykl = (g, od, T) => ((g - od) % T + T) % T;
