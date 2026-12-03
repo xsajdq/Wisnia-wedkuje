@@ -176,11 +176,11 @@ function UJECIE(n) {
 
 // ---------- napisy ----------
 const LI = (el, top = 1400, od = .3) => `<div class="lista" style="top:${top}px">${el.map(([t, kl = ''], i) => `<div class="karta ${kl}" data-od="${(od + i * .5).toFixed(2)}">${t}</div>`).join('')}</div>`;
-const IK = (el, top = 1100, od = .3) => `<div class="ikony" style="top:${top}px">${el.map(([i, t, kl = ''], k) => `<div class="${kl}" data-od="${(od + k * .4).toFixed(2)}"><i>${i}</i>${t}</div>`).join('')}</div>`;
+const IK = (el, top = 1100, od = .3) => `<div class="ikony" style="top:${top}px">${el.map(([i, t, kl = '', odK], k) => `<div class="${kl}" data-od="${(odK ?? od + k * .4).toFixed(2)}"><img src="/atlas3d/ikony/${i}.svg">${t}</div>`).join('')}</div>`;   // własne ikony SVG (bez emoji)
 const SC = {
   1: () => { UJECIE(1); return `<div class="pyt" style="top:1380px" data-od=".2">JEDNA DZIURA<br>= ZERO BRAŃ?</div>`; },
   2: () => { UJECIE(2); return `<div class="tytulowa" data-od=".6"><h2>OKOŃ<br><span>SPOD LODU</span></h2></div>`; },
-  3: () => { UJECIE(3); return IK([['⛸️', 'kolce'], ['🦺', 'kamizelka'], ['👥', 'nie sam']], 1180, 3.4) + `<div class="karta z" style="top:1520px" data-od="4.2">Bezpieczeństwo na lodzie<small>zobacz też osobny film na moim profilu</small></div>`; },
+  3: () => { UJECIE(3); return IK([['kolce', 'kolce', '', 2.3], ['kamizelka', 'kamizelka', '', 2.8]], 1180) + `<div class="karta c" style="top:1520px" data-od="3.7">Szczegóły: poprzedni film<small>o bezpieczeństwie na lodzie</small></div>`; },
   4: () => { const { G } = UJECIE(4); wskaz('spad', G[0] + 1.2, -2.2, G[1], 0, -120, 'z', 3.6); wskaz('resztki roślin', -17, -1.2, -2, 0, -120, 'z', 4.4);
     return LI([['spady'], ['górki'], ['resztki roślin']], 1400, 3.4) + `<div class="karta" style="top:1600px" data-od="5.2">pierwszy lód: płycej → środek zimy: głębiej</div>`; },
   5: () => { UJECIE(5); return `<div class="karta z" style="top:1180px" data-od="4">kilka otworów, chodź między nimi</div><div class="licz" data-od="5"><span>1 głębokość</span><span>2 tempo</span><span class="p">3 przynęta / otwór</span></div>`; },
@@ -196,8 +196,8 @@ const SC = {
     return K('1. Opuść do dna', 'żyłka napięta, kiwok ugięty', .8, 3.5) + K('Kiwok się prostuje, żyłka luźna', '= mormyszka leży na dnie', 3.6, 5.5, 'z', 1400)
       + K('2. Podwiń 5–10 cm', 'kiwok znów się ugina', 5.6, 7.6, '', 1400) + K('3. Kiwaj góra–dół', 'drobno, tuż nad dnem', 7.7, 9.3, '', 1400) + K('Brak brań? 4. Wyżej nad dnem', 'ryby mogą stać wyżej', 9.4, 13, 'z', 250); },
   9: () => { UJECIE(9); return LI([['krótkie zacięcie', 'z'], ['napięta żyłka'], ['złowiłeś? zostań – stado blisko']], 1380, 1.2); },
-  10: () => { UJECIE(10); return `<div class="przep" data-od="2.6"><h3>Przepisy <span>zależą od łowiska</span></h3><div>🌙 nocą spod lodu – <b>zakaz</b></div><div>🐟 bez ryby jako przynęty</div><div>🎣 liczba wędek wg regulaminu</div><div>📏 wymiar okonia na wodach PZW: <b>18–25 cm</b> (zależnie od okręgu)</div><div style="font-size:32px;margin-top:14px">Zawsze sprawdź regulamin i zezwolenie na konkretną wodę.</div></div>`; },
+  10: () => { UJECIE(10); return `<div class="przep" data-od="2.6"><h3>Przepisy <span>zależą od łowiska</span></h3><div>• nocą spod lodu – <b>zakaz</b></div><div>• liczba wędek – wg łowiska</div><div>• wymiar okonia na wodach PZW: <b>18–25 cm</b> (zależnie od okręgu)</div><div style="font-size:34px;margin-top:14px"><b>Zawsze sprawdź swoje zezwolenie.</b></div></div>`; },
   11: () => { UJECIE(11); return `<div class="cta" data-od=".4">ZAPISZ<br><span>przed wyjazdem na lód</span></div><div class="opis" style="top:1500px;text-align:center" data-od="1.4">obserwuj @wisnia_wedkuje</div>`; },
 };
-uruchom({ sceny: SC, liczba: 11, tytul: 'OKOŃ <b>SPOD LODU</b>', ruchRzeczywisty: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
+uruchom({ sceny: SC, liczba: 11, tytul: 'OKOŃ <b>SPOD LODU</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
   kadry: [[1, 3], [2, 3.5], [3, 4.5], [4, 5], [5, 6], [6, 4], [7, 5], [7, 13], [7, 20], [8, 2.5], [8, 3.4], [8, 4.5], [8, 6], [8, 8.5], [8, 11.5], [9, 1.5], [10, 5], [11, 3]] });
