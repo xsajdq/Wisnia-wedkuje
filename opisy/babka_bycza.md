@@ -1,4 +1,4 @@
-# Opis rolki IG – Najeźdźcy 01 Babka bycza
+# Opis rolki IG – Gatunki inwazyjne 01 Babka bycza
 
 Skopiuj tekst poniżej linii do opisu rolki.
 
@@ -6,9 +6,9 @@ Skopiuj tekst poniżej linii do opisu rolki.
 
 Ta ryba ma na brzuchu przyssawkę 🐟 Jej płetwy brzuszne zrosły się w jeden krążek.
 
-🚨 NAJEŹDŹCY 01 – BABKA BYCZA (Neogobius melanostomus)
+🚨 GATUNKI INWAZYJNE 01 – BABKA BYCZA (Neogobius melanostomus)
 
-Nowa seria o rybach, które przybyły do Polski z innych stron świata. Babka bycza pochodzi znad Morza Czarnego i Kaspijskiego – w Polsce to gatunek obcy i inwazyjny.
+Nowa seria o rybach obcych, które zostały zawleczone do Polski z innych stron świata. Babka bycza pochodzi znad Morza Czarnego i Kaspijskiego – w Polsce to gatunek obcy i inwazyjny.
 
 📌 Jak ją rozpoznać?
 • czarna plama na 1. płetwie grzbietowej
@@ -27,7 +27,7 @@ Nowa seria o rybach, które przybyły do Polski z innych stron świata. Babka by
 ⚖️ Brak wymiaru i okresu ochronnego. To gatunek obcy – w wielu okręgach PZW (m.in. Katowice, Olsztyn, Zielona Góra) złowionej babki nie wolno wypuścić z powrotem do wody.
 Zawsze sprawdź swoje zezwolenie ✅
 
-🔖 Zapisz serię – następny najeźdźca: sumik karłowaty.
+🔖 Zapisz serię – następny gatunek inwazyjny: sumik karłowaty.
 
 📚 Źródła: Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) · regulaminy okręgów PZW 2026 · Wiadomości Wędkarskie – Oficjalne rekordy Polski · Wikipedia (pl, en)
 📷 Zdjęcia: Alex R, Matthew Tobey, Koaw Nature, Micha Baum (iNaturalist). Zdjęcia zostały przycięte i częściowo rozmyte.
@@ -40,5 +40,5 @@ Zawsze sprawdź swoje zezwolenie ✅
 - **Okładka:** pierwsza klatka („Ta ryba ma na brzuchu przyssawkę!”).
 - **Muzyka:** ok. 10–15% głośności.
 - **Przypięty komentarz:** „Złowiliście już babkę byczą? Gdzie? 🎣”
-- **Następny gatunek:** SUMIK KARŁOWATY (NAJEŹDŹCY 02).
+- **Następny gatunek:** SUMIK KARŁOWATY (GATUNKI INWAZYJNE 02).
 - **TikTok:** pierwsze 3–4 akapity i te same 5 hashtagów.

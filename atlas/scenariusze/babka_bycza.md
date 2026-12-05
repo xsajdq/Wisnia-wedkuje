@@ -1,5 +1,5 @@
-# NAJEŹDŹCY 01 – Babka bycza (Neogobius melanostomus)
-Seria 2 (gatunki obce/inwazyjne) – nazwa serii na plakietce: „NAJEŹDŹCY” (`seria` w JSON), numeracja od 01.
+# GATUNKI INWAZYJNE 01 – Babka bycza (Neogobius melanostomus)
+Seria 2 (gatunki obce/inwazyjne) – nazwa serii na plakietce: „GATUNKI INWAZYJNE” (wcześniej „NAJEŹDŹCY” – odrzucone przez użytkownika) (`seria` w JSON), numeracja od 01.
 
 ## Hook (ig-reel, ocena wersji angielskiej)
 - 80,0 STRONG „This 25 cm invader eats the mussels your fish should be eating.” – odrzucony (teza „mussels your fish should be eating” bez źródła).

@@ -1,6 +1,6 @@
 # Kolejka odcinków – Atlas Ryb Polski
 
-Stan: 38 gatunków Atlasu + seria 2 „NAJEŹDŹCY” (01 Babka bycza – film gotowy; następny 02 Sumik karłowaty; 25 Troć jeziorowa – czeka na źródło zdjęć).
+Stan: 38 gatunków Atlasu + seria 2 „GATUNKI INWAZYJNE” (01 Babka bycza – film gotowy; następny 02 Sumik karłowaty; 25 Troć jeziorowa – czeka na źródło zdjęć).
 Rekordy Polski (Wiadomości Wędkarskie, „Oficjalne rekordy Polski” i „Normy medalowe”) obejmują tylko 30 gatunków
 słodkowodnych – mają je tylko gatunki 1–5 poniżej. Pozostałe nie mają oficjalnego rekordu, więc scena 7 potrzebuje
 innej treści (propozycja: „Największe okazy” wg FishBase/Wikipedii albo druga ciekawostka – do akceptacji przy 1. takim odcinku).
@@ -24,7 +24,7 @@ Bez rekordu Polski (decyzja użytkownika – dodać):
 12. Sapa – Ballerus sapa (wymiar/okres w regulaminach części okręgów PZW)
 13. Stynka – Osmerus eperlanus
 
-## Seria 2: NAJEŹDŹCY (gatunki obce i inwazyjne; plakietka „NAJEŹDŹCY #01”)
+## Seria 2: GATUNKI INWAZYJNE (plakietka „GATUNKI INWAZYJNE #01”)
 Nagłówek opisu np. „ATLAS RYB POLSKI – GATUNKI INWAZYJNE 01 – BABKA BYCZA”. Status prawny (czy wolno wypuścić,
 czy obowiązuje zakaz) sprawdzany przy każdym odcinku w przepisach o gatunkach obcych.
 1. Babka bycza – Neogobius melanostomus
