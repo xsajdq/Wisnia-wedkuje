@@ -275,17 +275,17 @@
   "plik": "ryby/sum_trawa.jpg",
   "wycinek": "ryby/sum_trawa.png",
   "oryginal": "photos/sum_trawa.jpg",
-  "w": 2048,
-  "h": 1536,
+  "w": 1024,
+  "h": 768,
   "bbox": [
-   92,
-   672,
-   1724,
-   1030
+   43,
+   212,
+   1004,
+   524
   ],
-  "autor": "Clément Maouche",
-  "licencja": "CC BY",
-  "zrodlo": "https://www.inaturalist.org/observations/133322174"
+  "autor": "Michael Verdirame (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/145708539"
  },
  "sum_podwodny": {
   "plik": "ryby/sum_podwodny.jpg",
@@ -2830,5 +2830,53 @@
   "autor": "Koaw Nature (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/138306505"
+ },
+ "sum_studio": {
+  "plik": "ryby/sum_studio.jpg",
+  "wycinek": "ryby/sum_studio.png",
+  "oryginal": "photos/sum_studio.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   0,
+   191,
+   1024,
+   510
+  ],
+  "autor": "Brandon Li (iNaturalist)",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/24599255"
+ },
+ "sum_czarne": {
+  "plik": "ryby/sum_czarne.jpg",
+  "wycinek": "ryby/sum_czarne.png",
+  "oryginal": "photos/sum_czarne.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   29,
+   175,
+   997,
+   506
+  ],
+  "autor": "Henry Dennison (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/371821895"
+ },
+ "sum_akwarium": {
+  "plik": "ryby/sum_akwarium.jpg",
+  "wycinek": "ryby/sum_akwarium.png",
+  "oryginal": "photos/sum_akwarium.jpg",
+  "w": 1000,
+  "h": 750,
+  "bbox": [
+   48,
+   368,
+   608,
+   653
+  ],
+  "autor": "anonim (iNaturalist)",
+  "licencja": "CC0",
+  "zrodlo": "https://www.inaturalist.org/observations/33446446"
  }
 }

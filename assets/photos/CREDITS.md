@@ -259,3 +259,7 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - bab_akwarium.jpg – Matthew Tobey (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/122492338
 - bab_szklo.jpg – Koaw Nature (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/138306505
 - bab_podwodna.jpg – Micha Baum (iNaturalist), CC BY-SA – https://www.inaturalist.org/observations/59127170
+- sum_studio.jpg – Brandon Li (iNaturalist), wszelkie prawa zastrzeżone (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/24599255
+- sum_czarne.jpg – Henry Dennison (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/371821895
+- sum_akwarium.jpg – anonim (iNaturalist), CC0 – https://www.inaturalist.org/observations/33446446
+- sum_trawa.jpg – Michael Verdirame (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/145708539

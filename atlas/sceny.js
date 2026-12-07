@@ -65,7 +65,7 @@ window.zbudujSceny = function () {
     // 2. karta gatunku
     () => `${tlo('karta')}${pasek(1)}
       <div class="karta" data-a="prawo" data-d="0"><div class="pic">${ryba('karta', { x: 0, y: 0, w: 900, h: 560 }, { margines: 0.03 })}</div>
-        <div class="nm">${G.nazwa}</div><div class="lat">${G.lacina}</div>
+        <div class="nm"${G.nazwa.length > 12 ? ` style="font-size:${Math.round(120 * 12 / G.nazwa.length)}px"` : ''}>${G.nazwa}</div><div class="lat">${G.lacina}</div>
         <div class="tags">${G.tagi.map((t, i) => `<span class="tag" data-a="pop" data-d="${0.5 + i * 0.25}">${t}</span>`).join('')}</div></div>${fot('karta', 1190)}`,
     // 3. rozpoznanie – cała ryba z boku, kropki na cechach
     () => { const d4 = G.rozpoznanie.length > 3; // 4 punkty: ryba niżej i mniejsza, lista wyżej i ciaśniej – żeby nie wchodziła pod napisy

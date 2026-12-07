@@ -1,0 +1,261 @@
+{
+ "nr": 2,
+ "seria": "GATUNKI INWAZYJNE",
+ "nazwa": "Sumik karłowaty",
+ "lacina": "Ameiurus nebulosus",
+ "rodzaj": "m",
+ "tagi": [
+  "koluch",
+  "z Ameryki Płn.",
+  "przy dnie"
+ ],
+ "nastepny": "czebaczek amurski",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Złowiłeś go?",
+ "hook": {
+  "tekst": "Tę rybę sprowadził jeden wędkarz",
+  "wyroznienie": "w 1885 roku!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "wypuścił",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Osiem wąsików wokół pyska",
+   "px": [
+    60,
+    385
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "ośmiu"
+  },
+  {
+   "tekst": "Ciało bez łusek, duża płaska głowa",
+   "px": [
+    560,
+    345
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "ciało"
+  },
+  {
+   "tekst": "Mała płetwa tłuszczowa za grzbietową",
+   "px": [
+    720,
+    293
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "tuż"
+  },
+  {
+   "tekst": "Ostre kolce w płetwach do obrony",
+   "px": [
+    460,
+    225
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "ostre"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "w Europie",
+   "wartosc": "30",
+   "jednostka": "cm",
+   "opis": "rzadko więcej, ok. 200 g (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "europie"
+  },
+  {
+   "etykieta": "4 lata",
+   "wartosc": "18–24",
+   "jednostka": "cm",
+   "opis": "tyle mierzy czterolatek w Europie (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "czteroletni"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "2–3",
+   "jednostka": "tys.",
+   "opis": "jaj składa samica, samiec pilnuje ikry (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "samica"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🏞️",
+    "tekst": "Jeziora, stawy, wolno płynące rzeki",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🌊",
+    "tekst": "Najwięcej: Pojezierze Łęczyńsko-Włodawskie",
+    "przy": "najwięcej"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Znosi mało tlenu i brudną wodę",
+    "przy": "znosi"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Zjada ikrę i narybek naszych ryb",
+    "przy": "zjada"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Ryba z legendy",
+  "tekst": "U Indian Odżibwejów sumik jest symbolem klanu. To jedna z sześciu istot, które według ich tradycji wyszły z morza i dały początek klanom.",
+  "zrodla": [
+   "wiki_en"
+  ]
+ },
+ "rekord": "Sumik karłowaty",
+ "bez_rekordu": {
+  "tytul": "Rekord Polski? <span>Brak!</span>",
+  "masa": {
+   "v": "3,3",
+   "j": "kg",
+   "k": "masa",
+   "kto": "rekord świata IGFA",
+   "rok": "(Wikipedia en)"
+  },
+  "dlugosc": {
+   "v": "45",
+   "j": "cm",
+   "k": "długość",
+   "kto": "w Ameryce Płn.",
+   "rok": "(Wikipedia)"
+  },
+  "dopisek": "Sumik karłowaty nie ma oficjalnego rekordu Polski Wiadomości Wędkarskich.",
+  "zrodla": [
+   "ww",
+   "wiki_pl",
+   "wiki_en"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "świata",
+  "dlugosc": "ameryce",
+  "kto": "rekordu"
+ },
+ "przepisy": {
+  "tytul": "Złowiłeś? <span>Nie wypuszczaj!</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "dopisek": "Inwazyjny gatunek obcy na urzędowej liście dla Polski (Dz.U. 2022 poz. 2649). Regulaminy PZW: po złowieniu nie wypuszczaj go do wody.",
+  "zrodla": [
+   "rozp2023",
+   "igo2022",
+   "pzw"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "sum_czarne"
+  },
+  "karta": {
+   "nazwa": "sum_trawa"
+  },
+  "rozpoznanie": {
+   "nazwa": "sum_studio"
+  },
+  "rozmiary": {
+   "nazwa": "sum_trawa"
+  },
+  "tlo": {
+   "nazwa": "sum_akwarium"
+  },
+  "ciekawostka": {
+   "nazwa": "sum_akwarium"
+  },
+  "rekord": {
+   "nazwa": "sum_czarne"
+  },
+  "cta": {
+   "nazwa": "sum_studio"
+  }
+ },
+ "zrodla": {
+  "rozp2023": "Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) – sumik karłowaty: brak wymiaru i okresu ochronnego",
+  "igo2022": "Rozporządzenie RM z 9.12.2022 (Dz.U. 2022 poz. 2649), zał. 2 – IGO stwarzające zagrożenie dla Polski, lp. 18",
+  "pzw": "Regulaminy PZW 2026: Olsztyn, Poznań, Zielona Góra – zakaz wypuszczania sumika karłowatego",
+  "ww": "Wiadomości Wędkarskie – Oficjalne rekordy Polski (brak sumika karłowatego, stan na 7.12.2026)",
+  "wiki_pl": "Wikipedia: Sumik karłowaty",
+  "wiki_en": "Wikipedia (en): Brown bullhead"
+ },
+ "lektor": [
+  "Nie zgadniesz, że tę rybę sprowadził jeden wędkarz w tysiąc osiemset osiemdziesiątym piątym roku! Wypuścił ją do stawów w swoim majątku Barnówko, na dzisiejszym Pomorzu Zachodnim.",
+  "To sumik karłowaty, nazywany też koluchem albo sumikiem amerykańskim. Pochodzi z Ameryki Północnej, a w Polsce jest gatunkiem inwazyjnym.",
+  "Poznasz go po ośmiu wąsikach wokół pyska. Ciało ma bez łusek, z dużą, płaską głową. Tuż za płetwą grzbietową ma małą płetwę tłuszczową. Ostre kolce w płetwie grzbietowej i piersiowych służą mu do obrony.",
+  "W Europie rzadko przekracza trzydzieści centymetrów i dwieście gramów. Czteroletni sumik mierzy od osiemnastu do dwudziestu czterech centymetrów. Samica składa od dwóch do trzech tysięcy jaj, a samiec pilnuje ikry i narybku.",
+  "Żyje w jeziorach, stawach i wolno płynących rzekach, nad mulistym dnem. Najwięcej jest go na Pojezierzu Łęczyńsko-Włodawskim. Znosi mało tlenu, zanieczyszczenia i ciepłą wodę. Zjada ikrę i narybek rodzimych ryb i często wypiera je z jezior.",
+  "Ciekawostka: u Indian Odżibwejów sumik jest symbolem klanu. Według ich tradycji to jedna z sześciu istot, które wyszły z morza i dały początek pierwszym klanom.",
+  "Sumik karłowaty nie ma rekordu Polski. Rekord świata to ponad trzy kilogramy, a w Ameryce Północnej dorasta do czterdziestu pięciu centymetrów.",
+  "Według przepisów państwowych sumik karłowaty nie ma wymiaru ani okresu ochronnego. Od dwa tysiące dwudziestego drugiego roku jest na urzędowej liście inwazyjnych gatunków obcych, a regulaminy PZW zakazują wypuszczania go po złowieniu. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: czebaczek amurski."
+ ],
+ "napisy_zamiany": [
+  [
+   "tysiąc osiemset osiemdziesiątym piątym roku",
+   "1885 roku"
+  ],
+  [
+   "trzydzieści centymetrów",
+   "30 cm"
+  ],
+  [
+   "dwieście gramów",
+   "200 g"
+  ],
+  [
+   "od osiemnastu do dwudziestu czterech centymetrów",
+   "18–24 cm"
+  ],
+  [
+   "od dwóch do trzech tysięcy",
+   "2–3 tys."
+  ],
+  [
+   "ponad trzy kilogramy",
+   "ponad 3 kg"
+  ],
+  [
+   "czterdziestu pięciu centymetrów",
+   "45 cm"
+  ],
+  [
+   "dwa tysiące dwudziestego drugiego roku",
+   "2022 roku"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}
