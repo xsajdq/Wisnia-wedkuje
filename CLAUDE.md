@@ -69,6 +69,7 @@
 - Muzykę w tle dodaje użytkownik w aplikacji IG/TikTok (licencjonowana biblioteka platformy) – nie wgrywamy cudzej muzyki.
 
 ## Skille Instagram (`.claude/skills/ig-*`, github.com/Jakeschincariol/instagram-agent-skill, MIT) – używaj przy każdym odcinku
+- **Hook zaczynaj od „Nie zgadłbyś, że…” (nie „Nie zgadniesz”) – decyzja użytkownika.**
 - **Hook (decyzja użytkownika)**: przygotuj 3–5 wariantów (różne formuły z `ig-reel/hooks.json`), przetłumacz każdy na angielski
   i oceń ANGIELSKĄ wersję: `python3 .claude/skills/ig-reel/hookscore.py hooki_en.txt`. Pokaż użytkownikowi ranking razem z makietą.
   Cel: STRONG (≥70); poniżej 50 – szukaj innego hooka. Wynik to wskazówka (konkret, liczba, stawka, zwrot do widza),
