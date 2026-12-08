@@ -263,3 +263,7 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - sum_czarne.jpg – Henry Dennison (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/371821895
 - sum_akwarium.jpg – anonim (iNaturalist), CC0 – https://www.inaturalist.org/observations/33446446
 - sum_trawa.jpg – Michael Verdirame (iNaturalist), CC BY-NC (prawo cytatu, decyzja użytkownika) – https://www.inaturalist.org/observations/145708539
+- cze_akwarium.jpg – František Bednár (iNaturalist), wszelkie prawa zastrzeżone (prawo cytatu) – https://www.inaturalist.org/observations/19019840
+- cze_ciemne.jpg – 樂行 (iNaturalist), wszelkie prawa zastrzeżone (prawo cytatu) – https://www.inaturalist.org/observations/333860694
+- cze_podwodna.jpg – Alexandre Roux (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/264770
+- cze_pudelko.jpg – Danila Melentev (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/396713133

@@ -2878,5 +2878,69 @@
   "autor": "anonim (iNaturalist)",
   "licencja": "CC0",
   "zrodlo": "https://www.inaturalist.org/observations/33446446"
+ },
+ "cze_akwarium": {
+  "plik": "ryby/cze_akwarium.jpg",
+  "wycinek": "ryby/cze_akwarium.png",
+  "oryginal": "photos/cze_akwarium.jpg",
+  "w": 800,
+  "h": 531,
+  "bbox": [
+   36,
+   108,
+   612,
+   387
+  ],
+  "autor": "František Bednár (iNaturalist)",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/19019840"
+ },
+ "cze_ciemne": {
+  "plik": "ryby/cze_ciemne.jpg",
+  "wycinek": "ryby/cze_ciemne.png",
+  "oryginal": "photos/cze_ciemne.jpg",
+  "w": 1024,
+  "h": 1024,
+  "bbox": [
+   93,
+   227,
+   966,
+   600
+  ],
+  "autor": "樂行 (iNaturalist)",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/333860694"
+ },
+ "cze_podwodna": {
+  "plik": "ryby/cze_podwodna.jpg",
+  "wycinek": "ryby/cze_podwodna.png",
+  "oryginal": "photos/cze_podwodna.jpg",
+  "w": 1024,
+  "h": 659,
+  "bbox": [
+   35,
+   239,
+   905,
+   538
+  ],
+  "autor": "Alexandre Roux (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/264770"
+ },
+ "cze_pudelko": {
+  "plik": "ryby/cze_pudelko.jpg",
+  "wycinek": "ryby/cze_pudelko.png",
+  "oryginal": "photos/cze_pudelko.jpg",
+  "w": 1024,
+  "h": 783,
+  "bbox": [
+   103,
+   224,
+   945,
+   499
+  ],
+  "autor": "Danila Melentev (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/396713133"
  }
 }

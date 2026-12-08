@@ -1,0 +1,231 @@
+{
+ "nr": 3,
+ "seria": "GATUNKI INWAZYJNE",
+ "nazwa": "Czebaczek amurski",
+ "lacina": "Pseudorasbora parva",
+ "rodzaj": "m",
+ "tagi": [
+  "kiełb amurski",
+  "z Azji",
+  "karpiowate"
+ ],
+ "nastepny": "trawianka",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Złowiłeś go?",
+ "hook": {
+  "tekst": "Ta mała ryba przypłynęła",
+  "wyroznienie": "z narybkiem karpia!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "tak",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Pysk skierowany w górę, bez wąsików",
+   "px": [
+    125,
+    390
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "pysku"
+  },
+  {
+   "tekst": "Ciało wydłużone, spłaszczone z boków",
+   "px": [
+    700,
+    385
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "ciało"
+  },
+  {
+   "tekst": "Duże, srebrzyście lśniące łuski",
+   "px": [
+    450,
+    335
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "łuski"
+  },
+  {
+   "tekst": "Rzadko trafiają się złote osobniki",
+   "px": null,
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "rzadko"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "długość",
+   "wartosc": "7–11",
+   "jednostka": "cm",
+   "opis": "samice nieco większe od samców (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "dorasta"
+  },
+  {
+   "etykieta": "rzeki",
+   "wartosc": "10",
+   "jednostka": "lat",
+   "opis": "tyle zajęło mu zasiedlenie większości nizinnych rzek Polski (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "dziesięć"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🏞️",
+    "tekst": "Wody stojące i wolno płynące",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Je plankton, owady, ikrę i małe ryby",
+    "przy": "je"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Konkuruje z rodzimymi rybami i je wypiera",
+    "przy": "konkuruje"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Cichy roznosiciel",
+  "tekst": "Czebaczek przenosi pasożyta, który jemu nie szkodzi. Atakuje za to inne ryby, np. słonecznice – nie mogą przez niego składać ikry i częściej giną.",
+  "zrodla": [
+   "wiki_en"
+  ]
+ },
+ "rekord": "Czebaczek amurski",
+ "bez_rekordu": {
+  "tytul": "Rekord Polski? <span>Brak!</span>",
+  "masa": {
+   "v": "11",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największe okazy",
+   "rok": "(Wikipedia)"
+  },
+  "dlugosc": {
+   "v": "2016",
+   "j": "",
+   "k": "lista UE",
+   "kto": "inwazyjny gatunek obcy",
+   "rok": "(Wikipedia en)"
+  },
+  "dopisek": "Czebaczek amurski nie ma oficjalnego rekordu Polski Wiadomości Wędkarskich.",
+  "zrodla": [
+   "ww",
+   "wiki_pl",
+   "wiki_en"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "jedenastu",
+  "dlugosc": "unijnej",
+  "kto": "rekordu"
+ },
+ "przepisy": {
+  "tytul": "Złowiłeś? <span>Nie wypuszczaj!</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "dopisek": "Gatunek z unijnej listy inwazyjnych gatunków obcych (Dz.U. 2022 poz. 2649, zał. 1). Nie wolno go wypuszczać do wody ani przewozić żywego.",
+  "zrodla": [
+   "rozp2023",
+   "igo2022",
+   "pzw"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "cze_akwarium"
+  },
+  "karta": {
+   "nazwa": "cze_ciemne"
+  },
+  "rozpoznanie": {
+   "nazwa": "cze_pudelko"
+  },
+  "rozmiary": {
+   "nazwa": "cze_podwodna"
+  },
+  "tlo": {
+   "nazwa": "cze_akwarium"
+  },
+  "ciekawostka": {
+   "nazwa": "cze_ciemne"
+  },
+  "rekord": {
+   "nazwa": "cze_pudelko"
+  },
+  "cta": {
+   "nazwa": "cze_podwodna"
+  }
+ },
+ "zrodla": {
+  "rozp2023": "Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) – czebaczek amurski: brak wymiaru i okresu ochronnego",
+  "igo2022": "Rozporządzenie RM z 9.12.2022 (Dz.U. 2022 poz. 2649), zał. 1 – lista IGO stwarzających zagrożenie dla Unii, lp. 83",
+  "pzw": "Regulaminy PZW 2026: Olsztyn, Poznań, Zielona Góra – zakaz wypuszczania czebaczka amurskiego",
+  "ww": "Wiadomości Wędkarskie – Oficjalne rekordy Polski (brak czebaczka, stan na 8.12.2026)",
+  "wiki_pl": "Wikipedia: Czebaczek amurski",
+  "wiki_en": "Wikipedia (en): Stone moroko"
+ },
+ "lektor": [
+  "Nie zgadniesz, że ta mała ryba przypłynęła do Polski razem z narybkiem karpia! Tak przypadkiem trafiła do nas w tysiąc dziewięćset dziewięćdziesiątym roku.",
+  "To czebaczek amurski, nazywany też kiełbem amurskim. Mała ryba karpiowata, która pochodzi z Azji.",
+  "Poznasz go po pysku skierowanym w górę, bez wąsików. Ciało ma wydłużone i spłaszczone z boków. Łuski są duże i srebrzyście lśnią. Rzadko trafiają się też osobniki złote.",
+  "Dorasta do siedmiu–jedenastu centymetrów, a samice są nieco większe od samców. Mimo to w dziesięć lat zasiedlił większość nizinnych rzek Polski.",
+  "Żyje w wodach stojących i wolno płynących. Je zooplankton, owady, a także ikrę i małe ryby. Konkuruje z rodzimymi gatunkami i wypiera je.",
+  "Ciekawostka: czebaczek przenosi pasożyta, który jemu nie szkodzi. Atakuje za to inne ryby, na przykład słonecznice. Nie mogą przez niego składać ikry i częściej giną.",
+  "Czebaczek amurski nie ma rekordu Polski. Największe okazy mają około jedenastu centymetrów, a od dwa tysiące szesnastego roku jest na unijnej liście gatunków inwazyjnych.",
+  "Według przepisów państwowych czebaczek nie ma wymiaru ani okresu ochronnego. Ale jako gatunku z unijnej listy nie wolno go wypuszczać do wody ani przewozić, a regulaminy PZW każą go uśmiercić po złowieniu. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: trawianka."
+ ],
+ "napisy_zamiany": [
+  [
+   "tysiąc dziewięćset dziewięćdziesiątym roku",
+   "1990 roku"
+  ],
+  [
+   "siedmiu–jedenastu centymetrów",
+   "7–11 cm"
+  ],
+  [
+   "dziesięć lat",
+   "10 lat"
+  ],
+  [
+   "jedenastu centymetrów",
+   "11 cm"
+  ],
+  [
+   "dwa tysiące szesnastego roku",
+   "2016 roku"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}
