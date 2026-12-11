@@ -266,8 +266,8 @@ export function kulki({ n = 26, kolory = ['#f0a030', '#e8c84a', '#d8642b'], tore
   // torebka leży na boku, otwór w stronę +x: worek z folii z nadrukiem
   const nad = tekstura(512, 256, (c, w, h) => { c.fillStyle = torebka; c.fillRect(0, 0, w, h); c.fillStyle = '#f2c230'; c.fillRect(w * .62, 0, w * .07, h);   // u: obwód, v: oś torebki
     c.save(); c.translate(w * .5, h * .5); c.rotate(Math.PI / 2); c.fillStyle = '#f4efe2'; c.textAlign = 'center'; c.font = '900 46px Inter, Arial'; c.fillText('BOILIES', 0, 0); c.font = '700 26px Inter, Arial'; c.fillText('20 mm', 0, 34); c.restore(); });
-  const wor = new THREE.Mesh(new THREE.CylinderGeometry(.06, .075, .2, 16, 1, true), toon('#ffffff', { map: nad, side: THREE.DoubleSide })); wor.rotation.set(Math.PI / 2, 0, Math.PI / 2); wor.position.set(-.08, .062, 0);   /* nadruk do góry */ wor.scale.set(1, 1, .8); g.add(wor);
-  const dno = new THREE.Mesh(new THREE.CircleGeometry(.075, 16), toon(torebka, { side: THREE.DoubleSide })); dno.rotation.y = Math.PI / 2; dno.position.set(-.18, .062, 0); dno.scale.set(.8, 1, 1); g.add(dno);
+  const wor = new THREE.Mesh(new THREE.CylinderGeometry(.06, .075, .2, 16, 1, true), toon('#ffffff', { map: nad, side: THREE.DoubleSide })); wor.rotation.set(Math.PI / 2, 0, Math.PI / 2); wor.position.set(-.08, .077, 0);   /* nadruk do góry */ wor.scale.set(1, 1, .8); g.add(wor);
+  const dno = new THREE.Mesh(new THREE.CircleGeometry(.075, 16), toon(torebka, { side: THREE.DoubleSide })); dno.rotation.y = Math.PI / 2; dno.position.set(-.18, .077, 0); dno.scale.set(.8, 1, 1); g.add(dno);
   let z = 1; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < n; i++) { const a = (rnd() - .5) * 1.6, d = .02 + rnd() * .14 * (1 - Math.abs(a) * .3), k = new THREE.Mesh(new THREE.SphereGeometry(r * (.9 + rnd() * .2), 12, 9), toon(kolory[i % kolory.length]));
     k.position.set(.02 + d * Math.cos(a), r, d * Math.sin(a) * .9); g.add(k); }
