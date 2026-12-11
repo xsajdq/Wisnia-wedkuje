@@ -18,7 +18,7 @@ function LETNIE_JEZIORO(pora = LATO) {
 }
 
 // ---------- czasy scen (s) – szacunkowo pod lektora ×1,1 ----------
-const D = [10.6, 5.4, 5.2, 5.2, 7.8, 5.8, 5.6, 5.4, 7.0, 15.6, 4.6];   /* lektor v4: dłuższy wstęp z żartem, „dzięki niemu…”, scena 10 z przynętami */
+const D = [11.5000, 5.3750, 5.7917, 5.7500, 8.9583, 6.4167, 6.1667, 5.9167, 7.7083, 14.9167, 4.5833];   /* dopasowane do lektora v4 (narzedzia/lektor_prezent.py → audio/prezent/plan.json) */
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
 const stoj = (x, z) => Math.max(.02, TEREN(x, z) + .01);   /* stoi na trawie */
@@ -55,9 +55,9 @@ function klucze() {
     [0, [CH[0] + 2.2, tc + .8, CH[1] - 1.9], [CH[0] + .3, tc + .5, CH[1] + .1]],            // 1: zbliżenie na prezenty pod choinką…
     [1.6, [CH[0] + 2.5, tc + .9, CH[1] - 2.1], [CH[0] + .3, tc + .6, CH[1] + .2]],
     [3.6, [W1[0] + 3.6, tb + 1.5, W1[1] - 1.6], [W1[0] - .6, tb + .95, W1[1] - .6]],           // …odjazd: wędkarz przy choince
-    [T(1, 6.0), [W1[0] + 3.8, tb + 1.6, W1[1] - 1.7], [W1[0] - .6, tb + .95, W1[1] - .6]],
-    [T(1, 7.6), [W1[0] + 3.9, tb + 1.5, W1[1] - 2.6], [W1[0] + .2, tb + .8, W1[1] - 1.0]],      // żart: fotel karpiowy (prezent) obok spinningisty
-    [T(1, 10.4), [W1[0] + 3.7, tb + 1.45, W1[1] - 2.8], [W1[0] + .2, tb + .8, W1[1] - 1.0]],
+    [T(1, 5.9), [W1[0] + 3.8, tb + 1.6, W1[1] - 1.7], [W1[0] - .6, tb + .95, W1[1] - .6]],
+    [T(1, 7.3), [W1[0] + 3.9, tb + 1.5, W1[1] - 2.6], [W1[0] + .2, tb + .8, W1[1] - 1.0]],      // żart: fotel karpiowy (prezent) obok spinningisty
+    [T(1, D[0] - .4), [W1[0] + 3.7, tb + 1.45, W1[1] - 2.8], [W1[0] + .2, tb + .8, W1[1] - 1.0]],
     [T(2, 1.1), [sx - 2.2, yS + 1.2, sz + .6], [sx, yS + 1.0, sz]],                          // 2: przelot nad jeziorem do strumienia – pas biodrowy
     [T(2, 4.0), [sx - 2.1, yS + 1.15, sz + .75], [sx, yS + .98, sz + .02]],
     [T(3, .8), [sx - 1.9, yS + 1.45, sz + .45], [sx, yS + 1.3, sz]],                           // 3: kamizelka
@@ -76,14 +76,14 @@ function klucze() {
     [T(9, 5.4), [dx - 2.3, 1.25, dz - .35], [dx + .1, .55, dz]],
     [T(9, D[8] - .02), [dx - 2.3, 1.25, dz - .35], [dx + .1, .55, dz]],
     [T(10, 1.6), [PM[0], PM[1] + 1.15, 18.55], [PM[0], PM[1], 17.05]],                          // 10: pomost – mata z przynętami, kulkami i bonem (z góry)
-    [T(10, 4.0), [PM[0], PM[1] + 1.05, 18.45], [PM[0], PM[1], 17.05]],
-    [T(10, 4.8), [PM[0], PM[1] + .44, 18.2], [PM[0], PM[1], 17.92]],                           //   szczupak: duże gumy i woblery
+    [T(10, 4.4), [PM[0], PM[1] + 1.05, 18.45], [PM[0], PM[1], 17.05]],
+    [T(10, 5.1), [PM[0], PM[1] + .44, 18.2], [PM[0], PM[1], 17.92]],                           //   szczupak: duże gumy i woblery
     [T(10, 7.0), [PM[0], PM[1] + .43, 18.18], [PM[0], PM[1], 17.92]],
-    [T(10, 7.6), [PM[0], PM[1] + .34, 17.49], [PM[0], PM[1], 17.27]],                            //   okoń: małe twistery
-    [T(10, 8.8), [PM[0], PM[1] + .33, 17.48], [PM[0], PM[1], 17.27]],
-    [T(10, 9.4), [PM[0], PM[1] + .62, 17.1], [PM[0], PM[1], 16.74]],                           //   karp: kulki proteinowe
-    [T(10, 11.3), [PM[0], PM[1] + .6, 17.08], [PM[0], PM[1], 16.74]],
-    [T(10, 12.0), [PM[0], PM[1] + .4, 16.43], [PM[0], PM[1], 16.17]],                             //   bon do sklepu wędkarskiego
+    [T(10, 7.5), [PM[0], PM[1] + .34, 17.49], [PM[0], PM[1], 17.27]],                            //   okoń: małe twistery
+    [T(10, 8.5), [PM[0], PM[1] + .33, 17.48], [PM[0], PM[1], 17.27]],
+    [T(10, 9.2), [PM[0], PM[1] + .62, 17.1], [PM[0], PM[1], 16.74]],                           //   karp: kulki proteinowe
+    [T(10, 10.8), [PM[0], PM[1] + .6, 17.08], [PM[0], PM[1], 16.74]],
+    [T(10, 11.5), [PM[0], PM[1] + .4, 16.43], [PM[0], PM[1], 16.17]],                             //   bon do sklepu wędkarskiego
     [T(10, D[9] - .02), [PM[0], PM[1] + .38, 16.41], [PM[0], PM[1], 16.17]],
     [T(11, 0), ...K10(tc, 0)],                                                               // 11: cięcie – noc przy choince, księżyc i sanie Mikołaja
     [T(11, D[10]), ...K10(tc, 1)],
@@ -185,8 +185,8 @@ const K = (t, s, od = .8, kl = '', top = 1330, doT) => `<div class="karta ${kl}"
 // karta prezentu: metoda połowu (dla kogo), nazwa, korzyść opisana z perspektywy kupującego („on łowi…”)
 const P = (met, t, s, od = .8, kl = '', doT) => K(`<span class="met"><b>METODA:</b>${met}</span><br>${t}`, s, od, kl, 1262, doT);
 const SC = {
-  1: () => { UJECIE(1); return `<div class="pyt" style="top:360px" data-od=".2" data-do="6.6">NIE WIESZ,<br>CO KUPIĆ<br>WĘDKARZOWI?</div>` + K('NAJPIERW SPRAWDŹ, JAK ŁOWI', 'spinning, feeder czy spławik?', 2.6, '', 1330, 6.6)
-    + K('FOTEL KARPIOWY DLA SPINNINGISTY?', 'może nigdy nie zostać użyty', 6.8); },
+  1: () => { UJECIE(1); return `<div class="pyt" style="top:360px" data-od=".2" data-do="6.9">NIE WIESZ,<br>CO KUPIĆ<br>WĘDKARZOWI?</div>` + K('NAJPIERW SPRAWDŹ, JAK ŁOWI', 'spinning, feeder czy spławik?', 1.9, '', 1330, 6.9)
+    + K('FOTEL KARPIOWY DLA SPINNINGISTY?', 'może nigdy nie zostać użyty', 7.1); },
   2: () => { UJECIE(2); return P('SPINNING', 'PAS BIODROWY', 'przynęty i szczypce ma zawsze przy sobie'); },
   3: () => { UJECIE(3); return P('SPINNING · MUCHA', 'KAMIZELKA WĘDKARSKA', 'wszystko ma pod ręką w kieszeniach'); },
   4: () => { UJECIE(4); return P('KAŻDA', 'OKULARY POLARYZACYJNE', 'bez refleksów zobaczy rybę pod wodą'); },
@@ -194,10 +194,10 @@ const SC = {
   6: () => { UJECIE(6); return P('SPINNING · FEEDER', 'PLECAK WĘDKARSKI', 'cały sprzęt na plecach, dojdzie w każde miejsce'); },
   7: () => { UJECIE(7); return P('FEEDER · SPŁAWIK · KARP', 'FOTEL WĘDKARSKI', 'wygodnie przesiedzi cały dzień nad wodą'); },
   8: () => { UJECIE(8); return P('KAŻDA', 'PODBIERAK Z GUMOWANĄ SIATKĄ', 'pewnie wyjmie rybę i łatwo ją wypuści'); },
-  9: () => { UJECIE(9); return P('LÓD · ŁÓDKA', 'KOMBINEZON WYPORNOŚCIOWY', 'ciepły i pomaga utrzymać się na wodzie', 1.4, 'c') + `<div class="chip" style="top:1090px" data-od=".4">prezent, który może uratować życie</div>`; },
-  10: () => { UJECIE(10); return K('PRZYNĘTY, ZANĘTY, ŻYŁKA?', 'tu musisz wiedzieć, na co łowi', .4, '', 1330, 4.4)
-    + P('SPINNING · SZCZUPAK', 'DUŻE GUMY I WOBLERY', '', 4.6, '', 7.2) + P('SPINNING · OKOŃ', 'MAŁE TWISTERY', '', 7.4, '', 8.9)
-    + P('KARP', 'KULKI PROTEINOWE', '', 9.1, '', 11.5) + K('NIE MASZ PEWNOŚCI?', 'zapytaj w jego sklepie albo kup bon', 11.7); },
+  9: () => { UJECIE(9); return P('LÓD · ŁÓDKA', 'KOMBINEZON WYPORNOŚCIOWY', 'ciepły i pomaga utrzymać się na wodzie', 2.5, 'c') + `<div class="chip" style="top:1090px" data-od=".4">prezent, który może uratować życie</div>`; },
+  10: () => { UJECIE(10); return K('PRZYNĘTY, ZANĘTY, ŻYŁKA?', 'tu musisz wiedzieć, na co łowi', .4, '', 1330, 4.6)
+    + P('SPINNING · SZCZUPAK', 'DUŻE GUMY I WOBLERY', '', 4.8, '', 7.05) + P('SPINNING · OKOŃ', 'MAŁE TWISTERY', '', 7.15, '', 8.7)
+    + P('KARP', 'KULKI PROTEINOWE', '', 8.8, '', 11.0) + K('NIE MASZ PEWNOŚCI?', 'zapytaj w jego sklepie albo kup bon', 11.1); },
   11: () => { UJECIE(11); return `<div class="cta" style="top:640px" data-od=".3">WYŚLIJ TO<br><span>KOMUŚ, KTO NIE WIE,<br>CO CI KUPIĆ</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 11, tytul: 'PREZENT <b>DLA WĘDKARZA</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1 && n < 11, dlugosc: n => D[n - 1],
