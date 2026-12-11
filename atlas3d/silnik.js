@@ -191,7 +191,7 @@ const wedkarz = (wys, o = {}) => { const g = stworzWedkarza({ wys, zima: o.zima,
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // wędkarz 3D (bryła) – to samo API co wedkarz()
 const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi, dlWedki: o.dlWedki, kiwok: o.kiwok }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
-  b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
+  b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, glowa: g.userData.wedkarz.glowa, miednica: g.userData.wedkarz.miednica, klatka: g.userData.wedkarz.klatka, st: o.st || {} }; return b; };
 // dowolny asset 2D (sprzęt, przynęta na planszy) jako element sceny zwrócony do kamery, z własną animacją części
 const element = (g, st = {}) => { const b = owin(g, 1); b.userData.animuj = t => (g.userData.sprzet || g.userData.przyneta)?.anim(t, st); return b; };
 

@@ -1681,7 +1681,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   anim(0, {}); ustawKorbe();
   const czubek = () => czubekObj.localToWorld(new THREE.Vector3());
   const dlon = () => L.uchwyt.getWorldPosition(new THREE.Vector3());
-  grupa.userData.wedkarz = { anim, czubek, dlon, galka: () => galka.getWorldPosition(new THREE.Vector3()), lewa: L, prawa: Pr, pozy: POZY, rod: () => [wedka.localToWorld(new THREE.Vector3(0, -.1 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .3 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .69 * H, 0)), glowa.getWorldPosition(new THREE.Vector3())], dbg: () => ({ korp: korp.getWorldPosition(new THREE.Vector3()), strona: stronaKorby, reel: reel.getWorldPosition(new THREE.Vector3()), os: korbaOs.getWorldPosition(new THREE.Vector3()) }) };
+  grupa.userData.wedkarz = { anim, czubek, dlon, glowa, miednica, klatka, galka: () => galka.getWorldPosition(new THREE.Vector3()), lewa: L, prawa: Pr, pozy: POZY, rod: () => [wedka.localToWorld(new THREE.Vector3(0, -.1 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .3 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .69 * H, 0)), glowa.getWorldPosition(new THREE.Vector3())], dbg: () => ({ korp: korp.getWorldPosition(new THREE.Vector3()), strona: stronaKorby, reel: reel.getWorldPosition(new THREE.Vector3()), os: korbaOs.getWorldPosition(new THREE.Vector3()) }) };
   return grupa;
 }
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Prezent dla wędkarza (film)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl3d.css">
+<style>.chip.miejsce { top: 150px; }
+  .pyt { position: absolute; left: 70px; right: 70px; top: 520px; text-align: center; font: 400 104px/1 Anton; color: #fff; -webkit-text-stroke: 4px #241726; text-shadow: 0 7px 0 #241726; }
+  .pyt small { display: block; margin-top: 18px; font: 900 40px Inter; -webkit-text-stroke: 0; text-shadow: 0 3px 0 #241726; color: var(--zolty); }
+  .lista { position: absolute; left: 64px; right: 64px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .lista .karta { position: static; font: 800 36px Inter; padding: 14px 22px; }
+  .karta.c { background: #ff8a5c; } .karta.n { background: #9fe0ff; } .karta.g { background: #9be27a; }
+  .licz { position: absolute; left: 64px; right: 64px; top: 1380px; display: flex; gap: 14px; justify-content: center; }
+  .licz span { color: #241726; font: 900 42px Inter; padding: 12px 22px; border-radius: 16px; background: #fff; border: 5px solid #241726; box-shadow: 0 6px 0 #241726; }
+  .licz span.p { background: #ff8a5c; }
+  .tytulowa { position: absolute; left: 64px; right: 64px; top: 330px; text-align: center; }
+  .tytulowa h2 { font: 400 130px/1 Anton; color: #fff; -webkit-text-stroke: 4px #241726; text-shadow: 0 8px 0 #241726; }
+  .tytulowa h2 span { color: var(--zolty); }
+  .ikony { position: absolute; left: 64px; right: 64px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .ikony div { width: 300px; background: #fff; color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; font: 900 32px/1.1 Inter; padding: 14px; text-align: center; }
+  .ikony div i { display: block; font-style: normal; font-size: 70px; margin-bottom: 6px; }
+  .ikony div img { display: block; width: 96px; height: 96px; margin: 0 auto 6px; }
+  .ikony div { background: var(--zolty) !important; }
+  .karta { background: var(--zolty); } .karta.c { background: #e8483a; color: #fff; } .karta.c small { color: #ffe6e0; }   /* kolorowe boxy jak w „Bezpieczny lód” */
+  .ikony div.x { background: #ffd2c2; } .ikony div.v { background: #d9f6c8; }
+  .plansza2d { position: absolute; left: 54px; right: 54px; border-radius: 28px; border: 6px solid #241726; box-shadow: 0 9px 0 #241726; overflow: hidden; background: #fff; }
+  .plansza2d img, .plansza2d svg { display: block; width: 100%; }
+  .lure { display: flex; gap: 18px; justify-content: center; position: absolute; left: 54px; right: 54px; }
+  .lure div { flex: 1; background: #fff; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 10px; text-align: center; font: 900 30px/1.1 Inter; color: #241726; }
+  .lure img { width: 100%; height: 230px; object-fit: contain; display: block; }
+  .przep { position: absolute; left: 54px; right: 54px; top: 900px; background: #fff; border: 6px solid #241726; border-radius: 28px; box-shadow: 0 9px 0 #241726; padding: 26px 30px; color: #241726; }
+  .przep h3 { font: 400 64px/1 Anton; margin-bottom: 14px; } .przep h3 span { color: #e0661f; }
+  .przep div { font: 800 38px/1.25 Inter; margin: 8px 0; } .przep div b { color: #e0661f; }
+  .cta { position: absolute; left: 64px; right: 64px; top: 520px; text-align: center; font: 400 120px/1 Anton; color: #fff; -webkit-text-stroke: 4px #241726; text-shadow: 0 8px 0 #241726; }
+  .cta span { color: var(--zolty); }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<script type="module" src="prezent_film.js"></script>
+</body>
+</html>

@@ -28,3 +28,16 @@ I prezent, który może uratować życie: kombinezon wypornościowy. Ciepły i t
 Wyślij to komuś, kto nie wie, co Ci kupić.
 
 Rezerwowe (do podmiany): plecak wędkarski, kołowrotek, zestaw do spinningu, wyjazd z przewodnikiem / rejs na dorsza, bon do sklepu wędkarskiego.
+
+## v2 (makieta) – sprzęt na cały sezon (decyzja użytkownika: bez echosondy, świdra i namiotu)
+Tekst lektora:
+Nie wiesz, co kupić wędkarzowi? Oto sprzęt, który naprawdę się przyda.
+Pas biodrowy. Przynęty i narzędzia zawsze pod ręką.
+Kamizelka wędkarska. Wszystko w kieszeniach, lekko i wygodnie.
+Okulary polaryzacyjne. Znikają odblaski i widać ryby pod wodą.
+Wodery. Wchodzisz do wody i łowisz tam, gdzie z brzegu nie dorzucisz.
+Plecak wędkarski. Cały sprzęt na plecach, ręce wolne.
+Fotel wędkarski. Wygodnie przez cały dzień nad wodą.
+Podbierak z gumowaną siatką. Ryba bezpiecznie trafia na brzeg i łatwo ją wypuścić.
+I prezent, który może uratować życie: kombinezon wypornościowy. Ciepły i trzyma na wodzie.
+Wyślij to komuś, kto nie wie, co Ci kupić.

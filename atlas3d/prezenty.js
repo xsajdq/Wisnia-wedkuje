@@ -1,0 +1,210 @@
+// Rekwizyty do filmu „Prezent dla wędkarza” (wielokrotnego użytku): prezent, choinka, okulary polaryzacyjne, pas biodrowy,
+// echosonda podlodowa, namiot podlodowy (kostka „hub”). Styl jak rekwizyty.js: toon, proste bryły, detale w teksturach Canvas.
+// Każda funkcja zwraca THREE.Group z podstawą w y = 0. okulary i pasBiodrowy montujemy na postaci (glowa / miednica wędkarza3d) – podaj H (wzrost).
+import * as THREE from 'three';
+
+const grad = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const toon = (c, o = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: grad, ...o });
+// na postaci (wędkarz3d) materiały muszą mieć teksturę – sam kolor wychodzi w przebiegu postaci na biało
+const toonP = c => { const cv = document.createElement('canvas'); cv.width = cv.height = 4; const q = cv.getContext('2d'); q.fillStyle = c; q.fillRect(0, 0, 4, 4); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return toon('#ffffff', { map: t }); };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const tekstura = (w, h, rys) => { const c = document.createElement('canvas'); c.width = w; c.height = h; rys(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const cienie = g => { g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); g.userData = { ...g.userData, kolysz: [], kolizja: [] }; return g; };
+function walec(p, q, r0, r1, mat, rad = 8) { const d = q.clone().sub(p), L = d.length(), m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, L, rad), mat);
+  m.position.copy(p).add(q).multiplyScalar(.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m; }
+
+// ---------- PREZENT: pudełko z wieczkiem, wstążki na krzyż i kokarda ----------
+export function prezent({ a = .4, b = .3, c = .3, kolor = '#d8342b', wstazka = '#f2c230', wzor = true } = {}) {
+  const g = new THREE.Group();
+  const pap = tekstura(256, 256, (q, w, h) => { q.fillStyle = kolor; q.fillRect(0, 0, w, h); if (!wzor) return; q.fillStyle = 'rgba(255,255,255,.55)';
+    for (let y = 16; y < h; y += 42) for (let x = (y / 42 % 2) * 21 + 10; x < w; x += 42) { q.beginPath(); for (let k = 0; k < 5; k++) { const al = k / 5 * 6.283 - 1.57, r = k % 1 ? 4 : 9; q.lineTo(x + Math.cos(al) * r, y + Math.sin(al) * r); q.lineTo(x + Math.cos(al + .628) * 3.5, y + Math.sin(al + .628) * 3.5); } q.fill(); } });
+  const papM = toon('#ffffff', { map: pap }), wM = toon(wstazka);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(a, c * .86, b), papM); box.position.y = c * .43; g.add(box);
+  const wiek = new THREE.Mesh(new THREE.BoxGeometry(a * 1.05, c * .16, b * 1.05), papM); wiek.position.y = c * .92; g.add(wiek);
+  const w1 = new THREE.Mesh(new THREE.BoxGeometry(a * 1.06, c * 1.005, a * .12), wM); w1.position.y = c * .5; w1.scale.z = b / a * .9 + .1; g.add(w1);
+  const w2 = new THREE.Mesh(new THREE.BoxGeometry(b * .12 * a / b, c * 1.005, b * 1.06), wM); w2.position.y = c * .5; g.add(w2);
+  const rb = Math.min(a, b) * .2;
+  for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.TorusGeometry(rb, rb * .28, 8, 20), wM); p.position.set(s * rb * .9, c + rb * .7, 0); p.rotation.set(0, 0, s * .5); p.scale.set(1, .75, .6); g.add(p); }
+  const wz = new THREE.Mesh(new THREE.SphereGeometry(rb * .38, 10, 8), wM); wz.position.y = c + rb * .25; g.add(wz);
+  for (const s of [-1, 1]) { const o = walec(V(0, c + rb * .2, 0), V(s * rb * 1.1, c + .005, rb * .9), rb * .16, rb * .12, wM); o.scale.z = .5; g.add(o); }   // końce wstążki
+  return cienie(g);
+}
+
+// ---------- CHOINKA: świerk w śniegu, bombki, łańcuch lampek i gwiazda ----------
+export function choinka({ h = 2.6, bombki = ['#d8342b', '#f2c230', '#2f6fd0', '#e8e8f0'] } = {}) {
+  const g = new THREE.Group(), igly = toon('#1f5a37'), igly2 = toon('#2a6e44'), snieg = toon('#f4f8fb'), pien = toon('#5e3d22');
+  g.add(walec(V(0, 0, 0), V(0, h * .2, 0), h * .045, h * .04, pien));
+  const N = 5;
+  for (let i = 0; i < N; i++) { const u = i / N, r = h * .36 * (1 - u * .78), y0 = h * (.12 + u * .62), hh = h * .3 * (1 - u * .35);
+    const k = new THREE.Mesh(new THREE.ConeGeometry(r, hh, 14, 1), i % 2 ? igly2 : igly); k.position.y = y0 + hh / 2; g.add(k);
+    const s = new THREE.Mesh(new THREE.ConeGeometry(r * .55, hh * .5, 14, 1, true), snieg); s.position.y = y0 + hh * .76; g.add(s);   // śnieg na gałęziach
+    // bombki i lampki na obwodzie piętra
+    const nb = Math.round(5 + 3 * (1 - u));
+    for (let k2 = 0; k2 < nb; k2++) { const al = k2 / nb * Math.PI * 2 + i * .7, rr = r * .92, y = y0 + hh * .08;
+      const b = new THREE.Mesh(new THREE.SphereGeometry(h * .028, 12, 10), toon(bombki[(k2 + i) % bombki.length])); b.position.set(Math.cos(al) * rr, y, Math.sin(al) * rr); g.add(b);
+      const l = new THREE.Mesh(new THREE.SphereGeometry(h * .011, 8, 6), new THREE.MeshBasicMaterial({ color: k2 % 2 ? '#ffe38a' : '#ffb35c' })); const al2 = al + Math.PI / nb, y2 = y0 + hh * .42;
+      const r2 = r * (1 - .42) * .98 + .01; l.position.set(Math.cos(al2) * r2, y2, Math.sin(al2) * r2); g.add(l); } }
+  // gwiazda na czubku
+  const sh = new THREE.Shape(); for (let k = 0; k < 10; k++) { const al = k / 10 * Math.PI * 2 + Math.PI / 2, r = (k % 2 ? .45 : 1) * h * .07; k ? sh.lineTo(Math.cos(al) * r, Math.sin(al) * r) : sh.moveTo(Math.cos(al) * r, Math.sin(al) * r); }
+  const gw = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * .02, bevelEnabled: false }), toon('#ffd23a')); gw.position.set(0, h * .99, -h * .01); g.add(gw);
+  return cienie(g);
+}
+
+// ---------- OKULARY POLARYZACYJNE (na głowę wędkarza3d: dodaj do postac.glowa) ----------
+// współrzędne w układzie głowy (jednostki = H, jak w stworzWedkarza3D): oczy ok. (±.041, .008), twarz z przodu (+z)
+export function okulary(H = 1.9, { oprawka = '#1d1d22', szklo = '#3d6f8f' } = {}) {
+  const g = new THREE.Group(), om = toonP(oprawka), sk = tekstura(128, 128, (q, w, h) => { const l = q.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#2a3f5a'); l.addColorStop(.6, szklo); l.addColorStop(1, '#8fb9c9'); q.fillStyle = l; q.fillRect(0, 0, w, h);
+    q.fillStyle = 'rgba(255,255,255,.55)'; q.beginPath(); q.ellipse(40, 40, 22, 9, -.6, 0, 7); q.fill(); });
+  const szM = toon('#ffffff', { map: sk });
+  const Z = .116 * H, R = .026 * H;
+  for (const s of [-1, 1]) {
+    const so = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), szM); so.rotation.x = Math.PI / 2; so.scale.set(R * 1.3, R * .3, R * .82); so.position.set(s * .043 * H, .008 * H, Z - R * .3); g.add(so);   // szkło lekko wypukłe
+    const ob = new THREE.Mesh(new THREE.TorusGeometry(1, .07, 6, 28), om); ob.scale.set(R * 1.3, R * .82, R); ob.position.set(s * .043 * H, .008 * H, Z - R * .3); g.add(ob);
+    g.add(walec(V(s * .082 * H, .016 * H, Z - R * .4), V(s * .104 * H, .012 * H, -.005 * H), .0045 * H, .004 * H, om));   // zausznik do ucha
+  }
+  g.add(walec(V(-.012 * H, .022 * H, Z - R * .22), V(.012 * H, .022 * H, Z - R * .22), .004 * H, .004 * H, om));   // mostek
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g;
+}
+
+// ---------- PAS BIODROWY (torba na pasie: przednia kieszeń na pudełka z przynętami, kabura na szczypce, uchwyt na butelkę) ----------
+// na miednicę wędkarza3d (postac.miednica): y – wysokość pasa nad kością miednicy (jednostki H)
+export function pasBiodrowy(H = 1.9, { kolor = '#3a4a3c', akcent = '#e2622a', y = .07 } = {}) {
+  const g = new THREE.Group(), tk = toonP(kolor), ciem = toonP('#22291f'), ak = toonP(akcent), metal = toonP('#9aa4ad');
+  const pas = new THREE.Mesh(new THREE.TorusGeometry(1, .1, 6, 40), ciem); pas.rotation.x = Math.PI / 2; pas.scale.set(.122 * H, .094 * H, .13 * H); pas.position.y = y * H; g.add(pas);
+  const kl = new THREE.Mesh(new THREE.BoxGeometry(.05 * H, .028 * H, .012 * H), toonP('#1a1a1a')); kl.position.set(.04 * H, y * H, .097 * H); g.add(kl);   // klamra
+  // torba na biodrze (z przodu i z boku): zaokrąglony korpus, zamek, kieszeń z klapą, logo-pasek w kolorze akcentu
+  const T = new THREE.Group(); T.position.set(-.06 * H, y * H - .035 * H, .095 * H); T.rotation.y = -.45; g.add(T);
+  const korp = new THREE.Mesh(new THREE.BoxGeometry(.15 * H, .1 * H, .06 * H, 3, 3, 3), tk);
+  { const p = korp.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i); if (z > 0) p.setZ(i, z * (1 - .35 * (p.getX(i) / (.075 * H)) ** 2)); } korp.geometry.computeVertexNormals(); }
+  T.add(korp);
+  const zam = new THREE.Mesh(new THREE.BoxGeometry(.15 * H, .006 * H, .062 * H), ciem); zam.position.y = .045 * H; T.add(zam);
+  const kie = new THREE.Mesh(new THREE.BoxGeometry(.11 * H, .05 * H, .014 * H), tk); kie.position.set(0, -.012 * H, .033 * H); T.add(kie);
+  const klap = new THREE.Mesh(new THREE.BoxGeometry(.114 * H, .018 * H, .018 * H), ak); klap.position.set(0, .016 * H, .035 * H); T.add(klap);
+  // kabura ze szczypcami (prawy bok) i butelka w siatce (lewy bok)
+  const kab = new THREE.Mesh(new THREE.BoxGeometry(.03 * H, .075 * H, .02 * H), ciem); kab.position.set(.115 * H, y * H - .04 * H, .045 * H); kab.rotation.y = .9; g.add(kab);
+  const szcz = walec(V(.115 * H, y * H, .045 * H), V(.12 * H, y * H + .04 * H, .05 * H), .006 * H, .006 * H, ak); g.add(szcz);
+  const but = new THREE.Mesh(new THREE.CylinderGeometry(.022 * H, .022 * H, .09 * H, 12), toonP('#2f6fd0')); but.position.set(-.125 * H, y * H - .025 * H, -.01 * H); g.add(but);
+  const nak = new THREE.Mesh(new THREE.CylinderGeometry(.014 * H, .014 * H, .014 * H, 10), toonP('#1a1a1a')); nak.position.set(-.125 * H, y * H + .027 * H, -.01 * H); g.add(nak);
+  const kolko = new THREE.Mesh(new THREE.TorusGeometry(.012 * H, .002 * H, 5, 14), metal); kolko.position.set(.03 * H, y * H - .02 * H, .12 * H); g.add(kolko);   // kółko D
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g;
+}
+
+// ---------- ECHOSONDA PODLODOWA: wyświetlacz na stojaku z osłoną, ekran (dno, ryby jako łuki, głębokość), kabel do sondy w otworze ----------
+export function echosonda({ glebokosc = '4,2', gl = .6 } = {}) {
+  const g = new THREE.Group(), obud = toon('#25282d'), pom = toon('#e2622a'), metal = toon('#9aa4ad');
+  const ekr = tekstura(256, 200, (q, w, h) => { const l = q.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#0d2b4d'); l.addColorStop(1, '#123e66'); q.fillStyle = l; q.fillRect(0, 0, w, h);
+    q.fillStyle = '#c9802a'; q.beginPath(); q.moveTo(0, 150); for (let x = 0; x <= w; x += 8) q.lineTo(x, 150 + 8 * Math.sin(x * .05) + 4 * Math.sin(x * .17)); q.lineTo(w, h); q.lineTo(0, h); q.fill();   // dno
+    q.fillStyle = '#e04a2a'; q.fillRect(0, 156, w, 6);
+    q.strokeStyle = '#ffe14a'; q.lineWidth = 5; q.lineCap = 'round'; for (const [x, y, r] of [[70, 118, 14], [120, 126, 12], [150, 108, 16], [200, 130, 11]]) { q.beginPath(); q.arc(x, y + r, r, Math.PI * 1.15, Math.PI * 1.85); q.stroke(); }   // ryby (łuki)
+    q.strokeStyle = '#9fe0ff'; q.lineWidth = 3; q.beginPath(); q.moveTo(232, 10); q.lineTo(232, 136); q.stroke();   // przynęta (pionowa kreska)
+    q.fillStyle = '#ffffff'; q.font = '900 34px Inter, sans-serif'; q.fillText(glebokosc + ' m', 12, 40); q.font = '700 18px Inter, sans-serif'; q.fillText('-1,8 °C', 12, 64); });
+  const ek = new THREE.Group(); ek.position.y = .42; ek.rotation.x = -.25; g.add(ek);
+  ek.add(new THREE.Mesh(new THREE.BoxGeometry(.2, .16, .05), obud));
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(.17, .13), new THREE.MeshBasicMaterial({ map: ekr })); sc.position.z = .026; ek.add(sc);
+  const os = new THREE.Mesh(new THREE.BoxGeometry(.22, .012, .08), obud); os.position.set(0, .085, .02); os.rotation.x = .3; ek.add(os);   // daszek
+  for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.012, .06, .06), obud); b.position.set(s * .108, .05, .015); ek.add(b); }
+  for (let i = 0; i < 3; i++) { const k = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .01, 10), pom); k.rotation.x = Math.PI / 2; k.position.set(-.05 + i * .05, -.065, .026); ek.add(k); }   // przyciski
+  // stojak: skrzynka z akumulatorem i rurka
+  const sk = new THREE.Mesh(new THREE.BoxGeometry(.26, .2, .17), toon('#c9332a')); sk.position.y = .1; g.add(sk);
+  const pas = new THREE.Mesh(new THREE.BoxGeometry(.262, .03, .172), toon('#1a1a1a')); pas.position.y = .17; g.add(pas);
+  g.add(walec(V(0, .2, 0), V(0, .36, 0), .012, .012, metal));
+  // kabel do sondy w otworze (odsunięty o 0,35 m w +x): łuk po lodzie, w dół przez otwór, sonda (krążek) pod lodem
+  const kab = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.05, .4, -.02), V(.12, .32, -.05), V(.2, .03, 0), V(.32, .02, .02), V(.37, -.02, 0), V(.38, -gl, 0)]), 40, .004, 5), toon('#111111')); g.add(kab);
+  const sonda = new THREE.Mesh(new THREE.CylinderGeometry(.04, .03, .03, 16), toon('#e9e9e9')); sonda.position.set(.38, -gl - .02, 0); g.add(sonda);
+  const pl = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .03, 12), toon('#ffd23a')); pl.position.set(.38, -.05, 0); g.add(pl);   // pływak-stabilizator w otworze
+  g.userData.ekran = sc; return cienie(g);
+}
+
+// ---------- NAMIOT PODLODOWY (kostka typu hub, ok. 1,8 × 1,8 × 1,9 m): ściany wypchnięte stelażem, narożniki, drzwi na zamek, okna, fartuch śnieżny ----------
+export function namiot({ a = 1.8, h = 1.9, kolor = '#d8342b', ciepleOkna = true } = {}) {
+  const g = new THREE.Group(), sc = toon(kolor), cz = toon('#1f1f24'), fart = toon('#2a2a2e'), lin = toon('#ffd23a');
+  const geo = new THREE.BoxGeometry(a, h, a, 8, 8, 8), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) / (a / 2), y = p.getY(i) / (h / 2), z = p.getZ(i) / (a / 2);   // środki ścian wypchnięte na zewnątrz (hub)
+    const bx = Math.abs(x) > .999 ? .07 * (1 - y * y) * (1 - z * z) : 0, bz = Math.abs(z) > .999 ? .07 * (1 - y * y) * (1 - x * x) : 0, by = y > .999 ? .08 * (1 - x * x) * (1 - z * z) : 0;
+    p.setXYZ(i, p.getX(i) * (1 + bx), p.getY(i) + by * h / 2, p.getZ(i) * (1 + bz)); }
+  geo.computeVertexNormals();
+  const korp = new THREE.Mesh(geo, sc); korp.position.y = h / 2; g.add(korp);
+  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) g.add(walec(V(sx * a / 2, 0, sz * a / 2), V(sx * a / 2, h, sz * a / 2), .035, .035, cz));   // czarne narożniki
+  for (const s of [-1, 1]) { g.add(walec(V(-a / 2, h, s * a / 2), V(a / 2, h, s * a / 2), .03, .03, cz)); g.add(walec(V(s * a / 2, h, -a / 2), V(s * a / 2, h, a / 2), .03, .03, cz)); }
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(a + .12, .14, a + .12), fart); fr.position.y = .07; g.add(fr);   // fartuch przysypany śniegiem
+  const sn = new THREE.Mesh(new THREE.BoxGeometry(a + .3, .08, a + .3), toon('#f4f8fb')); sn.position.y = .02; g.add(sn);
+  // drzwi (przód +z): łuk zamka i klapa
+  const dz = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-.42, .16, 0), V(-.42, 1.3, 0), V(0, 1.62, 0), V(.42, 1.3, 0), V(.42, .16, 0)]), 40, .018, 5), cz); dz.position.z = a / 2 + .075; g.add(dz);
+  const okM = ciepleOkna ? new THREE.MeshBasicMaterial({ color: '#ffd889' }) : toon('#2a3440');
+  for (const [x, z, ry] of [[a / 2 + .075, 0, Math.PI / 2], [-a / 2 - .075, 0, -Math.PI / 2], [0, -a / 2 - .075, Math.PI]]) {
+    const ok = new THREE.Mesh(new THREE.PlaneGeometry(.5, .32), okM); ok.position.set(x, 1.3, z); ok.rotation.y = ry; g.add(ok);
+    const ob = new THREE.Mesh(new THREE.TorusGeometry(1, .06, 4, 4), cz); ob.scale.set(.36, .23, .3); ob.rotation.set(0, ry, Math.PI / 4); ob.position.set(x * 1.003, 1.3, z * 1.003); g.add(ob); }
+  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const k = V(sx * (a / 2 + .9), .02, sz * (a / 2 + .9)); g.add(walec(V(sx * a / 2, h * .8, sz * a / 2), k, .006, .006, lin, 4));   // linki odciągów
+    const sz2 = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .05, 8), cz); sz2.position.copy(k); g.add(sz2); }
+  // komin grzejnika (wentylacja)
+  const kom = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .06, 10), cz); kom.position.set(.4, h + .1, -.4); g.add(kom);
+  return cienie(g);
+}
+
+
+// zaokrąglona bryła (prostopadłościan o miękkich krawędziach – plecak, poduszki fotela): wierzchołki pudełka ściągnięte do superelipsy
+function miekka(a, h, b, r = .35, mat) { const geo = new THREE.BoxGeometry(a, h, b, 10, 10, 10), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) / (a / 2), y = p.getY(i) / (h / 2), z = p.getZ(i) / (b / 2);
+    const n = Math.pow(Math.abs(x) ** 4 + Math.abs(y) ** 4 + Math.abs(z) ** 4, .25), k = 1 - r + r / Math.max(n, 1e-3) * Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+    p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); }
+  geo.computeVertexNormals(); return new THREE.Mesh(geo, mat); }
+const tkanina = (kolor, { pik = 0, kamuflaz = false } = {}) => tekstura(256, 256, (q, w, h) => { q.fillStyle = kolor; q.fillRect(0, 0, w, h);
+  if (kamuflaz) for (let i = 0; i < 26; i++) { q.fillStyle = ['#3e4a2f', '#6b6a45', '#2c3324'][i % 3]; q.beginPath(); const x = (i * 97) % w, y = (i * 61) % h; q.ellipse(x, y, 18 + (i % 4) * 7, 10 + (i % 3) * 6, i, 0, 7); q.fill(); }
+  for (let i = 0; i < 2200; i++) { q.fillStyle = `rgba(${(i % 2) ? '0,0,0' : '255,255,255'},${.03 + (i % 5) * .012})`; q.fillRect((i * 37) % w, (i * 53) % h, 2, 2); }   // splot
+  if (pik) { q.strokeStyle = 'rgba(0,0,0,.28)'; q.lineWidth = 3; for (let y = h / pik; y < h; y += h / pik) { q.beginPath(); q.moveTo(0, y); q.lineTo(w, y); q.stroke(); } } });
+
+// ---------- PLECAK WĘDKARSKI: komora główna z klapą, przednia kieszeń na pudełka, boczne kieszenie (butelka), uchwyt na tubę z wędką, pasy kompresyjne,
+// szelki i uchwyt do noszenia; stoi na podstawie (y = 0), przód +z ----------
+export function plecak({ kolor = '#4b5a3a', akcent = '#e2622a', tuba = true } = {}) {
+  const g = new THREE.Group(), tk = toon('#ffffff', { map: tkanina(kolor) }), ciem = toon('#22291f'), ak = toon(akcent), klamra = toon('#141414'), zam = toon('#1c1c1c');
+  const A = .34, Hh = .5, B = .22;
+  const korp = miekka(A, Hh, B, .3, tk); korp.position.y = Hh / 2; g.add(korp);
+  const klapa = miekka(A * .96, .09, B * 1.02, .5, tk); klapa.position.set(0, Hh - .015, .005); g.add(klapa);
+  const zk = new THREE.Mesh(new THREE.TorusGeometry(1, .04, 5, 30, Math.PI), zam); zk.scale.set(A * .45, .03, B * .5); zk.rotation.x = Math.PI / 2; zk.position.set(0, Hh + .02, 0); g.add(zk);   // zamek klapy
+  // przednia kieszeń z zamkiem w łuk i naszywką
+  const kp = miekka(A * .82, Hh * .42, .07, .45, tk); kp.position.set(0, Hh * .27, B / 2 + .02); g.add(kp);
+  const luk = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-A * .38, Hh * .1, 0), V(-A * .3, Hh * .4, 0), V(0, Hh * .47, 0), V(A * .3, Hh * .4, 0), V(A * .38, Hh * .1, 0)]), 30, .005, 5), zam); luk.position.z = B / 2 + .057; g.add(luk);
+  for (const s of [-1, 1]) { const ch = new THREE.Mesh(new THREE.BoxGeometry(.014, .04, .008), ak); ch.position.set(s * A * .27, Hh * .4, B / 2 + .06); g.add(ch); }   // suwaki
+  const nasz = new THREE.Mesh(new THREE.BoxGeometry(.1, .035, .006), ak); nasz.position.set(0, Hh * .6, B / 2 + .003); g.add(nasz);
+  // pasy kompresyjne z klamrami (przód)
+  for (const s of [-1, 1]) { const ps = new THREE.Mesh(new THREE.BoxGeometry(.03, Hh * .55, .006), ciem); ps.position.set(s * A * .3, Hh * .62, B / 2 + .006); g.add(ps);
+    const kl = new THREE.Mesh(new THREE.BoxGeometry(.04, .03, .014), klamra); kl.position.set(s * A * .3, Hh * .52, B / 2 + .012); g.add(kl); }
+  // boczne kieszenie: lewa z butelką, prawa z uchwytem na tubę z wędką
+  const kb = miekka(.06, Hh * .35, B * .7, .5, toon('#ffffff', { map: tkanina('#3a4730') })); kb.position.set(-A / 2 - .025, Hh * .2, 0); g.add(kb);
+  const but = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .2, 14), toon('#2f6fd0')); but.position.set(-A / 2 - .03, Hh * .3, 0); g.add(but);
+  const nak = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .025, 12), toon('#1a1a1a')); nak.position.set(-A / 2 - .03, Hh * .3 + .11, 0); g.add(nak);
+  if (tuba) { const tb = new THREE.Mesh(new THREE.CylinderGeometry(.038, .038, .78, 16), toon('#2a2d33')); tb.position.set(A / 2 + .045, .39, -.02); g.add(tb);
+    const kor = new THREE.Mesh(new THREE.CylinderGeometry(.041, .041, .05, 16), ak); kor.position.set(A / 2 + .045, .79, -.02); g.add(kor);
+    for (const y of [.12, Hh * .75]) { const pa = new THREE.Mesh(new THREE.TorusGeometry(.044, .007, 5, 18), ciem); pa.rotation.x = Math.PI / 2; pa.position.set(A / 2 + .045, y, -.02); g.add(pa); } }
+  // szelki (tył) i uchwyt do noszenia
+  for (const s of [-1, 1]) { const sz = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(s * .07, Hh * .92, -B / 2), V(s * .1, Hh * .7, -B / 2 - .05), V(s * .12, Hh * .35, -B / 2 - .055), V(s * .13, .06, -B / 2 - .02)]), 20, .022, 6), ciem); sz.scale.x = 1; g.add(sz); }
+  const uch = new THREE.Mesh(new THREE.TorusGeometry(.04, .009, 6, 16, Math.PI), ciem); uch.position.set(0, Hh + .045, -B * .3); g.add(uch);
+  const dno = miekka(A * 1.02, .04, B * 1.02, .4, ciem); dno.position.y = .02; g.add(dno);   // gumowane dno
+  return cienie(g);
+}
+
+// ---------- FOTEL WĘDKARSKI (składany, z regulowanymi nogami i talerzykami do błota): rama z rur, pikowane siedzisko i oparcie (kamuflaż),
+// podłokietniki; przód +z, siedzisko ok. 45 cm nad ziemią ----------
+export function fotel({ kolor = '#56603f' } = {}) {
+  const g = new THREE.Group(), rama = toon('#1f2124'), tk = toon('#ffffff', { map: tkanina(kolor, { pik: 4, kamuflaz: true }) }), gum = toon('#111111'), stal = toon('#9aa4ad');
+  const S = .5, Gl = .46, Y = .44;
+  const sied = miekka(S, .09, Gl, .45, tk); sied.position.set(0, Y, 0); g.add(sied);
+  const opar = miekka(S, .62, .09, .45, tk); opar.position.set(0, Y + .33, -Gl / 2 + .02); opar.rotation.x = -.22; g.add(opar);
+  const zagl = miekka(S * .7, .14, .1, .5, tk); zagl.position.set(0, Y + .68, -Gl / 2 - .055); zagl.rotation.x = -.22; g.add(zagl);   // poduszka pod głowę
+  // rama boczna: rura pod siedziskiem i w górę do oparcia
+  for (const s of [-1, 1]) { const x = s * (S / 2 + .015);
+    g.add(walec(V(x, Y - .05, Gl / 2 - .02), V(x, Y - .05, -Gl / 2 + .03), .014, .014, rama));
+    g.add(walec(V(x, Y - .05, -Gl / 2 + .03), V(x, Y + .6, -Gl / 2 - .12), .014, .014, rama));
+    g.add(walec(V(x, Y + .2, -Gl / 2 - .03), V(x, Y + .2, Gl / 2 - .06), .012, .012, rama));   // podłokietnik
+    const pp = miekka(.05, .03, .3, .5, gum); pp.position.set(x, Y + .215, .0); g.add(pp);
+    g.add(walec(V(x, Y + .2, Gl / 2 - .06), V(x, Y - .05, Gl / 2 - .08), .012, .012, rama));
+    // nogi: tuleja z pokrętłem, rura teleskopowa, talerzyk
+    for (const zz of [Gl / 2 - .04, -Gl / 2 + .05]) { const top = V(x, Y - .05, zz), dol = V(x + s * .07, 0, zz + (zz > 0 ? .06 : -.06));
+      g.add(walec(top, top.clone().lerp(dol, .45), .016, .016, rama)); g.add(walec(top.clone().lerp(dol, .45), dol, .011, .011, stal));
+      const pk = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .018, 10), toon('#e2622a')); pk.position.copy(top.clone().lerp(dol, .42)); pk.position.x += s * .02; pk.rotation.z = Math.PI / 2; g.add(pk);
+      const tal = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .015, 16), gum); tal.position.copy(dol); tal.position.y = .008; g.add(tal); } }
+  return cienie(g);
+}
+
+export const PREZENTY = { prezent, choinka, okulary, pasBiodrowy, echosonda, namiot, plecak, fotel };
