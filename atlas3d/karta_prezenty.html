@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Karta rekwizytów: prezenty</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<!-- Kontrola modeli z prezenty.js: każdy z trzech stron. Render: node atlas3d/render_makieta.mjs karta_prezenty -->
+<link rel="stylesheet" href="styl3d.css">
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<script type="module">
+import { THREE, add, kam, postaw, wedkarz3d, okon3d, uruchom, wstaw, ustawSufit } from './silnik.js';
+import { podbierak3d } from './rekwizyty.js';
+import { prezent, choinka, okulary, pasBiodrowy, plecak, fotel } from './prezenty.js';
+import { ZIMOWE_JEZIORO_B, MIEJSCA_B as M } from './swiat_lod_bezp.js';
+import { LOD_G } from './swiat_lod.js';
+const P = [2, -2];
+const OB = [
+  ['prezent', () => { wstaw(prezent({ a: .45, b: .32, c: .34 }), P[0], P[1], { y: LOD_G }); }, .9, .25],
+  ['choinka', () => { wstaw(choinka({ h: 2.7 }), P[0], P[1], { y: LOD_G }); }, 5.2, 1.4],
+  ['plecak', () => { wstaw(plecak(), P[0], P[1], { y: LOD_G }); }, 1.4, .35],
+  ['fotel', () => { wstaw(fotel(), P[0], P[1], { y: LOD_G }); }, 2.0, .5],
+  ['wędkarz: pas', () => { const w = postaw(wedkarz3d(1.9, { kierunek: 0, st: { mina: 'skupiony', bezWedki: true } }), P[0], LOD_G, P[1]); w.userData.postac.miednica.add(pasBiodrowy(1.9)); w.userData.postac.glowa.add(okulary(1.9)); }, 1.3, .9],
+  ['wędkarz: okulary', () => { const w = postaw(wedkarz3d(1.9, { kierunek: 0, st: { mina: 'skupiony', bezWedki: true } }), P[0], LOD_G, P[1]); w.userData.postac.miednica.add(pasBiodrowy(1.9)); w.userData.postac.glowa.add(okulary(1.9)); }, .95, 1.62],
+  ['podbierak', () => { const pb = podbierak3d({ r: .3, gl: .38, dlS: 1.5 }); add(pb, 0, 0, 0); pb.userData.ustaw(new THREE.Vector3(P[0], LOD_G + .6, P[1]), new THREE.Vector3(P[0] + .9, LOD_G + 1.3, P[1]), { worek: 1.35 });
+    const r = postaw(okon3d(.26, { mina: 'czujny' }), P[0], LOD_G + .4, P[1]); r.userData.ruch = () => ({ x: P[0], y: LOD_G + .4, z: P[1] }); }, 1.6, .5],
+];
+const KATY = [0, Math.PI / 2, Math.PI * .8];
+const SC = {}; let n = 0; const kadry = [];
+for (const [nazwa, buduj, d, y] of OB) for (const a of KATY) { const k = ++n;
+  SC[k] = () => { ZIMOWE_JEZIORO_B(); ustawSufit(5); buduj(); kam([P[0] + Math.sin(a) * d, LOD_G + y + d * .25, P[1] + Math.cos(a) * d], [P[0], LOD_G + y, P[1]], { fov: 45 });
+    return `<div class="karta" style="top:1500px">${nazwa}</div>`; };
+  kadry.push([k, .5]); }
+uruchom({ sceny: SC, liczba: n, tytul: 'KARTA <b>PREZENTY</b>', kadry });
+</script>
+</body>
+</html>

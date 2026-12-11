@@ -33,21 +33,34 @@ export function prezent({ a = .4, b = .3, c = .3, kolor = '#d8342b', wstazka = '
 
 // ---------- CHOINKA: świerk w śniegu, bombki, łańcuch lampek i gwiazda ----------
 export function choinka({ h = 2.6, bombki = ['#d8342b', '#f2c230', '#2f6fd0', '#e8e8f0'] } = {}) {
-  const g = new THREE.Group(), igly = toon('#1f5a37'), igly2 = toon('#2a6e44'), snieg = toon('#f4f8fb'), pien = toon('#5e3d22');
+  const g = new THREE.Group(), igly = toon('#1f5a37'), igly2 = toon('#2a6e44'), snieg = toon('#ffffff', { emissive: '#b9c6d0' }), pien = toon('#5e3d22');   // śnieg jasny także od spodu (nie szary jak kamienie)
   g.add(walec(V(0, 0, 0), V(0, h * .2, 0), h * .045, h * .04, pien));
-  const N = 5;
+  const N = 5; let szczyt = 0;
   for (let i = 0; i < N; i++) { const u = i / N, r = h * .36 * (1 - u * .78), y0 = h * (.12 + u * .62), hh = h * .3 * (1 - u * .35);
-    const k = new THREE.Mesh(new THREE.ConeGeometry(r, hh, 14, 1), i % 2 ? igly2 : igly); k.position.y = y0 + hh / 2; g.add(k);
-    const s = new THREE.Mesh(new THREE.ConeGeometry(r * .55, hh * .5, 14, 1, true), snieg); s.position.y = y0 + hh * .76; g.add(s);   // śnieg na gałęziach
-    // bombki i lampki na obwodzie piętra
+    // piętro gałęzi: stożek z ząbkowanym brzegiem (końce gałęzi), lekko opadającym
+    const geo = new THREE.ConeGeometry(r, hh, 28, 3), p = geo.attributes.position;
+    for (let k = 0; k < p.count; k++) { const x = p.getX(k), z = p.getZ(k), y = p.getY(k), d = Math.hypot(x, z); if (d < 1e-4) continue;
+      const al = Math.atan2(z, x), zab = 1 + .09 * Math.max(0, Math.cos(al * 14)) * (d / r), opad = y < -hh / 2 + 1e-3 ? -hh * .06 * Math.max(0, Math.cos(al * 14)) : 0;
+      p.setXYZ(k, x * zab, y + opad, z * zab); }
+    geo.computeVertexNormals();
+    const k = new THREE.Mesh(geo, i % 2 ? igly2 : igly); k.position.y = y0 + hh / 2; g.add(k); szczyt = y0 + hh;
+    // śnieg: płaskie czapy na końcach gałęzi (na odsłoniętym pasie piętra)
+    const ns = 9 + Math.round(5 * (1 - u));
+    for (let k2 = 0; k2 < ns; k2++) { const al = (k2 + .5) / ns * Math.PI * 2 + i, hs = hh * (.18 + .1 * (k2 % 2)), rr = r * (1 - hs / hh) * .97;
+      const c = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 6), snieg); c.scale.set(r * .1, h * .01, r * .07); c.position.set(Math.cos(al) * rr, y0 + hs + h * .006, Math.sin(al) * rr);
+      c.rotation.set(0, -al, Math.atan(r / hh) * .9); g.add(c); }
+    // bombki wiszą pod końcami gałęzi, lampki na obwodzie wyżej
     const nb = Math.round(5 + 3 * (1 - u));
-    for (let k2 = 0; k2 < nb; k2++) { const al = k2 / nb * Math.PI * 2 + i * .7, rr = r * .92, y = y0 + hh * .08;
-      const b = new THREE.Mesh(new THREE.SphereGeometry(h * .028, 12, 10), toon(bombki[(k2 + i) % bombki.length])); b.position.set(Math.cos(al) * rr, y, Math.sin(al) * rr); g.add(b);
-      const l = new THREE.Mesh(new THREE.SphereGeometry(h * .011, 8, 6), new THREE.MeshBasicMaterial({ color: k2 % 2 ? '#ffe38a' : '#ffb35c' })); const al2 = al + Math.PI / nb, y2 = y0 + hh * .42;
-      const r2 = r * (1 - .42) * .98 + .01; l.position.set(Math.cos(al2) * r2, y2, Math.sin(al2) * r2); g.add(l); } }
-  // gwiazda na czubku
-  const sh = new THREE.Shape(); for (let k = 0; k < 10; k++) { const al = k / 10 * Math.PI * 2 + Math.PI / 2, r = (k % 2 ? .45 : 1) * h * .07; k ? sh.lineTo(Math.cos(al) * r, Math.sin(al) * r) : sh.moveTo(Math.cos(al) * r, Math.sin(al) * r); }
-  const gw = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * .02, bevelEnabled: false }), toon('#ffd23a')); gw.position.set(0, h * .99, -h * .01); g.add(gw);
+    for (let k2 = 0; k2 < nb; k2++) { const al = k2 / nb * Math.PI * 2 + i * .7, rr = r * .9, y = y0 + hh * .02;
+      const b = new THREE.Mesh(new THREE.SphereGeometry(h * .026, 12, 10), toon(bombki[(k2 + i) % bombki.length])); b.position.set(Math.cos(al) * rr, y - h * .022, Math.sin(al) * rr); g.add(b);
+      const zaw = new THREE.Mesh(new THREE.CylinderGeometry(h * .006, h * .006, h * .01, 8), toon('#d9b23a')); zaw.position.set(b.position.x, y + h * .004, b.position.z); g.add(zaw);
+      const al2 = al + Math.PI / nb, hl = hh * .45, r2 = r * (1 - hl / hh) * 1.01;
+      const l = new THREE.Mesh(new THREE.SphereGeometry(h * .01, 8, 6), new THREE.MeshBasicMaterial({ color: k2 % 2 ? '#ffe38a' : '#ffb35c' })); l.position.set(Math.cos(al2) * r2, y0 + hl, Math.sin(al2) * r2); g.add(l); } }
+  // gwiazda na czubku, osadzona na trzpieniu
+  g.add(walec(V(0, szczyt - h * .02, 0), V(0, szczyt + h * .04, 0), h * .008, h * .006, toon('#d9b23a')));
+  const sh = new THREE.Shape(); for (let k = 0; k < 10; k++) { const al = k / 10 * Math.PI * 2 + Math.PI / 2, r = (k % 2 ? .42 : 1) * h * .065; k ? sh.lineTo(Math.cos(al) * r, Math.sin(al) * r) : sh.moveTo(Math.cos(al) * r, Math.sin(al) * r); }
+  const gw = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * .016, bevelEnabled: true, bevelThickness: h * .004, bevelSize: h * .004, bevelSegments: 1 }), toon('#ffd23a'));
+  gw.position.set(0, szczyt + h * .085, -h * .008); g.add(gw); g.userData.gwiazda = gw;
   return cienie(g);
 }
 
@@ -61,7 +74,7 @@ export function okulary(H = 1.9, { oprawka = '#1d1d22', szklo = '#3d6f8f' } = {}
   for (const s of [-1, 1]) {
     const so = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), szM); so.rotation.x = Math.PI / 2; so.scale.set(R * 1.3, R * .3, R * .82); so.position.set(s * .043 * H, .008 * H, Z - R * .3); g.add(so);   // szkło lekko wypukłe
     const ob = new THREE.Mesh(new THREE.TorusGeometry(1, .07, 6, 28), om); ob.scale.set(R * 1.3, R * .82, R); ob.position.set(s * .043 * H, .008 * H, Z - R * .3); g.add(ob);
-    g.add(walec(V(s * .082 * H, .016 * H, Z - R * .4), V(s * .104 * H, .012 * H, -.005 * H), .0045 * H, .004 * H, om));   // zausznik do ucha
+    g.add(walec(V(s * .082 * H, .016 * H, Z - R * .4), V(s * .1 * H, .034 * H, -.02 * H), .0045 * H, .004 * H, om));   // zausznik do ucha
   }
   g.add(walec(V(-.012 * H, .022 * H, Z - R * .22), V(.012 * H, .022 * H, Z - R * .22), .004 * H, .004 * H, om));   // mostek
   g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g;
@@ -75,12 +88,10 @@ export function pasBiodrowy(H = 1.9, { kolor = '#3a4a3c', akcent = '#e2622a', y 
   const kl = new THREE.Mesh(new THREE.BoxGeometry(.05 * H, .028 * H, .012 * H), toonP('#1a1a1a')); kl.position.set(.04 * H, y * H, .097 * H); g.add(kl);   // klamra
   // torba na biodrze (z przodu i z boku): zaokrąglony korpus, zamek, kieszeń z klapą, logo-pasek w kolorze akcentu
   const T = new THREE.Group(); T.position.set(-.06 * H, y * H - .035 * H, .095 * H); T.rotation.y = -.45; g.add(T);
-  const korp = new THREE.Mesh(new THREE.BoxGeometry(.15 * H, .1 * H, .06 * H, 3, 3, 3), tk);
-  { const p = korp.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i); if (z > 0) p.setZ(i, z * (1 - .35 * (p.getX(i) / (.075 * H)) ** 2)); } korp.geometry.computeVertexNormals(); }
-  T.add(korp);
-  const zam = new THREE.Mesh(new THREE.BoxGeometry(.15 * H, .006 * H, .062 * H), ciem); zam.position.y = .045 * H; T.add(zam);
-  const kie = new THREE.Mesh(new THREE.BoxGeometry(.11 * H, .05 * H, .014 * H), tk); kie.position.set(0, -.012 * H, .033 * H); T.add(kie);
-  const klap = new THREE.Mesh(new THREE.BoxGeometry(.114 * H, .018 * H, .018 * H), ak); klap.position.set(0, .016 * H, .035 * H); T.add(klap);
+  const korp = miekka(.15 * H, .1 * H, .06 * H, .45, tk); T.add(korp);
+  const zam = miekka(.13 * H, .006 * H, .05 * H, .5, ciem); zam.position.y = .047 * H; T.add(zam);
+  const kie = miekka(.11 * H, .05 * H, .016 * H, .5, tk); kie.position.set(0, -.012 * H, .032 * H); T.add(kie);
+  const klap = miekka(.114 * H, .02 * H, .02 * H, .5, ak); klap.position.set(0, .015 * H, .036 * H); T.add(klap);
   // kabura ze szczypcami (prawy bok) i butelka w siatce (lewy bok)
   const kab = new THREE.Mesh(new THREE.BoxGeometry(.03 * H, .075 * H, .02 * H), ciem); kab.position.set(.115 * H, y * H - .04 * H, .045 * H); kab.rotation.y = .9; g.add(kab);
   const szcz = walec(V(.115 * H, y * H, .045 * H), V(.12 * H, y * H + .04 * H, .05 * H), .006 * H, .006 * H, ak); g.add(szcz);
@@ -174,9 +185,11 @@ export function plecak({ kolor = '#4b5a3a', akcent = '#e2622a', tuba = true } = 
   const kb = miekka(.06, Hh * .35, B * .7, .5, toon('#ffffff', { map: tkanina('#3a4730') })); kb.position.set(-A / 2 - .025, Hh * .2, 0); g.add(kb);
   const but = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .2, 14), toon('#2f6fd0')); but.position.set(-A / 2 - .03, Hh * .3, 0); g.add(but);
   const nak = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .025, 12), toon('#1a1a1a')); nak.position.set(-A / 2 - .03, Hh * .3 + .11, 0); g.add(nak);
-  if (tuba) { const tb = new THREE.Mesh(new THREE.CylinderGeometry(.038, .038, .78, 16), toon('#2a2d33')); tb.position.set(A / 2 + .045, .39, -.02); g.add(tb);
-    const kor = new THREE.Mesh(new THREE.CylinderGeometry(.041, .041, .05, 16), ak); kor.position.set(A / 2 + .045, .79, -.02); g.add(kor);
-    for (const y of [.12, Hh * .75]) { const pa = new THREE.Mesh(new THREE.TorusGeometry(.044, .007, 5, 18), ciem); pa.rotation.x = Math.PI / 2; pa.position.set(A / 2 + .045, y, -.02); g.add(pa); } }
+  if (tuba) { const tb = new THREE.Mesh(new THREE.CylinderGeometry(.038, .038, .72, 16), toon('#2a2d33')); tb.position.set(A / 2 + .045, .37, -.02); g.add(tb);
+    const kor = new THREE.Mesh(new THREE.CylinderGeometry(.041, .041, .05, 16), ak); kor.position.set(A / 2 + .045, .745, -.02); g.add(kor);
+    for (const y of [.12, Hh * .72]) { const pa = new THREE.Mesh(new THREE.TorusGeometry(.044, .008, 5, 18), ciem); pa.rotation.x = Math.PI / 2; pa.position.set(A / 2 + .045, y, -.02); g.add(pa);
+      const ps = new THREE.Mesh(new THREE.BoxGeometry(.05, .024, .05), ciem); ps.position.set(A / 2 - .005, y, -.02); g.add(ps);
+      const kl = new THREE.Mesh(new THREE.BoxGeometry(.012, .03, .036), klamra); kl.position.set(A / 2 + .002, y, .02); g.add(kl); } }
   // szelki (tył) i uchwyt do noszenia
   for (const s of [-1, 1]) { const sz = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(s * .07, Hh * .92, -B / 2), V(s * .1, Hh * .7, -B / 2 - .05), V(s * .12, Hh * .35, -B / 2 - .055), V(s * .13, .06, -B / 2 - .02)]), 20, .022, 6), ciem); sz.scale.x = 1; g.add(sz); }
   const uch = new THREE.Mesh(new THREE.TorusGeometry(.04, .009, 6, 16, Math.PI), ciem); uch.position.set(0, Hh + .045, -B * .3); g.add(uch);
@@ -186,24 +199,34 @@ export function plecak({ kolor = '#4b5a3a', akcent = '#e2622a', tuba = true } = 
 
 // ---------- FOTEL WĘDKARSKI (składany, z regulowanymi nogami i talerzykami do błota): rama z rur, pikowane siedzisko i oparcie (kamuflaż),
 // podłokietniki; przód +z, siedzisko ok. 45 cm nad ziemią ----------
-export function fotel({ kolor = '#56603f' } = {}) {
-  const g = new THREE.Group(), rama = toon('#1f2124'), tk = toon('#ffffff', { map: tkanina(kolor, { pik: 4, kamuflaz: true }) }), gum = toon('#111111'), stal = toon('#9aa4ad');
-  const S = .5, Gl = .46, Y = .44;
-  const sied = miekka(S, .09, Gl, .45, tk); sied.position.set(0, Y, 0); g.add(sied);
-  const opar = miekka(S, .62, .09, .45, tk); opar.position.set(0, Y + .33, -Gl / 2 + .02); opar.rotation.x = -.22; g.add(opar);
-  const zagl = miekka(S * .7, .14, .1, .5, tk); zagl.position.set(0, Y + .68, -Gl / 2 - .055); zagl.rotation.x = -.22; g.add(zagl);   // poduszka pod głowę
-  // rama boczna: rura pod siedziskiem i w górę do oparcia
-  for (const s of [-1, 1]) { const x = s * (S / 2 + .015);
-    g.add(walec(V(x, Y - .05, Gl / 2 - .02), V(x, Y - .05, -Gl / 2 + .03), .014, .014, rama));
-    g.add(walec(V(x, Y - .05, -Gl / 2 + .03), V(x, Y + .6, -Gl / 2 - .12), .014, .014, rama));
-    g.add(walec(V(x, Y + .2, -Gl / 2 - .03), V(x, Y + .2, Gl / 2 - .06), .012, .012, rama));   // podłokietnik
-    const pp = miekka(.05, .03, .3, .5, gum); pp.position.set(x, Y + .215, .0); g.add(pp);
-    g.add(walec(V(x, Y + .2, Gl / 2 - .06), V(x, Y - .05, Gl / 2 - .08), .012, .012, rama));
-    // nogi: tuleja z pokrętłem, rura teleskopowa, talerzyk
-    for (const zz of [Gl / 2 - .04, -Gl / 2 + .05]) { const top = V(x, Y - .05, zz), dol = V(x + s * .07, 0, zz + (zz > 0 ? .06 : -.06));
-      g.add(walec(top, top.clone().lerp(dol, .45), .016, .016, rama)); g.add(walec(top.clone().lerp(dol, .45), dol, .011, .011, stal));
-      const pk = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .018, 10), toon('#e2622a')); pk.position.copy(top.clone().lerp(dol, .42)); pk.position.x += s * .02; pk.rotation.z = Math.PI / 2; g.add(pk);
-      const tal = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .015, 16), gum); tal.position.copy(dol); tal.position.y = .008; g.add(tal); } }
+export function fotel({ kolor = '#56603f', odchyl = .25 } = {}) {
+  const g = new THREE.Group(), rama = toon('#1f2124'), tk = toon('#ffffff', { map: tkanina(kolor, { pik: 4, kamuflaz: true }) }), gum = toon('#111111'), stal = toon('#9aa4ad'), pom = toon('#e2622a');
+  const S = .5, Gl = .46, Y = .44, RR = .014, X = S / 2 + RR;
+  // siedzisko leży na ramie (rury boczne tuż pod nim)
+  const sied = miekka(S, .09, Gl, .45, tk); sied.position.set(0, Y + .045, 0); g.add(sied);
+  for (const s of [-1, 1]) g.add(walec(V(s * X, Y, Gl / 2 - .03), V(s * X, Y, -Gl / 2 + .02), RR, RR, rama));
+  g.add(walec(V(-X, Y, Gl / 2 - .03), V(X, Y, Gl / 2 - .03), RR, RR, rama)); g.add(walec(V(-X, Y, -Gl / 2 + .02), V(X, Y, -Gl / 2 + .02), RR, RR, rama));   // poprzeczki
+  // oparcie: rama i poduszka obracają się razem wokół tylnej poprzeczki (zawias z pokrętłem)
+  const op = new THREE.Group(); op.position.set(0, Y, -Gl / 2 + .02); op.rotation.x = -odchyl; g.add(op);
+  const OH = .66;
+  for (const s of [-1, 1]) { op.add(walec(V(s * X, 0, 0), V(s * X, OH, 0), RR, RR, rama));
+    const zw = new THREE.Mesh(new THREE.CylinderGeometry(.026, .026, .03, 14), rama); zw.rotation.z = Math.PI / 2; zw.position.set(s * (X + .012), Y, -Gl / 2 + .02); g.add(zw);   // zawias
+    const pk = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .02, 10), pom); pk.rotation.z = Math.PI / 2; pk.position.set(s * (X + .035), Y, -Gl / 2 + .02); g.add(pk); }   // pokrętło regulacji
+  op.add(walec(V(-X, OH, 0), V(X, OH, 0), RR, RR, rama));
+  const opar = miekka(S, OH - .04, .085, .45, tk); opar.position.set(0, OH / 2 + .03, .045); op.add(opar);   // poduszka przed rurami ramy
+  const zagl = miekka(S * .66, .14, .1, .5, tk); zagl.position.set(0, OH + .06, .05); op.add(zagl);
+  op.add(walec(V(-.1, OH, .01), V(-.1, OH + .04, .04), .006, .006, rama)); op.add(walec(V(.1, OH, .01), V(.1, OH + .04, .04), .006, .006, rama));   // mocowanie zagłówka
+  // podłokietniki: od ramy oparcia (wys. ok. 22 cm nad siedziskiem) do przodu i w dół do ramy siedziska
+  const yA = Y + .22;
+  for (const s of [-1, 1]) { const tyl = V(s * X, yA, -Gl / 2 + .02 - Math.tan(odchyl) * .22), przod = V(s * X, yA, Gl / 2 - .07);
+    g.add(walec(tyl, przod, RR * .9, RR * .9, rama)); g.add(walec(przod, V(s * X, Y, Gl / 2 - .1), RR * .9, RR * .9, rama));
+    const pp = miekka(.045, .028, .27, .5, gum); pp.position.set(s * X, yA + RR + .012, (tyl.z + przod.z) / 2 + .02); g.add(pp); }
+  // nogi: tuleja przy narożniku ramy, pokrętło, rura teleskopowa i talerzyk do błota; nogi lekko rozstawione
+  for (const s of [-1, 1]) for (const zz of [Gl / 2 - .03, -Gl / 2 + .02]) {
+    const top = V(s * X, Y, zz), dol = V(s * (X + .06), 0, zz + (zz > 0 ? .07 : -.07)), sr = top.clone().lerp(dol, .42);
+    const tul = walec(top, sr, .019, .019, rama); g.add(tul); g.add(walec(sr, dol, .012, .012, stal));
+    const pk = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .02, 10), pom); pk.position.copy(sr.clone().lerp(top, .15)); pk.position.x += s * .022; pk.rotation.z = Math.PI / 2; g.add(pk);
+    const tal = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .014, 18), gum); tal.position.set(dol.x, .007, dol.z); g.add(tal); }
   return cienie(g);
 }
 

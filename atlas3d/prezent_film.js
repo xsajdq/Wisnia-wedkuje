@@ -34,10 +34,10 @@ function klucze() {
     [T(3, 3.8), [sx - 1.8, yS + 1.45, sz + .6], [sx, yS + 1.3, sz]],
     [T(4, .8), [sx - 1.25, yS + 1.75, sz + .3], [sx, yS + 1.62, sz]],                          // 4: okulary – twarz
     [T(4, 4.0), [sx - 1.15, yS + 1.75, sz + .42], [sx, yS + 1.62, sz]],
-    [T(5, 1.0), [sx - 2.6, yS + 1.1, sz + 1.3], [sx, yS + .75, sz]],                            // 5: wodery – cała postać w wodzie
-    [T(5, 4.6), [sx - 2.7, yS + 1.15, sz + 1.0], [sx, yS + .75, sz]],
-    [T(6, 1.0), [bx + 1.8, yb + .95, bz + 1.6], [bx + .05, yb + .02, bz + .62]],                // 6: plecak na brzegu (od strony wody)
-    [T(6, 4.6), [bx + 1.7, yb + .92, bz + 1.75], [bx + .05, yb + .02, bz + .62]],
+    [T(5, 1.0), [sx - 2.5, yS + 1.75, sz - 1.5], [sx, yS + .82, sz]],                            // 5: wodery – cała postać w wodzie
+    [T(5, 4.6), [sx - 2.6, yS + 1.8, sz - 1.2], [sx, yS + .82, sz]],
+    [T(6, 1.0), [bx + 1.85, yb + .95, bz + 1.9], [bx + .1, yb + .02, bz + .92]],                // 6: plecak na brzegu (od strony wody)
+    [T(6, 4.6), [bx + 1.75, yb + .92, bz + 2.05], [bx + .1, yb + .02, bz + .92]],
     [T(7, .9), [bx + 2.0, yb + 1.0, bz - .6], [bx, yb + .45, bz + .1]],                          // 7: fotel (i plecak obok)
     [T(7, 3.6), [bx + 1.9, yb + .95, bz - .8], [bx, yb + .45, bz + .1]],
     [T(8, .9), [sx - 3.0, yS + 1.3, sz + 2.4], [sx - .45, yS + .45, sz + .3]],                    // 8: podbierak
@@ -81,7 +81,7 @@ function UJECIE(n) {
   // brzeg strumienia: fotel wędkarski przodem do wody i plecak obok
   const [bx, bz] = BR, yb = TEREN(bx, bz);
   wstaw(fotel(), bx, bz, { y: yb - .01, rot: Math.PI / 2 - .35, cienie: true });
-  wstaw(plecak(), bx + .05, bz + .6, { y: TEREN(bx + .05, bz + .6) - .01, rot: .98, cienie: true });
+  wstaw(plecak(), bx + .1, bz + .9, { y: TEREN(bx + .1, bz + .9) - .01, rot: .98, cienie: true });
   // podbierak: leży na brzegu przy fotelu, w scenie 8 wędkarz trzyma go lewą ręką, obręcz w wodzie przed nim
   const pb = podbierak3d({ r: .3, gl: .38, dlS: 1.5 }); add(pb, 0, 0, 0);
   const [sx, sz] = ST, yS = YS();
