@@ -86,7 +86,7 @@ function UJECIE(n) {
   const pb = podbierak3d({ r: .3, gl: .38, dlS: 1.5 }); add(pb, 0, 0, 0);
   const [sx, sz] = ST, yS = YS();
   const podbF = g => { const w = sm((g - T(8, -.6)) / .8);
-    const lez = [V3(bx - .7, TEREN(bx - .7, bz + .2) + .02, bz + .2), V3(bx - .9, TEREN(bx - .9, bz + 1.6) + .05, bz + 1.6)];   /* leży na brzegu za fotelem */
+    const lez = [V3(bx - .2, TEREN(bx - .2, bz + 1.45) + .02, bz + 1.45), V3(bx - .35, TEREN(bx - .35, bz + 2.95) + .05, bz + 2.95)];   /* leży na brzegu obok plecaka */
     const tr = [V3(sx - .85, YW + .42, sz + .55), V3(sx - .2, yS + .98, sz + .2)];   /* obręcz uniesiona nad wodę, worek z rybą */
     const sr = lez[0].clone().lerp(tr[0], w), dl = lez[1].clone().lerp(tr[1], w);
     pb.userData.ustaw(sr, dl, { worek: 1 + .35 * w }); st2.celL = w > .02 ? tr[1] : null; st2.wL = w; st2.chwytL = .95; };
