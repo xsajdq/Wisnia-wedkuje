@@ -199,7 +199,7 @@ export function plecak({ kolor = '#4b5a3a', akcent = '#e2622a', tuba = true } = 
 
 // ---------- FOTEL WĘDKARSKI (składany, z regulowanymi nogami i talerzykami do błota): rama z rur, pikowane siedzisko i oparcie (kamuflaż),
 // podłokietniki; przód +z, siedzisko ok. 45 cm nad ziemią ----------
-export function fotel({ kolor = '#56603f', odchyl = .25 } = {}) {
+export function fotel({ kolor = '#56603f', odchyl = .25, grunt = null } = {}) {   // grunt(lx, lz): wysokość gruntu pod nogą względem podstawy (nogi teleskopowe same się wysuwają)
   const g = new THREE.Group(), rama = toon('#1f2124'), tk = toon('#ffffff', { map: tkanina(kolor, { pik: 4, kamuflaz: true }) }), gum = toon('#111111'), stal = toon('#9aa4ad'), pom = toon('#e2622a');
   const S = .5, Gl = .46, Y = .44, RR = .014, X = S / 2 + RR;
   // siedzisko leży na ramie (rury boczne tuż pod nim)
@@ -223,10 +223,11 @@ export function fotel({ kolor = '#56603f', odchyl = .25 } = {}) {
     const pp = miekka(.045, .028, .27, .5, gum); pp.position.set(s * X, yA + RR + .012, (tyl.z + przod.z) / 2 + .02); g.add(pp); }
   // nogi: tuleja przy narożniku ramy, pokrętło, rura teleskopowa i talerzyk do błota; nogi lekko rozstawione
   for (const s of [-1, 1]) for (const zz of [Gl / 2 - .03, -Gl / 2 + .02]) {
-    const top = V(s * X, Y, zz), dol = V(s * (X + .06), 0, zz + (zz > 0 ? .07 : -.07)), sr = top.clone().lerp(dol, .42);
+    const dx = s * (X + .06), dz = zz + (zz > 0 ? .07 : -.07), gy = grunt ? grunt(dx, dz) : 0;
+    const top = V(s * X, Y, zz), dol = V(dx, gy, dz), sr = top.clone().lerp(V(dx, 0, dz), .42);
     const tul = walec(top, sr, .019, .019, rama); g.add(tul); g.add(walec(sr, dol, .012, .012, stal));
     const pk = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .02, 10), pom); pk.position.copy(sr.clone().lerp(top, .15)); pk.position.x += s * .022; pk.rotation.z = Math.PI / 2; g.add(pk);
-    const tal = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .014, 18), gum); tal.position.set(dol.x, .007, dol.z); g.add(tal); }
+    const tal = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .014, 18), gum); tal.position.set(dol.x, gy + .007, dol.z); g.add(tal); }
   return cienie(g);
 }
 
