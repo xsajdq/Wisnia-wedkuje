@@ -41,3 +41,15 @@ Fotel wędkarski. Wygodnie przez cały dzień nad wodą.
 Podbierak z gumowaną siatką. Ryba bezpiecznie trafia na brzeg i łatwo ją wypuścić.
 I prezent, który może uratować życie: kombinezon wypornościowy. Ciepły i trzyma na wodzie.
 Wyślij to komuś, kto nie wie, co Ci kupić.
+
+## Lektor v3 (dla kupującego, z metodą połowu – decyzja użytkownika)
+Nie wiesz, co kupić wędkarzowi? Najpierw sprawdź, jak łowi: spinningiem, feederem czy na spławik.
+Pas biodrowy, dla spinningisty. Przynęty i szczypce ma zawsze przy sobie.
+Kamizelka wędkarska, do spinningu i muchy. Wszystko ma pod ręką w kieszeniach.
+Okulary polaryzacyjne, przy każdej metodzie. Bez odblasków zobaczy rybę pod wodą.
+Wodery, do spinningu i muchy. Wejdzie do wody i złowi tam, gdzie wcześniej nie mógł dorzucić.
+Plecak wędkarski, do spinningu i feedera. Cały sprzęt na plecach, dojdzie w każde miejsce.
+Fotel wędkarski, do feedera, spławika i na karpie. Wygodnie przesiedzi cały dzień nad wodą.
+Podbierak z gumowaną siatką, przy każdej metodzie. Pewnie wyjmie rybę i łatwo ją wypuści.
+I prezent, który może uratować życie: kombinezon wypornościowy, na lód i na łódkę. Ciepły i pomaga utrzymać się na wodzie.
+Wyślij to komuś, kto nie wie, co Ci kupić.

@@ -1480,9 +1480,13 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const f2 = kap(.0068, d2 / H - .0136, kol, gr * .4); f2.position.y = -d2 / 2; k2.add(f2); palce.push([k1, k2]); }
     const uchwyt = new THREE.Object3D(); uchwyt.position.set(0, -.042 * H, .02 * H); dl.add(uchwyt);
     const kp = new THREE.Object3D(); kp.position.set(sx * .019 * H, -.03 * H, .02 * H); dl.add(kp);   // szczelina między kciukiem a palcem wskazującym (tu przechodzą szczypce)   // środek zaciśniętej pięści (tu przechodzi rękojeść)
-    const kc = kap(.0085, .022, zima ? REKAWICA : SKORA_C, gr * .5); { const Y = new THREE.Vector3(0, 1, 0), kd = new THREE.Vector3(sx * .5, -.75, .43).normalize(), baza = new THREE.Vector3(sx * .015 * H, .005 * H, .007 * H); kc.quaternion.setFromUnitVectors(Y, kd); kc.position.copy(baza).addScaledVector(kd, .0195 * H);
-      const k2d = new THREE.Vector3(sx * .08, -.62, .78).normalize(), kc2 = kap(.0078, .012, zima ? REKAWICA : SKORA_C, gr * .5), koniec = baza.clone().addScaledVector(kd, .034 * H); kc2.quaternion.setFromUnitVectors(Y, k2d); kc2.position.copy(koniec).addScaledVector(k2d, .0098 * H); dl.add(kc2); } dl.add(kc);   // kciuk: nasada przy nadgarstku, człon końcowy zagięty delikatnie w stronę palców   // nasada kciuka u nasady dłoni (przy nadgarstku), kciuk skośnie w dół i na zewnątrz   /* kciuk po stronie zgodnej z zasadą: wew→palce w dół, góra→palce do wewnątrz, zew→palce do góry (sprawdzone pomiarem) */ dl.rotation.y = Math.PI;   // dłoń obrócona o 180° wokół przedramienia; kciuk po zewnętrznej stronie
-    return { bark, lokiec, nadg, dl, palce, uchwyt, kp, cs: .35, kc, kcX: kc.position.x, kcRz: kc.rotation.z, kciuk: Math.atan2(kc.position.x, kc.position.z) }; };
+    const kc = kap(.0085, .022, zima ? REKAWICA : SKORA_C, gr * .5), kc2 = kap(.0078, .012, zima ? REKAWICA : SKORA_C, gr * .5); dl.add(kc2); dl.add(kc);   // kciuk: nasada i koniec
+    // kciuk: w = 0 – zgięty od wewnątrz dłoni; w = 1 – wyprostowany wzdłuż trzymanego przedmiotu (wędka, sztyca), w stronę jego szczytu
+    const kciukW = w => { const Y = new THREE.Vector3(0, 1, 0), baza = new THREE.Vector3(sx * .015 * H, .005 * H, .007 * H);
+      const kd = new THREE.Vector3(sx * .5, -.75, .43).lerp(new THREE.Vector3(sx * .95, -.32, .42), w).normalize(); kc.quaternion.setFromUnitVectors(Y, kd); kc.position.copy(baza).addScaledVector(kd, .0195 * H);
+      const k2d = new THREE.Vector3(sx * .08, -.62, .78).lerp(new THREE.Vector3(sx * .95, -.12, .3), w).normalize(), koniec = baza.clone().addScaledVector(kd, .034 * H); kc2.quaternion.setFromUnitVectors(Y, k2d); kc2.position.copy(koniec).addScaledVector(k2d, .0098 * H); };
+    kciukW(0);   /* nasada kciuka przy nadgarstku, koniec lekko zagięty w stronę palców */
+    return { bark, lokiec, nadg, dl, palce, uchwyt, kp, cs: .35, kc, kcX: kc.position.x, kcRz: kc.rotation.z, kciuk: Math.atan2(kc.position.x, kc.position.z), kciukW, kw: 0, sx }; };
   const L = reka(1), Pr = reka(-1);   // postać stoi przodem do kamery: jej PRAWA ręka jest po stronie −x (wędka w prawej, lewa kręci korbką)
   // ---- wędka w prawej dłoni: rękojeść, kołowrotek pod blankiem, blank jako jedna skórowana rurka na 6 kościach (płynne ugięcie) ----
   const d = new THREE.Vector3(-.85, -.32, .55).normalize(), dolS = new THREE.Vector3(0, 0, -1); dolS.sub(d.clone().multiplyScalar(dolS.dot(d))).normalize();
@@ -1622,6 +1626,19 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const X = new THREE.Vector3().crossVectors(D, dol), qW = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, D, dol));
       if (wedka.parent === Pr.nadg) wedka.quaternion.copy(wedkaQ0).slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(qW), kw); }
     else if (wedka.parent === Pr.nadg) wedka.quaternion.copy(wedkaQ0);
+    // kciuk wzdłuż trzymanego przedmiotu (st.wzdluzP: true = wzdłuż wędki ku szczytówce; st.wzdluzL / st.wzdluzP: wektor świata – np. sztyca podbieraka ku obręczy):
+    // dłoń obraca się tak, by przedmiot przechodził przez pięść (nad zgiętymi palcami, pod kciukiem), a kciuk leżał na nim w stronę szczytu.
+    // Dłoń zostaje przy nadgarstku – to wędka przesuwa się do pięści (bez zmiany kierunku), ZANIM lewa ręka sięgnie do gałki korbki.
+    const wzdluz = (R, d0, rusz) => { if (!d0 || R.kw < .01) return; grupa.updateMatrixWorld(true);
+      const d = d0 === true ? new THREE.Vector3(0, 1, 0).applyQuaternion(wedka.getWorldQuaternion(new THREE.Quaternion())) : d0.clone(), qn = R.nadg.getWorldQuaternion(new THREE.Quaternion());
+      const x = d.normalize().multiplyScalar(R.sx), y = Math.abs(x.y) < .8 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 1, 0).applyQuaternion(qn); y.addScaledVector(x, -y.dot(x)).normalize();   /* palce w dół, wokół przedmiotu */
+      const z = new THREE.Vector3().crossVectors(x, y), qc = qn.clone().invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)));
+      R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qc, R.kw)); R.dl.updateMatrixWorld(true);
+      if (rusz && d0 === true && wedka.parent === R.nadg) { const u1 = R.uchwyt.getWorldPosition(new THREE.Vector3()).lerp(R.kc.getWorldPosition(new THREE.Vector3()), .55), o = wedka.getWorldPosition(new THREE.Vector3()), v = u1.clone().sub(o);
+        const pw = o.add(v.addScaledVector(d, -v.dot(d)).multiplyScalar(R.kw)); wedka.position.copy(R.nadg.worldToLocal(pw)); grupa.updateMatrixWorld(true); } };
+    Pr.kw += ((st.wzdluzP ? 1 : 0) - Pr.kw) * k; Pr.kciukW(Pr.kw);
+    if (wedka.parent === Pr.nadg) { wedka.userData.p0 ??= wedka.position.clone(); wedka.position.copy(wedka.userData.p0); }
+    wzdluz(Pr, st.wzdluzP, true);
     polozKorbe();
     if (kw > .01) { grupa.updateMatrixWorld(true);
       const T = galka.getWorldPosition(new THREE.Vector3()), Sb = L.bark.getWorldPosition(new THREE.Vector3()), a1 = .125 * H * sk(L.bark), b1 = .145 * H * sk(L.bark);
@@ -1672,6 +1689,8 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     wedka.visible = !st.bezWedki;   // wędka odłożona (np. leży w łodzi jako osobny rekwizyt)
     for (const [R, c] of [[L, st.chwytL ?? (kw > .5 ? .9 : .35)], [Pr, st.chwytP ?? (st.bezWedki ? .35 : .95)]]) { R.cs += (c - R.cs) * k;   // chwyt: 0 luźno … 1 pięść
       R.palce.forEach(([k1, k2], i) => { k1.rotation.x = -(.25 + 1.15 * R.cs) - .04 * i * R.cs; k2.rotation.x = -(.35 + 1.35 * R.cs); }); }
+    // kciuk wzdłuż przedmiotu – lewa dłoń (np. sztyca podbieraka); prawa ustawiona wcześniej, przed korbką – tu tylko ponownie po ułożeniu dłoni
+    L.kw += ((st.wzdluzL ? 1 : 0) - L.kw) * k; L.kciukW(L.kw); wzdluz(L, st.wzdluzL, false); wzdluz(Pr, st.wzdluzP, false);
     segs.forEach((s, i) => { if (i) s.rotation.x = S.ugiecie * (.06 + i * .045) + drz * .5 * (i / NSEG); });
     const mina = st.mina || 'spokojny', f = ((t + faza) % 2.9) / 2.9, mrug = f > .955 || mina === 'mrug';
     oczy.forEach(({ o, zr }) => { o.scale.set(1, mrug ? .12 : mina === 'zdziwiony' ? 1.22 : mina === 'skupiony' ? .75 : 1, 1); zr.position.x = .006 * H * Math.sin(t * .35 + faza); });
