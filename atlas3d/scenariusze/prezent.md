@@ -53,3 +53,17 @@ Fotel wędkarski, do feedera, spławika i na karpie. Wygodnie przesiedzi cały d
 Podbierak z gumowaną siatką, przy każdej metodzie. Pewnie wyjmie rybę i łatwo ją wypuści.
 I prezent, który może uratować życie: kombinezon wypornościowy, na lód i na łódkę. Ciepły i pomaga utrzymać się na wodzie.
 Wyślij to komuś, kto nie wie, co Ci kupić.
+
+## Lektor v4 (dłuższy wstęp z żartem, „dzięki niemu…”, nowa scena z przynętami – decyzja użytkownika)
+
+1. Nie wiesz, co kupić wędkarzowi? Najpierw sprawdź, jak łowi: spinningiem, feederem czy na spławik. To bardzo ważne, bo jak kupisz fotel karpiowy spinningiście… [chuckles] to może nigdy nie zostać użyty.
+2. Pas biodrowy, dla spinningisty. Dzięki niemu przynęty i szczypce będzie miał zawsze przy sobie.
+3. Kamizelka wędkarska, do spinningu i muchy. Dzięki niej wszystko będzie miał pod ręką, w kieszeniach.
+4. Okulary polaryzacyjne, przy każdej metodzie. Dzięki nim, bez odblasków, zobaczy rybę pod wodą.
+5. Wodery, do spinningu, muchy i na karpie. Dzięki nim wejdzie do wody i złowi tam, gdzie wcześniej nie mógł dorzucić, a dużą rybę spokojnie podbierze w wodzie.
+6. Plecak wędkarski, do spinningu i feedera. Dzięki niemu cały sprzęt zabierze na plecach i dojdzie w każde miejsce.
+7. Fotel wędkarski, do feedera, spławika i na karpie. Dzięki niemu wygodnie przesiedzi cały dzień nad wodą.
+8. Podbierak z gumowaną siatką, przy każdej metodzie. Dzięki niemu pewnie wyjmie rybę i łatwo ją wypuści.
+9. I prezent, który może uratować życie: kombinezon wypornościowy, na lód i na łódkę. Jest ciepły i pomaga utrzymać się na wodzie.
+10. (NOWA SCENA) A przynęty, zanęty albo żyłka? Tu musisz już wiedzieć dokładnie, na co łowi. Na szczupaka bierze się duże gumy i woblery, na okonia małe twistery, a karpiarz ucieszy się z kulek proteinowych. Nie masz pewności? Zapytaj w jego sklepie wędkarskim albo kup bon.
+11. Wyślij to komuś, kto nie wie, co Ci kupić.
