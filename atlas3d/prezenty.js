@@ -32,7 +32,7 @@ export function prezent({ a = .4, b = .3, c = .3, kolor = '#d8342b', wstazka = '
 }
 
 // ---------- CHOINKA: świerk w śniegu, bombki, łańcuch lampek i gwiazda ----------
-export function choinka({ h = 2.6, bombki = ['#d8342b', '#f2c230', '#2f6fd0', '#e8e8f0'] } = {}) {
+export function choinka({ h = 2.6, bombki = ['#d8342b', '#f2c230', '#2f6fd0', '#e8e8f0'], zSniegiem = true } = {}) {
   const g = new THREE.Group(), igly = toon('#1f5a37'), igly2 = toon('#2a6e44'), snieg = toon('#ffffff', { emissive: '#b9c6d0' }), pien = toon('#5e3d22');   // śnieg jasny także od spodu (nie szary jak kamienie)
   g.add(walec(V(0, 0, 0), V(0, h * .2, 0), h * .045, h * .04, pien));
   const N = 5; let szczyt = 0;
@@ -46,7 +46,7 @@ export function choinka({ h = 2.6, bombki = ['#d8342b', '#f2c230', '#2f6fd0', '#
     const k = new THREE.Mesh(geo, i % 2 ? igly2 : igly); k.position.y = y0 + hh / 2; g.add(k); szczyt = y0 + hh;
     // śnieg: płaskie czapy na końcach gałęzi (na odsłoniętym pasie piętra)
     const ns = 9 + Math.round(5 * (1 - u));
-    for (let k2 = 0; k2 < ns; k2++) { const al = (k2 + .5) / ns * Math.PI * 2 + i, hs = hh * (.18 + .1 * (k2 % 2)), rr = r * (1 - hs / hh) * .97;
+    for (let k2 = 0; k2 < (zSniegiem ? ns : 0); k2++) { const al = (k2 + .5) / ns * Math.PI * 2 + i, hs = hh * (.18 + .1 * (k2 % 2)), rr = r * (1 - hs / hh) * .97;
       const c = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 6), snieg); c.scale.set(r * .1, h * .01, r * .07); c.position.set(Math.cos(al) * rr, y0 + hs + h * .006, Math.sin(al) * rr);
       c.rotation.set(0, -al, Math.atan(r / hh) * .9); g.add(c); }
     // bombki wiszą pod końcami gałęzi, lampki na obwodzie wyżej
@@ -231,4 +231,33 @@ export function fotel({ kolor = '#56603f', odchyl = .25, grunt = null } = {}) { 
   return cienie(g);
 }
 
-export const PREZENTY = { prezent, choinka, okulary, pasBiodrowy, echosonda, namiot, plecak, fotel };
+// ---------- SANIE MIKOŁAJA Z RENIFERAMI – ciemna sylwetka na tle nieba/księżyca (bez obrysu, bez światła): sanie z płozami, Mikołaj z workiem,
+// cztery renifery parami w zaprzęgu, z porożem; nogi w galopie (userData.anim(t)). Przód: +x, długość ok. 7 m ----------
+export function sanie({ kolor = '#0a0d1c' } = {}) {
+  const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: kolor, fog: false });
+  const b = (geo, x, y, z, rx = 0, ry = 0, rz = 0, par = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); par.add(o); return o; };
+  const kaps = (r, l) => new THREE.CapsuleGeometry(r, l, 4, 10);
+  // sanie: płozy zawinięte z przodu, nadwozie, oparcie, worek; Mikołaj: tułów, głowa, czapka z pomponem
+  for (const zz of [-.35, .35]) { b(new THREE.BoxGeometry(1.9, .05, .05), 0, 0, zz); const zaw = b(new THREE.TorusGeometry(.22, .035, 6, 12, Math.PI * 1.2), .95, .2, zz, 0, 0, -1.2);
+    for (const xx of [-.5, .4]) b(new THREE.BoxGeometry(.05, .3, .05), xx, .15, zz); }
+  b(new THREE.BoxGeometry(1.5, .45, .8), -.05, .5, 0); b(new THREE.BoxGeometry(.25, .7, .8), -.75, .75, 0, 0, 0, .2); b(new THREE.BoxGeometry(.3, .3, .8), .65, .82, 0, 0, 0, -.5);
+  b(new THREE.SphereGeometry(.42, 12, 10), -.45, 1.0, 0).scale.set(1, 1.2, .9);   // worek z prezentami
+  b(kaps(.26, .35), .15, 1.0, 0); b(new THREE.SphereGeometry(.18, 12, 10), .2, 1.5, 0); b(new THREE.ConeGeometry(.17, .38, 10), .12, 1.75, 0, 0, 0, .9); b(new THREE.SphereGeometry(.07, 8, 6), -.07, 1.8, 0);
+  b(kaps(.07, .45), .45, 1.05, .2, 0, 0, -1.1);   // ręka z lejcami
+  // renifery: dwie pary przed saniami; uprząż: lejce od sań do każdej pary
+  const nogi = [];
+  for (let i = 0; i < 4; i++) { const r = new THREE.Group(), px = 2.0 + Math.floor(i / 2) * 1.6, pz = i % 2 ? .38 : -.38; r.position.set(px, .55, pz); g.add(r);
+    b(kaps(.17, .55), 0, 0, 0, 0, 0, Math.PI / 2, r);   // tułów
+    b(kaps(.07, .3), .42, .22, 0, 0, 0, -.7, r);   // szyja
+    b(kaps(.08, .14), .62, .36, 0, 0, 0, Math.PI / 2 - .3, r);   // głowa z pyskiem
+    for (const sz of [-.05, .05]) { const p = b(new THREE.CylinderGeometry(.015, .022, .3, 5), .55, .58, sz, sz * 6, 0, .35, r);   // poroże z odnogami
+      b(new THREE.CylinderGeometry(.012, .016, .14, 5), .62, .66, sz * 1.6, 0, 0, -.6, r); b(new THREE.CylinderGeometry(.012, .016, .12, 5), .48, .7, sz * 1.6, 0, 0, .9, r); }
+    b(new THREE.ConeGeometry(.05, .14, 6), -.47, .08, 0, 0, 0, 1.9, r);   // ogon
+    for (const [nx, faza] of [[.25, 0], [.18, .5], [-.25, Math.PI], [-.32, Math.PI + .5]]) { const n = new THREE.Group(); n.position.set(nx, -.05, 0); r.add(n);
+      b(kaps(.035, .38), 0, -.22, 0, 0, 0, 0, n); nogi.push([n, faza + i * .7, nx > 0 ? 1 : -1]); }
+    b(new THREE.CylinderGeometry(.012, .012, Math.hypot(px - .9, .4), 4), (px + .9) / 2 - .1, .25 - .55 + .35, pz * .7, 0, 0, Math.PI / 2 - .12); }
+  g.userData.anim = t => { for (const [n, f, s] of nogi) n.rotation.z = s * (.55 * Math.sin(t * 7 + f) + .25); g.children.forEach((c, i) => { if (c.isGroup) c.position.y = .55 + .06 * Math.sin(t * 7 + i); }); };
+  return g;
+}
+
+export const PREZENTY = { sanie, prezent, choinka, okulary, pasBiodrowy, echosonda, namiot, plecak, fotel };

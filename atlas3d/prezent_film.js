@@ -1,22 +1,31 @@
 // FILM „Prezent dla wędkarza” – makieta (scenariusz: atlas3d/scenariusze/prezent.md). Jedno ciągłe ujęcie w zimowym świecie z rzeką (swiat_lod_bezp.js):
 // choinka z prezentami na brzegu → strumień (wędkarz w kamizelce i woderach: pas biodrowy, okulary) → brzeg (plecak, fotel), podbierak → lód (kombinezon) → choinka.
-import { THREE, add, kam, postaw, wedkarz3d, okon3d, snieg, ustawObszar, ustawSufit, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw } from './silnik.js';
-import { podbierak3d } from './rekwizyty.js';
-import { prezent, choinka, okulary, pasBiodrowy, plecak, fotel } from './prezenty.js';
-import { ZIMOWE_JEZIORO_B, MIEJSCA_B as M, GRUBOSC_B } from './swiat_lod_bezp.js';
-import { LOD_G } from './swiat_lod.js';
-const LOD_D = LOD_G - GRUBOSC_B;
+import { THREE, add, kam, postaw, wedkarz3d, okon3d, ustawObszar, ustawSufit, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw,
+  nowaScena, swiatJezioro, trzciny, pomost, kamien, LATO, NOC, ksiezyc } from './silnik.js';
+import { podbierak3d, kladka, REKWIZYTY } from './rekwizyty.js';
+import { prezent, choinka, okulary, pasBiodrowy, plecak, fotel, sanie } from './prezenty.js';
+import { koryto, STRUMIEN, RZEKA } from './swiat_lod_bezp.js';
+import { GORKA } from './swiat_lod.js';
+
+// ---------- świat: to samo jezioro z rzeką i strumieniem co zimą, ale latem (bez lodu i śniegu); finał nocą (księżyc, sanie Mikołaja) ----------
+function LETNIE_JEZIORO(pora = LATO) {
+  nowaScena({ ...pora, seed: 23 });
+  swiatJezioro({ polka: -1.5, gorka: GORKA, bezKonarow: true, teren: H => koryto(STRUMIEN, koryto(RZEKA, H)) });
+  for (const [x, z, n, r] of [[-28.6, -3, 14, 1.4], [-28, 1.5, 12, 1.2], [-25, -11.6, 12, 1.2], [29.5, -6.5, 10, 1.1], [29, 1.2, 9, 1]]) trzciny(x, z, n, r);
+  pomost(-20, 21.5, 15.4); wstaw(kladka({ dl: 7.5 }), 11.75, -31, { y: .32, rot: 0 });
+  kamien(31, -8, .9); kamien(35.5, -3.5, .7); kamien(12.6, -25.6, .6);
+}
 
 // ---------- czasy scen (s) – szacunkowo pod lektora ×1,1 ----------
-const D = [6.2, 4.8, 4.6, 4.6, 5.6, 5.4, 5.4, 4.8, 6.6, 3.4];   /* dłuższe kwestie: metoda + korzyść */
+const D = [6.2, 4.8, 4.6, 4.6, 5.6, 5.4, 5.4, 4.8, 6.6, 4.6];   /* dłuższe kwestie: metoda + korzyść */
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
-const stoj = (x, z) => Math.max(LOD_G + .014, TEREN(x, z) + .035);
+const stoj = (x, z) => Math.max(.02, TEREN(x, z) + .01);   /* stoi na trawie */
 
 // miejsca
 const CH = [-34.8, -8.4], W1 = [-33.4, -6.9];      // choinka z prezentami i wędkarz na brzegu
 const ST = [10.25, -25.2];                           // wędkarz w strumieniu (otwarty nurt, woda do kolan)
-let SW;
+const SW = [-21.2, -7.6];                            // łódka na jeziorze (kombinezon wypornościowy)
 const BR0 = [ST[0] - 2.5, ST[1] + .9];
 // brzeg: najbardziej płaskie suche miejsce w pobliżu BR0 (fotel i plecak nie stoją na skarpie)
 let BRc = null;
@@ -27,8 +36,15 @@ const BRf = () => BRc || (BRc = (() => { let best = BR0, kb = 1e9, rf = Math.PI 
     if (Math.min(...h, ...hp) < YW + .12) continue;
     const k = Math.max(...h) - Math.min(...h) + .02 * Math.hypot(ax, az); if (k < kb) { kb = k; best = [x, z]; } }
   return best; })());               // brzeg strumienia: fotel i plecak
-const YW = .005;                                     // lustro wody w strumieniu
+const YW = 0;                                         // lustro wody (bez lodu)
 
+// finał nocą: kamera nisko przy choince, patrzy lekko w górę; księżyc w prawym górnym rogu kadru, sanie przelatują na jego tle
+const K10 = (tc, u) => [[CH[0] + 6.6 - .5 * u, tc + 1.0 + .1 * u, CH[1] - 1.2 + .3 * u], [CH[0] + 1.0, tc + 1.75, CH[1] + 1.0]];
+const KS = {};
+function ksiezycITor() { const tc = stoj(...CH), [P, Tg] = K10(tc, .5).map(v => V3(...v)), d = Tg.clone().sub(P).normalize(), up = V3(0, 1, 0), r = d.clone().cross(up).normalize(), u2 = r.clone().cross(d).normalize();
+  const kier = d.clone().addScaledVector(r, .12).addScaledVector(u2, .27).normalize();
+  KS.ks = P.clone().addScaledVector(kier, 170).toArray(); const c = P.clone().addScaledVector(kier, 105);
+  KS.tor = [c.clone().addScaledVector(r, -34), c.clone().addScaledVector(r, 34)]; }
 let KL = null;
 function klucze() {
   const tb = stoj(...W1), tc = stoj(...CH), yS = YS(), [sx, sz] = ST, [bx, bz] = BRf(), yb = TEREN(bx, bz), [dx, dz] = SW;
@@ -51,9 +67,11 @@ function klucze() {
     [T(7, 3.6), [bx + 1.9, yb + .95, bz - .8], [bx, yb + .45, bz + .1]],
     [T(8, .9), [sx - 4.5, yS + 2.1, sz - 2.05], [sx - .45, yS + .7, sz + .3]],                    // 8: podbierak
     [T(8, 3.6), [sx - 4.65, yS + 2.1, sz - 1.65], [sx - .45, yS + .7, sz + .3]],
-    [T(9, 1.0), [dx - 2.6, 1.25, dz - .4], [dx + .55, .95, dz]],                                // 9: kombinezon – wędkarz od przodu
-    [T(9, 5.4), [dx - 2.3, 1.2, dz - .3], [dx + .55, .95, dz]],
-    [T(10, 3.2), [CH[0] + 9, 3.2, CH[1] + 2], [CH[0] + .5, tc + 1, CH[1] + .4]],               // 10: z powrotem do choinki
+    [T(9, 1.0), [dx - 2.6, 1.3, dz - .5], [dx + .1, .55, dz]],                                // 9: kombinezon – wędkarz od przodu
+    [T(9, 5.4), [dx - 2.3, 1.25, dz - .35], [dx + .1, .55, dz]],
+    [T(9, D[8] - .02), [dx - 2.3, 1.25, dz - .35], [dx + .1, .55, dz]],
+    [T(10, 0), ...K10(tc, 0)],                                                               // 10: cięcie – noc przy choince, księżyc i sanie Mikołaja
+    [T(10, D[9]), ...K10(tc, 1)],
   ];
 }
 const herm = (K, g, j) => {
@@ -69,22 +87,22 @@ const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 50];
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 function UJECIE(n) {
-  ZIMOWE_JEZIORO_B(); ujecie(S0[n - 1]); SW = M.druga;
+  LETNIE_JEZIORO(n === 10 ? { ...NOC, przyciemnij: { jasnosc: .8, kolor: '#7088d4' } } : LATO);   /* noc jaśniejsza – widać choinkę i wędkarza */ ujecie(S0[n - 1]);
   KL = klucze();
   const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 50, sciezka: CAM });
-  ustawSufit(5); ustawObszar(W1[0] + 4, W1[1]); snieg();   // bez sufitu lodu: okoń w podbieraku jest nad wodą
+  ustawSufit(5); ustawObszar(W1[0] + 4, W1[1]);
   const tc = stoj(...CH);
   // choinka i prezenty
-  wstaw(choinka({ h: 2.7 }), CH[0], CH[1], { y: tc - .03, cienie: true });
+  wstaw(choinka({ h: 2.7, zSniegiem: false }), CH[0], CH[1], { y: tc - .03, cienie: true });
   const PR = [[.45, .32, .34, '#d8342b', '#f2c230', [.75, -.35], .3], [.34, .34, .26, '#2f6fd0', '#f4f8fb', [.55, .35], -.4], [.6, .3, .22, '#2f8a4a', '#d8342b', [.25, -.8], .9],
     [.3, .26, .42, '#f2c230', '#d8342b', [1.05, .15], .1], [.26, .22, .2, '#e8e8f0', '#2f6fd0', [-.2, -.75], -.2]];
   for (const [a, b, c, k, w, [ox, oz], r] of PR) wstaw(prezent({ a, b, c, kolor: k, wstazka: w }), CH[0] + ox, CH[1] + oz, { y: stoj(CH[0] + ox, CH[1] + oz) - .03, rot: r });
-  // wędkarz na brzegu (zimą) – stoi przy choince, bez wędki
+  // wędkarz na brzegu przy choince, w czapce Mikołaja, bez wędki
   const st1 = { mina: 'zadowolony', bezWedki: true };
-  postaw(wedkarz3d(1.9, { zima: true, kierunek: Math.PI / 2 + .5, st: st1 }), W1[0], stoj(...W1), W1[1]);
-  // wędkarz w strumieniu: kamizelka i wodery (strój letni), pas biodrowy i okulary polaryzacyjne
+  postaw(wedkarz3d(1.9, { czapka: 'mikolaj', kierunek: Math.PI / 2 + .5, st: st1 }), W1[0], stoj(...W1), W1[1]);
+  // wędkarz w strumieniu: kamizelka i wodery, czapka Mikołaja, pas biodrowy i okulary polaryzacyjne
   const st2 = { mina: 'skupiony', korba: true, obrotyKorby: 0, ulozP: 'gora', ulozL: 'gw', chwytL: .9, chwytP: .95, wzdluzP: true };   /* łowi: wędka w prawej, lewa na korbce */
-  const w2 = postaw(wedkarz3d(1.9, { kierunek: -Math.PI / 2, st: st2 }), ST[0], YS(), ST[1]);
+  const w2 = postaw(wedkarz3d(1.9, { czapka: 'mikolaj', kierunek: -Math.PI / 2, st: st2 }), ST[0], YS(), ST[1]);
   w2.userData.postac.miednica.add(pasBiodrowy(1.9));
   w2.userData.postac.glowa.add(okulary(1.9));
   // brzeg strumienia: fotel wędkarski przodem do wody i plecak obok
@@ -117,9 +135,17 @@ function UJECIE(n) {
   const ryba = postaw(okon3d(.26, { mina: 'czujny' }), rx, ry, rz);
   ryba.userData.ruch = g => ({ x: rx + .01 * Math.sin(g * 9), y: ry + .01 * Math.sin(g * 7), z: rz });
   anim.push(g => { ryba.visible = g > T(8, -.2) && g < T(9, 0); });
-  // wędkarz na lodzie (kombinezon): stoi przy przerębli
+  // łódka na jeziorze: wędkarz w czerwonym kombinezonie wypornościowym (strój zimowy) i czapce Mikołaja siedzi na ławce
   const [dx, dz] = SW;
-  postaw(wedkarz3d(1.9, { zima: true, kierunek: -Math.PI / 2, st: { mina: 'zadowolony', bezWedki: true } }), dx + .55, stoj(dx + .55, dz), dz);
+  const lb = wstaw(REKWIZYTY.lodz({ wiosla: false }), dx, dz, { y: .2, rot: Math.PI, cienie: false }); lb.rotation.order = 'YXZ';
+  anim.push(t => { lb.position.y = .2 + .02 * Math.sin(t * 1.7); lb.rotation.z = .015 * Math.sin(t * 1.3); });
+  const w3 = postaw(wedkarz3d(1.9, { zima: true, czapka: 'mikolaj', siedzi: true, kierunek: -Math.PI / 2, st: { mina: 'zadowolony', bezWedki: true } }), dx + .1, -.2, dz);
+  w3.userData.ruch = t => ({ x: dx + .1, y: -.2 + .02 * Math.sin(t * 1.7), z: dz });
+  // noc (finał): księżyc nad lasem za choinką, na jego tle przelatują sanie Mikołaja z reniferami (ciemna sylwetka)
+  if (n === 10) { ksiezycITor(); const [cx, cy, cz] = KS.ks; ksiezyc(cx, cy, cz, 9);
+    const sn = sanie(); sn.scale.setScalar(2.8); add(sn, 0, 0, 0); const [a, b] = KS.tor;
+    anim.push(g => { const u = (g - T(10, .3)) / 3.6, p = a.clone().lerp(b, u); sn.position.copy(p).add(V3(0, 2 * Math.sin(u * Math.PI) - 5.5, 0));   /* środek sylwetki (nie płozy) na tle tarczy */ sn.lookAt(p.clone().add(b.clone().sub(a)));
+      sn.rotateY(-Math.PI / 2); sn.visible = u > -.05 && u < 1.05; sn.userData.anim(g); }); }
   return {};
 }
 
@@ -132,12 +158,12 @@ const SC = {
   2: () => { UJECIE(2); return P('SPINNING', 'PAS BIODROWY', 'przynęty i szczypce ma zawsze przy sobie'); },
   3: () => { UJECIE(3); return P('SPINNING · MUCHA', 'KAMIZELKA WĘDKARSKA', 'wszystko ma pod ręką w kieszeniach'); },
   4: () => { UJECIE(4); return P('KAŻDA', 'OKULARY POLARYZACYJNE', 'bez odblasków zobaczy rybę pod wodą'); },
-  5: () => { UJECIE(5); return P('SPINNING · MUCHA', 'WODERY', 'złowi tam, gdzie wcześniej nie mógł dorzucić'); },
+  5: () => { UJECIE(5); return P('SPINNING · MUCHA · KARP', 'WODERY', 'złowi tam, gdzie wcześniej nie mógł dorzucić'); },
   6: () => { UJECIE(6); return P('SPINNING · FEEDER', 'PLECAK WĘDKARSKI', 'cały sprzęt na plecach, dojdzie w każde miejsce'); },
   7: () => { UJECIE(7); return P('FEEDER · SPŁAWIK · KARP', 'FOTEL WĘDKARSKI', 'wygodnie przesiedzi cały dzień nad wodą'); },
   8: () => { UJECIE(8); return P('KAŻDA', 'PODBIERAK Z GUMOWANĄ SIATKĄ', 'pewnie wyjmie rybę i łatwo ją wypuści'); },
   9: () => { UJECIE(9); return P('LÓD · ŁÓDKA', 'KOMBINEZON WYPORNOŚCIOWY', 'ciepły i pomaga utrzymać się na wodzie', 1.4, 'c') + `<div class="chip" style="top:1090px" data-od=".4">prezent, który może uratować życie</div>`; },
-  10: () => { UJECIE(10); return `<div class="cta" style="top:420px" data-od=".3">WYŚLIJ TO<br><span>KOMUŚ, KTO NIE WIE,<br>CO CI KUPIĆ</span></div>`; },
+  10: () => { UJECIE(10); return `<div class="cta" style="top:640px" data-od=".3">WYŚLIJ TO<br><span>KOMUŚ, KTO NIE WIE,<br>CO CI KUPIĆ</span></div>`; },
 };
-uruchom({ sceny: SC, liczba: 10, tytul: 'PREZENT <b>DLA WĘDKARZA</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
-  kadry: [[1, .6], [1, 5], [2, 3], [3, 3], [4, 3], [5, 3.5], [6, 3.5], [7, 3], [8, 3], [9, 3.5], [10, 3]] });
+uruchom({ sceny: SC, liczba: 10, tytul: 'PREZENT <b>DLA WĘDKARZA</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1 && n < 10, dlugosc: n => D[n - 1],
+  kadry: [[1, .6], [1, 5], [2, 3], [3, 3], [4, 3], [5, 3.5], [6, 3.5], [7, 3], [8, 3], [9, 3.5], [10, 2.1], [10, 4]] });

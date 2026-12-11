@@ -22,7 +22,7 @@ function odlLamanej(P, x, z) { let best = 1e9, tBest = 0, acc = 0; const dl = []
     const d = Math.hypot(x - ax - abx * h, z - az - abz * h); if (d < best) { best = d; tBest = (acc + h * dl[i]) / L; } acc += dl[i]; }
   return [best, tBest]; }
 // koryto wcięte w teren: dno paraboliczne, nisko położona dolina (łęg) tuż nad lodem, dalej łagodnie w zbocza
-const koryto = (K, H) => (x, z) => { const y = H(x, z), [d] = odlLamanej(K.pkt, x, z); if (d > K.w + K.dol + 4) return y;
+export const koryto = (K, H) => (x, z) => { const y = H(x, z), [d] = odlLamanej(K.pkt, x, z); if (d > K.w + K.dol + 4) return y;
   const dno = d < K.w ? -K.gl * (1 - (d / K.w) ** 2) + .05 * Math.sin(x * .9 + z * .7) : .32 * sm((d - K.w) / 1.6);
   return Math.min(y, lerp(dno, y, sm((d - K.w - 2) / K.dol))); };
 

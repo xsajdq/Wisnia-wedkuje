@@ -47,7 +47,7 @@ Nie wiesz, co kupić wędkarzowi? Najpierw sprawdź, jak łowi: spinningiem, fee
 Pas biodrowy, dla spinningisty. Przynęty i szczypce ma zawsze przy sobie.
 Kamizelka wędkarska, do spinningu i muchy. Wszystko ma pod ręką w kieszeniach.
 Okulary polaryzacyjne, przy każdej metodzie. Bez odblasków zobaczy rybę pod wodą.
-Wodery, do spinningu i muchy. Wejdzie do wody i złowi tam, gdzie wcześniej nie mógł dorzucić.
+Wodery, do spinningu, muchy i na karpie. Wejdzie do wody i złowi tam, gdzie wcześniej nie mógł dorzucić, a dużą rybę spokojnie podbierze w wodzie.
 Plecak wędkarski, do spinningu i feedera. Cały sprzęt na plecach, dojdzie w każde miejsce.
 Fotel wędkarski, do feedera, spławika i na karpie. Wygodnie przesiedzi cały dzień nad wodą.
 Podbierak z gumowaną siatką, przy każdej metodzie. Pewnie wyjmie rybę i łatwo ją wypuści.

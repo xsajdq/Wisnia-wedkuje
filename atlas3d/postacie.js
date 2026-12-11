@@ -1365,7 +1365,7 @@ function teksturaKonczyny(kol, kolCiemny, krata, mankiet) {
   if (mankiet) { g.fillStyle = mankiet; g.fillRect(0, 232, 128, 24); g.fillStyle = INK; g.fillRect(0, 230, 128, 3); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWedki = .62, kiwok = false } = {}) {   // kiwok: sygnalizator brań na szczytówce wędki podlodowej   // dlWedki: długość blanku (× wzrost); podlodowa ok. .3
+export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWedki = .62, kiwok = false, czapka = null } = {}) {   // czapka: 'mikolaj' – czapka Mikołaja zamiast czapki z daszkiem / z pomponem   // kiwok: sygnalizator brań na szczytówce wędki podlodowej   // dlWedki: długość blanku (× wzrost); podlodowa ok. .3
   // Proporcje kreskówki (ułamki wzrostu H): głowa ok. 23% (środek .865, r .118), barki .75, talia .59, biodra/krocze .46,
   // kolana .26, kostki .055; ramiona szerokości ok. 2,6 głowy; dłonie sięgają połowy uda.
   // Tułów = jedna powierzchnia z przekrojów (biodra → talia → klatka → barki → szyja), kończyny i wędka = ciągłe rurki na kościach.
@@ -1440,7 +1440,14 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const lukU = (g0, g1) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(-.026, 0, -.004), V(0, g1, .004), V(.026, g0, -.004)), 10, .0042 * H, 6), ustaMat); m.layers.set(POSTACIE); return G(m, ...pU); };
   usta.spokojny = lukU(0, -.004); usta.skupiony = lukU(.002, .006); usta.usmiech = lukU(.01, -.024); usta.mrug = usta.spokojny;
   usta.zdziwiony = G(kula(.017, '#5a1e28', .85, 1.1, .5, gr * .5), ...naGlowie(0, -.074, -.01));
-  if (zima) { const c = G(bryla3(new THREE.SphereGeometry((RG + .006) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#c63a28', gr), 0, .05, 0); c.scale.set(GA / RG + .04, 1, GC / RG + .05);
+  if (czapka === 'mikolaj') {   // czapka Mikołaja: czerwona czasza, stożek opadający do tyłu i w bok (dwa człony), biały futrzany otok i pompon
+    const c = G(bryla3(new THREE.SphereGeometry((RG + .006) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#c8262b', gr), 0, .05, 0); c.scale.set(GA / RG + .04, 1, GC / RG + .05);
+    const ot = G(bryla3(new THREE.TorusGeometry((RG + .006) * H, .024 * H, 10, 30), '#f6f2ea', gr), 0, .052, 0); ot.rotation.x = Math.PI / 2; ot.scale.set(GA / RG + .05, GC / RG + .06, 1);
+    const s1 = G(bryla3(new THREE.CylinderGeometry(.045 * H, .085 * H, .12 * H, 20), '#c8262b', gr), 0, .2, -.012); s1.rotation.x = -.35;   /* dolny człon stożka */
+    const s2 = G(bryla3(new THREE.CylinderGeometry(.012 * H, .045 * H, .11 * H, 16), '#c8262b', gr), .035, .265, -.07); s2.rotation.set(-1.1, 0, -.75);   /* czubek opada do tyłu i w bok */
+    G(kula(.03, '#f6f2ea'), .085, .245, -.115);
+    { const sz = bryla3(new THREE.TorusGeometry(.06 * H, .026 * H, 10, 24), zima ? '#f4efe2' : '#c8262b', gr); sz.rotation.x = Math.PI / 2; sz.position.y = .105 * H; if (zima) klatka.add(sz); } }
+  else if (zima) { const c = G(bryla3(new THREE.SphereGeometry((RG + .006) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#c63a28', gr), 0, .05, 0); c.scale.set(GA / RG + .04, 1, GC / RG + .05);
     const ot = G(bryla3(new THREE.TorusGeometry((RG + .004) * H, .02 * H, 8, 28), '#f4efe2', gr), 0, .055, 0); ot.rotation.x = Math.PI / 2; ot.scale.set(GA / RG + .04, GC / RG + .05, 1);
     G(kula(.04, '#f4efe2'), 0, .19, 0);
     const sz = bryla3(new THREE.TorusGeometry(.06 * H, .026 * H, 10, 24), '#f4efe2', gr); sz.rotation.x = Math.PI / 2; sz.position.y = .105 * H; klatka.add(sz); }
