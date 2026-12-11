@@ -260,4 +260,40 @@ export function sanie({ kolor = '#0a0d1c' } = {}) {
   return g;
 }
 
-export const PREZENTY = { sanie, prezent, choinka, okulary, pasBiodrowy, echosonda, namiot, plecak, fotel };
+// ---------- KULKI PROTEINOWE (boilies): rozsypane z otwartej torebki, ok. 20 mm ----------
+export function kulki({ n = 26, kolory = ['#f0a030', '#e8c84a', '#d8642b'], torebka = '#2f5a3a' } = {}) {
+  const g = new THREE.Group(), r = .011;
+  // torebka leży na boku, otwór w stronę +x: worek z folii z nadrukiem
+  const nad = tekstura(512, 256, (c, w, h) => { c.fillStyle = torebka; c.fillRect(0, 0, w, h); c.fillStyle = '#f2c230'; c.fillRect(w * .62, 0, w * .07, h);   // u: obwód, v: oś torebki
+    c.save(); c.translate(w * .5, h * .5); c.rotate(Math.PI / 2); c.fillStyle = '#f4efe2'; c.textAlign = 'center'; c.font = '900 46px Inter, Arial'; c.fillText('BOILIES', 0, 0); c.font = '700 26px Inter, Arial'; c.fillText('20 mm', 0, 34); c.restore(); });
+  const wor = new THREE.Mesh(new THREE.CylinderGeometry(.06, .075, .2, 16, 1, true), toon('#ffffff', { map: nad, side: THREE.DoubleSide })); wor.rotation.set(Math.PI / 2, 0, Math.PI / 2); wor.position.set(-.08, .062, 0);   /* nadruk do góry */ wor.scale.set(1, 1, .8); g.add(wor);
+  const dno = new THREE.Mesh(new THREE.CircleGeometry(.075, 16), toon(torebka, { side: THREE.DoubleSide })); dno.rotation.y = Math.PI / 2; dno.position.set(-.18, .062, 0); dno.scale.set(.8, 1, 1); g.add(dno);
+  let z = 1; const rnd = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) { const a = (rnd() - .5) * 1.6, d = .02 + rnd() * .14 * (1 - Math.abs(a) * .3), k = new THREE.Mesh(new THREE.SphereGeometry(r * (.9 + rnd() * .2), 12, 9), toon(kolory[i % kolory.length]));
+    k.position.set(.02 + d * Math.cos(a), r, d * Math.sin(a) * .9); g.add(k); }
+  return cienie(g);
+}
+// ---------- BON PODARUNKOWY do sklepu wędkarskiego: kartonik z nadrukiem i wstążką (leży płasko) ----------
+export function bon({ a = .18, b = .1 } = {}) {
+  const g = new THREE.Group();
+  const t = tekstura(512, 284, (c, w, h) => { c.fillStyle = '#f4efe2'; c.fillRect(0, 0, w, h); c.fillStyle = '#d8342b'; c.fillRect(0, 0, w, 60); c.fillRect(0, h - 26, w, 26);
+    c.fillStyle = '#fff'; c.font = '900 40px Inter, Arial'; c.textAlign = 'center'; c.fillText('BON PODARUNKOWY', w / 2, 45);
+    c.fillStyle = '#241726'; c.font = '700 30px Inter, Arial'; c.fillText('SKLEP WĘDKARSKI', w / 2, 120);
+    c.strokeStyle = '#241726'; c.lineWidth = 6; c.beginPath(); c.moveTo(150, 190); c.quadraticCurveTo(230, 150, 330, 190); c.quadraticCurveTo(230, 230, 150, 190); c.stroke();   // rybka
+    c.beginPath(); c.moveTo(330, 190); c.lineTo(365, 165); c.lineTo(365, 215); c.closePath(); c.stroke(); c.beginPath(); c.arc(180, 185, 5, 0, 7); c.fillStyle = '#241726'; c.fill(); });
+  const k = new THREE.Mesh(new THREE.BoxGeometry(a, .003, b), [toon('#f4efe2'), toon('#f4efe2'), toon('#ffffff', { map: t }), toon('#f4efe2'), toon('#f4efe2'), toon('#f4efe2')]); k.position.y = .0015; g.add(k);
+  const w = toon('#f2c230'); g.add(walec(V(a * .43, .004, -b / 2 - .002), V(a * .43, .004, b / 2 + .002), .004, .004, w, 5));
+  for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.TorusGeometry(.012, .004, 5, 10), w); p.rotation.x = Math.PI / 2; p.position.set(a * .43 + s * .012, .006, b * .18); p.scale.set(1, .6, 1); g.add(p); }
+  return cienie(g);
+}
+
+// ---------- KOKARDA (na większy prezent bez pudełka, np. fotel): dwie pętle, węzeł i końce wstążki ----------
+export function kokarda({ r = .07, kolor = '#d8342b' } = {}) {
+  const g = new THREE.Group(), m = toon(kolor);
+  for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.TorusGeometry(r, r * .3, 8, 20), m); p.position.set(s * r * .95, 0, 0); p.rotation.set(0, 0, s * .45); p.scale.set(1, .72, .55); g.add(p);
+    const o = walec(V(0, 0, 0), V(s * r * .9, -r * 1.9, r * .2), r * .18, r * .14, m); o.scale.z = .45; g.add(o); }
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(r * .36, 10, 8), m));
+  return cienie(g);
+}
+
+export const PREZENTY = { kokarda, kulki, bon, sanie, prezent, choinka, okulary, pasBiodrowy, echosonda, namiot, plecak, fotel };

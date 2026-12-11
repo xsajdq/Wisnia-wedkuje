@@ -59,7 +59,7 @@ Wyślij to komuś, kto nie wie, co Ci kupić.
 1. Nie wiesz, co kupić wędkarzowi? Najpierw sprawdź, jak łowi: spinningiem, feederem czy na spławik. To bardzo ważne, bo jak kupisz fotel karpiowy spinningiście… [chuckles] to może nigdy nie zostać użyty.
 2. Pas biodrowy, dla spinningisty. Dzięki niemu przynęty i szczypce będzie miał zawsze przy sobie.
 3. Kamizelka wędkarska, do spinningu i muchy. Dzięki niej wszystko będzie miał pod ręką, w kieszeniach.
-4. Okulary polaryzacyjne, przy każdej metodzie. Dzięki nim, bez odblasków, zobaczy rybę pod wodą.
+4. Okulary polaryzacyjne, przy każdej metodzie. Dzięki nim, bez refleksów, zobaczy rybę pod wodą.
 5. Wodery, do spinningu, muchy i na karpie. Dzięki nim wejdzie do wody i złowi tam, gdzie wcześniej nie mógł dorzucić, a dużą rybę spokojnie podbierze w wodzie.
 6. Plecak wędkarski, do spinningu i feedera. Dzięki niemu cały sprzęt zabierze na plecach i dojdzie w każde miejsce.
 7. Fotel wędkarski, do feedera, spławika i na karpie. Dzięki niemu wygodnie przesiedzi cały dzień nad wodą.
