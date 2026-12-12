@@ -28,7 +28,7 @@ Fotel karpiowy dla spinningisty może nigdy nie zostać użyty 😉 Dlatego przy
 ## Wskazówki do publikacji
 - **Termin:** połowa grudnia (przed zakupami świątecznymi).
 - **Muzyka:** świąteczna z licencjonowanej biblioteki IG/TikTok, cicho (ok. 10–15%), lektor musi być wyraźny.
-- **Okładka:** kadr z wędkarzem w czapce Mikołaja przy choince i napisem „NIE WIESZ, CO KUPIĆ WĘDKARZOWI?”.
+- **Okładka (IG, TikTok, YouTube Shorts):** `wideo/prezent_okladka.jpg` (1080×1920). **Miniatura YouTube 16:9:** `wideo/prezent_miniatura_yt.jpg` (1920×1080).
 - **Przypięty komentarz:** „Co Ty chcesz dostać pod choinkę? Napisz, wyślemy to Twojej rodzinie 😉”
 - **TikTok:** pierwsze dwa akapity, lista i te same 5 hashtagów.
 

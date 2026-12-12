@@ -51,6 +51,8 @@ function ksiezycITor() { const tc = stoj(...CH), [P, Tg] = K10(tc, .5).map(v => 
 let KL = null;
 function klucze() {
   const tb = stoj(...W1), tc = stoj(...CH), yS = YS(), [sx, sz] = ST, [bx, bz] = BRf(), yb = TEREN(bx, bz), [dx, dz] = SW;
+  const OK = new URLSearchParams(location.search).get('okladka');   /* okładka: stała kamera na spinningistę i fotel karpiowy z kokardą */
+  if (OK) { const [cx, cy, cz, ox, oy, oz] = OK.split(',').map(Number), tg = [W1[0] + .25 + cx, tb + cy, W1[1] - .75 + cz], p = [tg[0] + ox, tg[1] + oy, tg[2] + oz]; return [[0, p, tg], [999, p, tg]]; }
   return [
     [0, [CH[0] + 2.2, tc + .8, CH[1] - 1.9], [CH[0] + .3, tc + .5, CH[1] + .1]],            // 1: zbliżenie na prezenty pod choinką…
     [1.6, [CH[0] + 2.5, tc + .9, CH[1] - 2.1], [CH[0] + .3, tc + .6, CH[1] + .2]],
