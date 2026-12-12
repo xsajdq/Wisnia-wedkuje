@@ -61,6 +61,6 @@ Przynęty, zanęty, żyłka? Tu musisz wiedzieć, na co łowi: na szczupaka duż
 
 #prezentdlawędkarza #wędkarstwo #święta #spinning #karpiarstwo
 
-**Tagi** (pole „Tagi” w YouTube Studio): prezent dla wędkarza, prezent na święta dla wędkarza, co kupić wędkarzowi, pomysł na prezent wędkarz, prezent dla wędkarza do 200 zł, wodery, fotel wędkarski, okulary polaryzacyjne, kamizelka wędkarska, kombinezon wypornościowy, spinning, feeder, karp, Wiśnia Wędkuje
+**Tagi** (pole „Tagi” w YouTube Studio): prezent dla wędkarza, prezent na święta dla wędkarza, co kupić wędkarzowi, pomysł na prezent wędkarz, wodery, fotel wędkarski, okulary polaryzacyjne, kamizelka wędkarska, kombinezon wypornościowy, spinning, feeder, karp, Wiśnia Wędkuje
 
 **Ustawienia:** film pionowy do 3 min trafia do Shorts automatycznie. Kategoria: Sport (albo Porady i styl). Odbiorcy: „nie, film nie jest przeznaczony dla dzieci”. Muzykę dodaj z biblioteki YouTube (Shorts → Dźwięk), cicho pod lektorem.
