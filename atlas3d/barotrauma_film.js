@@ -45,14 +45,14 @@ const RYBA1 = g => { const { B } = miejsca(), u = sm(g / 5.2), y = lerp(glb(9.6)
 // bohater ławicy (scena 2): płynie powoli w prawo przy dnie
 const RYBA2 = g => { const { SH, ySH } = miejsca(), u = g - T(2, 0); return [SH[0] - .8 + .14 * u, ySH + .42 + .03 * Math.sin(g * 1.1), SH[1] + .6]; };
 const SZCZ = g => { const { WE, yWE } = miejsca(), u = g - T(4, 0); return [WE[0] - .35 + .045 * u, yWE + .55 + .02 * Math.sin(g * .9), WE[1] + .2]; };
-const OK5 = g => { const { SH, ySH } = miejsca(), u = g - T(5, 0); return [SH[0] + 1.4 - .09 * u, ySH + .5 + .02 * Math.sin(g * 1.3), SH[1] + 1.15]; };
-const SA5 = g => { const { SH, ySH } = miejsca(), u = g - T(5, 0); return [SH[0] + 1.75 - .07 * u, ySH + .36 + .02 * Math.sin(g * .8 + 1), SH[1] + .75]; };
+const OK5 = g => { const { SH, ySH } = miejsca(), u = g - T(5, 0); return [SH[0] + 1.4 - .04 * u, ySH + .5 + .02 * Math.sin(g * 1.3), SH[1] + 1.15]; };
+const SA5 = g => { const { SH, ySH } = miejsca(), u = g - T(5, 0); return [SH[0] + 1.75 - .035 * u, ySH + .36 + .02 * Math.sin(g * .8 + 1), SH[1] + .75]; };
 
 // ---------- kamera: klucze [czas projektu, pozycja, cel] ----------
 let KL = null;
 function klucze() {
   const { B, BU, yBu, SH, ySH, WE, yWE } = miejsca(), [bx, bz] = B, r1 = RYBA1, f = (g, o) => { const p = r1(g); return [p[0] + o[0], p[1] + o[1], p[2] + o[2]]; };
-  const r2 = RYBA2, sz = SZCZ, p5 = OK5(T(5, 5)), [px, pz] = [PM[0], PM[1]];
+  const r2 = RYBA2, sz = SZCZ, p5 = OK5(T(5, 2)), q5 = OK5(T(5, D[4])), [px, pz] = [PM[0], PM[1]];
   return [
     [0, f(0, [.95, .12, .95]), r1(0)],                                              // 1: tuż przy rybie holowanej z głębi
     [2.6, f(2.6, [1.0, .14, 1.0]), r1(2.6)],
@@ -60,20 +60,20 @@ function klucze() {
     [T(1, D[0]), [bx + 2.6, .0, bz + 4.8], [bx + .2, -.05, bz + 1.6]],
     [T(2, 1.4), (p => [p[0] + .25, p[1] + .42, p[2] + 1.2])(r2(T(2, 1.4))), r2(T(2, 1.4))],   // 2: w dół do ławicy – pęcherz pławny
     [T(2, D[1]), (p => [p[0] + .2, p[1] + .42, p[2] + 1.15])(r2(T(2, D[1]))), r2(T(2, D[1]))],
-    [T(3, 1.6), [BU[0] + 1.3, glb(10.5), BU[1] + 8.6], [BU[0] + 1.1, glb(10.5), BU[1]]],    // 3: bojka – lina z podziałką 0/10/20 m
-    [T(3, D[2]), [BU[0] + 1.25, glb(10.2), BU[1] + 8.3], [BU[0] + 1.1, glb(10.4), BU[1]]],
+    [T(3, 1.6), [BU[0] + 1.3, glb(9.6), BU[1] + 10.2], [BU[0] + 1.1, glb(9.6), BU[1]]],    // 3: bojka – lina z podziałką 0/10/20 m
+    [T(3, D[2]), [BU[0] + 1.25, glb(9.4), BU[1] + 9.9], [BU[0] + 1.1, glb(9.5), BU[1]]],
     [T(4, .9), [0, 3.2, 9], [-8, 0, 2], [ (BU[0] + WE[0]) / 2, 3.5, 8]],             // 4: przelot nad wodą do roślin
     [T(4, 2.0), (p => [p[0] + .35, p[1] + .5, p[2] + 1.75])(sz(T(4, 2))), sz(T(4, 2))],
     [T(4, D[3]), (p => [p[0] + .3, p[1] + .5, p[2] + 1.7])(sz(T(4, D[3]))), sz(T(4, D[3]))],
     [T(5, .9), [0, 2.6, 9], [6, -1, 3]],                                             // 5: z powrotem w głąb – sandacz i okoń
     [T(5, 2.0), [p5[0] + .05, p5[1] + .3, p5[2] + 1.45], [p5[0] + .05, p5[1] + .12, p5[2] - .2]],
-    [T(5, D[4]), [p5[0] - .05, p5[1] + .3, p5[2] + 1.4], [p5[0] - .05, p5[1] + .12, p5[2] - .2]],
+    [T(5, D[4]), [q5[0] + .05, q5[1] + .3, q5[2] + 1.42], [q5[0] + .05, q5[1] + .12, q5[2] - .2]],
     [T(6, 1.5), f(T(6, 1.5), [.55, .34, .78]), f(T(6, 1.5), [0, -.02, 0])],           // 6: objawy – okoń przy powierzchni (pół na pół, blisko)
     [T(6, D[5]), f(T(6, D[5]), [.5, .34, .72]), f(T(6, D[5]), [0, -.02, 0])],
-    [T(7, 1.4), [bx - 3, glb(8), bz + 9.5], [bx - 5.5, glb(8.5), bz - 1]],          // 7: strefy głębokości – stok od łódki w głąb
-    [T(7, D[6]), [bx - 3.3, glb(8), bz + 9.2], [bx - 5.5, glb(8.5), bz - 1]],
-    [T(8, 1.2), [px + 1.4, .3, pz - 4.7], [px + .15, .5, pz - .3], [-4, 3.5, 12]],    // 8: przelot na pomost – łów płycej
-    [T(8, D[7]), [px + 1.25, .3, pz - 4.5], [px + .15, .5, pz - .3]],
+    [T(7, 1.4), [bx - 3.6, glb(7.5), bz + 8.6], [bx - 5, glb(8), bz - 1]],          // 7: strefy głębokości – stok od łódki w głąb
+    [T(7, D[6]), [bx - 3.9, glb(7.5), bz + 8.3], [bx - 5, glb(8), bz - 1]],
+    [T(8, 1.2), [px + .9, .03, pz - 5.6], [px + .1, .45, pz - 1], [-4, 3.5, 12]],    // 8: przelot na pomost – łów płycej
+    [T(8, D[7]), [px + .8, .03, pz - 5.3], [px + .1, .45, pz - 1]],
     [T(9, .05), [px + 2.6, 1.1, pz - 2.4], [px + .2, 1.75, pz + .4]],                         // 9: (cięcie) burzowe niebo nad pomostem
     [T(9, D[8]), [px + 2.4, 1.05, pz - 2.2], [px + .2, 1.9, pz + .4]],
   ];
@@ -122,13 +122,13 @@ function rentgen(ryba, p, o = {}) {
     const x0 = -p.w * .3 + i * p.w * .09; g.add(rura([V3(x0, -p.h * .4, 0), V3(x0 + .01 * L, -p.h * .9, .01), V3(x0 + .02 * L, -p.h * 1.5, 0)], .004 * L, i % 2 ? '#ff9aa6' : '#a8c2ff', i % 2 ? '#d02a3e' : '#3f62d8', 1006)); }
   g.position.set(p.x, p.y, 0); w.add(g);
   const od = o.od ?? -99;
-  anim.push(t => { const k = Math.max(.001, sm((t - od) / .4)), s = o.skala ? o.skala(t) : 1; g.scale.setScalar(k); const sp = 1 + .3 * (s - 1); pe.scale.set(p.w * .5 * s, p.h * .55 * sp, p.h * .5 * sp); bl.scale.set(p.w * .16 * s, p.h * .1, p.h * .1);   /* rośnie głównie wzdłuż ciała – w pionie najwyżej o 30 %, żeby nie wychodził przez grzbiet */ });
+  anim.push(t => { const k = Math.max(.001, sm((t - od) / .4) * (1 - sm((t - (o.do ?? 1e9)) / .5))), s = o.skala ? o.skala(t) : 1; g.scale.setScalar(k); const sp = 1 + .3 * (s - 1); pe.scale.set(p.w * .5 * s, p.h * .55 * sp, p.h * .5 * sp); bl.scale.set(p.w * .16 * s, p.h * .1, p.h * .1);   /* rośnie głównie wzdłuż ciała – w pionie najwyżej o 30 %, żeby nie wychodził przez grzbiet */ });
   return g;
 }
 const PE = o => o.userData.ryba.anat.pecherz;
-function przyciemnij(ryba, od = -99, ile = .4) {   // ciało ciemnieje jak na zdjęciu rentgenowskim (pęcherz widać przez nie)
+function przyciemnij(ryba, od = -99, ile = .4, doT = 1e9) {   // ciało ciemnieje jak na zdjęciu rentgenowskim (pęcherz widać przez nie)
   const mats = []; ryba.traverse(o => { if (o.isMesh && o.material && o.material.userData && !o.userData.nakladka) mats.push([o.material, o.material.userData.jasnosc ?? 1]); });
-  anim.push(t => { const k = 1 - ile * sm((t - od) / .4); for (const [mt, j] of mats) mt.userData.jasnosc = j * k; });
+  anim.push(t => { const k = 1 - ile * sm((t - od) / .4) * (1 - sm((t - doT) / .5)); for (const [mt, j] of mats) mt.userData.jasnosc = j * k; });
 }
 // objawy: żołądek wypchnięty przez pysk (bryła 3D), wyłupiaste oczy, wzdęty brzuch
 function objawy(ryba, sila) {
@@ -162,10 +162,12 @@ function UJECIE(n) {
   const WYS = .24, o1 = postaw(okon3d(WYS, { mina: 'zdziwiony' }), ...RYBA1(0));
   o1.userData.ryba.patrzNa = [bx, bz];
   atak(w1, o1, g => [B[0] + .4, glb(11.6), B[1] + 2.5], { ts: -9, typ: 'twister', dl: .07, potem: g => RYBA1(g), walkaDo: 6 });
+  // rentgen ryby w jej scenie; w następnej scenie płynnie gaśnie (kamera jeszcze ją widzi przy odlocie)
+  const RTG_W = (scen, ryba, opc, od = -99) => { const i = scen.indexOf(n); if (i < 0) return; const doT = i > 0 && i === scen.length - 1 ? S0[n - 1] + .3 : 1e9;
+    przyciemnij(ryba, od, .38, doT); rentgen(ryba, opc(), { ...opc.o, od: od + .05, do: doT }); };
+  objawy(o1, g => sm((g - 3.4) / 1.2));   // objawy zostają do końca (ryba przy łódce)
+  { const op = () => PE(o1); op.o = { skala: g => 1 + .55 * sm(g / 5.2) }; for (const sc of [[1, 2], [6, 7]]) RTG_W(sc, o1, op, n === 1 ? .25 : -99); }
   if (n === 1 || n === 6) {
-    przyciemnij(o1, n === 1 ? .3 : -99, .35);
-    rentgen(o1, PE(o1), { skala: g => 1 + .55 * sm(g / 5.2), od: n === 1 ? .25 : -99 });
-    objawy(o1, g => sm((g - 3.4) / 1.2));
     if (n === 1) etykieta('12 m', RYBA1(0)[0] - .3, RYBA1(0)[1] + .2, RYBA1(0)[2], 'n', .1, 2.2);
     if (n === 6) {
       const A = o1.userData.ryba.anat, L = A.Lb;
@@ -180,10 +182,11 @@ function UJECIE(n) {
   const o2 = postaw(okon3d(.2, { mina: 'spokojny' }), ...RYBA2(S0[n - 1])); o2.userData.ruch = g => { const p = RYBA2(g); return { x: p[0], y: p[1], z: p[2] }; };
   for (const [dx, dy, dz, f, s] of [[-1.3, .25, -.9, 0, .17], [.9, .4, -1.4, 1.3, .19], [-2.1, .15, .2, 2.2, .16], [1.8, .2, -.4, 3.1, .18]]) {
     const r = postaw(okon3d(s), SH[0] + dx, ySH + .4 + dy, SH[1] + dz); r.userData.ruch = g => { const u = g * .16 + f; return { x: SH[0] + dx + .9 * Math.sin(u * .6), y: ySH + .45 + dy + .04 * Math.sin(g * 1.2 + f), z: SH[1] + dz + .25 * Math.sin(u * .9) }; }; }
-  if (n === 2) { przyciemnij(o2, T(2, 1.2), .4); rentgen(o2, PE(o2), { od: T(2, 1.4) }); wskaz('pęcherz pławny', 0, 0, 0, -40, -250, 'z', 1.8); przypnij(o2, [PE(o2).x, PE(o2).y + PE(o2).h * .5, 0]); }
+  { const op = () => PE(o2); op.o = {}; RTG_W([2, 3], o2, op, n === 2 ? T(2, 1.2) : -99); }
+  if (n === 2) { wskaz('pęcherz pławny', 0, 0, 0, -40, -250, 'z', 1.8); przypnij(o2, [PE(o2).x, PE(o2).y + PE(o2).h * .5, 0]); }
   const o5 = postaw(okon3d(.2, { mina: 'czujny' }), ...OK5(S0[n - 1])); o5.userData.ruch = g => { const p = OK5(g); return { x: p[0], y: p[1], z: p[2] }; };
   const s5 = postaw(sandacz(.13, { mina: 'spokojny' }), ...SA5(S0[n - 1])); s5.userData.ruch = g => { const p = SA5(g); return { x: p[0], y: p[1], z: p[2] }; };
-  if (n === 5) { for (const r of [o5, s5]) { przyciemnij(r, T(5, .8), .4); rentgen(r, PE(r), { przewod: 'brak', siec: r === o5, od: T(5, 1) }); } }
+  for (const r of [o5, s5]) { const op = () => PE(r); op.o = { przewod: 'brak', siec: r === o5 }; RTG_W([5, 6], r, op, n === 5 ? T(5, .8) : -99); }
 
   // bojka nad najgłębszym miejscem: lina do kotwicy na dnie, znaczniki 10 m i 20 m
   { const [ux, uz] = BU, lin = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, -yBu, 6), toon('#e9e1c8')); add(lin, ux, yBu / 2, uz);
@@ -195,31 +198,34 @@ function UJECIE(n) {
     if (n === 3) {
       for (const [mm, opis, kl] of [[0, '0 m · 1 atm', 'n'], [10, '10 m · 2 atm', 'z'], [20, '20 m · 3 atm', 'c']]) etykieta(opis, ux - .3, Math.max(glb(mm), yBu + .3) - .05, uz, kl, .3 + mm * .04);
       // bańki gazu: z 10 m rośnie 2×, z 20 m prawie 3× (objętość; promień ~ pierwiastek 3. stopnia)
-      const banka = (x, mm, od, opis) => { const r0 = .38, y0 = Math.max(glb(mm), miejsca().yBu + .5), yk = -1.0, g = new THREE.Group();
+      const banka = (x, mm, od, opis) => { const r0 = .38, y0 = Math.max(glb(mm), miejsca().yBu + .5), yk = glb(4.8), g = new THREE.Group();
         const kula = bryla(new THREE.SphereGeometry(1, 32, 20), '#fff3a0', '#e39400', .04, 900); kula.traverse(x => { if (x.material) Object.assign(x.material, { depthTest: true, depthWrite: true, transparent: false }); x.layers.set(POSTACIE); });   /* bryła w warstwie postaci: tusz świata (kamienie) nie rysuje się na niej */ g.add(kula);
         const bl = new THREE.Mesh(new THREE.SphereGeometry(.28, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .8 })); bl.position.set(-.35, .4, .55); bl.layers.set(POSTACIE); g.add(bl);
         add(g, x, y0, uz); const duch = new THREE.Mesh(new THREE.RingGeometry(r0 * .93, r0, 40), new THREE.MeshBasicMaterial({ color: '#ffd400', transparent: true, opacity: .8, side: THREE.DoubleSide })); duch.layers.set(NOINK); add(duch, x, y0, uz);
         anim.push(t => { const q = sm((t - T(3, od)) / 3.2), y = lerp(y0, yk, q), p = 1 + (-y / k) / 10; g.position.y = y; g.scale.setScalar(r0 * Math.cbrt((1 + mm / 10) / p)); duch.visible = q > .05; });
-        etykieta(opis, x + .75, yk + .1, uz, 'z', od + 3); etykieta(`z ${mm} m`, x + .5, y0 + .05, uz, '', od - .2, od + .5); };
+        etykieta(opis, x + .72, yk - .05, uz, 'z', od + 3); etykieta(`z ${mm} m`, x + .5, y0 + .05, uz, '', od - .2, od + .5); };
       banka(ux + 1.1, 10, 2.2, '×2'); banka(ux + 2.3, 20, 4.4, 'prawie ×3');
     }
   }
 
   // szczupak w roślinach na płytkiej półce: pęcherz z przewodem do przełyku, nadmiar gazu uchodzi pyskiem
   { const sz = postaw(szczupak(.16, { mina: 'spokojny' }), ...SZCZ(S0[n - 1])); sz.userData.ruch = g => { const p = SZCZ(g); return { x: p[0], y: p[1], z: p[2] }; };
-    if (n === 4) { const L = .16 * 3.3; przyciemnij(sz, T(4, .8), .4); rentgen(sz, { x: -.03 * L, y: .035 * L, w: .38 * L, h: .07 * L }, { przewod: 'ok', od: T(4, 1), pyskX: .42 * L });
+    { const L = .16 * 3.3, op = () => ({ x: -.03 * L, y: .035 * L, w: .38 * L, h: .07 * L }); op.o = { przewod: 'ok', pyskX: .42 * L }; RTG_W([4, 5], sz, op, n === 4 ? T(4, .8) : -99); }
+    if (n === 4) { const L = .16 * 3.3;
       for (let i = 0; i < 8; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.012 + .008 * (i % 3), 12, 8), new THREE.MeshBasicMaterial({ color: '#eefcff', transparent: true, opacity: .85 })); b.layers.set(NOINK); add(b, 0, 0, 0);
         anim.push(t => { sz.updateMatrixWorld(true); const p = sz.userData.ryba.pysk(), f = (t * .5 + i / 8) % 1; b.visible = t > T(4, 2.2); b.position.set(p.x + .03 * Math.sin(i * 2 + t * 3), p.y + .02 + f * 1.1, p.z + .02 * Math.cos(i)); b.scale.setScalar(1 + f * .8); }); }
-      wskaz('przewód do przełyku', 0, 0, 0, 60, 190, 'n', 1.6); przypnij(sz, [.22 * L, -.03 * L, 0]); } }
+      wskaz('przewód do przełyku', 0, 0, 0, 60, 190, 'n', 2.6); przypnij(sz, [.22 * L, -.03 * L, 0]); } }
 
   // pomost: wędkarz łowi okonie w płytkiej wodzie (twister), okoń atakuje i jest holowany – zdrowy
   { const [px, pz] = PM, st8 = { mina: 'zadowolony', korba: true, obrotyKorby: 1.1, ulozP: 'gora', ulozL: 'gw', chwytL: .9, chwytP: .95, wzdluzP: true };
     const w8 = postaw(wedkarz3d(1.9, { kierunek: Math.PI, st: st8 }), px + .2, PMY, pz + .45);
     if (n === 9) { st8.korba = false; st8.mina = 'zdziwiony'; etykieta('Ciśnienie leci…<br>będą brania?', px + .3, 2.75, pz + .45, 'dymek', .8); }
     if (n === 8) {
-      const t0 = T(8, 0), ts = T(8, 4.2), tor = g => { const u = g - t0; return [px + .12 * Math.sin(u * .7), -1.05 + .22 * Math.max(0, Math.sin(u * 2.4)) ** 2, pz - 4.2 + .55 * u]; };
-      const o8 = postaw(okon3d(.2, { mina: 'czujny' }), px + .9, -1.1, pz - 4.6);
-      atak(w8, o8, tor, { ts, typ: 'twister', dl: .07, zasadzka: [px + .9, -1.15, pz - 3.4], od: t0 + 1.5, dojscie: 1.6, potem: g => [px + .1 + .08 * Math.sin(g * 3), -.55, pz - .9 + .2 * Math.sin(g * 1.4)], walkaDo: 3.5 });
+      const t0 = T(8, 0), ts = T(8, 2.7), tor = g => { const u = g - t0; return [px + .1 + .1 * Math.sin(u * .7), -.72 + .16 * Math.max(0, Math.sin(u * 2.4)) ** 2, pz - 4.3 + .5 * u]; };
+      const o8 = postaw(okon3d(.22, { mina: 'czujny' }), px + .8, -.85, pz - 2.4);
+      atak(w8, o8, tor, { ts, typ: 'twister', dl: .07, zasadzka: [px + .8, -.85, pz - 2.4], od: t0 + .3, dojscie: 1.3, potem: g => [px + .12 + .06 * Math.sin(g * 3), -.42, pz - 1.15 + .12 * Math.sin(g * 1.4)], walkaDo: 3.5 });
+      anim.push(g => { const w = sm((g - ts) / .5);   /* prowadzenie: szczytówka nisko ku wodzie; hol: wyżej */
+        st8.chwytWedki = [-.04, .57, .16]; st8.kierWedki = [lerp(-.1, -.15, w), lerp(.1, .7, w), lerp(1, .7, w)]; });
       etykieta('Tu płytko –<br>ryba zdrowa!', px + .3, 2.75, pz + .45, 'dymek', 7.4);
       wazka(px + 1.5, 1.3, pz - 2.5);
     } }
@@ -238,7 +244,7 @@ const SC = {
   4: () => { UJECIE(4); return `<div class="chip" data-od=".9"><img src="/atlas3d/ikony/ok.svg">Z „WENTYLEM”</div>
       <div class="karta ziel" style="top:1150px" data-od="3">Pęcherz → przewód → przełyk<small>nadmiar gazu mogą wypuścić – barotrauma grozi im mniej, ale nie zero</small><div class="rzad"><span>karp</span><span>szczupak</span><span>pstrąg</span></div></div>${zr('ZPE (zpe.gov.pl) · Wikipedia: Physostome · ND Game & Fish 2021')}`; },
   5: () => { UJECIE(5); return `<div class="chip" data-od=".9"><img src="/atlas3d/ikony/nie.svg">BEZ „WENTYLA”</div>
-      <div class="karta czer" style="top:930px" data-od="1.6">Gaz tylko przez krew – powoli<div class="rzad"><span>sandacz</span><span>okoń</span><span>miętus</span></div></div>
+      <div class="karta czer" style="top:930px" data-od="2.6">Gaz tylko przez krew – powoli<div class="rzad"><span>sandacz</span><span>okoń</span><span>miętus</span></div></div>
       <div class="karta z" style="top:1150px;padding:14px 28px;display:flex;gap:20px" data-od="5.2"><div class="frac" style="flex:1"><b class="ok">1/6</b><span style="font:800 28px/1.2 Inter">spadek ciśnienia, który okoń znosi bez kłopotu</span></div>
         <div class="frac" style="flex:1"><b class="zle">1/2</b><span style="font:800 28px/1.2 Inter">spadek, gdy wyciągniesz go z 10 m</span></div></div>${zr('IRŚ 13-RD-2023 · Aquaculture Int. 2013 · Pelster 2015 · Harden Jones 1952, J Exp Biol')}`; },
   6: () => { UJECIE(6); return `<h1 style="top:250px" data-od=".2">Co widać<br><span>i czego nie</span></h1>
@@ -246,8 +252,8 @@ const SC = {
   7: () => { UJECIE(7); return `<h1 style="top:250px" data-od=".2">Ile metrów<br><span>to za dużo?</span></h1>
       <div class="karta z" style="top:1230px;padding:18px 30px" data-od="8.2"><div class="frac"><b>1/2</b><span style="font:800 32px/1.2 Inter">z ryb unoszących się na powierzchni przeżywa najwyżej co druga</span></div><small>badania na walleye – amerykańskim kuzynie sandacza</small></div>${zr('Madden i in. 2024 · Eberts i in. 2018, J. Fish Wildl. Manage.')}`; },
   8: () => { UJECIE(8); return `<div class="chip" data-od=".3"><img src="/atlas3d/ikony/ok.svg">CO ROBIĆ?</div>
-      <div class="ikony" style="top:860px">${IKO('plycej', 'Łów płycej', 'sandacza i okonia, które chcesz wypuścić', 1.2)}${IKO('igla', 'Nie przekłuwaj', 'pęcherza na własną rękę', 4.6)}${IKO('zabierz', 'Z objawami → zabierz', 'jeśli ma wymiar i mieści się w limicie', 6.6)}</div>
-      <div class="uwaga" style="top:1415px" data-od="9.6">Zawsze sprawdź swoje zezwolenie.</div>`; },
+      <div class="ikony rzad3" style="top:1150px">${IKO('plycej', 'Łów płycej', 'okonia i sandacza do wypuszczenia', 2.4)}${IKO('igla', 'Nie przekłuwaj', 'pęcherza na własną rękę', 4.6)}${IKO('zabierz', 'Z objawami zabierz', 'jeśli ma wymiar i jest w limicie', 6.6)}</div>
+      <div class="uwaga" style="top:1060px" data-od="9.6">Zawsze sprawdź swoje zezwolenie.</div>`; },
   9: () => { UJECIE(9); return `<h1 style="top:1040px" data-od=".4">Czy niż<br><span>psuje brania?</span></h1>
       <div class="opis" style="top:1290px" data-od="3.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
@@ -260,7 +266,7 @@ SC[7] = () => { const h = SC7(); const { B, k } = miejsca(), [bx, bz] = B, x = b
   etykieta('0–6 m: rzadziej – ale notowano już od 3 m', x - .4, glb(3), z, 'n', 2.1);
   etykieta('6–10 m: zwykle pierwsze objawy', x - .4, glb(8), z, 'z', 3.7);
   etykieta('10 m i głębiej: ryzyko gwałtownie rośnie', x - .4, glb(11.5), z, 'c', 5.5);
-  for (const [m, dx, f, r] of [[4, -1, 0, okon3d(.2)], [8, .6, 1.5, sandacz(.13, { lewo: true })], [11.5, -.4, 2.6, okon3d(.2)]]) { const y = glb(m); postaw(r, x + dx, y, z + .4).userData.ruch = g => ({ x: x + dx + .5 * Math.sin(g * .12 + f), y: y + .03 * Math.sin(g + f), z: z + .4 }); }
+  for (const [m, dx, f, r] of [[4, -1, 0, okon3d(.3)], [8, .6, 1.5, sandacz(.2, { lewo: true })], [11.5, -.4, 2.6, okon3d(.3)]]) { const y = glb(m); postaw(r, x + dx, y, z + .4).userData.ruch = g => ({ x: x + dx + .5 * Math.sin(g * .12 + f), y: y + .03 * Math.sin(g + f), z: z + .4 }); }
   return h; };
 uruchom({ sceny: SC, liczba: 9, tytul: 'RYBIA NAUKA <b>#01</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1 && n < 9, dlugosc: n => D[n - 1],
   kadry: [[1, .8], [1, 3.6], [1, 5.8], [2, 4], [3, 3], [3, 8], [4, 5], [5, 6.5], [6, 7], [7, 7], [8, 3.6], [8, 8], [9, 4]] });
