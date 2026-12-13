@@ -1930,8 +1930,13 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
       sciezka(g); obrys(g, 5.5); }, S), yb]; };
   // płetwa zmierzona ze zdjęć (c.pletwyZ, narzedzia/obrys_ryby.py): wolny brzeg [u, v] od przedniej do tylnej nasady (ogon: od górnej do dolnej),
   // nasada domknięta w głąb ciała (płat w osi ryby, ciało go zasłania); tusz tylko na wolnym brzegu, promienie od nasady do brzegu
-  const pletwaZ = (P, kolory, typ) => { const wn = typ === 'T' ? [.035, 0] : typ === 'P' ? [.012, 0] : [0, typ === 'G' ? -.03 : typ === 'B' ? .006 : .03];
-    const A = P[0], B = P[P.length - 1], pel = [...P, [B[0] + wn[0], B[1] + wn[1]], [A[0] + wn[0], A[1] + wn[1]]];
+  const zlaczOgon = P => {   // ogon wyrasta z trzonu łukiem (jak u prawdziwej ryby): Bézier od krawędzi trzonu (uz przed nasadą) przez dawny róg do 3. punktu brzegu
+    if (c.ogonZlacz === false || P.length < 8) return P; const uz = c.ogonZlacz ?? .045, kr = (u, z) => { const [h, , yc] = przekroj(u); return yc + z * h * .99; };
+    const luk = (S0, K, E) => { const o = []; for (let i = 0; i <= 7; i++) { const t = i / 7, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), d = t * t; o.push([a * S0[0] + b * K[0] + d * E[0], a * S0[1] + b * K[1] + d * E[1]]); } return o; };
+    const n = P.length, gora = luk([uz, kr(uz, 1)], P[0], P[3]), dol = luk([uz, kr(uz, -1)], P[n - 1], P[n - 4]).reverse();
+    return [...gora, ...P.slice(4, n - 4), ...dol]; };
+  const pletwaZ = (P, kolory, typ) => { if (typ === 'T') P = zlaczOgon(P); const wn = typ === 'T' ? [.035, 0] : typ === 'P' ? [.012, 0] : [0, typ === 'G' ? -.03 : typ === 'B' ? .006 : .03];
+    const A = P[0], B = P[P.length - 1], zw = typ === 'T' ? .75 : 1, pel = [...P, [B[0] + wn[0], B[1] * zw + wn[1]], [A[0] + wn[0], A[1] * zw + wn[1]]];   // ogon: zakładka w trzonie zwężona, nie wystaje ponad trzon
     const us = pel.map(q => q[0]), vs = pel.map(q => q[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs), pad = 8;
     const w = (u1 - u0) * 1000 + 2 * pad, h = (v1 - v0) * 1000 + 2 * pad, X = q => [(q[0] - u0) * 1000 + pad, (v1 - q[1]) * 1000 + pad];
     const brzeg = P.map(X), cale = pel.map(X), nas = [X(A), X(B)];
