@@ -263,10 +263,10 @@ SC[7] = () => { const h = SC7(); const { B, k } = miejsca(), [bx, bz] = B, x = b
   const pas = (m0, m1, kol, od) => { const y0 = glb(m0), y1 = glb(m1), p = new THREE.Mesh(new THREE.PlaneGeometry(9, y0 - y1), new THREE.MeshBasicMaterial({ color: kol, transparent: true, opacity: 0, depthWrite: false })); p.layers.set(NOINK); add(p, x, (y0 + y1) / 2, z);
     anim.push(t => { p.material.opacity = .42 * sm((t - T(7, od)) / .4); p.lookAt(V3(bx - 3.2, (y0 + y1) / 2, bz + 9.3)); }); };
   pas(0, 6, '#9fe0ff', 2); pas(6, 10, '#ffd400', 3.6); pas(10, 13, '#e0263b', 5.4);
-  etykieta('0–6 m: rzadziej – ale notowano już od 3 m', x - .4, glb(3), z, 'n', 2.1);
+  etykieta('0–6 m: rzadziej – ale notowano już od 3 m', x - .4, glb(4.6), z, 'n', 2.1);
   etykieta('6–10 m: zwykle pierwsze objawy', x - .4, glb(8), z, 'z', 3.7);
   etykieta('10 m i głębiej: ryzyko gwałtownie rośnie', x - .4, glb(11.5), z, 'c', 5.5);
-  for (const [m, dx, f, r] of [[4, -1, 0, okon3d(.3)], [8, .6, 1.5, sandacz(.2, { lewo: true })], [11.5, -.4, 2.6, okon3d(.3)]]) { const y = glb(m); postaw(r, x + dx, y, z + .4).userData.ruch = g => ({ x: x + dx + .5 * Math.sin(g * .12 + f), y: y + .03 * Math.sin(g + f), z: z + .4 }); }
+  for (const [m, dx, f, r] of [[4, .1, 0, okon3d(.3)], [8, 1.0, 1.5, sandacz(.2, { lewo: true })], [11.5, .3, 2.6, okon3d(.3)]]) { const y = glb(m); postaw(r, x + dx, y, z + .4).userData.ruch = g => ({ x: x + dx + .35 * Math.sin(g * .12 + f), y: y + .03 * Math.sin(g + f), z: z + .4 }); }
   return h; };
 uruchom({ sceny: SC, liczba: 9, tytul: 'RYBIA NAUKA <b>#01</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1 && n < 9, dlugosc: n => D[n - 1],
   kadry: [[1, .8], [1, 3.6], [1, 5.8], [2, 4], [3, 3], [3, 8], [4, 5], [5, 6.5], [6, 7], [7, 7], [8, 3.6], [8, 8], [9, 4]] });

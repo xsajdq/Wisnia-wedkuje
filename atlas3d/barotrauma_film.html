@@ -18,6 +18,7 @@
   .karta.rada i { font-style: normal; font-size: 64px; }
   .karta.rada small { font: 700 28px/1.25 Inter; text-transform: none; }
   .uwaga { position: absolute; left: 64px; right: 64px; font: 800 40px/1.2 Inter; border-left: 12px solid var(--zolty); padding-left: 24px; text-shadow: 0 4px 0 #241726, 0 6px 20px rgba(0,0,0,.5); }
+  .uwaga { background: rgba(36,23,38,.85); color: #fff; padding: 14px 24px; border-radius: 0 16px 16px 0; text-shadow: none; }
   .frac { display: flex; align-items: baseline; gap: 26px; }
   .frac b { font: 400 130px/1 Anton; }
   .frac b.ok { color: #1b9a52; } .frac b.zle { color: #e0263b; }
@@ -31,6 +32,8 @@
   .ikony.rzad3 > div { flex: 1; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px 10px; font-size: 38px; }
   .ikony.rzad3 > div img { width: 84px; height: 84px; }
   .ikony.rzad3 > div small { font-size: 22px; }
+  .ikony.rzad3 > div { min-width: 0; }
+  .ikony.rzad3 > div > div { display: block; background: none; border: 0; box-shadow: none; padding: 0; font-size: 38px; }
   .karta.z.ciem { background: #fff; }
 </style>
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
