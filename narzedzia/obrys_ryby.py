@@ -1,60 +1,195 @@
-"""Mierzy obrys ciała ryby (bez płetw) z wycinka prawdziwego zdjęcia – dane do modeli 3D (GATUNKI_KARP.obrys w atlas3d/postacie.js).
+"""Mierzy obrys ciała ryby (bez płetw) i kształty płetw z wycinków prawdziwych zdjęć – dane do modeli 3D
+(GATUNKI_KARP.obrys i .pletwyZ w atlas3d/postacie.js).
 
 Użycie:
-  python3 narzedzia/obrys_ryby.py assets/ryby/lin_mata2.png --glowa P [--obrot 0] [--trzon .17] [--stopien 8] [--stopien-dol 5] [--podglad out.png]
-    --glowa L|P   – po której stronie zdjęcia jest głowa
-Wynik: górna i dolna krawędź ciała w punktach U (0 = nasada płetwy ogonowej, 1 = czubek pyska) jako ułamek długości ciała (SL),
-oś: prosta od środka trzonu ogona do czubka pyska. Płetwy (wypustki na zewnątrz) pomija iteracyjne dopasowanie gładkiej krzywej.
+  python3 narzedzia/obrys_ryby.py assets/ryby/lin_deska.png [--glowa L|P] [--trzon .17] [--stopien 8] [--stopien-dol 5] [--podglad out.png]
+  python3 narzedzia/obrys_ryby.py assets/ryby/lin_deska.png assets/ryby/lin_mata.png:P ... --podglad sr.png [--json wynik.json]
+    – TRYB ŚREDNIEJ (decyzja użytkownika): kilka zdjęć ryb leżących PŁASKO i PROSTO. Wygięte (zgięcie > --max-zgiecie)
+      są pomijane, wynik to średni obrys ciała i średnie płetwy (płetwy złożone – dużo mniejsze od najlepszej – też pomijane).
+      plik:L / plik:P wymusza stronę głowy (domyślnie wykrywana: trzon ogona jest węższy od „szyi” za głową), plik:L:0.17 = ręczny trzon.
+Układ wyniku: u – wzdłuż osi (0 = trzon ogona, 1 = czubek pyska), v – w górę od osi; oba jako ułamek długości ciała (SL).
+Płetwy: G grzbietowa, O odbytowa, B brzuszna, T ogonowa – wielokąty (u, v): od przedniej nasady po brzegu do tylnej
+(ogon: od górnej nasady do dolnej). Piersiowej nie da się wyciąć z sylwetki (leży na boku ryby).
 """
-import argparse, json
+import argparse, json, os, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
+import cv2
 
 U = [0, .05, .1, .15, .2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75, .8, .85, .9, .93, .96, .98, 1]
+NP = 28   # punktów na brzegu płetwy
 
-def main():
-    a = argparse.ArgumentParser(); a.add_argument('png'); a.add_argument('--glowa', choices='LP', required=True)
-    a.add_argument('--obrot', type=float, default=None); a.add_argument('--trzon', type=float, default=None); a.add_argument('--stopien', type=int, default=8); a.add_argument('--stopien-dol', type=int, default=None); a.add_argument('--podglad')
-    o = a.parse_args()
-    im = Image.open(o.png).convert('RGBA'); al = np.array(im)[:, :, 3] > 128
+
+def resample(P, n):
+    P = np.asarray(P, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    if d[-1] == 0: return np.repeat(P[:1], n, 0)
+    t = np.linspace(0, d[-1], n); return np.c_[np.interp(t, d, P[:, 0]), np.interp(t, d, P[:, 1])]
+
+
+def maska_obrocona(png, glowa, obrot):
+    al = np.array(Image.open(png).convert('RGBA'))[:, :, 3] > 128
     ys, xs = np.nonzero(al)
-    if o.obrot is None:   # oś główna maski
+    if obrot is None:
         c = np.cov(np.vstack([xs - xs.mean(), ys - ys.mean()])); w, v = np.linalg.eigh(c); d = v[:, 1]; kat = np.degrees(np.arctan2(d[1], d[0]))
-        if kat > 90: kat -= 180
-        if kat < -90: kat += 180
-    else: kat = o.obrot
+        kat = (kat + 90) % 180 - 90
+    else: kat = obrot
     m = Image.fromarray((al * 255).astype(np.uint8)).rotate(kat, expand=True, resample=Image.BILINEAR)
-    if o.glowa == 'L': m = m.transpose(Image.FLIP_LEFT_RIGHT)
-    bb = m.getbbox(); m = m.crop(bb); W, H = m.size
-    M = np.array(m) > 128
+    m = m.crop(m.getbbox()); M = np.array(m) > 128
+    # strona głowy (automatycznie): trzon ogona (najwęższe miejsce 12–42% od końca) jest wyraźnie węższy niż przód ryby
+    W = M.shape[1]; h = M.sum(0).astype(float)
+    hl = h[int(.12 * W):int(.42 * W)].min(); hr = h[int(.58 * W):int(.88 * W)].min()
+    auto = 'P' if hl < hr else 'L'
+    if glowa is None: glowa = auto
+    elif glowa != auto: print(f'# UWAGA {png}: podano głowę {glowa}, a sylwetka wskazuje {auto} – sprawdź podgląd!', file=sys.stderr)
+    if glowa == 'L': M = M[:, ::-1]
+    return M, kat, glowa
+
+
+def zmierz(o):
+    M, kat, glowa = maska_obrocona(o.png, o.glowa, o.obrot); H, W = M.shape
     kol = [np.nonzero(M[:, x])[0] for x in range(W)]
     gora = np.array([k[0] if len(k) else np.nan for k in kol], float); dol = np.array([k[-1] if len(k) else np.nan for k in kol], float)
     wys = dol - gora; x_ok = np.nonzero(~np.isnan(wys))[0]; x0, x1 = x_ok[0], x_ok[-1]
-    # nasada ogona: najwęższe miejsce PEŁNEJ sylwetki w tylnej części (płetwa ogonowa jest szeroka, trzon wąski)
+    # nasada ogona: najwęższe miejsce pełnej sylwetki w tylnej części
     zakres = [x for x in range(int(x0 + .12 * (x1 - x0)), int(x0 + .42 * (x1 - x0))) if not np.isnan(wys[x])]
     xp = min(zakres, key=lambda x: wys[x]) if o.trzon is None else int(x0 + o.trzon * (x1 - x0))
     xn = x1; SL = xn - xp
-    # krawędź tułowia: gładka krzywa, płetwy (wystające na zewnątrz) ignorowane – iteracyjne dopasowanie z wagami
     xs = np.arange(xp, xn + 1); t = (xs - xp) / SL
-    def obwiednia(y, znak, st):   # znak +1: płetwy mają mniejsze y (góra), -1: większe (dół)
-        w = np.ones_like(t); f = None; kot = np.exp(-t / .015) * 40 + 1   # trzon (t = 0) przytwierdzony do zmierzonej wysokości
-        for _ in range(14):
-            c = np.polyfit(t, y, st, w=w * kot); f = np.polyval(c, t); r = (y - f) * znak   # r < 0: punkt wystaje na zewnątrz (płetwa)
-            s_ = np.std(r[w > .5]) + 1e-6; w = np.where(r < -1.0 * s_, .01, 1.)
+    # krawędź tułowia: gładka krzywa; płetwy (wystające na zewnątrz) odrzucane – najpierw sztywna krzywa (st. 3), potem docelowa
+    def obwiednia(y, znak, st):
+        # wygładzanie Whittakera (kara za 2. pochodną) z wagami odpornymi: punkty wystające na zewnątrz (płetwy) tracą wagę,
+        # a luka po płetwie jest mostkowana gładką krzywą (bez oscylacji wielomianu); `st` steruje sztywnością
+        n_ = len(y); D2 = np.diff(np.eye(n_), 2, axis=0); tm = t[1:-1]; sz = np.where(tm > .72, .06, 1.) * np.where(tm < .06, .3, 1.)   # głowa i trzon: krzywa giętsza
+        DtD = D2.T @ (sz[:, None] * D2)
+        lam = (n_ * .028 * (8 / st)) ** 4; w = np.ones(n_); kot = np.exp(-t / .012) * 50 + np.exp(-(1 - t) / .008) * 50 + 1; f = y
+        for k_ in range(25):
+            f = np.linalg.solve(np.diag(w * kot) + lam * DtD, w * kot * y); r = (y - f) * znak
+            sd = np.sqrt(np.mean(r[w > .5] ** 2)) + 1e-6; w = np.where(r < -max(.8 * sd, .004 * SL), .002, 1.)
         return f
-    fG = obwiednia(gora[xp:xn + 1], 1, o.stopien); fD = obwiednia(dol[xp:xn + 1], -1, o.stopien_dol or o.stopien)
+    fG = obwiednia(gora[xp:xn + 1], 1, o.stopien); fD = obwiednia(dol[xp:xn + 1], -1, o.stopien_dol or min(o.stopien, 6))
     yp = (fG[0] + fD[0]) / 2; yn = (fG[-1] + fD[-1]) / 2
     def y_os(x): return yp + (yn - yp) * (x - xp) / SL
     G, D = [], []
     for u in U:
         i = min(len(xs) - 1, int(round(u * SL))); x = xs[i]
-        G.append(round(float((y_os(x) - fG[i]) / SL), 3)); D.append(round(float((y_os(x) - fD[i]) / SL), 3))
-    body = None
-    print(json.dumps({'plik': o.png, 'obrot': round(kat, 1), 'U': U, 'gora': G, 'dol': D, 'wysokosc_max': round(max(np.array(G) - np.array(D)), 3)}))
+        G.append(round(float((y_os(x) - fG[i]) / SL), 4)); D.append(round(float((y_os(x) - fD[i]) / SL), 4))
+    # zgięcie: środek płetwy ogonowej względem przedłużenia osi + przechył osi
+    xt = [x for x in range(x0, max(x0 + 1, xp - int(.03 * SL))) if not np.isnan(wys[x])]
+    ogon_off = np.mean([((gora[x] + dol[x]) / 2 - y_os(x)) for x in xt]) / SL if xt else 0.
+    zg = round(float(max(abs(ogon_off), abs(np.arctan2(yn - yp, SL)) * .5)), 3)
+
+    # ---- płetwy: piksele sylwetki poza tułowiem ----
+    def uv(px, py): return [(px - xp) / SL, (y_os(px) - py) / SL]
+    cialo = np.zeros_like(M); marg = max(2, int(.006 * SL))
+    for i, x in enumerate(xs): cialo[max(0, int(fG[i]) - marg):int(fD[i]) + marg + 1, x] = True
+    poza = (M & ~cialo).astype(np.uint8)
+    poza[:, :max(0, xp - 1)] = 0   # ogon osobno
+    k = max(1, int(.004 * SL)); poza = cv2.morphologyEx(poza, cv2.MORPH_OPEN, np.ones((2 * k + 1, 2 * k + 1), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(poza)
+    plet = {}
+    kand = []
+    for j in range(1, n):
+        if st[j, 4] < (.012 * SL) ** 2 * 3: continue
+        cx, cy = cen[j]; i = int(np.clip(cx - xp, 0, len(xs) - 1)); gorna = cy < (fG[i] + fD[i]) / 2
+        kand.append((st[j, 4], j, (cx - xp) / SL, gorna))
+    def kontur(maska, baza):   # brzeg płetwy bez odcinka nasady; baza(px,py) → odległość od ciała w px
+        cs, _ = cv2.findContours(maska.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        C = max(cs, key=cv2.contourArea)[:, 0, :].astype(float)
+        dd = np.array([baza(px, py) for px, py in C]); wolny = dd > max(1.5 * marg, dd.min() + 1.5 * marg)   # płetwa oderwana w wycinku: nasada = punkty najbliżej ciała
+        if wolny.all() or not wolny.any(): return None
+        s0 = np.nonzero(~wolny)[0][-1]; C = np.roll(C, -s0 - 1, 0); wolny = np.roll(wolny, -s0 - 1)   # zacznij tuż po nasadzie
+        # najdłuższy ciągły odcinek wolnego brzegu (krótkie zetknięcia z ciałem po drodze nie przerywają płetwy)
+        best, cur, b0, c0 = 0, 0, 0, 0
+        for i_, f_ in enumerate(wolny):
+            if f_:
+                if cur == 0: c0 = i_
+                cur += 1
+                if cur > best: best, b0 = cur, c0
+            else: cur = 0
+        C = C[b0:b0 + best]
+        if len(C) < 8: return None
+        return C
+    # górna: największa wypustka = grzbietowa; dolne (pole ≥ 15% największej) od ogona: odbytowa, potem brzuszna
+    gor = [q for q in kand if q[3] and .15 <= q[2] <= .95]
+    dl = [q for q in kand if not q[3] and q[2] <= .78]; dl = sorted([q for q in dl if q[0] >= .15 * max([q[0] for q in dl] or [0])], key=lambda q: q[2])
+    wybor = {'G': max(gor) if gor else None, 'O': dl[0] if dl else None, 'B': dl[1] if len(dl) > 1 else None}
+    for nazwa, gorna in (('G', True), ('O', False), ('B', False)):
+        if not wybor[nazwa]: continue
+        kk = [wybor[nazwa]]
+        _, j, cu, _ = max(kk)
+        def baza(px, py, gorna=gorna):
+            i = int(np.clip(px - xp, 0, len(xs) - 1)); return (fG[i] - py) if gorna else (py - fD[i])
+        C = kontur(lab == j, baza)
+        if os.environ.get('DEBUG'): print('#', nazwa, 'kand', [(round(q[2], 2), q[0]) for q in kk], 'kontur', None if C is None else len(C), file=sys.stderr)
+        if C is None: continue
+        P = np.array([uv(px, py) for px, py in C])
+        if P[0, 0] < P[-1, 0]: P = P[::-1]   # od przedniej (bliżej głowy) do tylnej nasady
+        ar = st[j, 4] / SL ** 2
+        plet[nazwa] = (P, j, ar)
+    # ogon: sylwetka za trzonem
+    mo = M.copy(); mo[:, xp + 1:] = False
+    if mo.any():
+        n2, lab2, st2, _ = cv2.connectedComponentsWithStats(mo.astype(np.uint8)); j = 1 + int(np.argmax(st2[1:, 4]))
+        C = kontur(lab2 == j, lambda px, py: xp - px)
+        if C is not None:
+            P = np.array([uv(px, py) for px, py in C])
+            if P[0, 1] < P[-1, 1]: P = P[::-1]   # od górnej nasady do dolnej
+            plet['T'] = (P, j, st2[j, 4] / SL ** 2)
+    pletwy = {k_: {'pkt': [[round(float(a), 4), round(float(b), 4)] for a, b in resample(v[0], NP)], 'pole': round(float(v[2]), 5)} for k_, v in plet.items()}
+    wynik = {'plik': o.png, 'glowa': glowa, 'obrot': round(kat, 1), 'U': U, 'gora': G, 'dol': D,
+             'wysokosc_max': round(max(np.array(G) - np.array(D)), 3), 'zgiecie': zg, 'pletwy': pletwy}
     if o.podglad:
-        p = Image.new('RGB', (W, H), (238, 232, 216)); p.paste((150, 150, 150), mask=m); dr = ImageDraw.Draw(p); dr.line(list(zip(xs, fG)), fill=(30, 90, 200), width=3); dr.line(list(zip(xs, fD)), fill=(30, 90, 200), width=3)
-        for u, g, d in zip(U, G, D):
-            x = xp + u * SL; dr.ellipse([x - 4, y_os(x) - g * SL - 4, x + 4, y_os(x) - g * SL + 4], fill=(220, 40, 30)); dr.ellipse([x - 4, y_os(x) - d * SL - 4, x + 4, y_os(x) - d * SL + 4], fill=(220, 40, 30))
-        dr.line([xp, yp, xn, yn], fill=(0, 0, 0), width=2); p.save(o.podglad)
+        p = Image.new('RGB', (W, H), (238, 232, 216)); p.paste((150, 150, 150), mask=Image.fromarray((M * 255).astype(np.uint8)))
+        dr = ImageDraw.Draw(p); dr.line(list(zip(xs, fG)), fill=(30, 90, 200), width=3); dr.line(list(zip(xs, fD)), fill=(30, 90, 200), width=3)
+        kp = {'G': (220, 40, 30), 'O': (30, 160, 40), 'B': (200, 120, 0), 'T': (150, 0, 180)}
+        for k_, v in pletwy.items():
+            pts = [(xp + a * SL, y_os(xp + a * SL) - b * SL) for a, b in v['pkt']]; dr.line(pts, fill=kp[k_], width=4)
+        dr.line([xp, yp, xn, yn], fill=(0, 0, 0), width=2); dr.text((8, 8), f'zgiecie {zg}  glowa {glowa}', fill=(200, 0, 0)); p.save(o.podglad)
+    return wynik
+
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument('png', nargs='+', help='plik.png[:L|P[:trzon]]')
+    a.add_argument('--glowa', choices='LP'); a.add_argument('--obrot', type=float, default=None); a.add_argument('--trzon', type=float, default=None)
+    a.add_argument('--stopien', type=int, default=8); a.add_argument('--stopien-dol', type=int, default=None); a.add_argument('--podglad'); a.add_argument('--json')
+    a.add_argument('--max-zgiecie', type=float, default=.03, help='w średniej pomijaj ryby bardziej wygięte')
+    o = a.parse_args()
+    wyniki = []
+    for spec in o.png:
+        cz = spec.split(':'); oo = argparse.Namespace(**vars(o)); oo.png = cz[0]
+        oo.glowa = cz[1] if len(cz) > 1 and cz[1] else o.glowa; oo.trzon = float(cz[2]) if len(cz) > 2 and cz[2] else o.trzon
+        oo.podglad = ((o.podglad.replace('.png', '') + '_' + cz[0].split('/')[-1]) if len(o.png) > 1 else o.podglad) if o.podglad else None
+        w = zmierz(oo); w['uzyte'] = w['zgiecie'] <= o.max_zgiecie; wyniki.append(w)
+        print(f"# {w['plik']}: głowa {w['glowa']}, zgięcie {w['zgiecie']}, wys. {w['wysokosc_max']}, płetwy {','.join(w['pletwy'])} "
+              f"{'OK' if w['uzyte'] else 'POMINIĘTE (wygięta)'}", file=sys.stderr)
+    if len(wyniki) == 1:
+        print(json.dumps(wyniki[0])); return
+    uz = [w for w in wyniki if w['uzyte']]
+    if not uz: sys.exit('brak prostych zdjęć')
+    G = np.mean([w['gora'] for w in uz], 0); D = np.mean([w['dol'] for w in uz], 0)
+    sd = np.mean(np.std([np.array(w['gora']) - np.array(w['dol']) for w in uz], 0)) if len(uz) > 1 else 0
+    # płetwy: średnia z rozłożonych (pole ≥ 60% największej); złożone pomijane
+    pl = {}
+    for k_ in 'GOBT':
+        lst = [w['pletwy'][k_] for w in uz if k_ in w['pletwy']]
+        if not lst: continue
+        mx = np.percentile([q['pole'] for q in lst], 75); lst = [q for q in lst if q['pole'] >= .6 * mx]   # złożone (małe) pomijane
+        pl[k_] = {'pkt': [[round(float(x), 4) for x in p] for p in np.mean([q['pkt'] for q in lst], 0)], 'n': len(lst)}
+    wynik = {'pliki': [w['plik'] for w in uz], 'pominiete': [w['plik'] for w in wyniki if not w['uzyte']], 'U': U,
+             'gora': [round(float(v), 3) for v in G], 'dol': [round(float(v), 3) for v in D],
+             'wysokosc_max': round(float(max(G - D)), 3), 'rozrzut': round(float(sd), 3), 'pletwy': pl}
+    print(json.dumps(wynik))
+    if o.json: json.dump(wynik, open(o.json, 'w'))
+    if o.podglad:   # obrysy każdego zdjęcia (cienkie, kolor) i średni (gruby czarny), z płetwami
+        S = 900; Hh = 560; p = Image.new('RGB', (S + 300, Hh), (238, 232, 216)); dr = ImageDraw.Draw(p); yc = Hh / 2; X0 = 260
+        kol = [(120, 160, 220), (220, 140, 90), (120, 190, 120), (190, 120, 190), (200, 180, 80), (90, 180, 190)]
+        P = lambda u, v: (X0 + u * S, yc - v * S)
+        for k, w in enumerate(uz):
+            for E_ in ('gora', 'dol'): dr.line([P(u, v) for u, v in zip(U, w[E_])], fill=kol[k % 6], width=2)
+            for q in w['pletwy'].values(): dr.line([P(*x) for x in q['pkt']], fill=kol[k % 6], width=2)
+        for E_ in (G, D): dr.line([P(u, v) for u, v in zip(U, E_)], fill=(20, 20, 20), width=4)
+        for q in pl.values(): dr.line([P(*x) for x in q['pkt']], fill=(20, 20, 20), width=4)
+        dr.text((8, 8), f'srednia z {len(uz)} zdjec, rozrzut {sd:.3f}; pletwy: ' + ' '.join(f'{k}:{v["n"]}' for k, v in pl.items()), fill=(0, 0, 0)); p.save(o.podglad)
+
 
 if __name__ == '__main__': main()
