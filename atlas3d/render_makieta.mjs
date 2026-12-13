@@ -79,7 +79,7 @@ if (ANIM) {
     if (filtr && poprzednia !== kadry[kadry.indexOf(n) - 1]) ostatnia = kadry.indexOf(n) > 0 && !(WZNOW && fs.existsSync(path.join(SC, `s${String(n).padStart(2, '0')}.mp4`)) && !POPRAW.includes(n)) ? await ostKlatka(kadry[kadry.indexOf(n) - 1]) : null;
     poprzednia = n;
     const dl = await page.evaluate(n => window.zbuduj(n), n), N = Math.round(dl * FPS), seg = path.join(SC, `s${String(n).padStart(2, '0')}.mp4`), ost = seg.replace('.mp4', '_ost.png');
-    if (zbieraj) { for (const z of await page.evaluate(() => window.zdarzeniaAudio())) zdarzenia.push({ t: start + z.t, typ: z.typ, gl: z.gl ?? 1 });
+    if (zbieraj) { for (const z of await page.evaluate(() => window.zdarzeniaAudio())) if (z.t >= -.05) zdarzenia.push({ t: start + z.t, typ: z.typ, gl: z.gl ?? 1 });
       tla.push({ od: start, do: start + N / FPS, typ: await page.evaluate(() => window.tloAudio()) });
       segmenty.push(seg); podWodaSc.push([start, seg.replace('.mp4', '_podwoda.json')]); start += N / FPS; }
     if ((WZNOW || przebieg === 1) && !(przebieg === 0 && POPRAW.includes(n)) && fs.existsSync(seg) && fs.existsSync(ost)) { ostatnia = fs.readFileSync(ost); console.log(`scena ${n}: jest, pomijam`); continue; }
