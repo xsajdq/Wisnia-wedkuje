@@ -111,8 +111,11 @@ def zmierz(o):
         return C
     # górna: największa wypustka = grzbietowa; dolne (pole ≥ 15% największej) od ogona: odbytowa, potem brzuszna
     gor = [q for q in kand if q[3] and .15 <= q[2] <= .95]
-    dl = [q for q in kand if not q[3] and q[2] <= .78]; dl = sorted([q for q in dl if q[0] >= .15 * max([q[0] for q in dl] or [0])], key=lambda q: q[2])
-    wybor = {'G': max(gor) if gor else None, 'O': dl[0] if dl else None, 'B': dl[1] if len(dl) > 1 else None}
+    # dolne: piersiowa (u > .68) pomijana; odbytowa = najbardziej z tyłu (u < .42); brzuszna = największa z u .3–.68 przed odbytową
+    dl = [q for q in kand if not q[3] and q[2] <= .68]; dl = sorted([q for q in dl if q[0] >= .12 * max([q[0] for q in dl] or [0])], key=lambda q: q[2])
+    odb = dl[0] if dl and dl[0][2] < .42 else None
+    brz = [q for q in dl if q is not odb and .3 <= q[2] and (odb is None or q[2] > odb[2] + .08)]
+    wybor = {'G': max(gor) if gor else None, 'O': odb, 'B': max(brz) if brz else None}
     for nazwa, gorna in (('G', True), ('O', False), ('B', False)):
         if not wybor[nazwa]: continue
         kk = [wybor[nazwa]]
@@ -148,6 +151,43 @@ def zmierz(o):
     return wynik
 
 
+def pletwa_srednia(typ, lista, G, D):
+    """Średni kształt płetwy: wielokąty (domknięte w głąb ciała) rysowane jako maski w układzie (u, v), uśrednione,
+    próg 50% (kształt, na który zgadza się co najmniej połowa zdjęć), potem wolny brzeg jak przy pomiarze."""
+    R = 600; u0, v0 = -.5, -.7; Wg, Hg = int(1.7 * R), int(1.4 * R)
+    X = lambda u, v: (int(round((u - u0) * R)), int(round((.7 - v) * R)))
+    acc = np.zeros((Hg, Wg), float)
+    # wyrównanie: każda płetwa przesunięta tak, by początek nasady trafił w średni początek (położenie z wielu zdjęć, kształt bez rozmycia)
+    A_sr = np.mean([np.asarray(P)[0] for P in lista], 0)
+    for P in lista:
+        P = np.asarray(P); P = P - P[0] + A_sr; A, B = P[0], P[-1]
+        wn = np.array([.04, 0]) if typ == 'T' else np.array([0, -.04 if typ == 'G' else .04])
+        pts = [X(*q) for q in P] + [X(*(B + wn)), X(*(A + wn))]
+        m = np.zeros((Hg, Wg), np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 1); acc += m
+    acc = cv2.GaussianBlur(acc, (0, 0), .006 * R); M = (acc >= .5 * len(lista)).astype(np.uint8)   # wygładzony brzeg
+    n, lab, st, _ = cv2.connectedComponentsWithStats(M)
+    if n < 2: return np.mean(lista, 0)
+    j = 1 + int(np.argmax(st[1:, 4])); cs, _ = cv2.findContours((lab == j).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    C = max(cs, key=cv2.contourArea)[:, 0, :].astype(float); UV = np.c_[C[:, 0] / R + u0, .7 - C[:, 1] / R]
+    gi = lambda u: np.interp(u, U, G); di = lambda u: np.interp(u, U, D)
+    dd = np.array([(-u) if typ == 'T' else (v - gi(u)) if typ == 'G' else (di(u) - v) for u, v in UV])
+    wolny = dd > .006
+    if wolny.all() or not wolny.any(): return np.mean(lista, 0)
+    s0 = np.nonzero(~wolny)[0][-1]; UV = np.roll(UV, -s0 - 1, 0); wolny = np.roll(wolny, -s0 - 1)
+    best, cur, b0, c0 = 0, 0, 0, 0
+    for i_, f_ in enumerate(wolny):
+        if f_:
+            if cur == 0: c0 = i_
+            cur += 1
+            if cur > best: best, b0 = cur, c0
+        else: cur = 0
+    P = UV[b0:b0 + best]
+    if typ == 'T':
+        if P[0, 1] < P[-1, 1]: P = P[::-1]
+    elif P[0, 0] < P[-1, 0]: P = P[::-1]
+    return resample(P, NP)
+
+
 def main():
     a = argparse.ArgumentParser(); a.add_argument('png', nargs='+', help='plik.png[:L|P[:trzon]]')
     a.add_argument('--glowa', choices='LP'); a.add_argument('--obrot', type=float, default=None); a.add_argument('--trzon', type=float, default=None)
@@ -173,8 +213,9 @@ def main():
     for k_ in 'GOBT':
         lst = [w['pletwy'][k_] for w in uz if k_ in w['pletwy']]
         if not lst: continue
-        mx = np.percentile([q['pole'] for q in lst], 75); lst = [q for q in lst if q['pole'] >= .6 * mx]   # złożone (małe) pomijane
-        pl[k_] = {'pkt': [[round(float(x), 4) for x in p] for p in np.mean([q['pkt'] for q in lst], 0)], 'n': len(lst)}
+        if k_ == 'T': mx = np.percentile([q['pole'] for q in lst], 75); lst = [q for q in lst if q['pole'] >= .6 * mx]   # ogon: bez złożonych
+        else: lst = sorted(lst, key=lambda q: -q['pole'])[:max(2, (len(lst) + 1) // 2)]   # płetwy: bardziej rozłożona połowa (złożone pomijane)
+        pl[k_] = {'pkt': [[round(float(x), 4) for x in p] for p in pletwa_srednia(k_, [q['pkt'] for q in lst], G, D)], 'n': len(lst)}
     wynik = {'pliki': [w['plik'] for w in uz], 'pominiete': [w['plik'] for w in wyniki if not w['uzyte']], 'U': U,
              'gora': [round(float(v), 3) for v in G], 'dol': [round(float(v), 3) for v in D],
              'wysokosc_max': round(float(max(G - D)), 3), 'rozrzut': round(float(sd), 3), 'pletwy': pl}
