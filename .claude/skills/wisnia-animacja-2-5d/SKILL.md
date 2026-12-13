@@ -200,6 +200,9 @@ QA po każdej zmianie:
 - **Trzymanie przedmiotów:** palce zaciśnięte wokół przedmiotu (`st.chwytL`/`st.chwytP`). Szczypce: między kciukiem a palcem wskazującym
   (`st.chwytKP`), w jednej linii z przedramieniem, nadgarstek lekko zgięty w dół (`st.zgiecieP`), kciuk między pionem a środkiem ciała (`'gw'`).
   Ręce nie przecinają się ani nie wchodzą w ciało; strona L modelu to +x.
+- **Chwyt wędki (decyzja użytkownika, 12.2026): ZAWSZE** kciuk wyprostowany wzdłuż wędki w stronę szczytówki, a wędka leży
+  między kciukiem a czterema zgiętymi palcami, które obejmują ją od spodu (`st.wzdluzP: true`, `st.chwytP` ≈ .95). Sprawdzaj to
+  na zbliżeniu dłoni w każdym filmie z wędką.
 - **Przedmioty skądś się biorą.** Nic nie pojawia się nagle w rękach ani w kadrze. Rekwizyt (szczypce, mata, podbierak, wędka, ryba)
   leży wcześniej w widocznym miejscu, także w poprzednich scenach tego miejsca. Postać po niego sięga, chwyta go, a po użyciu odkłada.
   Na cięciu między scenami obiekty nie znikają i nie pojawiają się.

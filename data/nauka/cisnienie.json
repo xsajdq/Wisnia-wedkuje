@@ -1,0 +1,101 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 2,
+ "tytul": "Czy spadek ciśnienia przed frontem psuje brania?",
+ "zrodla": {
+  "metoffice": "Met Office: Weather bomb; Marine glossary (tendencja ciśnienia)",
+  "hydro": "ciśnienie hydrostatyczne: 1 cm wody ≈ 0,98 hPa (wyliczenie)",
+  "kuparinen": "Kuparinen, Klefoth, Arlinghaus 2010, Fisheries Research 105:111",
+  "arlinghaus": "Arlinghaus, Alós, Pieterek, Klefoth 2017, Fisheries Research 186:648",
+  "shaw": "Shaw, Renik, Sass 2021, PLOS ONE 16(9):e0257882",
+  "roste": "Røste 2020, praca magisterska NMBU (Norwegia)"
+ },
+ "linki": {
+  "metoffice": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/storms/weather-bomb",
+  "metoffice_gl": "https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary",
+  "kuparinen": "https://www.sciencedirect.com/science/article/abs/pii/S0165783610000755",
+  "arlinghaus": "https://www.ifishman.de/fileadmin/user_upload/Publikationen/2016/ArlinghausEtal_2017_FishRes.pdf",
+  "shaw": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257882",
+  "roste": "https://static02.nmbu.no/mina/studier/moppgaver/2020-Roste.pdf"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "tekst": "Barometr mówi:",
+   "wyroznienie": "dziś bez brań?",
+   "lektor": "Barometr leci w dół, a wszyscy mówią: dziś bez brań. Tylko czy ta ryba w ogóle to czuje?",
+   "zrodla": []
+  },
+  {
+   "typ": "odpowiedz",
+   "tytul": "Badania mówią: <span>raczej nie</span>",
+   "lektor": "Krótko: badania tego nie potwierdzają. A pokażą to dwie proste liczby.",
+   "zrodla": [
+    "kuparinen",
+    "shaw"
+   ]
+  },
+  {
+   "typ": "fizyka",
+   "tytul": "1 hPa <span>≈ 1 cm wody</span>",
+   "lektor": "Pierwsza: jeden hektopaskal to mniej więcej tyle, ile dokłada centymetr wody. Nawet bomba pogodowa, czyli wyjątkowo gwałtowny niż, to około dwudziestu czterech hektopaskali w ciągu doby. Dla ryby – jakby podpłynęła ćwierć metra w górę.",
+   "zrodla": [
+    "hydro",
+    "metoffice"
+   ]
+  },
+  {
+   "typ": "porownanie",
+   "tytul": "1 metr w górę <span>≈ 100 hPa</span>",
+   "lektor": "Druga: okoń, który podpłynie metr wyżej, czuje spadek o prawie sto hektopaskali. Cztery razy więcej niż przy bombie pogodowej – i to w kilka sekund.",
+   "zrodla": [
+    "hydro",
+    "metoffice"
+   ]
+  },
+  {
+   "typ": "badanie",
+   "kraj": "Niemcy",
+   "ryba": "szczupak",
+   "lektor": "A co na łowiskach? W Niemczech przez lata badano połowy szczupaków z jeziora w Brandenburgii. Ciśnienie nie miało wpływu na brania. Liczyły się wiatr, chłodniejsza woda, świt i zmierzch.",
+   "zrodla": [
+    "kuparinen",
+    "arlinghaus"
+   ]
+  },
+  {
+   "typ": "badanie",
+   "kraj": "USA",
+   "ryba": "sandacz",
+   "lektor": "W Stanach sprawdzono trzynaście lat połowów amerykańskich kuzynów sandacza i szczupaka. Ciśnienie nie odegrało dużej roli. Ważniejsze były słońce, temperatura powietrza i wiatr.",
+   "zrodla": [
+    "shaw"
+   ]
+  },
+  {
+   "typ": "front",
+   "tytul": "Front to nie <span>tylko ciśnienie</span>",
+   "lektor": "Skąd więc ten mit? Front to nie tylko ciśnienie. Przynosi wiatr, chmury i zmianę temperatury – a to naprawdę wpływa na brania. W badaniu z Norwegii przy niskim ciśnieniu brań było nawet trochę więcej, ale autor podejrzewa, że stały za tym wiatr i chmury.",
+   "zrodla": [
+    "kuparinen",
+    "shaw",
+    "roste"
+   ]
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego wynika dla nas? Każda woda jest inna i nawet badania z różnych jezior dają różne wyniki. Najwięcej dają czas nad wodą i dobre miejsce, a w Ameryce najlepiej łowili przewodnicy, którzy znali to jezioro. Dlatego nie odpuszczaj przez sam barometr. Notuj pogodę, miejsce, godzinę i brania – po sezonie twój dziennik powie ci o twojej wodzie więcej niż jakikolwiek wykres.",
+   "zrodla": [
+    "arlinghaus",
+    "kuparinen",
+    "shaw",
+    "roste"
+   ]
+  },
+  {
+   "typ": "cta",
+   "lektor": "A skoro nie barometr, to może kolor przynęty? Czy ryby w ogóle widzą kolory – sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+   "zrodla": []
+  }
+ ]
+}

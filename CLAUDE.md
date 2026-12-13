@@ -138,3 +138,4 @@
 - **Płynne przejścia między scenami** (fala), dynamiczna kamera, detale otoczenia (bąbelki, rośliny, światło, owady).
 - **Modele i tekstury rób dokładnie i wielokrotnego użytku**: postacie w `atlas3d/postacie.js`, przynęty w `atlas3d/przynety.js`
   (twister, ripper, wahadłówka, obrotówka, wobler, mormyszka z ochotką; podlodowe: zestaw spławikowy, diabełek, poziomka/balanser, blaszka podlodowa; czerpak i kuchenny cedzak w `rekwizyty.js` – karta `atlas3d/przynety_lod.html`). Wygląd bohaterów nie zmienia się między filmami.
+- **Chwyt wędki (decyzja użytkownika)**: zawsze kciuk wzdłuż wędki w stronę szczytówki, wędka między kciukiem a czterema zgiętymi palcami (`st.wzdluzP: true`). Sprawdzaj zbliżeniem dłoni.
