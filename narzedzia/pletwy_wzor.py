@@ -1,6 +1,10 @@
 """Płetwy z wzoru anatomicznego (gdy płetwy ze zdjęć wychodzą źle – złożone, przysłonięte, zrośnięte w wycięciu).
 
 Użycie: python3 narzedzia/pletwy_wzor.py <gatunek> [<gatunek> ...]   (wpisuje pletwyZ do GATUNKI_KARP w atlas3d/postacie.js)
+        python3 narzedzia/pletwy_wzor.py <gatunek> --zdjecia wynik.json [--waga 0.5] [--bez G,B]
+  --zdjecia: płetwy uśrednione ze zdjęć (`obrys_ryby.py --json`) – wynik to ŚRODEK między wzorem a zdjęciami
+  (położenie nasady i kształt brzegu, punkt po punkcie; waga = udział zdjęć). Decyzja użytkownika: nie odchodzić
+  za daleko od zdjęć. --bez: płetwy, których zdjęcia nie pokazują dobrze (złożone) – zostaje sam wzór.
 
 Płetwę opisują punkty kontrolne (u, h): u – położenie wzdłuż ciała (0 = trzon ogona, 1 = pysk),
 h – odległość od krawędzi ciała na zewnątrz (ułamek SL). Pierwszy i ostatni punkt (h = 0) to nasada.
@@ -63,9 +67,16 @@ def catmull(P, n=28):
     gest.append(P[-1]); G = np.array(gest); d = np.r_[0, np.cumsum(np.hypot(*np.diff(G, axis=0).T))]
     s = np.linspace(0, d[-1], n); return np.c_[np.interp(s, d, G[:, 0]), np.interp(s, d, G[:, 1])]
 
+def rownomiernie(P, n=28):
+    P = np.array(P, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s = np.linspace(0, d[-1], n)
+    return np.c_[np.interp(s, d, P[:, 0]), np.interp(s, d, P[:, 1])]
+
 def main():
-    P = 'atlas3d/postacie.js'; s = open(P).read()
-    for gat in sys.argv[1:]:
+    P = 'atlas3d/postacie.js'; s = open(P).read(); arg = sys.argv[1:]; zdj = None; waga = .5; bez = []
+    if '--zdjecia' in arg: k = arg.index('--zdjecia'); zdj = json.load(open(arg[k + 1]))['pletwy']; del arg[k:k + 2]
+    if '--waga' in arg: k = arg.index('--waga'); waga = float(arg[k + 1]); del arg[k:k + 2]
+    if '--bez' in arg: k = arg.index('--bez'); bez = arg[k + 1].split(','); del arg[k:k + 2]
+    for gat in arg:
         i = s.index(f'\n  {gat}: {{'); j = s.index("\n  ", s.index('ogon', i))
         while not re.match(r'\n  [a-z]+: \{', s[j:j + 30]) and not s[j:].startswith('\n});'): j = s.index('\n', j + 1)
         blok = s[i:j]; m = re.search(r"obrys: \[\[([^\]]*)\], \[([^\]]*)\]\]", blok)
@@ -76,6 +87,8 @@ def main():
             else:
                 kr = gora if k == 'G' else dol; zn = 1 if k == 'G' else -1
                 pkt = catmull([(u, np.interp(u, UZ, kr) + zn * (h - .004)) for u, h in pk])   # nasada lekko w ciele
+            if zdj and k in zdj and k not in bez:   # środek między wzorem a zdjęciami: położenie i kształt
+                pkt = (1 - waga) * rownomiernie(pkt) + waga * rownomiernie(zdj[k]['pkt'])
             pl[k] = [[round(float(u), 4), round(float(v), 4)] for u, v in pkt]
         pz = '{ ' + ', '.join(f"{k}: {json.dumps(v, separators=(',', ':'))}" for k, v in pl.items()) + ' }'
         if 'pletwyZ:' in blok: blok = re.sub(r'pletwyZ: \{[^}]*\}', lambda _: 'pletwyZ: ' + pz, blok, count=1)
