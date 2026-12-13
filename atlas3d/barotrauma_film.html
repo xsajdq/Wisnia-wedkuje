@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Rybia Nauka #01 – barotrauma (film, ciągłe ujęcie)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  Rybia Nauka #01: „Dlaczego ryba z głębi wypływa z żołądkiem w pysku?” – styl 2.5D jak „Jak łowić okonie” (silnik atlas3d/silnik.js).
+  Scenariusz i źródła: nauka/scenariusze/barotrauma.md. Pęcherz pławny pokazany „rentgenem”: świecąca nakładka w układzie ryby.
+-->
+<link rel="stylesheet" href="styl3d.css">
+<style>
+  .karta .rzad { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .karta .rzad span { font: 800 30px Inter; border: 4px solid #241726; border-radius: 40px; padding: 4px 20px; background: #fff; }
+  .karta.ziel { border-left: 22px solid #3ddc84; }
+  .karta.czer { border-left: 22px solid #e0263b; }
+  .karta.rada { display: flex; align-items: center; gap: 24px; padding: 20px 28px; font: 400 64px/1 Anton; text-transform: uppercase; }
+  .karta.rada i { font-style: normal; font-size: 64px; }
+  .karta.rada small { font: 700 28px/1.25 Inter; text-transform: none; }
+  .uwaga { position: absolute; left: 64px; right: 64px; font: 800 40px/1.2 Inter; border-left: 12px solid var(--zolty); padding-left: 24px; text-shadow: 0 4px 0 #241726, 0 6px 20px rgba(0,0,0,.5); }
+  .frac { display: flex; align-items: baseline; gap: 26px; }
+  .frac b { font: 400 130px/1 Anton; }
+  .frac b.ok { color: #1b9a52; } .frac b.zle { color: #e0263b; }
+  .zrodlo3d { position: absolute; left: 64px; right: 160px; top: 1488px; font: 600 20px/1.3 Inter; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px #000; }
+  .ikony { position: absolute; left: 54px; right: 54px; display: flex; flex-direction: column; gap: 16px; }
+  .ikony div { display: flex; align-items: center; gap: 22px; background: var(--zolty); color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 22px; font: 400 54px/1 Anton; text-transform: uppercase; }
+  .ikony div img { width: 92px; height: 92px; flex: none; }
+  .ikony div small { display: block; font: 700 27px/1.2 Inter; text-transform: none; margin-top: 6px; }
+  .chip img { width: 46px; height: 46px; vertical-align: -12px; margin-right: 10px; }
+  .karta.z.ciem { background: #fff; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<script type="module" src="barotrauma_film.js"></script>
+</body>
+</html>
