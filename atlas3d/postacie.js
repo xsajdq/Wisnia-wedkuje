@@ -1717,7 +1717,12 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
 // ukleja – smukła, bardzo srebrna, pysk górny, długa płetwa odbytowa (FishBase, Wikipedia). Głowa w +x, TL ≈ 2,15 × wys.
 // =====================================================================================================
 const OBRYS_U = [0, .1, .2, .3, .4, .5, .6, .7, .8, .88, .94, .98, 1];
+// obrysy zmierzone ze zdjęć prawdziwych ryb (narzedzia/obrys_ryby.py, wycinki assets/ryby/<obrysZ>.png): punkty OBRYS_UZ, głowa i pysk też z pomiaru
+const OBRYS_UZ = [0,.05,.1,.15,.2,.25,.3,.35,.4,.45,.5,.55,.6,.65,.7,.75,.8,.85,.9,.93,.96,.98,1];
 function przekrojeKarp(c, wezszy) {
+  if (c.obrysZ) { const [G, D] = c.obrys, gl = c.glowa ?? .78;
+    return OBRYS_UZ.map((u, i) => { const h = Math.max(.008, (G[i] - D[i]) / 2), yc = (G[i] + D[i]) / 2, ped = u < .14 ? .3 + .7 * Math.sin(Math.PI / 2 * u / .14) : 1;
+      return [u, h, h * ped * (wezszy + (u > gl - .04 ? Math.min(1, (u - gl + .04) / (1.04 - gl) * 1.6) * (c.glowaSzer ?? .05) : 0)) * (u > .985 ? .8 : 1), yc, u > gl ? 2.15 : 2.2]; }); }
   if (c.obrys) {   // obrys gatunku: górna i dolna krawędź ciała (× długość ciała bez ogona) w punktach OBRYS_U – proporcje ze zdjęć/rycin
     const [G, D] = c.obrys, lin = (A, u) => { let i = 1; while (i < OBRYS_U.length - 1 && u > OBRYS_U[i]) i++; const t = (u - OBRYS_U[i - 1]) / (OBRYS_U[i] - OBRYS_U[i - 1]); return A[i - 1] + (A[i] - A[i - 1]) * t; };
     // głowa: od pokrywy skrzelowej (c.glowa) do pyska klinem (glowaP: 1 – prosty stożek, > 1 – tępa, zaokrąglona głowa), nie kulą
@@ -1755,50 +1760,49 @@ function przekrojeKarp(c, wezszy) {
 // =====================================================================================================
 Object.assign(GATUNKI_KARP, {
   // obrys: [górna krawędź, dolna krawędź] w punktach OBRYS_U (ogon 0 → pysk 1), × długość ciała bez płetwy ogonowej
-  leszcz: { glowaP: 1.2, obrys: [[.048, .068, .11, .155, .19, .205, .2, .175, .13, .092, .058, .028, .004], [-.044, -.06, -.094, -.13, -.157, -.172, -.172, -.152, -.112, -.078, -.052, -.036, -.022]],
+  leszcz: { glowaP: 1.2, obrysZ: 'leszcz_mata', obrys: [[0.054,0.058,0.07,0.088,0.106,0.125,0.141,0.157,0.172,0.186,0.197,0.204,0.204,0.196,0.178,0.155,0.13,0.109,0.093,0.081,0.06,0.037,-0.0], [-0.054,-0.063,-0.088,-0.126,-0.164,-0.19,-0.199,-0.193,-0.179,-0.165,-0.155,-0.152,-0.153,-0.153,-0.145,-0.128,-0.103,-0.078,-0.06,-0.053,-0.042,-0.027,0.0]],
     pysk: 'dolny', szer: .27, glowaSzer: .1, luska: 11, luskaA: 1.15, grzbiet: '#2c2d27', bok: '#a98b52', brzuch: '#e4d8b6', polysk: 'rgba(255,236,190,.3)',
     teczowka: '#cfc6a6', pletwy: ['#34322f', '#4c4844'], czerwone: ['#3a3835', '#57524c'], kolPiers: ['#5a544c', '#3c3935'], kolOgon: ['#2e2c2a', '#46423d', '#2c2d27'], linia: .55, glowa: .8,
-    grzbietowa: [.42, .52, .23], odbytowa: [.07, .44, .12], brzuszne: .56, piersiowa: .79, oko: [.935, .36, .024], ogon: 'leszcz', ogonWys: .42, ogonDl: .26 },
-  karp: { obrys: [[.062, .076, .1, .13, .155, .17, .172, .16, .132, .104, .074, .05, .028], [-.062, -.072, -.09, -.114, -.134, -.145, -.146, -.136, -.112, -.088, -.064, -.044, -.024]], glowaP: 1.6,
+    grzbietowa: [.42, .52, .23], odbytowa: [.07, .44, .17], brzuszne: .56, piersiowa: .79, oko: [.935, .4, .024], ogon: 'leszcz', ogonWys: .42, ogonDl: .26 },
+  karp: { obrysZ: 'karp_mata', obrys: [[0.081,0.097,0.113,0.13,0.146,0.16,0.172,0.181,0.188,0.193,0.196,0.197,0.196,0.189,0.178,0.16,0.139,0.115,0.088,0.069,0.046,0.027,0.0], [-0.081,-0.078,-0.083,-0.099,-0.119,-0.138,-0.151,-0.159,-0.162,-0.164,-0.165,-0.167,-0.167,-0.163,-0.153,-0.138,-0.119,-0.101,-0.085,-0.074,-0.055,-0.035,-0.0]], glowaP: 1.6,
     pysk: 'koncowy', szer: .55, luska: 21, luskaA: 1.9, grzbiet: '#3a3a20', bok: '#ae883a', brzuch: '#e9d49a', polysk: 'rgba(255,230,150,.24)',
     teczowka: '#d9a83c', pletwy: ['#3e3420', '#5e4a30'], czerwone: ['#b2663a', '#8f5532'], kolPiers: ['#9a7448', '#6e5636'], kolOgon: ['#a45e38', '#6a5636', '#3a3a20'], linia: .5, glowa: .74,
-    grzbietowa: [.3, .66, .13], odbytowa: [.14, .24, .12], brzuszne: .6, piersiowa: .73, oko: [.915, .34, .026], ogon: 'karp', ogonWys: .36, ogonDl: .23, kolWasy: '#7a5c34',
+    grzbietowa: [.3, .66, .13], odbytowa: [.14, .24, .12], brzuszne: .6, piersiowa: .73, oko: [.915, .41, .026], ogon: 'karp', ogonWys: .36, ogonDl: .23, kolWasy: '#7a5c34',
     wasy: [[.99, .6, .03, .004, 1.1, .7], [.972, .62, .05, .0048, 1.25, .9]] },
-  lin: { glowaP: 2.1, obrys: [[.078, .086, .1, .118, .133, .143, .145, .138, .12, .098, .072, .046, .022], [-.078, -.086, -.096, -.11, -.124, -.134, -.136, -.128, -.108, -.086, -.064, -.044, -.022]],
+  lin: { glowaP: 2.1, obrysZ: 'lin_mata2', obrys: [[0.098,0.115,0.133,0.154,0.177,0.199,0.22,0.235,0.246,0.251,0.252,0.249,0.243,0.232,0.216,0.196,0.171,0.14,0.104,0.079,0.05,0.027,0.002], [-0.098,-0.081,-0.071,-0.072,-0.079,-0.088,-0.097,-0.104,-0.109,-0.114,-0.118,-0.122,-0.124,-0.123,-0.118,-0.109,-0.099,-0.09,-0.081,-0.073,-0.055,-0.034,-0.002]],
     pysk: 'koncowy', szer: .55, luska: 3.2, luskaA: .55, grzbiet: '#26301a', bok: '#7a8535', brzuch: '#cdbd6c', polysk: 'rgba(240,225,120,.22)',
     teczowka: '#e0412a', pletwy: ['#2c331c', '#424a28'], czerwone: ['#323a1d', '#4b5430'], kolPiers: ['#4a5430', '#2f3720'], kolOgon: ['#2a3219', '#3e4626', '#26301a'], linia: .5, glowa: .78,
-    grzbietowa: [.42, .54, .13, 'wypukly'], odbytowa: [.2, .3, .11, 'wypukly'], brzuszne: .56, piersiowa: .74, oko: [.925, .34, .021], ogon: 'sciety', ogonWys: .34, ogonDl: .2,
+    grzbietowa: [.42, .54, .13, 'wypukly'], odbytowa: [.2, .3, .11, 'wypukly'], brzuszne: .56, piersiowa: .74, oko: [.925, .4, .021], ogon: 'sciety', ogonWys: .34, ogonDl: .2,
     brzSk: 1.25, piersZaokr: true, kolWasy: '#5a6030', wasy: [[.975, .58, .028, .0042, 1.3, .6]] },
-  karas: { glowaP: 1.6, obrys: [[.076, .092, .13, .17, .202, .222, .226, .21, .172, .124, .082, .046, .012], [-.076, -.09, -.12, -.155, -.185, -.2, -.2, -.186, -.15, -.11, -.076, -.046, -.016]],
+  karas: { glowaP: 1.6, obrysZ: 'karas_siatka', obrys: [[0.083,0.099,0.119,0.147,0.177,0.206,0.231,0.25,0.265,0.274,0.279,0.279,0.273,0.261,0.241,0.215,0.185,0.154,0.122,0.099,0.068,0.039,-0.001], [-0.083,-0.074,-0.07,-0.086,-0.115,-0.147,-0.171,-0.184,-0.188,-0.185,-0.181,-0.176,-0.171,-0.164,-0.152,-0.133,-0.11,-0.087,-0.067,-0.057,-0.042,-0.026,0.001]],
     pysk: 'koncowy', szer: .36, luska: 18, luskaA: 1.35, grzbiet: '#3f361a', bok: '#c29a42', brzuch: '#efd9a0', polysk: 'rgba(255,232,160,.26)',
     teczowka: '#d6b05a', pletwy: ['#6e4a2a', '#8e5a32'], czerwone: ['#a8643a', '#874f30'], kolPiers: ['#b07a4a', '#8a5a36'], kolOgon: ['#86522f', '#74552f', '#3f361a'], linia: .5, glowa: .74,
-    grzbietowa: [.25, .64, .14, 'wypukly'], odbytowa: [.15, .25, .11], brzuszne: .57, piersiowa: .73, oko: [.925, .34, .028], ogon: 'wciety', ogonWys: .38, ogonDl: .21 },
-  klen: { glowaP: 1.4, obrys: [[.05, .058, .074, .094, .11, .12, .121, .116, .102, .084, .064, .042, .016], [-.05, -.058, -.074, -.094, -.11, -.12, -.12, -.115, -.1, -.082, -.06, -.04, -.018]],
+    grzbietowa: [.25, .64, .14, 'wypukly'], odbytowa: [.15, .25, .11], brzuszne: .57, piersiowa: .73, oko: [.925, .41, .028], ogon: 'wciety', ogonWys: .38, ogonDl: .21 },
+  klen: { glowaP: 1.4, obrysZ: 'klen_kora', obrys: [[0.063,0.061,0.061,0.073,0.092,0.112,0.126,0.133,0.133,0.129,0.124,0.121,0.118,0.115,0.109,0.099,0.084,0.067,0.051,0.042,0.03,0.02,0.004], [-0.063,-0.067,-0.081,-0.104,-0.129,-0.151,-0.167,-0.178,-0.186,-0.193,-0.201,-0.207,-0.21,-0.207,-0.195,-0.177,-0.154,-0.131,-0.11,-0.095,-0.071,-0.045,-0.004]],
     pysk: 'koncowy', pyskDl: .1, szer: .62, glowaSzer: .2, luska: 17, luskaA: 2.4, grzbiet: '#2a3530', bok: '#c3c09e', brzuch: '#f2f0e4', polysk: 'rgba(255,250,220,.3)',
     teczowka: '#c9ab4c', pletwy: ['#3a3e3d', '#505453'], czerwone: ['#e2683a', '#c94e2a'], kolPiers: ['#e0a070', '#c47a4a'], kolOgon: ['#1e2121', '#4c5150', '#2a3530'], linia: .52, glowa: .73,
-    grzbietowa: [.4, .53, .14, 'wypukly'], odbytowa: [.15, .28, .11, 'wypukly'], brzuszne: .53, piersiowa: .72, oko: [.915, .37, .026], ogon: 'widlasty', ogonWys: .32, ogonDl: .23 },
-  wzdrega: { glowaP: 1.3, obrys: [[.05, .064, .094, .128, .152, .163, .16, .142, .112, .078, .048, .028, .016], [-.05, -.065, -.096, -.132, -.162, -.177, -.178, -.162, -.124, -.084, -.052, -.026, -.004]],
+    grzbietowa: [.4, .53, .14, 'wypukly'], odbytowa: [.15, .28, .11, 'wypukly'], brzuszne: .53, piersiowa: .72, oko: [.915, .43, .026], ogon: 'widlasty', ogonWys: .32, ogonDl: .23 },
+  wzdrega: { glowaP: 1.3, obrysZ: 'wzdrega_miarka', obrys: [[0.057,0.06,0.07,0.084,0.101,0.119,0.136,0.151,0.164,0.172,0.177,0.176,0.172,0.162,0.149,0.134,0.115,0.095,0.072,0.056,0.037,0.022,0.005], [-0.057,-0.062,-0.072,-0.089,-0.112,-0.135,-0.155,-0.169,-0.177,-0.179,-0.176,-0.171,-0.165,-0.157,-0.149,-0.139,-0.125,-0.106,-0.08,-0.062,-0.04,-0.023,-0.005]],
     pysk: 'gorny', szer: .36, luska: 15, luskaA: 1.15, grzbiet: '#33402a', bok: '#d0ba72', brzuch: '#f4efe0', polysk: 'rgba(255,240,180,.3)',
     teczowka: '#e89c2c', pletwy: ['#a83a2c', '#8c3428'], czerwone: ['#ea3227', '#cc2a22'], kolPiers: ['#ec7a62', '#d24a3a'], kolOgon: ['#d63c2c', '#b44634', '#33402a'], linia: .55, glowa: .77,
-    grzbietowa: [.34, .46, .145], odbytowa: [.14, .29, .11], brzuszne: .53, piersiowa: .76, oko: [.93, .36, .031], ogon: 'widlasty', ogonWys: .36, ogonDl: .23, plamkaOka: true },
-  bolen: { glowaP: 1.0, obrys: [[.04, .05, .066, .085, .1, .11, .112, .106, .092, .072, .05, .03, .014], [-.04, -.05, -.068, -.09, -.105, -.11, -.11, -.1, -.084, -.064, -.044, -.024, -.004]],
+    grzbietowa: [.34, .46, .145], odbytowa: [.14, .29, .11], brzuszne: .53, piersiowa: .76, oko: [.93, .42, .031], ogon: 'widlasty', ogonWys: .36, ogonDl: .23, plamkaOka: true },
+  bolen: { glowaP: 1.0, obrysZ: 'bolen_liscie', obrys: [[0.057,0.055,0.053,0.063,0.081,0.1,0.114,0.123,0.127,0.13,0.134,0.138,0.142,0.141,0.135,0.123,0.109,0.099,0.091,0.083,0.062,0.031,-0.017], [-0.057,-0.06,-0.07,-0.086,-0.102,-0.117,-0.129,-0.137,-0.143,-0.147,-0.15,-0.15,-0.147,-0.138,-0.124,-0.104,-0.083,-0.063,-0.046,-0.036,-0.022,-0.006,0.017]],
     pysk: 'gorny', pyskDl: .11, szer: .4, luska: 9, luskaA: .9, grzbiet: '#34485a', bok: '#dce4e8', brzuch: '#fafbfb', polysk: 'rgba(255,255,255,.44)',
     teczowka: '#d8dcd6', pletwy: ['#5e6a72', '#7e8a92'], czerwone: ['#c69c94', '#a8807e'], kolPiers: ['#c8b0a8', '#a08886'], kolOgon: ['#46525a', '#7a868e', '#34485a'], linia: .56, glowa: .73,
     grzbietowa: [.42, .52, .17], odbytowa: [.12, .3, .1], brzuszne: .52, piersiowa: .72, oko: [.925, .36, .022], ogon: 'gleboki', ogonWys: .34, ogonDl: .26 },
-  brzana: { glowaP: 1.1, obrys: [[.04, .05, .07, .094, .114, .124, .125, .116, .096, .072, .046, .024, .0], [-.04, -.05, -.06, -.069, -.074, -.076, -.076, -.076, -.072, -.064, -.05, -.034, -.022]],
+  brzana: { glowaP: 1.1, obrysZ: 'brzana_biale', obrys: [[0.064,0.056,0.054,0.06,0.071,0.084,0.097,0.108,0.116,0.121,0.122,0.121,0.118,0.115,0.11,0.103,0.094,0.08,0.06,0.044,0.025,0.011,-0.003], [-0.064,-0.049,-0.045,-0.05,-0.058,-0.067,-0.076,-0.083,-0.088,-0.09,-0.09,-0.088,-0.084,-0.08,-0.076,-0.07,-0.064,-0.055,-0.043,-0.033,-0.02,-0.009,0.003]],
     pysk: 'dolny', szer: .56, glowaSzer: .1, luska: 10, luskaA: 1, grzbiet: '#41412a', bok: '#b6a25c', brzuch: '#efe5c6', polysk: 'rgba(255,240,180,.22)',
     teczowka: '#c8ae6c', pletwy: ['#56492f', '#75623e'], czerwone: ['#d0703a', '#b65a30'], kolPiers: ['#c88a56', '#9c6a40'], kolOgon: ['#b65e3a', '#75623e', '#41412a'], linia: .5, glowa: .73,
     grzbietowa: [.46, .57, .13], odbytowa: [.15, .24, .12], brzuszne: .54, piersiowa: .72, oko: [.875, .3, .022], ogon: 'widlasty', ogonWys: .3, ogonDl: .23, kolWasy: '#9a7a48',
     wasy: [[.993, .66, .055, .0038, 1.4, .8], [.962, .72, .075, .0042, 1.5, .9]] },
-  pstrag: { glowaP: 1.4, obrys: [[.055, .06, .074, .094, .11, .12, .121, .116, .102, .082, .06, .036, .01], [-.055, -.06, -.075, -.095, -.11, -.12, -.12, -.115, -.1, -.08, -.056, -.036, -.014]],
+  pstrag: { glowaP: 1.4, obrysZ: 'pstrag_kropki', obrys: [[0.056,0.065,0.079,0.091,0.099,0.106,0.113,0.119,0.126,0.131,0.134,0.134,0.132,0.129,0.124,0.119,0.112,0.101,0.081,0.063,0.038,0.018,-0.004], [-0.056,-0.057,-0.058,-0.063,-0.07,-0.078,-0.087,-0.096,-0.103,-0.11,-0.116,-0.119,-0.12,-0.117,-0.109,-0.098,-0.086,-0.073,-0.06,-0.05,-0.034,-0.018,0.004]],
     pysk: 'koncowy', pyskDl: .12, szer: .46, luska: 3, luskaA: .35, grzbiet: '#45422a', bok: '#c4a258', brzuch: '#f1e7c8', polysk: 'rgba(255,240,200,.22)',
     teczowka: '#d2b264', pletwy: ['#7a6c48', '#9a8458'], czerwone: ['#c29c62', '#d8b474'], kolPiers: ['#cca870', '#a8885a'], kolOgon: ['#6c5f3a', '#857650', '#45422a'], linia: .5, glowa: .75,
-    grzbietowa: [.46, .59, .13], odbytowa: [.14, .24, .1], brzuszne: .5, piersiowa: .74, oko: [.925, .36, .029], ogon: 'pstrag', ogonWys: .32, ogonDl: .2, tluszczowa: .16, wzor: 'pstrag' },
-  sum: { H: 126, dlWys: 3.4, P: [[0, .026, .006, .0, 2.2], [.1, .04, .009, .0, 2.2], [.25, .055, .015, .002, 2.2], [.45, .072, .027, .004, 2.3], [.62, .084, .048, .004, 2.4],
-      [.75, .08, .064, .0, 2.6], [.86, .068, .074, -.006, 2.9], [.94, .052, .07, -.009, 3.0], [.985, .034, .056, -.012, 2.8], [1, .018, .036, -.013, 2.4]],
+    grzbietowa: [.46, .59, .13], odbytowa: [.14, .24, .1], brzuszne: .5, piersiowa: .74, oko: [.925, .43, .029], ogon: 'pstrag', ogonWys: .32, ogonDl: .2, tluszczowa: .16, wzor: 'pstrag' },
+  sum: { dlWys: 3.4, szer: .5, glowaSzer: .75, obrysZ: 'sum_zwir', obrys: [[0.03,0.058,0.088,0.115,0.137,0.149,0.156,0.16,0.162,0.161,0.159,0.157,0.154,0.15,0.147,0.142,0.134,0.123,0.104,0.087,0.066,0.049,0.029], [-0.03,-0.038,-0.04,-0.039,-0.035,-0.033,-0.032,-0.032,-0.033,-0.035,-0.037,-0.039,-0.041,-0.042,-0.044,-0.044,-0.044,-0.042,-0.039,-0.037,-0.034,-0.031,-0.029]],
     pysk: 'szeroki', luska: 0, grzbiet: '#26281f', bok: '#56563f', brzuch: '#d6d1bb', polysk: 'rgba(255,255,255,0)', teczowka: '#b8a870',
     pletwy: ['#34342b', '#47473b'], czerwone: ['#3a3a30', '#56564a'], kolPiers: ['#4a4a3e', '#33332a'], kolOgon: ['#4a4a3c', '#3e3e33', '#2e3026'], linia: .5, glowa: .82,
-    grzbietowa: [.6, .645, .3], odbytowa: [.005, .56, .28, 'niski'], brzuszne: .56, piersiowa: .79, piersSk: 1.25, ogon: 'sum', ogonSk: .9, ogonSx: .9, fala: 1.5, kolWasy: '#3a3a2e',
+    grzbietowa: [.6, .645, .035], odbytowa: [.005, .56, .05, 'niski'], brzuszne: .56, piersiowa: .79, piersSk: 1.25, ogon: 'sum', ogonSk: .9, ogonSx: .9, fala: 1.5, kolWasy: '#3a3a2e',
     oko: [.925, .2, .011], wzor: 'sum',
     wasy: [[.975, .5, .26, .0042, .9, 2.0, .9], [.962, .88, .055, .0024, 1.3, .7], [.945, .93, .045, .0024, 1.4, .7]] },
 });
@@ -1913,7 +1917,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
       cz.forEach((k, i) => { const t = i / (cz.length - 1); g.beginPath(); g.moveTo(baza[0][0] + (baza[1][0] - baza[0][0]) * t, yb); g.lineTo(...k); obrys(g, 2.2, 'rgba(36,23,38,.42)'); }); g.restore();
       sciezka(g); obrys(g, 5.5); }, S), yb]; };
   const [gd0, gd1, gdh, gdk] = c.grzbietowa, [od0, od1, odh, odk] = c.odbytowa;
-  const hG = c.obrys ? gdh * 1000 : gdh * c.H / 740 * 1000 * .78, hO = c.obrys ? odh * 1000 : odh * c.H / 740 * 1000 * .85;   // przy obrysie wysokość płetwy = ułamek długości ciała
+  const hG = c.obrys ? gdh * 1000 * .8 : gdh * c.H / 740 * 1000 * .78, hO = c.obrys ? odh * 1000 * .75 : odh * c.H / 740 * 1000 * .85;   // przy obrysie wysokość płetwy = ułamek długości ciała
   const [grzb, ybG] = nieparzysta(160, hG + 20, 1, c.pletwy, gdk); nasada(grzb, gd0, gd1, ybG, hG + 20, 136, 1);
   const [odbyt, ybO] = nieparzysta(160, hO + 20, -1, c.czerwone, odk); nasada(odbyt, od0, od1, ybO, hO + 20, 136, -1);
   const zapieczone = [grzb, odbyt];
