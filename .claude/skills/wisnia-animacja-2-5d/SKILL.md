@@ -205,6 +205,7 @@ QA po każdej zmianie:
   Na cięciu między scenami obiekty nie znikają i nie pojawiają się.
 - **Ryby pod wodą widziane znad tafli:** ciało, płetwy i ogon jednakowo przygaszone kolorem wody (płetwy nie mogą być jaskrawsze).
 - **Ryba wyjęta z wody (mata, miarka):** leży na boku, bokiem do kamery, BEZ animacji pływania (`ryba.spokoj`, `ryba.zamroz`).
+- **Wędkarz w łódce (`REKWIZYTY.lodz` na y = .2, `wedkarz3d(..., { siedzi: true })`):** początek postaci = stopy; stawiaj go na y ok. 0 (stopy w kadłubie), nigdy niżej – stopy nie mogą wychodzić przez dno. Sprawdź kadr spod wody.
 - **Paszcza z boku:** prześwit między szczękami (nie czarny klin); po chwyceniu przynęty pysk zamknięty przez cały hol.
 - **Teleporty ryb:** przy zgłoszeniu skoku wypisz pozycje co 0,1–0,2 s (`window.zbuduj(n)`, `window.klatka(t)`) zamiast poprawiać na oko.
   Bez progów (`if`) w kierunku i pozycji, tylko płynne mieszanie. Po poprawce sceny przerenderuj też następną scenę ciągłą.

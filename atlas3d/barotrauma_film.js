@@ -156,8 +156,8 @@ function UJECIE(n) {
   const lb = wstaw(REKWIZYTY.lodz({ wiosla: false }), bx, bz, { y: .2, rot: -Math.PI / 2, cienie: false }); lb.rotation.order = 'YXZ';
   anim.push(t => { lb.position.y = .2 + .02 * Math.sin(t * 1.7); lb.rotation.z = .012 * Math.sin(t * 1.3); });
   const st1 = { mina: n >= 6 ? 'zdziwiony' : 'skupiony', korba: true, obrotyKorby: 1.2, ulozP: 'gora', ulozL: 'gw', chwytL: .9, chwytP: .95, wzdluzP: true };
-  const w1 = postaw(wedkarz3d(1.9, { siedzi: true, kierunek: 0, st: st1 }), bx, -.2, bz - .25);
-  w1.userData.ruch = t => ({ x: bx, y: -.2 + .02 * Math.sin(t * 1.7), z: bz - .25 });
+  const w1 = postaw(wedkarz3d(1.9, { siedzi: true, kierunek: 0, st: st1 }), bx, 0, bz - .25);
+  w1.userData.ruch = t => ({ x: bx, y: .02 * Math.sin(t * 1.7), z: bz - .25 });
   anim.push(g => { st1.obrotyKorby = 1.2 * (1 - sm((g - 4.4) / .8)); });   // kręci, aż ryba dojdzie pod taflę, potem trzyma ją przy łódce
   const WYS = .24, o1 = postaw(okon3d(WYS, { mina: 'zdziwiony' }), ...RYBA1(0));
   o1.userData.ryba.patrzNa = [bx, bz];
