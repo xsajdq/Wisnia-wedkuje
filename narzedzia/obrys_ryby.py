@@ -213,9 +213,10 @@ def main():
     for k_ in 'GOBT':
         lst = [w['pletwy'][k_] for w in uz if k_ in w['pletwy']]
         if not lst: continue
+        n_all = len(lst)
         if k_ == 'T': mx = np.percentile([q['pole'] for q in lst], 75); lst = [q for q in lst if q['pole'] >= .6 * mx]   # ogon: bez złożonych
         else: lst = sorted(lst, key=lambda q: -q['pole'])[:max(2, (len(lst) + 1) // 2)]   # płetwy: bardziej rozłożona połowa (złożone pomijane)
-        pl[k_] = {'pkt': [[round(float(x), 4) for x in p] for p in pletwa_srednia(k_, [q['pkt'] for q in lst], G, D)], 'n': len(lst)}
+        pl[k_] = {'pkt': [[round(float(x), 4) for x in p] for p in pletwa_srednia(k_, [q['pkt'] for q in lst], G, D)], 'n': n_all, 'n_sr': len(lst)}
     wynik = {'pliki': [w['plik'] for w in uz], 'pominiete': [w['plik'] for w in wyniki if not w['uzyte']], 'U': U,
              'gora': [round(float(v), 3) for v in G], 'dol': [round(float(v), 3) for v in D],
              'wysokosc_max': round(float(max(G - D)), 3), 'rozrzut': round(float(sd), 3), 'pletwy': pl}
