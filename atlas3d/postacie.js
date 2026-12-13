@@ -1719,8 +1719,16 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
 const OBRYS_U = [0, .1, .2, .3, .4, .5, .6, .7, .8, .88, .94, .98, 1];
 function przekrojeKarp(c, wezszy) {
   if (c.obrys) {   // obrys gatunku: górna i dolna krawędź ciała (× długość ciała bez ogona) w punktach OBRYS_U – proporcje ze zdjęć/rycin
-    const [G, D] = c.obrys; return OBRYS_U.map((u, i) => { const h = Math.max(.008, (G[i] - D[i]) / 2), yc = (G[i] + D[i]) / 2;
-      return [u, h, h * (wezszy + (u > .74 ? (u - .74) / .26 * (c.glowaSzer ?? .16) : 0)), yc, u > .86 ? 2.6 : 2.2]; }); }
+    const [G, D] = c.obrys, lin = (A, u) => { let i = 1; while (i < OBRYS_U.length - 1 && u > OBRYS_U[i]) i++; const t = (u - OBRYS_U[i - 1]) / (OBRYS_U[i] - OBRYS_U[i - 1]); return A[i - 1] + (A[i] - A[i - 1]) * t; };
+    // głowa: od pokrywy skrzelowej (c.glowa) do pyska klinem (glowaP: 1 – prosty stożek, > 1 – tępa, zaokrąglona głowa), nie kulą
+    const gl = c.glowa ?? .78, pG = c.glowaP ?? 1.3, Gg = lin(G, gl), Dg = lin(D, gl), Gt = G[G.length - 1], Dt = D[D.length - 1], P = [];
+    for (let k = 0; k <= 50; k++) { const u = k / 50; let g = lin(G, u), d = lin(D, u);
+      if (u > gl) { const x = (u - gl) / (1 - gl), e = .02, hm = (A0, At) => { const m0 = (A0 - lin(A, gl - e)) / e * (1 - gl), m1 = (At - A0) * pG * 1.35;   // Hermite: nachylenie karku = nachylenie ciała
+          return (2 * x ** 3 - 3 * x ** 2 + 1) * A0 + (x ** 3 - 2 * x ** 2 + x) * m0 + (-2 * x ** 3 + 3 * x ** 2) * At + (x ** 3 - x ** 2) * m1; }; let A;
+        A = G; g = hm(Gg, Gt); A = D; d = hm(Dg, Dt); }
+      const h = Math.max(.008, (g - d) / 2), yc = (g + d) / 2, ped = u < .14 ? .3 + .7 * Math.sin(Math.PI / 2 * u / .14) : 1;
+      P.push([u, h, h * ped * (wezszy + (u > gl - .04 ? (u - gl + .04) / (1.04 - gl) * (c.glowaSzer ?? .05) : 0)) * (u > .985 ? .8 : 1), yc, u > gl ? 2.15 : 2.2]); }
+    return P; }
   const { gora, dol } = profilKarp(c), P = [];
   for (let k = 0; k <= 24; k++) { const u = k / 24, g = gora[k][1], d = dol[24 - k][1]; let h = Math.max(.012 * 740, (d - g) / 2) / 740, yc = (210 - (g + d) / 2) / 740;
     if (k === 0) h = Math.max(h, c.H * .14 / 740);
@@ -1747,50 +1755,50 @@ function przekrojeKarp(c, wezszy) {
 // =====================================================================================================
 Object.assign(GATUNKI_KARP, {
   // obrys: [górna krawędź, dolna krawędź] w punktach OBRYS_U (ogon 0 → pysk 1), × długość ciała bez płetwy ogonowej
-  leszcz: { obrys: [[.048, .068, .11, .155, .19, .205, .2, .175, .13, .092, .058, .028, .004], [-.044, -.06, -.094, -.13, -.157, -.172, -.172, -.152, -.112, -.078, -.052, -.036, -.022]],
+  leszcz: { glowaP: 1.2, obrys: [[.048, .068, .11, .155, .19, .205, .2, .175, .13, .092, .058, .028, .004], [-.044, -.06, -.094, -.13, -.157, -.172, -.172, -.152, -.112, -.078, -.052, -.036, -.022]],
     pysk: 'dolny', szer: .27, glowaSzer: .1, luska: 11, luskaA: 1.15, grzbiet: '#2c2d27', bok: '#a98b52', brzuch: '#e4d8b6', polysk: 'rgba(255,236,190,.3)',
     teczowka: '#cfc6a6', pletwy: ['#34322f', '#4c4844'], czerwone: ['#3a3835', '#57524c'], kolPiers: ['#5a544c', '#3c3935'], kolOgon: ['#2e2c2a', '#46423d', '#2c2d27'], linia: .55, glowa: .8,
-    grzbietowa: [.42, .52, .23], odbytowa: [.07, .44, .12], brzuszne: .56, piersiowa: .79, oko: [.935, .36, .028], ogon: 'leszcz', ogonWys: .42, ogonDl: .26 },
-  karp: { obrys: [[.062, .076, .1, .13, .155, .17, .172, .16, .132, .104, .074, .044, .012], [-.062, -.072, -.09, -.114, -.134, -.145, -.146, -.136, -.112, -.088, -.064, -.042, -.016]],
-    pysk: 'koncowy', szer: .46, luska: 21, luskaA: 1.9, grzbiet: '#3a3a20', bok: '#ae883a', brzuch: '#e9d49a', polysk: 'rgba(255,230,150,.24)',
+    grzbietowa: [.42, .52, .23], odbytowa: [.07, .44, .12], brzuszne: .56, piersiowa: .79, oko: [.935, .36, .024], ogon: 'leszcz', ogonWys: .42, ogonDl: .26 },
+  karp: { obrys: [[.062, .076, .1, .13, .155, .17, .172, .16, .132, .104, .074, .05, .028], [-.062, -.072, -.09, -.114, -.134, -.145, -.146, -.136, -.112, -.088, -.064, -.044, -.024]], glowaP: 1.6,
+    pysk: 'koncowy', szer: .55, luska: 21, luskaA: 1.9, grzbiet: '#3a3a20', bok: '#ae883a', brzuch: '#e9d49a', polysk: 'rgba(255,230,150,.24)',
     teczowka: '#d9a83c', pletwy: ['#3e3420', '#5e4a30'], czerwone: ['#b2663a', '#8f5532'], kolPiers: ['#9a7448', '#6e5636'], kolOgon: ['#a45e38', '#6a5636', '#3a3a20'], linia: .5, glowa: .74,
     grzbietowa: [.3, .66, .13], odbytowa: [.14, .24, .12], brzuszne: .6, piersiowa: .73, oko: [.915, .34, .026], ogon: 'karp', ogonWys: .36, ogonDl: .23, kolWasy: '#7a5c34',
     wasy: [[.99, .6, .03, .004, 1.1, .7], [.972, .62, .05, .0048, 1.25, .9]] },
-  lin: { obrys: [[.078, .086, .1, .118, .133, .143, .145, .136, .116, .092, .066, .04, .012], [-.078, -.086, -.096, -.11, -.124, -.134, -.136, -.127, -.106, -.082, -.06, -.04, -.016]],
+  lin: { glowaP: 2.1, obrys: [[.078, .086, .1, .118, .133, .143, .145, .138, .12, .098, .072, .046, .022], [-.078, -.086, -.096, -.11, -.124, -.134, -.136, -.128, -.108, -.086, -.064, -.044, -.022]],
     pysk: 'koncowy', szer: .55, luska: 3.2, luskaA: .55, grzbiet: '#26301a', bok: '#7a8535', brzuch: '#cdbd6c', polysk: 'rgba(240,225,120,.22)',
-    teczowka: '#e0412a', pletwy: ['#2c331c', '#424a28'], czerwone: ['#323a1d', '#4b5430'], kolPiers: ['#4a5430', '#2f3720'], kolOgon: ['#2a3219', '#3e4626', '#26301a'], linia: .5, glowa: .75,
+    teczowka: '#e0412a', pletwy: ['#2c331c', '#424a28'], czerwone: ['#323a1d', '#4b5430'], kolPiers: ['#4a5430', '#2f3720'], kolOgon: ['#2a3219', '#3e4626', '#26301a'], linia: .5, glowa: .78,
     grzbietowa: [.42, .54, .13, 'wypukly'], odbytowa: [.2, .3, .11, 'wypukly'], brzuszne: .56, piersiowa: .74, oko: [.925, .34, .021], ogon: 'sciety', ogonWys: .34, ogonDl: .2,
     brzSk: 1.25, piersZaokr: true, kolWasy: '#5a6030', wasy: [[.975, .58, .028, .0042, 1.3, .6]] },
-  karas: { obrys: [[.076, .092, .13, .17, .202, .222, .226, .21, .172, .124, .082, .046, .012], [-.076, -.09, -.12, -.155, -.185, -.2, -.2, -.186, -.15, -.11, -.076, -.046, -.016]],
+  karas: { glowaP: 1.6, obrys: [[.076, .092, .13, .17, .202, .222, .226, .21, .172, .124, .082, .046, .012], [-.076, -.09, -.12, -.155, -.185, -.2, -.2, -.186, -.15, -.11, -.076, -.046, -.016]],
     pysk: 'koncowy', szer: .36, luska: 18, luskaA: 1.35, grzbiet: '#3f361a', bok: '#c29a42', brzuch: '#efd9a0', polysk: 'rgba(255,232,160,.26)',
     teczowka: '#d6b05a', pletwy: ['#6e4a2a', '#8e5a32'], czerwone: ['#a8643a', '#874f30'], kolPiers: ['#b07a4a', '#8a5a36'], kolOgon: ['#86522f', '#74552f', '#3f361a'], linia: .5, glowa: .74,
     grzbietowa: [.25, .64, .14, 'wypukly'], odbytowa: [.15, .25, .11], brzuszne: .57, piersiowa: .73, oko: [.925, .34, .028], ogon: 'wciety', ogonWys: .38, ogonDl: .21 },
-  klen: { obrys: [[.05, .058, .074, .094, .11, .12, .121, .116, .102, .084, .064, .042, .016], [-.05, -.058, -.074, -.094, -.11, -.12, -.12, -.115, -.1, -.082, -.06, -.04, -.018]],
+  klen: { glowaP: 1.4, obrys: [[.05, .058, .074, .094, .11, .12, .121, .116, .102, .084, .064, .042, .016], [-.05, -.058, -.074, -.094, -.11, -.12, -.12, -.115, -.1, -.082, -.06, -.04, -.018]],
     pysk: 'koncowy', pyskDl: .1, szer: .62, glowaSzer: .2, luska: 17, luskaA: 2.4, grzbiet: '#2a3530', bok: '#c3c09e', brzuch: '#f2f0e4', polysk: 'rgba(255,250,220,.3)',
     teczowka: '#c9ab4c', pletwy: ['#3a3e3d', '#505453'], czerwone: ['#e2683a', '#c94e2a'], kolPiers: ['#e0a070', '#c47a4a'], kolOgon: ['#1e2121', '#4c5150', '#2a3530'], linia: .52, glowa: .73,
     grzbietowa: [.4, .53, .14, 'wypukly'], odbytowa: [.15, .28, .11, 'wypukly'], brzuszne: .53, piersiowa: .72, oko: [.915, .37, .026], ogon: 'widlasty', ogonWys: .32, ogonDl: .23 },
-  wzdrega: { obrys: [[.05, .064, .094, .128, .152, .163, .16, .142, .112, .078, .048, .028, .016], [-.05, -.065, -.096, -.132, -.162, -.177, -.178, -.162, -.124, -.084, -.052, -.026, -.004]],
+  wzdrega: { glowaP: 1.3, obrys: [[.05, .064, .094, .128, .152, .163, .16, .142, .112, .078, .048, .028, .016], [-.05, -.065, -.096, -.132, -.162, -.177, -.178, -.162, -.124, -.084, -.052, -.026, -.004]],
     pysk: 'gorny', szer: .36, luska: 15, luskaA: 1.15, grzbiet: '#33402a', bok: '#d0ba72', brzuch: '#f4efe0', polysk: 'rgba(255,240,180,.3)',
     teczowka: '#e89c2c', pletwy: ['#a83a2c', '#8c3428'], czerwone: ['#ea3227', '#cc2a22'], kolPiers: ['#ec7a62', '#d24a3a'], kolOgon: ['#d63c2c', '#b44634', '#33402a'], linia: .55, glowa: .77,
-    grzbietowa: [.34, .46, .17], odbytowa: [.14, .29, .11], brzuszne: .53, piersiowa: .76, oko: [.93, .36, .031], ogon: 'widlasty', ogonWys: .36, ogonDl: .23, plamkaOka: true },
-  bolen: { obrys: [[.04, .05, .066, .085, .1, .11, .112, .106, .092, .072, .05, .03, .014], [-.04, -.05, -.068, -.09, -.105, -.11, -.11, -.1, -.084, -.064, -.044, -.024, -.004]],
+    grzbietowa: [.34, .46, .145], odbytowa: [.14, .29, .11], brzuszne: .53, piersiowa: .76, oko: [.93, .36, .031], ogon: 'widlasty', ogonWys: .36, ogonDl: .23, plamkaOka: true },
+  bolen: { glowaP: 1.0, obrys: [[.04, .05, .066, .085, .1, .11, .112, .106, .092, .072, .05, .03, .014], [-.04, -.05, -.068, -.09, -.105, -.11, -.11, -.1, -.084, -.064, -.044, -.024, -.004]],
     pysk: 'gorny', pyskDl: .11, szer: .4, luska: 9, luskaA: .9, grzbiet: '#34485a', bok: '#dce4e8', brzuch: '#fafbfb', polysk: 'rgba(255,255,255,.44)',
     teczowka: '#d8dcd6', pletwy: ['#5e6a72', '#7e8a92'], czerwone: ['#c69c94', '#a8807e'], kolPiers: ['#c8b0a8', '#a08886'], kolOgon: ['#46525a', '#7a868e', '#34485a'], linia: .56, glowa: .73,
     grzbietowa: [.42, .52, .17], odbytowa: [.12, .3, .1], brzuszne: .52, piersiowa: .72, oko: [.925, .36, .022], ogon: 'gleboki', ogonWys: .34, ogonDl: .26 },
-  brzana: { obrys: [[.04, .05, .07, .094, .114, .124, .125, .116, .096, .072, .046, .024, .0], [-.04, -.05, -.06, -.069, -.074, -.076, -.076, -.076, -.072, -.064, -.05, -.034, -.022]],
+  brzana: { glowaP: 1.1, obrys: [[.04, .05, .07, .094, .114, .124, .125, .116, .096, .072, .046, .024, .0], [-.04, -.05, -.06, -.069, -.074, -.076, -.076, -.076, -.072, -.064, -.05, -.034, -.022]],
     pysk: 'dolny', szer: .56, glowaSzer: .1, luska: 10, luskaA: 1, grzbiet: '#41412a', bok: '#b6a25c', brzuch: '#efe5c6', polysk: 'rgba(255,240,180,.22)',
     teczowka: '#c8ae6c', pletwy: ['#56492f', '#75623e'], czerwone: ['#d0703a', '#b65a30'], kolPiers: ['#c88a56', '#9c6a40'], kolOgon: ['#b65e3a', '#75623e', '#41412a'], linia: .5, glowa: .73,
-    grzbietowa: [.46, .57, .17], odbytowa: [.15, .24, .12], brzuszne: .54, piersiowa: .72, oko: [.875, .3, .022], ogon: 'widlasty', ogonWys: .3, ogonDl: .23, kolWasy: '#9a7a48',
+    grzbietowa: [.46, .57, .13], odbytowa: [.15, .24, .12], brzuszne: .54, piersiowa: .72, oko: [.875, .3, .022], ogon: 'widlasty', ogonWys: .3, ogonDl: .23, kolWasy: '#9a7a48',
     wasy: [[.993, .66, .055, .0038, 1.4, .8], [.962, .72, .075, .0042, 1.5, .9]] },
-  pstrag: { obrys: [[.055, .06, .074, .094, .11, .12, .121, .116, .102, .082, .06, .036, .01], [-.055, -.06, -.075, -.095, -.11, -.12, -.12, -.115, -.1, -.08, -.056, -.036, -.014]],
+  pstrag: { glowaP: 1.4, obrys: [[.055, .06, .074, .094, .11, .12, .121, .116, .102, .082, .06, .036, .01], [-.055, -.06, -.075, -.095, -.11, -.12, -.12, -.115, -.1, -.08, -.056, -.036, -.014]],
     pysk: 'koncowy', pyskDl: .12, szer: .46, luska: 3, luskaA: .35, grzbiet: '#45422a', bok: '#c4a258', brzuch: '#f1e7c8', polysk: 'rgba(255,240,200,.22)',
     teczowka: '#d2b264', pletwy: ['#7a6c48', '#9a8458'], czerwone: ['#c29c62', '#d8b474'], kolPiers: ['#cca870', '#a8885a'], kolOgon: ['#6c5f3a', '#857650', '#45422a'], linia: .5, glowa: .75,
     grzbietowa: [.46, .59, .13], odbytowa: [.14, .24, .1], brzuszne: .5, piersiowa: .74, oko: [.925, .36, .029], ogon: 'pstrag', ogonWys: .32, ogonDl: .2, tluszczowa: .16, wzor: 'pstrag' },
-  sum: { H: 126, dlWys: 3.4, P: [[0, .03, .008, .0, 2.2], [.1, .048, .013, .0, 2.2], [.25, .064, .021, .002, 2.2], [.45, .077, .033, .004, 2.3], [.62, .084, .048, .004, 2.4],
+  sum: { H: 126, dlWys: 3.4, P: [[0, .026, .006, .0, 2.2], [.1, .04, .009, .0, 2.2], [.25, .055, .015, .002, 2.2], [.45, .072, .027, .004, 2.3], [.62, .084, .048, .004, 2.4],
       [.75, .08, .064, .0, 2.6], [.86, .068, .074, -.006, 2.9], [.94, .052, .07, -.009, 3.0], [.985, .034, .056, -.012, 2.8], [1, .018, .036, -.013, 2.4]],
     pysk: 'szeroki', luska: 0, grzbiet: '#26281f', bok: '#56563f', brzuch: '#d6d1bb', polysk: 'rgba(255,255,255,0)', teczowka: '#b8a870',
     pletwy: ['#34342b', '#47473b'], czerwone: ['#3a3a30', '#56564a'], kolPiers: ['#4a4a3e', '#33332a'], kolOgon: ['#4a4a3c', '#3e3e33', '#2e3026'], linia: .5, glowa: .82,
-    grzbietowa: [.6, .645, .3], odbytowa: [.015, .56, .28, 'niski'], brzuszne: .56, piersiowa: .79, piersSk: 1.25, ogon: 'okragly', ogonSk: .8, ogonSx: .75, fala: 1.5, kolWasy: '#3a3a2e',
+    grzbietowa: [.6, .645, .3], odbytowa: [.005, .56, .28, 'niski'], brzuszne: .56, piersiowa: .79, piersSk: 1.25, ogon: 'sum', ogonSk: .9, ogonSx: .9, fala: 1.5, kolWasy: '#3a3a2e',
     oko: [.925, .2, .011], wzor: 'sum',
     wasy: [[.975, .5, .26, .0042, .9, 2.0, .9], [.962, .88, .055, .0024, 1.3, .7], [.945, .93, .045, .0024, 1.4, .7]] },
 });
@@ -1840,6 +1848,7 @@ const KSZTALT_OGONA = {   // punkty brzegu płetwy ogonowej na płótnie 220 × 
   leszcz: [[214, 124], [160, 86], [44, 22], [22, 22], [70, 104], [128, 150], [64, 196], [2, 296], [26, 298], [160, 218], [214, 176]],
   karp: [[214, 122], [150, 74], [58, 20], [24, 26], [34, 64], [96, 140], [104, 150], [96, 160], [34, 236], [24, 274], [58, 280], [150, 226], [214, 178]],
   pstrag: [[214, 124], [150, 66], [30, 18], [14, 30], [22, 120], [28, 150], [22, 180], [14, 270], [30, 282], [150, 234], [214, 176]],
+  sum: [[214, 122], [150, 100], [70, 92], [20, 112], [8, 150], [20, 190], [70, 212], [150, 204], [214, 178]],   // mała, zaokrąglona, szeroka u nasady (bez „lizaka”)
   okragly: [[214, 120], [160, 84], [70, 70], [22, 104], [10, 150], [22, 196], [70, 230], [160, 216], [214, 180]],
 };
 function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
@@ -1858,8 +1867,9 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
   const cialo = new THREE.Mesh(geo, matPostaci(teksturaKarp(c, gat))); cialo.layers.set(POSTACIE); grupa.add(cialo);
   const b0 = geo.attributes.position.array.slice();
   const om = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide, toneMapped: false }), grO = Lb * .008;
-  om.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  transformed += normalize(normal) * ${grO.toFixed(5)};`); };
-  om.customProgramCacheKey = () => 'otoczkaKarp' + grO.toFixed(5);
+  const xT0 = x0, xT1 = x0 + .03 * Lb;
+  om.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  transformed += normalize(normal) * ${grO.toFixed(5)} * smoothstep(${xT0.toFixed(5)}, ${xT1.toFixed(5)}, position.x);`); };
+  om.customProgramCacheKey = () => 'otoczkaKarp' + grO.toFixed(5) + xT0.toFixed(5);
   const otoczka = new THREE.Mesh(geo, om); otoczka.layers.set(POSTACIE); otoczka.userData.otoczka = true; cialo.add(otoczka);
   const naPow = (u, th, wysun = 0) => { const [h, w, yc, n] = przekroj(u), cs = Math.cos(th), sn = Math.sin(th), e = 2 / n;
     return new THREE.Vector3(x0 + u * Lb, (yc + (h + wysun) * Math.sign(cs) * Math.pow(Math.abs(cs), e)) * Lb, (w + wysun) * Math.sign(sn) * Math.pow(Math.abs(sn), e) * Lb); };
@@ -1867,7 +1877,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
   const [uO, thOf, rOf] = c.oko || [.905, gat === 'ukleja' ? .4 : .37, .034], thO = thOf * Math.PI, rO = rOf * Lb, oczy = [];
   for (const strona of [1, -1]) { const o = new THREE.Group(); o.position.copy(naPow(uO, strona > 0 ? thO : 2 * Math.PI - thO, -.01 * rOf / .034));
     const cvI = document.createElement('canvas'); cvI.width = cvI.height = 128; const gi = cvI.getContext('2d'); gi.fillStyle = lg(gi, 0, 0, 0, 128, [[0, '#ffffff'], [.35, c.teczowka], [1, c.teczowka]]); gi.fillRect(0, 0, 128, 128);
-    if (c.plamkaOka) { gi.fillStyle = '#d0281e'; gi.fillRect(0, 0, 128, 40); }
+    if (c.plamkaOka) { gi.fillStyle = '#d0281e'; gi.fillRect(0, 0, 128, 16); }
     const ti = new THREE.CanvasTexture(cvI); ti.colorSpace = THREE.SRGBColorSpace; o.add(new THREE.Mesh(new THREE.SphereGeometry(rO, 20, 14), matPostaci(ti)));
     const obw = new THREE.Mesh(new THREE.TorusGeometry(rO * .98, rO * .13, 8, 28), matPostaci(null, { emissive: '#241726' })); obw.material.color.set('#241726'); obw.material.userData.jasnosc = .15; o.add(obw);
     const zr = new THREE.Mesh(new THREE.SphereGeometry(rO * .5, 14, 10), matPostaci(null, { emissive: '#0d0910' })); zr.material.color.set('#0d0910'); zr.material.userData.jasnosc = .06; zr.position.z = rO * .62; o.add(zr);
@@ -1897,9 +1907,11 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
       const f = ksz === 'wypukly' ? .3 + .7 * Math.pow(Math.sin(Math.PI / 2 * Math.min(1, t * 1.3)), .6) : ksz === 'niski' ? .55 + .45 * Math.pow(Math.sin(Math.PI / 2 * Math.min(1, t * 4)), .5) : .28 + .72 * Math.pow(t, 1.4);
       const L = f * (hPl - 16), x = 14 + t * (wPl - 40) - L * .35; cz.push([x, znak > 0 ? hPl - 8 - L : 8 + L]); }
     const yb = znak > 0 ? hPl - 8 : 8, baza = [[14, yb], [wPl - 12, yb]];
-    return [platPletwy(wPl, hPl, g => { pletwaPromienie(g, baza, cz, lg(g, 0, 0, 0, hPl, znak > 0 ? [[0, kolory[1]], [1, kolory[0]]] : [[0, kolory[0]], [1, kolory[1]]]), 'rgba(36,23,38,.42)', 2.2);
-      g.beginPath(); g.moveTo(...baza[0]); if (ksz === 'wklesly') for (const k of cz) g.lineTo(...k); else { g.lineTo(...cz[0]); for (let i = 1; i < cz.length - 1; i++) g.quadraticCurveTo(...cz[i], (cz[i][0] + cz[i + 1][0]) / 2, (cz[i][1] + cz[i + 1][1]) / 2); g.lineTo(...cz[cz.length - 1]); }
-      g.lineTo(...baza[1]); obrys(g, 5.5); }, S), yb]; };
+    const sciezka = g => { g.beginPath(); g.moveTo(...baza[0]); if (ksz === 'wklesly') for (const k of cz) g.lineTo(...k); else { g.lineTo(...cz[0]); for (let i = 1; i < cz.length - 1; i++) g.quadraticCurveTo(...cz[i], (cz[i][0] + cz[i + 1][0]) / 2, (cz[i][1] + cz[i + 1][1]) / 2); g.lineTo(...cz[cz.length - 1]); }
+      g.lineTo(...baza[1]); g.closePath(); };
+    return [platPletwy(wPl, hPl, g => { sciezka(g); wypelnij(g, lg(g, 0, 0, 0, hPl, znak > 0 ? [[0, kolory[1]], [1, kolory[0]]] : [[0, kolory[0]], [1, kolory[1]]])); g.save(); sciezka(g); g.clip();
+      cz.forEach((k, i) => { const t = i / (cz.length - 1); g.beginPath(); g.moveTo(baza[0][0] + (baza[1][0] - baza[0][0]) * t, yb); g.lineTo(...k); obrys(g, 2.2, 'rgba(36,23,38,.42)'); }); g.restore();
+      sciezka(g); obrys(g, 5.5); }, S), yb]; };
   const [gd0, gd1, gdh, gdk] = c.grzbietowa, [od0, od1, odh, odk] = c.odbytowa;
   const hG = c.obrys ? gdh * 1000 : gdh * c.H / 740 * 1000 * .78, hO = c.obrys ? odh * 1000 : odh * c.H / 740 * 1000 * .85;   // przy obrysie wysokość płetwy = ułamek długości ciała
   const [grzb, ybG] = nieparzysta(160, hG + 20, 1, c.pletwy, gdk); nasada(grzb, gd0, gd1, ybG, hG + 20, 136, 1);
@@ -1910,10 +1922,16 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
       wypelnij(g, lg(g, 0, 0, 0, hT, [[0, '#c87a3e'], [1, c.grzbiet]])); obrys(g, 5); }, S);
     nasada(m, ut - .025, ut + .025, hT + 2, hT + 10, 58, 1); zapieczone.push(m); }
   // ogon (kształt gatunku)
-  const kOg = KSZTALT_OGONA[c.ogon || 'widlasty'], kolOg = c.kolOgon || [gat === 'ploc' ? '#c8693e' : c.pletwy[1], c.pletwy[0], c.grzbiet];
+  const sxO = c.ogonDl ? c.ogonDl / .22 : c.ogonSx ?? 1, syO = c.ogonWys ? c.ogonWys / .3 : c.ogonSk ?? c.H / 236;
+  const zach = .03, [h0, , yc0] = przekroj(zach), Rn = Math.min(95, (h0 * Lb + grO * .6) / (S * syO));   // nasada płetwy = wysokość trzonu w miejscu zachodzenia
+  const kOg = KSZTALT_OGONA[c.ogon || 'widlasty'].map(([x, y], i, A) => i === 0 ? [214, 150 - Rn] : i === A.length - 1 ? [214, 150 + Rn] : [x, y < 150 ? Math.min(y, 150 - Rn * (x / 214) ** 2) : Math.max(y, 150 + Rn * (x / 214) ** 2)]);
+  const kolOg = c.kolOgon || [gat === 'ploc' ? '#c8693e' : c.pletwy[1], c.pletwy[0], c.grzbiet];
   const ogon = platPletwy(220, 300, g => { gladko(g, kOg); wypelnij(g, lg(g, 0, 0, 220, 0, [[0, kolOg[0]], [.5, kolOg[1]], [1, kolOg[2]]])); g.save(); gladko(g, kOg); g.clip();
-    for (let i = 0; i < 15; i++) { const a = (-50 + i * 7.1) * D2R; g.beginPath(); g.moveTo(214, 150); g.lineTo(214 - 230 * Math.cos(a), 150 + 220 * Math.sin(a)); obrys(g, 2.2, 'rgba(36,23,38,.38)'); } g.restore(); gladko(g, kOg); obrys(g, 6.5); }, S);
-  const sk = c.ogonWys ? c.ogonWys / .3 : c.ogonSk ?? c.H / 236; ogon.scale.set(c.ogonDl ? c.ogonDl / .22 : c.ogonSx ?? 1, sk, 1); ogon.geometry.translate(-108 * S, 0, 0); const ogonPiw = new THREE.Group(); ogonPiw.position.set(x0 + .006 * Lb, przekroj(0)[2] * Lb, 0); ogonPiw.add(ogon); grupa.add(ogonPiw);
+    for (let x = 150; x < 220; x += 2) { g.globalAlpha = Math.pow((x - 150) / 70, 1.5); g.fillStyle = lg(g, 0, 150 - Rn, 0, 150 + Rn, [[0, c.grzbiet], [.45, c.bok], [1, c.brzuch]]); g.fillRect(x, 0, 2, 300); }   // nasada w kolorze trzonu
+    g.globalAlpha = 1;
+    for (let i = 0; i < 15; i++) { const a = (-50 + i * 7.1) * D2R; g.beginPath(); g.moveTo(214, 150); g.lineTo(214 - 230 * Math.cos(a), 150 + 220 * Math.sin(a)); obrys(g, 2.2, 'rgba(36,23,38,.38)'); } g.restore();
+    gladko(g, kOg); g.save(); g.beginPath(); g.rect(0, 0, 205, 300); g.clip(); gladko(g, kOg); obrys(g, 6.5); g.restore(); }, S);   // tusz tylko na wolnym brzegu (bez linii w poprzek nasady)
+  ogon.scale.set(sxO, syO, 1); ogon.geometry.translate(-108 * S, 0, 0); const ogonPiw = new THREE.Group(); ogonPiw.position.set(x0 + zach * Lb, yc0 * Lb, 0); ogonPiw.add(ogon); grupa.add(ogonPiw);
   const parzysta = (u, th, szer, wysP, kolory, kat) => { const lista = [];
     for (const strona of [1, -1]) { const czP = []; for (let i = 0; i < 8; i++) { const a = (.15 + i * .11) * Math.PI, R = (szer - 14) * (.82 + .2 * Math.sin(i / 7 * Math.PI)); czP.push([szer - 10 - R * Math.cos(a - .1) * .98, 10 + R * Math.sin(a) * (wysP - 16) / (szer - 14)]); }
       const m = platPletwy(szer, wysP, g => { const kk = czP.filter(([x, y]) => x > 4 && y > 4 && y < wysP - 4); pletwaPromienie(g, [[szer - 6, 8], [szer - 22, 18]], kk, lg(g, 0, 0, 0, wysP, [[0, kolory[0]], [1, kolory[1]]]), 'rgba(36,23,38,.45)', 2.2); g.beginPath(); g.moveTo(szer - 6, 8); for (const k of kk) g.lineTo(...k); g.lineTo(szer - 22, 18); obrys(g, 5); }, S);
