@@ -122,7 +122,7 @@ function rentgen(ryba, p, o = {}) {
     const x0 = -p.w * .3 + i * p.w * .09; g.add(rura([V3(x0, -p.h * .4, 0), V3(x0 + .01 * L, -p.h * .9, .01), V3(x0 + .02 * L, -p.h * 1.5, 0)], .004 * L, i % 2 ? '#ff9aa6' : '#a8c2ff', i % 2 ? '#d02a3e' : '#3f62d8', 1006)); }
   g.position.set(p.x, p.y, 0); w.add(g);
   const od = o.od ?? -99;
-  anim.push(t => { const k = Math.max(.001, sm((t - od) / .4)), s = o.skala ? o.skala(t) : 1; g.scale.setScalar(k); pe.scale.set(p.w * .5 * s, p.h * .55 * Math.pow(s, 1.25), p.h * .5 * Math.pow(s, 1.25)); });
+  anim.push(t => { const k = Math.max(.001, sm((t - od) / .4)), s = o.skala ? o.skala(t) : 1; g.scale.setScalar(k); const sp = 1 + .3 * (s - 1); pe.scale.set(p.w * .5 * s, p.h * .55 * sp, p.h * .5 * sp); bl.scale.set(p.w * .16 * s, p.h * .1, p.h * .1);   /* rośnie głównie wzdłuż ciała – w pionie najwyżej o 30 %, żeby nie wychodził przez grzbiet */ });
   return g;
 }
 const PE = o => o.userData.ryba.anat.pecherz;
@@ -164,7 +164,7 @@ function UJECIE(n) {
   atak(w1, o1, g => [B[0] + .4, glb(11.6), B[1] + 2.5], { ts: -9, typ: 'twister', dl: .07, potem: g => RYBA1(g), walkaDo: 6 });
   if (n === 1 || n === 6) {
     przyciemnij(o1, n === 1 ? .3 : -99, .35);
-    rentgen(o1, PE(o1), { skala: g => 1 + 1.05 * sm(g / 5.2), od: n === 1 ? .25 : -99 });
+    rentgen(o1, PE(o1), { skala: g => 1 + .55 * sm(g / 5.2), od: n === 1 ? .25 : -99 });
     objawy(o1, g => sm((g - 3.4) / 1.2));
     if (n === 1) etykieta('12 m', RYBA1(0)[0] - .3, RYBA1(0)[1] + .2, RYBA1(0)[2], 'n', .1, 2.2);
     if (n === 6) {
@@ -196,8 +196,8 @@ function UJECIE(n) {
       for (const [mm, opis, kl] of [[0, '0 m · 1 atm', 'n'], [10, '10 m · 2 atm', 'z'], [20, '20 m · 3 atm', 'c']]) etykieta(opis, ux - .3, Math.max(glb(mm), yBu + .3) - .05, uz, kl, .3 + mm * .04);
       // bańki gazu: z 10 m rośnie 2×, z 20 m prawie 3× (objętość; promień ~ pierwiastek 3. stopnia)
       const banka = (x, mm, od, opis) => { const r0 = .38, y0 = Math.max(glb(mm), miejsca().yBu + .5), yk = -1.0, g = new THREE.Group();
-        const kula = bryla(new THREE.SphereGeometry(1, 32, 20), '#fff3a0', '#e39400', .04, 900); kula.traverse(x => { if (x.material) x.material.depthTest = true; }); g.add(kula);
-        const bl = new THREE.Mesh(new THREE.SphereGeometry(.28, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .8 })); bl.position.set(-.35, .4, .55); bl.layers.set(NOINK); g.add(bl);
+        const kula = bryla(new THREE.SphereGeometry(1, 32, 20), '#fff3a0', '#e39400', .04, 900); kula.traverse(x => { if (x.material) Object.assign(x.material, { depthTest: true, depthWrite: true, transparent: false }); x.layers.set(POSTACIE); });   /* bryła w warstwie postaci: tusz świata (kamienie) nie rysuje się na niej */ g.add(kula);
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(.28, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .8 })); bl.position.set(-.35, .4, .55); bl.layers.set(POSTACIE); g.add(bl);
         add(g, x, y0, uz); const duch = new THREE.Mesh(new THREE.RingGeometry(r0 * .93, r0, 40), new THREE.MeshBasicMaterial({ color: '#ffd400', transparent: true, opacity: .8, side: THREE.DoubleSide })); duch.layers.set(NOINK); add(duch, x, y0, uz);
         anim.push(t => { const q = sm((t - T(3, od)) / 3.2), y = lerp(y0, yk, q), p = 1 + (-y / k) / 10; g.position.y = y; g.scale.setScalar(r0 * Math.cbrt((1 + mm / 10) / p)); duch.visible = q > .05; });
         etykieta(opis, x + .75, yk + .1, uz, 'z', od + 3); etykieta(`z ${mm} m`, x + .5, y0 + .05, uz, '', od - .2, od + .5); };
