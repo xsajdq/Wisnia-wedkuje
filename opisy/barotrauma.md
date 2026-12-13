@@ -31,4 +31,36 @@ Eberts i in. 2018, J. Fish Wildl. Manage. · Aquaculture Int. 2013 (miętus) · 
 ## Wskazówki do publikacji
 - **Muzyka:** spokojna z licencjonowanej biblioteki IG/TikTok, cicho (ok. 10–15%), lektor musi być wyraźny.
 - **Przypięty komentarz:** „Z jakiej głębokości najczęściej wyciągasz okonie?”
+- **Okładka (IG, TikTok, YouTube Shorts):** `wideo/barotrauma_okladka.jpg` (1080×1920). **Miniatura YouTube 16:9:** `wideo/barotrauma_miniatura_yt.jpg` (1920×1080).
 - **TikTok:** te same akapity i te same 5 hashtagów.
+
+---
+
+## YouTube (Shorts)
+
+**Tytuł** (do 100 znaków, słowa kluczowe na początku):
+
+Barotrauma u okonia: dlaczego ryba z głębi ma żołądek w pysku? | Rybia Nauka 01
+
+**Opis:**
+
+Wyciągasz okonia z 12 metrów, a z pyska wychodzi mu żołądek? To barotrauma. W środku ryby jest pęcherz pławny – worek z gazem. Każde 10 m wody to +1 atmosfera, więc gaz z 10 m rozpręża się 2 razy, a z 20 m prawie 3 razy.
+
+Co warto wiedzieć:
+• Karp, szczupak, pstrąg – mają przewód z pęcherza do przełyku i wypuszczają nadmiar gazu
+• Sandacz, okoń, miętus – takiego przewodu nie mają, gaz oddają powoli przez krew
+• Objawy: żołądek w pysku, oczy na wierzchu, wzdęty brzuch, ryba nie może zejść w dół
+• Krwotoki i gaz we krwi są niewidoczne – ryba może zginąć później, nawet gdy odpłynie
+
+Co robić: okonia i sandacza do wypuszczenia łów płycej, nie przekłuwaj pęcherza na własną rękę, a wymiarową rybę z objawami lepiej zabrać (jeśli jest w limicie). Zawsze sprawdź swoje zezwolenie.
+
+📩 Wyślij to koledze, który łowi okonie z głębokiej wody.
+🔔 Subskrybuj Wiśnia Wędkuje – animowane poradniki wędkarskie.
+
+Źródła: ZPE · Wikipedia (Physostome, Swim bladder) · IRŚ 13-RD-2023 · Harden Jones 1952 · Pelster 2015 · North Dakota Game & Fish 2021 · Madden i in. 2024 · Eberts i in. 2018 · Aquaculture Int. 2013
+
+#wędkarstwo #okoń #sandacz #barotrauma #catchandrelease
+
+**Tagi** (pole „Tagi” w YouTube Studio): barotrauma, barotrauma ryb, pęcherz pławny, okoń z głębokiej wody, żołądek w pysku ryby, sandacz, okoń, catch and release, wypuszczanie ryb, łowienie okoni, wędkarstwo, Rybia Nauka, Wiśnia Wędkuje
+
+**Ustawienia:** film pionowy do 3 min trafia do Shorts automatycznie. Kategoria: Edukacja (albo Sport). Odbiorcy: „nie, film nie jest przeznaczony dla dzieci”. Muzykę dodaj z biblioteki YouTube (Shorts → Dźwięk), cicho pod lektorem.
