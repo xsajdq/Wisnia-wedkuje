@@ -145,12 +145,14 @@ function UJECIE(n) {
   // sc. 9: słoneczny dzień – okoń pod pomostem ogląda trzy kolorowe twistery na żyłkach
   if (n === 9) {
     const [qx, qy, qz] = K9();
-    const o9 = postaw(okon3d(.24, { mina: 'zdziwiony' }), qx - .3, qy - .05, qz); o9.userData.ruch = g => ({ x: qx - .3 + .04 * Math.sin(g * .7), y: qy - .05 + .02 * Math.sin(g * 1.3), z: qz });
-    o9.userData.ryba.patrzNa = [qx + 2, qz];
+    const o9 = postaw(okon3d(.24, { mina: 'zdziwiony' }), qx - .22, qy - .05, qz); o9.userData.ruch = g => ({ x: qx - .22 + .012 * (g - T(9, 0)),   /* powoli płynie głową do przynęt */ y: qy - .05 + .02 * Math.sin(g * 1.3), z: qz, patrzNa: [qx + 2, qz] });   /* patrzNa podawać w ruch() – ruch nadpisuje ustawienie ryby */
     [['#c8e03c', '#e2452a'], ['#ff5ab4', '#f4efe2'], ['#2f6fd0', '#ffd400']].forEach(([kolor, glowka], i) => {
-      const tw = PRZYNETY.twister({ dl: .08, kolor, glowka }), x = qx + .12 + i * .13, y = qy + .12 - i * .1, z = qz - .05 + i * .1; add(tw, x, y, z); tw.rotation.y = Math.PI;
-      const zy = new THREE.Mesh(new THREE.CylinderGeometry(.002, .002, 1, 4), new THREE.MeshBasicMaterial({ color: '#e8eef2', transparent: true, opacity: .7 })); zy.layers.set(NOINK); zy.scale.y = -y; add(zy, x, y / 2, z);
-      anim.push(t => { const d = .015 * Math.sin(t * 1.5 + i * 2); tw.position.y = y + d; tw.rotation.z = .15 * Math.sin(t * 1.1 + i); }); });
+      const tw = PRZYNETY.twister({ dl: .11, kolor, glowka }), x = qx + .1 + i * .07, y = qy + .14 - i * .12, z = qz - .1 + i * .08; add(tw, x, y, z); tw.rotation.y = Math.PI;
+      // żyłka: zaczyna się dokładnie w oczku przynęty (nos), cienka linia 1–2 px, pionowo do tafli
+      const zg = new THREE.BufferGeometry().setFromPoints([V3(), V3()]), zy = new THREE.Line(zg, new THREE.LineBasicMaterial({ color: '#2a2a2a', transparent: true, opacity: .8 })); zy.layers.set(NOINK); zy.frustumCulled = false; add(zy, 0, 0, 0);
+      const nos = tw.userData.przyneta.nos, w = V3();
+      anim.push(t => { const d = .015 * Math.sin(t * 1.5 + i * 2); tw.position.y = y + d; tw.rotation.z = .15 * Math.sin(t * 1.1 + i); tw.updateMatrixWorld(true);
+        tw.localToWorld(w.copy(nos)); const pz = zg.attributes.position; pz.setXYZ(0, w.x, w.y, w.z); pz.setXYZ(1, w.x, 0, w.z); pz.needsUpdate = true; }); });
     wazka(px + 1.5, 1.3, pz - 2.5);
   }
   return {};
@@ -178,9 +180,9 @@ const SC = {
     return `<div class="slupki" style="top:250px" data-od=".3"><div class="tyt">1 metr w górę <span>≈ 100 hPa</span></div><div data-od="4.3"><div class="w">Bomba pogodowa <b>24 hPa · doba</b></div><div class="s"><div id="sl1" style="background:#ffd400"></div></div>
         <div class="w">Okoń +1 m <b>98 hPa</b></div><div class="s"><div id="sl2" style="background:#e0263b"></div></div></div><small data-od="6.4">4× więcej – i to w kilka sekund</small></div>${zr('Met Office · ciśnienie hydrostatyczne (wyliczenie)')}`; },
   5: () => { UJECIE(5); return `<div class="chip" data-od=".5">NIEMCY · SZCZUPAK</div>
-      <div class="lista" style="top:960px">${W('barometr', 'Ciśnienie', 'bez wpływu na brania', 3.6, 'zle', 'nie')}${W('wiatr', 'Wiatr', '', 6.3)}${W('termometr', 'Chłodniejsza woda', '', 6.9)}${W('swit', 'Świt i zmierzch', '', 7.9)}</div>${zr('Kuparinen, Klefoth, Arlinghaus 2010, Fish. Res. 105 · Arlinghaus i in. 2017')}`; },
+      <div class="lista" style="top:960px" data-od="3.6">${W('barometr', 'Ciśnienie', 'bez wpływu na brania', 3.6, 'zle', 'nie')}${W('wiatr', 'Wiatr', '', 6.3)}${W('termometr', 'Chłodniejsza woda', '', 6.9)}${W('swit', 'Świt i zmierzch', '', 7.9)}</div>${zr('Kuparinen, Klefoth, Arlinghaus 2010, Fish. Res. 105 · Arlinghaus i in. 2017')}`; },
   6: () => { UJECIE(6); return `<div class="chip" data-od=".3">USA · 13 LAT DANYCH</div>
-      <div class="lista" style="top:960px">${W('barometr', 'Ciśnienie', 'mała rola', 3.6, 'zle', 'nie')}${W('slonce', 'Słońce', '', 5.6)}${W('termometr', 'Temp. powietrza', '', 6.1)}${W('wiatr', 'Wiatr', '', 7.0)}</div>${zr('Shaw, Renik, Sass 2021, PLOS ONE 16(9): e0257882 (walleye i muskie, Wisconsin)')}`; },
+      <div class="lista" style="top:960px" data-od="3.6">${W('barometr', 'Ciśnienie', 'mała rola', 3.6, 'zle', 'nie')}${W('slonce', 'Słońce', '', 5.6)}${W('termometr', 'Temp. powietrza', '', 6.1)}${W('wiatr', 'Wiatr', '', 7.0)}</div>${zr('Shaw, Renik, Sass 2021, PLOS ONE 16(9): e0257882 (walleye i muskie, Wisconsin)')}`; },
   7: () => { UJECIE(7); return `<h1 style="top:250px" data-od="1.6">Front to nie<br><span>tylko ciśnienie</span></h1>
       <div class="ikony rzad3" style="top:880px">${IKO('wiatr', 'Wiatr', '', 3.6)}${IKO('chmura', 'Chmury', '', 4.0)}${IKO('termometr', 'Temp.', '', 4.6)}</div>
       <div class="karta" style="top:1200px;font-size:36px" data-od="8.6">Norwegia: przy niskim ciśnieniu nawet trochę więcej brań<small data-od="11.6">autor podejrzewa, że to wiatr i chmury</small></div>${zr('Kuparinen i in. 2010 · Shaw i in. 2021 · Røste 2020, NMBU')}`; },

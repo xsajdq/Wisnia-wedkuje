@@ -203,6 +203,11 @@ QA po każdej zmianie:
 - **Chwyt wędki (decyzja użytkownika, 12.2026): ZAWSZE** kciuk wyprostowany wzdłuż wędki w stronę szczytówki, a wędka leży
   między kciukiem a czterema zgiętymi palcami, które obejmują ją od spodu (`st.wzdluzP: true`, `st.chwytP` ≈ .95). Sprawdzaj to
   na zbliżeniu dłoni w każdym filmie z wędką.
+- **Zasady z Rybiej Nauki 02 (12.2026)** – każda poprawka użytkownika od razu staje się regułą:
+  obrysy tuszu gładkie (wygładzanie w shaderze kompozycji, kontrola zbliżeniem 1:1 dłoni); żyłka od oczka przynęty (`przyneta.nos`), maks. 3 px;
+  rośliny nie rosną przez pomost/łódkę (`bezRoslin`, `pomost()` robi to sam); kamera pod wodą nigdy pod dnem (`TEREN` + zapas 0,45);
+  oznaczenia skali w wodzie (pasy głębokości) przez całą szerokość kadru; napisy i grafiki nie zasłaniają bohatera.
+  Ryba z `userData.ruch` patrzy w punkt tylko, gdy `patrzNa` zwraca sama funkcja `ruch()` (ustawienie `ryba.patrzNa` obok jest nadpisywane); po makiecie sprawdź, czy ryba patrzy tam, gdzie mówi lektor.
 - **Przedmioty skądś się biorą.** Nic nie pojawia się nagle w rękach ani w kadrze. Rekwizyt (szczypce, mata, podbierak, wędka, ryba)
   leży wcześniej w widocznym miejscu, także w poprzednich scenach tego miejsca. Postać po niego sięga, chwyta go, a po użyciu odkłada.
   Na cięciu między scenami obiekty nie znikają i nie pojawiają się.

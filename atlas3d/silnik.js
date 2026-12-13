@@ -97,7 +97,11 @@ const kompozycja = new THREE.ShaderMaterial({
       float maska = texture2D(tM, vUv).a, rawM = texture2D(tMD, vUv).x;
       // tusz świata (nie na postaciach)
       float w = mix(4.4, 2.4, smoothstep(4., 60., z)) * sk;
-      float e = raw < 1. ? edge(vUv, w) : 0.;
+      // tusz wygładzony (bez schodków): krawędź liczona w środku piksela i w 4 sąsiednich, ważona – miękki brzeg kreski jak przy antyaliasingu
+      float e = 0.;
+      if (raw < 1.) { e = .44 * edge(vUv, w);
+        float eb = edge(vUv + vec2(texel.x, 0.), w) + edge(vUv - vec2(texel.x, 0.), w) + edge(vUv + vec2(0., texel.y), w) + edge(vUv - vec2(0., texel.y), w);
+        e = smoothstep(0., 1., (e + .14 * eb) / (.44 + .14 * 4.) * 1.08); }
       e *= 1. - smoothstep(fogR.x, fogR.y, z) * .75;
       e *= 1. - maska * step(rawM, raw + 1e-6);   // tusz świata gaszony tylko pod postacią/rośliną stojącą PRZED nim
       col = mix(col, mix(ink, fogC, smoothstep(fogR.x, fogR.y, z) * .3), e);
@@ -377,6 +381,9 @@ function otoczka(g, gr = .025) { const lista = []; g.traverse(o => { if (o.isMes
   for (const m of lista) { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
     const o = new THREE.Mesh(m.geometry, tuszOtoczki); o.userData.otoczka = true; o.scale.set(...['x', 'y', 'z'].map(k => (s[k] + 2 * gr) / Math.max(s[k], 1e-4)));
     o.position.copy(c).multiply(new THREE.Vector3(1, 1, 1).sub(o.scale)); o.renderOrder = m.renderOrder; m.add(o); } return g; }
+// rośliny (trzcina, pałka itd.) nie mogą rosnąć przez pomost ani łódkę: ukryj każdą łodygę/kępkę z listy `kolysz` w prostokącie (x0..x1, z0..z1)
+function bezRoslin(x0, x1, z0, z1) { const v = new THREE.Vector3(); scene.updateMatrixWorld(true);
+  scene.traverse(o => { for (const pl of o.userData?.kolysz || []) { pl.getWorldPosition(v); if (v.x > x0 && v.x < x1 && v.z > z0 && v.z < z1) pl.visible = false; } }); }
 function pomost(x, z0, z1, { tuszSwiata = false } = {}) {   // tuszSwiata: zwykły tusz świata (ujęcia nad wodą z bliska, gdzie otoczka desek zlewa się w czerń)   // pomost od brzegu (z0) w głąb jeziora (z1), deski na 0,6 m
   const g = new THREE.Group(), dl = Math.abs(z1 - z0), kier = Math.sign(z1 - z0), n = Math.round(dl / .35);
   for (let i = 0; i < n; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(1.6, .1, .3), toon(i % 3 ? '#b07a45' : '#a06c3b')); d.position.set(0, .6, z0 + kier * i * .35); g.add(d); }
@@ -386,7 +393,9 @@ function pomost(x, z0, z1, { tuszSwiata = false } = {}) {   // tuszSwiata: zwyk�
     const gora = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .72, 7), pal); gora.position.set(s, .34, zz); g.add(gora);
     if (yb < -.02) { const h = -yb, pod = new THREE.Mesh(new THREE.CylinderGeometry(.085, .095, h, 7), palMokry); pod.position.set(s, yb + h / 2 - .02, zz); g.add(pod);
       const glony = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .35, 7), toon('#3f5a2a')); glony.position.set(s, -.2, zz); g.add(glony); } }   // pale pełne (z konturem), pas glonów pod taflą
-  if (!tuszSwiata) { otoczka(g, .012); g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); } return cien(add(g, x, 0, 0));
+  if (!tuszSwiata) { otoczka(g, .012); g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); }
+  bezRoslin(x - 1.25, x + 1.25, Math.min(z0, z1) - .4, Math.max(z0, z1) + .4);   // trzciny nigdy nie rosną przez deski
+  return cien(add(g, x, 0, 0));
 }
 function chmura(x, y, z, s = 1, k = '#ffffff') {
   const gr = new THREE.Group(); for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry((.9 + R() * .6) * s, 12, 8), new THREE.MeshBasicMaterial({ color: k, fog: false })); m.position.set((i - 2) * 1.1 * s, Math.sin(i) * .3 * s, 0); m.scale.y = .6; gr.add(m); }
@@ -851,7 +860,7 @@ function atak(w, ryba, tor, o = {}) {
   const kwat = () => ryba.userData.wnetrze.getWorldQuaternion(new THREE.Quaternion());   // w pysku przynęta obraca się razem z głową ryby (bez przeskoku przy zawracaniu)
   return zylka(w, t => tor(Math.min(t, ts)), false, { typ: o.typ || 'ripper', dl: o.dl ?? .35, predkosc: o.predkosc ?? 1, ...(o.przyneta || {}), atak: { ts, wPysku, strona, kwat } });
 }
-let ZYLKA_PX = 3.2, LOD_ZW = -.12;   /* LOD_ZW: wyjście żyłki spod lodu */   /* grubość żyłki w px przy pełnej wysokości kadru (w 480p ok. 1,4 px) */
+let ZYLKA_PX = 2.4, LOD_ZW = -.12;   /* LOD_ZW: wyjście żyłki spod lodu */   /* grubość żyłki w px przy pełnej wysokości kadru (w 480p ok. 1,4 px) */
 export function ustawZylke(px) { ZYLKA_PX = px; }
 function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // opc.luz(t) 0..1: żyłka luźna (np. po podebraniu ryby)
   // przyneta.branie = { od, ryba }: od chwili `od` przynęta znika (połknięta), żyłka biegnie do pyska ryby, wędkarz holuje.

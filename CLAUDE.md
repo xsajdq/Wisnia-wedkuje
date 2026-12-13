@@ -139,3 +139,9 @@
 - **Modele i tekstury rób dokładnie i wielokrotnego użytku**: postacie w `atlas3d/postacie.js`, przynęty w `atlas3d/przynety.js`
   (twister, ripper, wahadłówka, obrotówka, wobler, mormyszka z ochotką; podlodowe: zestaw spławikowy, diabełek, poziomka/balanser, blaszka podlodowa; czerpak i kuchenny cedzak w `rekwizyty.js` – karta `atlas3d/przynety_lod.html`). Wygląd bohaterów nie zmienia się między filmami.
 - **Chwyt wędki (decyzja użytkownika)**: zawsze kciuk wzdłuż wędki w stronę szczytówki, wędka między kciukiem a czterema zgiętymi palcami (`st.wzdluzP: true`). Sprawdzaj zbliżeniem dłoni.
+- **Każda poprawka = nowa zasada (decyzja użytkownika)**: gdy coś poprawiamy po uwadze użytkownika, od razu dopisz regułę tutaj i w skillu `wisnia-animacja-2-5d`, żeby błąd się nie powtórzył.
+- **Obrysy (tusz) zawsze gładkie, bez schodków (decyzja użytkownika)**: tusz świata jest wygładzany w shaderze kompozycji (`silnik.js`, krawędź liczona w środku i 4 sąsiednich pikselach). Nie wyłączaj tego. Każdy film sprawdź zbliżeniem 1:1 dłoni wędkarza i krawędzi postaci.
+- **Żyłka (decyzja użytkownika)**: zawsze zaczyna się w oczku (początku) przynęty, nigdy w środku ani obok; grubość maks. 3 px na ekranie (domyślnie `ZYLKA_PX` 2,4). Własne żyłki w scenach: `THREE.Line` od `przyneta.nos` w układzie świata.
+- **Rośliny nie rosną przez pomost, łódkę ani rekwizyty (decyzja użytkownika)**: `pomost()` sam ukrywa trzciny w swoim obrysie (`bezRoslin`); przy łódce i innych dużych rekwizytach wywołaj `bezRoslin(x0, x1, z0, z1)`. Sprawdzaj w kadrze nad wodą.
+- **Kamera nigdy pod dnem ani w zboczu (decyzja użytkownika)**: klucze kamery pod wodą przepuszczaj przez `TEREN` (np. `NAD(p)` = co najmniej 0,45 nad dnem); sprawdź kadr na początku i końcu każdej sceny przy stoku.
+- **Napisy/grafiki nie zasłaniają bohatera** (twarz, dłonie, ryba): po makiecie sprawdź każdy kadr; przesuwaj kamerę albo element.
