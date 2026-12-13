@@ -3,7 +3,7 @@
 // Film: plik atlas3d/<film>.html importuje stąd narzędzia, definiuje SCENY i woła uruchom({...}).
 // Opis zasad: .claude/skills/wisnia-animacja-2-5d/SKILL.md
 import * as THREE from 'three';
-import { stworzOkonia, stworzOkonia3D, stworzSandacza3D, stworzSzczupaka, stworzWedkarza, stworzWedkarza3D, stworzPlotke, stworzUkleje, stworzPlotke3D, stworzUkleje3D, POSTACIE, INK } from './postacie.js';
+import { stworzOkonia, stworzOkonia3D, stworzSandacza3D, stworzSzczupaka, stworzWedkarza, stworzWedkarza3D, stworzPlotke, stworzUkleje, stworzPlotke3D, stworzUkleje3D, stworzRybe3D, POSTACIE, INK } from './postacie.js';
 import { PRZYNETY } from './przynety.js';
 import { REKWIZYTY, ustawLosowanie } from './rekwizyty.js';
 
@@ -191,6 +191,13 @@ const sandacz = (wys, o = {}) => { const g = stworzSandacza3D({ wys, mina: o.min
     pysk: () => { b.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3(A.pysk[0], A.pysk[1], 0)); } }; return b; };
 const drobnica = tw => (wys, o = {}) => { const g = tw({ wys }); const b = owin(g, o.lewo ? -1 : 1); b.userData.ryba = { kier: o.lewo ? -1 : 1, wys, dl: wys * 2.2, anim: g.userData.okon.anim, st: {} }; return b; };
 const plotka = drobnica(stworzPlotke), ukleja = drobnica(stworzUkleje), plotka3d = drobnica(stworzPlotke3D), ukleja3d = drobnica(stworzUkleje3D);
+// atlas gatunków 3D (postacie.js, GATUNKI_KARP): wys = wysokość projektu (jak plotka3d); dl i pysk liczone z modelu – działa z atak(), zylka(), wToni()
+const ryba3d = (gat, wys, o = {}) => { const g = stworzRybe3D(gat, { wys }); const b = owin(g, o.lewo ? -1 : 1), A = g.userData.anat;
+  b.userData.ryba = { kier: o.lewo ? -1 : 1, wys, dl: A.dl, anim: g.userData.okon.anim, st: o.st || {}, anat: A,
+    pysk: () => { b.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3(A.pysk[0], A.pysk[1], 0)); } }; return b; };
+const gat3d = gat => (wys, o) => ryba3d(gat, wys, o);
+const leszcz3d = gat3d('leszcz'), karp3d = gat3d('karp'), lin3d = gat3d('lin'), karas3d = gat3d('karas'), klen3d = gat3d('klen'),
+  wzdrega3d = gat3d('wzdrega'), bolen3d = gat3d('bolen'), brzana3d = gat3d('brzana'), pstrag3d = gat3d('pstrag'), sum3d = gat3d('sum');
 const wedkarz = (wys, o = {}) => { const g = stworzWedkarza({ wys, zima: o.zima, siedzi: o.siedzi }); const b = owin(g, 1);
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // wędkarz 3D (bryła) – to samo API co wedkarz()
@@ -1302,7 +1309,7 @@ export function uruchom(cfg) {
   window.gotowe = true;
 }
 
-export { przekrojGl, otoczka, THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, wedkarz, wedkarz3d,
+export { przekrojGl, otoczka, THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };
