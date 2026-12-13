@@ -117,7 +117,7 @@
       "ryba": "sandacz_miarka",
       "tekst": "Z 12 metrów…",
       "wyroznienie": "żołądek w pysku?",
-      "lektor": "Wyciągasz rybę z dwunastu metrów. Oczy na wierzchu, a z pyska wychodzi jej… żołądek. Co tu się stało?",
+      "lektor": "Wyciągasz rybę z dwunastu metrów. Oczy na wierzchu, a z pyska wychodzi jej… żołądek. Co tu się właściwie stało?",
       "zrodla": [
         "ndgf"
       ],
@@ -143,7 +143,7 @@
           "przy": "worek"
         }
       ],
-      "lektor": "Winowajca siedzi w środku ryby. To pęcherz pławny – worek z gazem, dzięki któremu ryba unosi się w toni bez wysiłku.",
+      "lektor": "Odpowiedź siedzi w środku ryby. To pęcherz pławny – worek z gazem, dzięki któremu ryba bez wysiłku unosi się w toni.",
       "zrodla": [
         "zpe",
         "wiki"
@@ -156,7 +156,7 @@
       "przy3": "dwudziestu",
       "pod": "Gaz ściśnięty w głębi <b>rozpręża się</b> w drodze na górę. Najmocniej – przy samej powierzchni.",
       "przyPod": "najmocniej",
-      "lektor": "Każde dziesięć metrów wody to dodatkowa atmosfera ciśnienia. Wyciągnij rybę z dziesięciu metrów, a gaz w pęcherzu rozpręży się dwa razy. Z dwudziestu – prawie trzy razy. Najmocniej rośnie przy samej powierzchni.",
+      "lektor": "Kłopot w tym, że gaz czuje ciśnienie, a każde dziesięć metrów wody dokłada jedną atmosferę. Z dziesięciu metrów gaz w pęcherzu rozpręży się więc dwa razy, z dwudziestu – prawie trzy. I najmocniej rośnie tuż pod powierzchnią.",
       "zrodla": [
         "ndgf",
         "boyle"
@@ -190,7 +190,7 @@
         "szczupak",
         "pstrąg"
       ],
-      "lektor": "Karp, szczupak czy pstrąg mają na to wentyl. Ich pęcherz łączy przewód z przełykiem, więc nadmiar gazu mogą wypuścić. Barotrauma grozi im mniej – choć z dużej głębi też.",
+      "lektor": "Część ryb ma na to sposób. Karp, szczupak czy pstrąg mają wentyl – przewód z pęcherza do przełyku, którym wypuszczają nadmiar gazu. Barotrauma grozi im mniej, choć z dużej głębi też.",
       "zrodla": [
         "zpe",
         "wiki",
@@ -226,7 +226,7 @@
         "okoń",
         "miętus"
       ],
-      "lektor": "Sandacz, okoń i miętus takiego przewodu nie mają. Gaz oddają powoli, przez krew. Okoń bez kłopotu znosi spadek ciśnienia o jedną szóstą. Wyciągnięty z dziesięciu metrów dostaje spadek o połowę.",
+      "lektor": "Gorzej mają sandacz, okoń i miętus. Takiego przewodu nie mają, więc gaz oddają powoli, przez krew. Okoń bez kłopotu znosi spadek ciśnienia o jedną szóstą – a wyciągnięty z dziesięciu metrów dostaje spadek o połowę.",
       "zrodla": [
         "irs",
         "miętus",
@@ -274,7 +274,7 @@
           "grozne": true
         }
       ],
-      "lektor": "Rozdęty pęcherz wypycha żołądek przez pysk. Oczy wychodzą na wierzch. Brzuch puchnie, a ryba nie może zejść w dół. Groźne są też urazy, których nie widać: krwotoki i pęcherzyki gazu we krwi. Mogą zabić rybę później, nawet jeśli odpłynie.",
+      "lektor": "I wtedy widzisz to, od czego zaczęliśmy. Rozdęty pęcherz wypycha żołądek przez pysk, oczy wychodzą na wierzch, brzuch puchnie, a ryba nie może zejść w dół. Ale groźne są też urazy, których nie widać: krwotoki i pęcherzyki gazu we krwi. Mogą zabić rybę później, nawet jeśli odpłynie.",
       "zrodla": [
         "madden",
         "ndgf"
@@ -311,7 +311,7 @@
       "procentNapis": "1/2",
       "przyProcent": "unoszą",
       "kuzyn": "Z ryb, które <b>unoszą się na powierzchni</b>, przeżywa <b>najwyżej co druga</b>.<br><small style=\"opacity:.75;font-size:26px\">badania na amerykańskim kuzynie sandacza (walleye)</small>",
-      "lektor": "Ile metrów to za dużo? U amerykańskiego kuzyna sandacza objawy pojawiają się zwykle od sześciu, siedmiu metrów, a od około dziesięciu ryzyko gwałtownie rośnie. Z ryb, które unoszą się na powierzchni, przeżywa najwyżej co druga.",
+      "lektor": "Ile metrów to więc za dużo? U amerykańskiego kuzyna sandacza objawy pojawiają się zwykle od sześciu, siedmiu metrów, choć notowano je już od trzech. Od około dziesięciu ryzyko gwałtownie rośnie, a z ryb, które unoszą się na powierzchni, przeżywa najwyżej co druga.",
       "zrodla": [
         "madden",
         "eberts"
@@ -344,7 +344,7 @@
       ],
       "uwaga": "Zawsze sprawdź swoje zezwolenie.",
       "przyUwaga": "zawsze",
-      "lektor": "Co z tego wynika? Sandacza i okonia, które chcesz wypuścić, łów płycej. Nie przekłuwaj pęcherza na własną rękę. A wymiarową rybę z objawami lepiej zabrać, niż wypuścić z barotraumą. Zawsze sprawdź swoje zezwolenie.",
+      "lektor": "Co z tego wynika dla nas? Sandacza i okonia, które chcesz wypuścić, łów płycej. Nie przekłuwaj pęcherza na własną rękę. A wymiarową rybę z objawami lepiej zabrać, niż wypuścić z barotraumą. Zawsze sprawdź swoje zezwolenie.",
       "zrodla": [
         "madden",
         "ndgf",
@@ -357,7 +357,7 @@
       "przyObserwuj": "obserwuj",
       "przyNastepny": "sprawdzimy",
       "nastepny": "Następny odcinek: <b>CIŚNIENIE A BRANIA</b>",
-      "lektor": "Skoro ryba tak mocno czuje każdy metr wody… czy spadek ciśnienia przed frontem naprawdę psuje brania? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić."
+      "lektor": "A skoro ryba tak mocno czuje każdy metr wody… czy spadek ciśnienia przed frontem naprawdę psuje brania? Sprawdzimy to w następnym odcinku. Obserwuj, żeby go nie przegapić."
     }
   ]
 }
