@@ -28,8 +28,8 @@ anoisesrc=color=brown:amplitude=0.5:seed=3:sample_rate=48000:duration=117.833,lo
 [r2_2]volume=0.550,adelay=46650|46650[s20];
 [r1_17]volume=0.600,adelay=48250|48250[s21];
 [r1_18]volume=0.600,adelay=51967|51967[s22];
-[r1_19]volume=0.600,adelay=53267|53267[s23];
-[r1_20]volume=0.600,adelay=53867|53867[s24];
+[r1_19]volume=0.600,adelay=53167|53167[s23];
+[r1_20]volume=0.600,adelay=55067|55067[s24];
 [r1_21]volume=0.600,adelay=61300|61300[s25];
 [r1_22]volume=0.600,adelay=62800|62800[s26];
 [r1_23]volume=0.600,adelay=66600|66600[s27];
@@ -55,4 +55,4 @@ anoisesrc=color=brown:amplitude=0.5:seed=3:sample_rate=48000:duration=117.833,lo
 [r1_39]volume=0.600,adelay=107750|107750[s47];
 [r1_40]volume=0.600,adelay=111733|111733[s48];
 [r2_4]volume=0.550,adelay=114333|114333[s49];
-[tlo0][s0][s1][s2][s3][s4][s5][s6][s7][s8][s9][s10][s11][s12][s13][s14][s15][s16][s17][s18][s19][s20][s21][s22][s23][s24][s25][s26][s27][s28][s29][s30][s31][s32][s33][s34][s35][s36][s37][s38][s39][s40][s41][s42][s43][s44][s45][s46][s47][s48][s49]amix=inputs=51:normalize=0:duration=longest,atrim=0:117.833,lowpass=f=700:enable='between(t,0.000,8.417)+between(t,8.417,14.333)+between(t,14.333,31.167)+between(t,31.167,38.250)+between(t,38.250,38.583)+between(t,39.750,44.167)+between(t,45.500,51.667)+between(t,51.667,61.000)+between(t,61.000,61.333)+between(t,62.500,74.083)+between(t,74.083,85.583)+between(t,85.583,101.750)+between(t,101.750,103.250)',loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]
+[tlo0][s0][s1][s2][s3][s4][s5][s6][s7][s8][s9][s10][s11][s12][s13][s14][s15][s16][s17][s18][s19][s20][s21][s22][s23][s24][s25][s26][s27][s28][s29][s30][s31][s32][s33][s34][s35][s36][s37][s38][s39][s40][s41][s42][s43][s44][s45][s46][s47][s48][s49]amix=inputs=51:normalize=0:duration=longest,atrim=0:117.833,lowpass=f=700:enable='between(t,0.000,8.417)+between(t,8.417,14.333)+between(t,14.333,31.167)+between(t,31.167,38.250)+between(t,38.250,38.583)+between(t,39.750,44.167)+between(t,45.500,51.667)+between(t,51.667,61.000)+between(t,61.000,61.583)+between(t,62.500,74.083)+between(t,74.083,85.583)+between(t,85.583,101.750)+between(t,101.750,103.250)',loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]
