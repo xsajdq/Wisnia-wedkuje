@@ -131,7 +131,7 @@ function UJECIE(n) {
           const c = '#' + cc.getHexString();
           const tw = PRZYNETY.twister({ dl: .15, kolor: c, glowka: c }); add(tw, x + .28 - i * .14, y, z - .02);
           anim.push(t => { tw.rotation.z = .08 * Math.sin(t * 1.3 + i + d); tw.position.y = y + .006 * Math.sin(t * 1.7 + i); }); });
-        if (n === 6) etykieta(`${d} m`, x + .44, y + .03, z, 'z', woda === 'czysta' ? .2 : 4.3, woda === 'czysta' ? 3.5 : 99); }); } }
+        if (n === 6) etykieta(`${d} m`, x + .44, y + .03, z, 'z', woda === 'czysta' ? 1.5 : 4.6, woda === 'czysta' ? 3.5 : 99);   /* wejście dopiero, gdy kamera stoi – w przelocie etykiety nie nadążały */ }); } }
 
   // ławica płoci (sc. 4) i karaś przy dnie
   for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.32, .1, .12, 1.1], [-.3, -.08, .2, 2.3], [.6, -.05, -.1, .7], [-.55, .12, -.05, 1.8], [.15, -.18, .35, 2.9], [.9, .08, .25, 3.6]]) {
