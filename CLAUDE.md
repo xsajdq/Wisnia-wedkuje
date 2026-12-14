@@ -78,6 +78,7 @@
 - **Opis posta**: zasady `ig-caption` (pierwsza linia przed „… więcej” niesie hook, jedno wezwanie do działania),
   lint `python3 .claude/skills/ig-caption/caption.py` na angielskim tłumaczeniu. Nadal dokładnie 5 hashtagów (nasza zasada).
 - **Ikony w napisach: zawsze własne, proste SVG (decyzja użytkownika)** – bez emoji (emoji bywają mylące, np. łyżwy zamiast kolców). Ikony w `atlas3d/ikony/*.svg` (czarny kontur, pomarańcz/niebieski), wielokrotnego użytku; nowa ikona → podgląd użytkownikowi.
+- **Ikony przedmiotów rysuj jak prawdziwy przedmiot (decyzja użytkownika)**: np. przynęta = twister na główce jigowej (oczko na żyłkę u góry główki, oko na główce, grot haka wychodzi grzbietem i celuje w stronę główki, korpus z pierścieniami zwężony ku ogonkowi, ogonek-sierp), wyraźne kolory odcinające się od żółtego tła karty. Porównanie stara/nowa ikona: `atlas3d/out/kolory_film/_ikona_przyneta.png`.
 - Napisy na ekranie: max ok. 6 słów na kartę, strefa bezpieczna (nic powyżej y=230, poniżej y=1440, prawe 230 px wolne).
 - Nic nie publikujemy – skille tylko piszą i oceniają.
 
