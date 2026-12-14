@@ -1,0 +1,54 @@
+# Rybia Nauka #03 – Czy ryby widzą kolory? (i czy kolor przynęty ma znaczenie)
+
+Film: `atlas3d/kolory_film.js` (ciągłe ujęcie w tym samym jeziorze co odc. 1–2; start dokładnie tam, gdzie skończył się odc. 2:
+okoń pod pomostem przy trzech kolorowych twisterach). Lektor: `data/nauka/kolory.json`.
+
+## Lektor (sceny)
+1. (hook) Płoć widzi kolory, których ty nie zobaczysz. A szczupak – mniej kolorów niż ty. To po co nam w pudełku czterdzieści kolorów gum?
+   Źródła: douglas, jokela
+2. (odpowiedz) Ryby widzą kolory, ale każda inaczej. A w badaniach sam kolor przynęty zmieniał zaskakująco mało.
+   Źródła: jokela, moraga, okon_fluo
+3. (oko) Człowiek ma w oku trzy rodzaje czopków. Płoć ma cztery i widzi też ultrafiolet. Podobnie karaś złocisty, krewny karpia.
+   Źródła: douglas, neumeyer
+4. (drapiezniki) Okoń, szczupak i sandacz z fińskich jezior miały tylko dwa: na zieleń i na czerwień. Kolory widzą, ale skromniej niż my. Za to sandacz ma w oku lusterko i w półmroku widzi co najmniej dwa razy lepiej niż szczupak.
+   Źródła: jokela, cameron
+5. (woda) Do tego woda zjada kolory. W czystej najszybciej znika czerwień. Ale w brązowej, torfowej wodzie jest odwrotnie: najdalej dociera czerwień i pomarańcz, a niebieski ginie pierwszy.
+   Źródła: woda, jokela
+6. (badania) A co na łowiskach? Trzysta trzydzieści jeden okoni: gumy fluo i zwykłe łowiły tak samo. Szczupaki w Finlandii też nie wybierały koloru, ważniejszy był rodzaj przynęty. A bassy w Kanadzie brały tak samo na gumy w sześciu kolorach.
+   Źródła: okon_fluo, szczupak_fi, moraga
+7. (kontrast) Czyli kolor nie ma znaczenia? Ma, ale przez kontrast. Na jeziorze Erie w czystej wodzie ryby najczęściej brały na białe przynęty, w mętnej od mułu na żółte, a w zakwicie glonów na czarne.
+   Źródła: nieman
+8. (rady) Co z tego wynika dla nas? Najpierw miejsce i rodzaj przynęty, dopiero potem kolor. A kolor dobieraj tak, żeby przynęta mocno odcinała się od tła tej wody.
+   Źródła: szczupak_fi, nieman, arlinghaus
+9. (cta) A czy ryby słyszą, jak rozmawiasz na brzegu? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
+   Źródła: –
+
+236 słów → ok. 72–80 s po przyspieszeniu ×1,1 (RN02: 9 scen, ok. 95 s).
+
+## Hook – ranking (hookscore, wersja EN)
+- 80,2 STRONG – „Stop buying lures by colour. 331 perch just proved why.” – mocny, ale przesadza (kolor działa przez kontrast) → odrzucony jako hook główny, liczba 331 przeniesiona do sceny 6.
+- 75,7 STRONG – „Carp see colours you can't, pike see fewer. Stop wasting money on lure colours.” → **wybrany** (w wersji PL z płocią, bo UV u płoci potwierdzone behawioralnie): „Płoć widzi kolory, których ty nie zobaczysz. A szczupak – mniej niż ty.”
+- 61,2 OK – „Fluoro or natural? 331 perch settled it. Most anglers guess wrong.”
+- 54,4 OK – „Before you buy another lure colour, see what your fish actually sees.”
+- 45,8 WEAK – „You spend money on 40 lure colours. 4 studies say colour barely changes your bites.”
+
+## Fakty i źródła
+- **jokela** – Jokela-Määttä, Viljanen, Nevala, Donner, Brönmark 2019, J. Fish Biol. 95(1): 200–213 (doi 10.1111/jfb.13759). Jeziora fińskie Vesijärvi (przejrzyste) i Tuusulanjärvi (brązowe). Płoć: czopki UV (SWS1), niebieskie (SWS2), MWS, LWS (w brązowym jeziorze bez UV). Sandacz, szczupak, okoń: tylko czopki MWS i LWS. Sandacz: co najmniej 2× czulszy wzrok niż szczupak tej samej wielkości (duża źrenica, tapetum). Brązowa woda: maks. przepuszczalność ok. 630 nm (czerwono-pomarańczowa), przejrzysta ok. 570 nm.
+- **douglas** – Douglas 1986, J. Comp. Physiol. A (doi 10.1007/BF00603739): płoć, 4 maksima czułości w teście behawioralnym: 361–398 nm (UV), 421–448, 501–544, 634–666 nm.
+- **neumeyer** – Neumeyer 1985 i 1992: karaś złocisty – 4. typ receptora (UV), widzenie tetrachromatyczne.
+- **cameron** – Cameron 1982, Vision Research 22(11): 1341–1348: „dichromatic teleost fish (Perca fluviatilis)” – okoń dwubarwny (2 pigmenty czopków: zielony i czerwony; także Loew i Lythgoe 1978 za Huang i Djamgoz 1989).
+- **woda** – absorpcja światła przez wodę: minimum ok. 418 nm, pasma absorpcji ok. 662, 698, 742 nm (czerwień) – Wikipedia „Electromagnetic absorption by water”.
+- **okon_fluo** – „Effectiveness of fluorescent angling lures on catch outcomes in European perch (Perca fluviatilis) under ambient light conditions”, Can. J. Fish. Aquat. Sci. 83 (2026), doi 10.1139/cjfas-2025-0084 (Arlinghaus współautorem): 501 trzydziestominutowych prób w 3 akwenach, 331 okoni; po uwzględnieniu oświetlenia, zachmurzenia, głębokości i pory dnia fluorescencja nie wpłynęła na liczbę brań ani wielkość okoni. (Pełnego tekstu nie odczytałem – wynik ze streszczenia).
+- **szczupak_fi** – „Does Survey Angling CPUE Reflect Population Density of Northern Pike (Esox lucius) in Small Boreal Lakes?”, Fish. Manage. Ecol. 2026, doi 10.1111/fme.70090 (repozytorium Luke, Finlandia): kolor (fluo vs naturalny) bez wpływu na połowy; wahadłówki łowiły więcej niż spinnerbaity; długość ryb niezależna od rodzaju i koloru przynęty. (Wynik ze streszczenia).
+- **moraga** – Moraga, Wilson, Cooke 2015, Fish. Res. 172: 1–6 (doi 10.1016/j.fishres.2015.06.010), jezioro Opinicon (Kanada): 119 bassów (Micropterus salmoides), 6 kolorów gum 12,7 cm (niebieski, czarny, czerwony, „wasp”, pomarańczowy, biały); CPUE bez różnic (F = 1,934, p = 0,096); jaskrawe kolory dawały nieco większe ryby (średnio 349 mm wobec 318 mm, p = 0,039). Pełny tekst odczytany.
+- **nieman** – Nieman, Bruskotter, Braig, Gray 2020, J. Great Lakes Res. 46: 589–596 (doi 10.1016/j.jglr.2020.03.002), jezioro Erie, walleye (amerykański kuzyn sandacza): dane z aplikacji kapitanów łodzi (66 połowów): białe przynęty najczęściej skuteczne w czystej wodzie, żółte w mętności mułowej, czarne w zakwicie glonów; autorzy: liczy się kontrast jasności i barwy. Walleye: czopek zielony 533 nm i pomarańczowo-żółty 605 nm, tapetum. Ograniczenie: badanie nie liczyło CPUE dla kolorów – stąd w lektorze „najczęściej brały”, nie „najlepiej łowią”. Pełny tekst odczytany.
+- **arlinghaus** – Arlinghaus i in. 2017, Fish. Res. 186: 648–657 (z odc. 2): najwięcej dają czas i dobre miejsce.
+
+## Celowo pominięte
+- „Czerwień znika na 5 m” i podobne liczby z portali wędkarskich – liczby orientacyjne dla wody morskiej, brak źródła dla jezior.
+- „Karp widzi podczerwień” – brak źródła pierwotnego.
+- „Okoń szczególnie lubi czerwień/pomarańcz” – brak badań połowów.
+- UV u karpia (Hawryshyn i in. 1991) – liczb nie odczytałem; mówimy o płoci i karasiu złocistym.
+- Nazwa kraju badania z okoniami – nie potwierdzona w streszczeniu, dlatego lektor mówi tylko o liczbie okoni.
+- „Bass ma trudność z odróżnieniem niebieskiego od zielonego” (Brown 1937) – stare badanie, inny gatunek.
+- LED-y w pułapkach na okonie (Finlandia, bez efektu) – inna metoda połowu.
