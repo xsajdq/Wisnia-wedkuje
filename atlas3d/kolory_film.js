@@ -31,15 +31,16 @@ function miejsca() {
 // oko okonia-bohatera (głowa w stronę +x; przesunięcie od środka ryby) i przynęta „policjant” (sc. 9)
 const OKO = [.135, .028, -.02];
 const POL = () => { const q = Q(); return [q[0] + .02, q[1] + .04, q[2] - .42]; };
-// sc. 6: dwie kolumny przynęt na żyłce nad spadem – czysta woda (lewa) i brązowa, torfowa (prawa); rzędy na 1, 3, 6 i 10 m
+// sc. 6: dwie kolumny przynęt na żyłce nad spadem – czysta woda (lewa) i brudna, mętna (prawa); rzędy na 1, 3, 6 i 10 m
 // (skala głębokości ściśnięta). Kolor każdej gumy = kolor prawdziwy zmieszany z barwą wody wg exp(−k·głębokość):
-// k dla czystej wody z absorpcji wody (Pope i Fry 1997: czerwień ok. 0,35/m … niebieski ok. 0,02/m), dla brązowej poglądowo
-// (substancje humusowe pochłaniają głównie niebieski; Jokela-Määttä i in. 2019: najdalej dociera ok. 630 nm).
+// k dla czystej wody z absorpcji wody (Pope i Fry 1997: czerwień ok. 0,35/m … niebieski ok. 0,02/m), dla brudnej poglądowo
+// Kolor liczony względem rzędu 1 m (tuż pod powierzchnią guma ma pełny kolor), żeby różnica była czytelna.
+// (zawiesina i substancje humusowe pochłaniają głównie niebieski; Jokela-Määttä i in. 2019: najdalej dociera ok. 630 nm).
 const GLEB = [1, 3, 6, 10];
 const KOLORY = [['czer', '#e0263b'], ['pom', '#ff8a1a'], ['zolty', '#ffd400'], ['ziel', '#2fb35a'], ['nieb', '#2f6fd0']];
-const KW = { czysta: { tlo: '#16485a', k: { czer: .35, pom: .2, zolty: .08, ziel: .05, nieb: .025 } },
-             bracowa: { tlo: '#2e1d0e', k: { czer: .42, pom: .48, zolty: .8, ziel: 1.2, nieb: 2.2 } } };
-const KOLUMNY = () => { const { B } = miejsca(), yB = TEREN(B[0], B[1]), sk = Math.min(.085, (-yB - 1.9) / 10);
+const KW = { czysta: { tlo: '#2d5f6e', k: { czer: .35, pom: .2, zolty: .08, ziel: .05, nieb: .025 } },
+             brudna: { tlo: '#4a3f22', k: { czer: .42, pom: .48, zolty: .8, ziel: 1.2, nieb: 2.2 } } };
+const KOLUMNY = () => { const { B } = miejsca(), yB = TEREN(B[0], B[1]), sk = Math.min(.068, (-yB - 1.9) / 10);
   return { x0: B[0], z0: B[1], sk, y: d => -1.5 - d * sk }; };   // od −1,5: w kadrze tylko toń, bez brzegu nad taflą
 const NAD = p => [p[0], Math.max(p[1], TEREN(p[0], p[2]) + .45), p[2]];   // kamera nigdy pod dnem
 // miejsce przed pomostem z głębszą wodą – tu kończył się odc. 2 (okoń i trzy twistery)
@@ -72,8 +73,8 @@ function klucze() {
     [T(5, 5.6), ...ze(SZCZ, T(5, 5.6), [.3, .5, 1.7], [0, -.3, 0])],
     [T(5, 8.0), ...ze(SA, T(5, 8.0), [.1, .32, 1.5], [0, .08, -.2]), [-4, 1.5, 6]],    //   w głąb – sandacz przy dnie
     [T(5, D[4]), ...ze(SA, T(5, D[4]), [.1, .32, 1.45], [0, .08, -.2])],
-    ...[[1.4, -.7], [3.3, -.7], [4.5, .7], [D[5], .7]].map(([t, dx]) => { const x = kol.x0 + dx - .03, yc = (kol.y(1) + kol.y(10)) / 2 - .09;   // 6: czysta kolumna → przelot do brązowej
-      return [T(6, t), [x, yc + .02, kol.z0 - 2.6], [x, yc, kol.z0]]; }),   /* patrzymy od brzegu w głąb jeziora – w tle tylko toń */
+    ...[[1.4, -.7], [3.3, -.7], [4.5, .7], [D[5], .7]].map(([t, dx]) => { const x = kol.x0 + dx - .06, yc = (kol.y(1) + kol.y(10)) / 2 - .06;   // 6: czysta kolumna → przelot do brązowej
+      return [T(6, t), [x, yc + .02, kol.z0 - 2.0], [x, yc, kol.z0]]; }),   /* patrzymy od brzegu w głąb jeziora – w tle tylko toń */
     [T(7, 1.8), ...QQ([-.1, .15, -1.8], [-.12, -.3, 0]), [-6, 1.2, 9]],               // 7: z powrotem do okonia przy twisterach
     [T(7, D[6]), ...QQ([0, .18, -1.7], [-.12, -.3, 0])],
     [T(8, 1.2), ...QQ([.45, .1, -2.0], [-.12, -.25, 0])],                             // 8: kontrast – ten sam okoń z boku
@@ -120,15 +121,17 @@ function UJECIE(n) {
 
   // sc. 6: kolumny kolorowych gum na żyłce (widoczne też w przelotach 5→6→7)
   if (n >= 5 && n <= 7) { const K = KOLUMNY(), mat = new THREE.MeshBasicMaterial({ color: '#2a2a2a' });
-    for (const [woda, dx] of [['czysta', -.7], ['bracowa', .7]]) {
+    for (const [woda, dx] of [['czysta', -.7], ['brudna', .7]]) {
       const x = K.x0 + dx, z = K.z0, { tlo, k } = KW[woda];
       const lina = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, -K.y(10) + .2, 6), mat); add(lina, x, K.y(10) / 2 - .1, z);
       GLEB.forEach(d => { const y = K.y(d);
-        const pr = new THREE.Mesh(new THREE.CylinderGeometry(.005, .005, .8, 6), mat); pr.rotation.z = Math.PI / 2; add(pr, x, y + .055, z);
-        KOLORY.forEach(([id, hex], i) => { const f = Math.exp(-k[id] * d), c = '#' + new THREE.Color(hex).lerp(new THREE.Color(tlo), 1 - f).getHexString();
-          const tw = PRZYNETY.twister({ dl: .13, kolor: c, glowka: c }); add(tw, x + .3 - i * .16, y, z - .02);
+        const pr = new THREE.Mesh(new THREE.CylinderGeometry(.005, .005, .72, 6), mat); pr.rotation.z = Math.PI / 2; add(pr, x, y + .055, z);
+        KOLORY.forEach(([id, hex], i) => { const f = Math.exp(-k[id] * (d - 1)), cc = new THREE.Color(hex).lerp(new THREE.Color(tlo), 1 - f);
+          cc.r = Math.min(1, cc.r / .8);   // kompozycja pod wodą ścina czerwień o ok. 22% (col *= .78, .95, 1.02) – oddajemy ją, żeby guma przy powierzchni miała prawdziwy kolor
+          const c = '#' + cc.getHexString();
+          const tw = PRZYNETY.twister({ dl: .15, kolor: c, glowka: c }); add(tw, x + .28 - i * .14, y, z - .02);
           anim.push(t => { tw.rotation.z = .08 * Math.sin(t * 1.3 + i + d); tw.position.y = y + .006 * Math.sin(t * 1.7 + i); }); });
-        if (n === 6) etykieta(`${d} m`, x + .62, y, z, 'z', woda === 'czysta' ? .2 : 4.3, woda === 'czysta' ? 3.5 : 99); }); } }
+        if (n === 6) etykieta(`${d} m`, x + .44, y + .03, z, 'z', woda === 'czysta' ? .2 : 4.3, woda === 'czysta' ? 3.5 : 99); }); } }
 
   // ławica płoci (sc. 4) i karaś przy dnie
   for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.32, .1, .12, 1.1], [-.3, -.08, .2, 2.3], [.6, -.05, -.1, .7], [-.55, .12, -.05, 1.8], [.15, -.18, .35, 2.9], [.9, .08, .25, 3.6]]) {
@@ -206,7 +209,7 @@ const SC = {
   5: () => { UJECIE(5); return `<div class="czopki" style="top:250px" data-od=".3"><div class="w" style="border:0" data-od=".3">Okoń · szczupak · sandacz${kropki(['ziel', 'czer'])}</div><small data-od="1.8">tylko 2 rodzaje czopków: zieleń i czerwień</small></div>
       <div class="karta" style="top:1200px" data-od="8.4">Sandacz: lusterko w oku<small data-od="10.0">w półmroku min. 2× lepiej niż szczupak</small></div>${zr('Jokela-Määttä i in. 2019, J. Fish Biol. 95: 200–213 (jeziora fińskie) · Cameron 1982, Vision Res.')}`; },
   6: () => { UJECIE(6);
-    return `<div class="brazowa" data-od="3.4"></div><h1 style="top:250px" data-od=".3">Woda<br><span>zjada kolory</span></h1><div class="uwaga" style="top:1300px" data-od="1.5" data-do="3.5">Czysta: czerwień znika pierwsza</div><div class="uwaga" style="top:1300px;border-left-color:#a0662a;background:#3a2414" data-od="3.6">Brązowa: niebieski ginie pierwszy</div>${zr('absorpcja światła w wodzie: Pope i Fry 1997 (poglądowo) · Jokela-Määttä i in. 2019 (jezioro brązowe: najdalej ok. 630 nm)')}`; },
+    return `<div class="brudna" data-od="3.4"></div><h1 style="top:250px" data-od=".3">Woda<br><span>zjada kolory</span></h1><div class="uwaga" style="top:1300px" data-od="1.5" data-do="3.5">Czysta: czerwień znika pierwsza</div><div class="uwaga" style="top:1300px;border-left-color:#a0662a;background:#3a2414" data-od="3.6">Brudna: niebieski ginie pierwszy</div>${zr('absorpcja światła w wodzie: Pope i Fry 1997 (poglądowo) · Jokela-Määttä i in. 2019 (woda brudna, humusowa: najdalej ok. 630 nm) · Nieman i in. 2020 (mętna woda)')}`; },
   7: () => { UJECIE(7); return `<div class="chip" data-od=".4">BADANIA NA ŁOWISKACH</div>
       <div class="lista" style="top:880px" data-od="1.8">${R('przyneta', 'Okoń · 331 ryb', 'fluo i zwykłe gumy łowiły tak samo', 1.8)}${R('miejsce', 'Szczupak · Finlandia', 'kolor bez wpływu, liczył się rodzaj przynęty', 5.6)}${R('oko', 'Bass · Kanada', '6 kolorów gum – tyle samo brań', 10.0)}</div>
       ${zr('CJFAS 83 (2026), doi 10.1139/cjfas-2025-0084 · Fish. Manage. Ecol. 2026, doi 10.1111/fme.70090 · Moraga, Wilson, Cooke 2015, Fish. Res. 172')}`; },
