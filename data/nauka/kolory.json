@@ -1,102 +1,119 @@
 {
- "seria": "RYBIA NAUKA",
- "nr": 3,
- "tytul": "Czy ryby widzą kolory? I czy kolor przynęty ma znaczenie?",
- "zrodla": {
-  "jokela": "Jokela-Määttä i in. 2019, J. Fish Biol. 95(1):200–213",
-  "douglas": "Douglas 1986, J. Comp. Physiol. A (płoć, UV)",
-  "neumeyer": "Neumeyer 1985, 1992 (karaś złocisty, tetrachromazja)",
-  "cameron": "Cameron 1982, Vision Research 22(11):1341 (okoń dwubarwny)",
-  "woda": "absorpcja światła w wodzie (Wikipedia: Electromagnetic absorption by water)",
-  "okon_fluo": "Przynęty fluorescencyjne a połowy okonia, Can. J. Fish. Aquat. Sci. 83 (2026)",
-  "szczupak_fi": "Survey angling CPUE szczupaka w małych jeziorach borealnych, Fish. Manage. Ecol. 2026",
-  "moraga": "Moraga, Wilson, Cooke 2015, Fisheries Research 172:1–6",
-  "nieman": "Nieman, Bruskotter, Braig, Gray 2020, J. Great Lakes Res. 46:589–596",
-  "arlinghaus": "Arlinghaus i in. 2017, Fisheries Research 186:648"
- },
- "linki": {
-  "jokela": "https://lup.lub.lu.se/record/c0cfd14b-b66e-4386-99a6-9b5678abf243",
-  "douglas": "https://link.springer.com/article/10.1007/BF00603739",
-  "neumeyer": "https://doi.org/10.1007/BF00194111",
-  "cameron": "https://pubmed.ncbi.nlm.nih.gov/7157671/",
-  "woda": "https://en.wikipedia.org/wiki/Electromagnetic_absorption_by_water",
-  "okon_fluo": "https://cdnsciencepub.com/doi/10.1139/cjfas-2025-0084",
-  "szczupak_fi": "https://onlinelibrary.wiley.com/doi/10.1111/fme.70090",
-  "moraga": "http://www.fecpl.ca/wp-content/uploads/2015/06/Moraga_PDF.pdf",
-  "nieman": "https://doi.org/10.1016/j.jglr.2020.03.002",
-  "arlinghaus": "https://www.ifishman.de/fileadmin/user_upload/Publikationen/2016/ArlinghausEtal_2017_FishRes.pdf"
- },
- "sceny": [
-  {
-   "typ": "hook",
-   "lektor": "Płoć widzi kolory, których ty nie zobaczysz. A szczupak – mniej kolorów niż ty. To po co nam w pudełku czterdzieści kolorów gum?",
-   "zrodla": [
-    "douglas",
-    "jokela"
-   ]
+  "seria": "RYBIA NAUKA",
+  "nr": 3,
+  "tytul": "Czy ryby widzą kolory? I czy kolor przynęty ma znaczenie?",
+  "zrodla": {
+    "jokela": "Jokela-Määttä i in. 2019, J. Fish Biol. 95(1):200–213",
+    "douglas": "Douglas 1986, J. Comp. Physiol. A (płoć, UV)",
+    "neumeyer": "Neumeyer 1985, 1992 (karaś złocisty, tetrachromazja)",
+    "cameron": "Cameron 1982, Vision Research 22(11):1341 (okoń dwubarwny)",
+    "woda": "absorpcja światła w wodzie (Wikipedia: Electromagnetic absorption by water)",
+    "okon_fluo": "Przynęty fluorescencyjne a połowy okonia, Can. J. Fish. Aquat. Sci. 83 (2026)",
+    "szczupak_fi": "Survey angling CPUE szczupaka w małych jeziorach borealnych, Fish. Manage. Ecol. 2026",
+    "moraga": "Moraga, Wilson, Cooke 2015, Fisheries Research 172:1–6",
+    "nieman": "Nieman, Bruskotter, Braig, Gray 2020, J. Great Lakes Res. 46:589–596",
+    "arlinghaus": "Arlinghaus i in. 2017, Fisheries Research 186:648",
+    "wzrok_wiki": "Vision in fish, Wikipedia (soczewka, retractor lentis, źrenica, pręciki i czopki)"
   },
-  {
-   "typ": "odpowiedz",
-   "lektor": "Ryby widzą kolory, ale każda inaczej. A w badaniach sam kolor przynęty zmieniał zaskakująco mało.",
-   "zrodla": [
-    "jokela",
-    "moraga",
-    "okon_fluo"
-   ]
+  "linki": {
+    "jokela": "https://lup.lub.lu.se/record/c0cfd14b-b66e-4386-99a6-9b5678abf243",
+    "douglas": "https://link.springer.com/article/10.1007/BF00603739",
+    "neumeyer": "https://doi.org/10.1007/BF00194111",
+    "cameron": "https://pubmed.ncbi.nlm.nih.gov/7157671/",
+    "woda": "https://en.wikipedia.org/wiki/Electromagnetic_absorption_by_water",
+    "okon_fluo": "https://cdnsciencepub.com/doi/10.1139/cjfas-2025-0084",
+    "szczupak_fi": "https://onlinelibrary.wiley.com/doi/10.1111/fme.70090",
+    "moraga": "http://www.fecpl.ca/wp-content/uploads/2015/06/Moraga_PDF.pdf",
+    "nieman": "https://doi.org/10.1016/j.jglr.2020.03.002",
+    "arlinghaus": "https://www.ifishman.de/fileadmin/user_upload/Publikationen/2016/ArlinghausEtal_2017_FishRes.pdf",
+    "wzrok_wiki": "https://en.wikipedia.org/wiki/Vision_in_fish"
   },
-  {
-   "typ": "oko",
-   "lektor": "Człowiek ma w oku trzy rodzaje czopków. Płoć ma cztery i widzi też ultrafiolet. Podobnie karaś złocisty, krewny karpia.",
-   "zrodla": [
-    "douglas",
-    "neumeyer"
-   ]
-  },
-  {
-   "typ": "drapiezniki",
-   "lektor": "Okoń, szczupak i sandacz z fińskich jezior miały tylko dwa: na zieleń i na czerwień. Kolory widzą, ale skromniej niż my. Za to sandacz ma w oku lusterko i w półmroku widzi co najmniej dwa razy lepiej niż szczupak.",
-   "zrodla": [
-    "jokela",
-    "cameron"
-   ]
-  },
-  {
-   "typ": "woda",
-   "lektor": "Do tego woda zjada kolory. W czystej najszybciej znika czerwień. Ale w brązowej, torfowej wodzie jest odwrotnie: najdalej dociera czerwień i pomarańcz, a niebieski ginie pierwszy.",
-   "zrodla": [
-    "woda",
-    "jokela"
-   ]
-  },
-  {
-   "typ": "badania",
-   "lektor": "A co na łowiskach? Trzysta trzydzieści jeden okoni: gumy fluo i zwykłe łowiły tak samo. Szczupaki w Finlandii też nie wybierały koloru, ważniejszy był rodzaj przynęty. A bassy w Kanadzie brały tak samo na gumy w sześciu kolorach.",
-   "zrodla": [
-    "okon_fluo",
-    "szczupak_fi",
-    "moraga"
-   ]
-  },
-  {
-   "typ": "kontrast",
-   "lektor": "Czyli kolor nie ma znaczenia? Ma, ale przez kontrast. Na jeziorze Erie w czystej wodzie ryby najczęściej brały na białe przynęty, w mętnej od mułu na żółte, a w zakwicie glonów na czarne.",
-   "zrodla": [
-    "nieman"
-   ]
-  },
-  {
-   "typ": "rady",
-   "lektor": "Co z tego wynika dla nas? Najpierw miejsce i rodzaj przynęty, dopiero potem kolor. A kolor dobieraj tak, żeby przynęta mocno odcinała się od tła tej wody.",
-   "zrodla": [
-    "szczupak_fi",
-    "nieman",
-    "arlinghaus"
-   ]
-  },
-  {
-   "typ": "cta",
-   "lektor": "A czy ryby słyszą, jak rozmawiasz na brzegu? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
-   "zrodla": []
-  }
- ]
+  "sceny": [
+    {
+      "typ": "hook",
+      "lektor": "Płoć widzi kolory, których ty nie zobaczysz. A szczupak – mniej kolorów niż ty. To po co nam w pudełku czterdzieści kolorów gum?",
+      "zrodla": [
+        "douglas",
+        "jokela"
+      ]
+    },
+    {
+      "typ": "odpowiedz",
+      "lektor": "Ryby widzą kolory, ale każda inaczej. A w badaniach sam kolor przynęty zmieniał zaskakująco mało.",
+      "zrodla": [
+        "jokela",
+        "moraga",
+        "okon_fluo"
+      ]
+    },
+    {
+      "typ": "budowa_oka",
+      "lektor": "Zajrzyjmy rybie w oko. Pod wodą rogówka prawie nie łamie światła, więc całą robotę robi kulista soczewka. Ostrość ryba ustawia, przesuwając soczewkę mięśniem, a nie zmieniając jej kształtu jak my. Źrenica zwykle się nie zwęża. Z tyłu oka jest siatkówka: pręciki do półmroku i czopki do kolorów.",
+      "zrodla": [
+        "wzrok_wiki"
+      ]
+    },
+    {
+      "typ": "oko",
+      "lektor": "Człowiek ma w oku trzy rodzaje czopków. Płoć ma cztery i widzi też ultrafiolet. Podobnie karaś złocisty, krewny karpia.",
+      "zrodla": [
+        "douglas",
+        "neumeyer"
+      ]
+    },
+    {
+      "typ": "drapiezniki",
+      "lektor": "Okoń, szczupak i sandacz z fińskich jezior miały tylko dwa: na zieleń i na czerwień. Kolory widzą, ale skromniej niż my. Za to sandacz ma w oku lusterko i w półmroku widzi co najmniej dwa razy lepiej niż szczupak.",
+      "zrodla": [
+        "jokela",
+        "cameron"
+      ]
+    },
+    {
+      "typ": "woda",
+      "lektor": "Do tego woda zjada kolory. W czystej najszybciej znika czerwień. Ale w brązowej, torfowej wodzie jest odwrotnie: najdalej dociera czerwień i pomarańcz, a niebieski ginie pierwszy.",
+      "zrodla": [
+        "woda",
+        "jokela"
+      ]
+    },
+    {
+      "typ": "badania",
+      "lektor": "A co na łowiskach? Trzysta trzydzieści jeden okoni: gumy fluo i zwykłe łowiły tak samo. Szczupaki w Finlandii też nie wybierały koloru, ważniejszy był rodzaj przynęty. A bassy w Kanadzie brały tak samo na gumy w sześciu kolorach.",
+      "zrodla": [
+        "okon_fluo",
+        "szczupak_fi",
+        "moraga"
+      ]
+    },
+    {
+      "typ": "kontrast",
+      "lektor": "Czyli kolor nie ma znaczenia? Ma, ale przez kontrast. Na jeziorze Erie w czystej wodzie ryby najczęściej brały na białe przynęty, w mętnej od mułu na żółte, a w zakwicie glonów na czarne.",
+      "zrodla": [
+        "nieman"
+      ]
+    },
+    {
+      "typ": "policjant",
+      "lektor": "Spinningiści mają na to swoją nazwę: policjant, czyli przynęta niebiesko-czerwona. Te dwa kolory leżą na przeciwnych końcach tęczy, więc razem mocno się odcinają. A w czystej wodzie, gdy w głębi czerwień ciemnieje, niebieski dalej jest widoczny. Osobno nikt tego nie badał, ale pasuje to do zasady kontrastu.",
+      "zrodla": [
+        "woda",
+        "jokela"
+      ]
+    },
+    {
+      "typ": "rady",
+      "lektor": "Co z tego wynika dla nas? Najpierw miejsce i rodzaj przynęty, dopiero potem kolor. A kolor dobieraj tak, żeby przynęta mocno odcinała się od tła tej wody.",
+      "zrodla": [
+        "szczupak_fi",
+        "nieman",
+        "arlinghaus"
+      ]
+    },
+    {
+      "typ": "cta",
+      "lektor": "A czy ryby słyszą, jak rozmawiasz na brzegu? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+      "zrodla": []
+    }
+  ]
 }
