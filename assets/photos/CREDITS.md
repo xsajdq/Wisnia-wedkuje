@@ -267,3 +267,6 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - cze_ciemne.jpg – 樂行 (iNaturalist), wszelkie prawa zastrzeżone (prawo cytatu) – https://www.inaturalist.org/observations/333860694
 - cze_podwodna.jpg – Alexandre Roux (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/264770
 - cze_pudelko.jpg – Danila Melentev (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/396713133
+- tra_pudelko.jpg – Ariunbold Jargalsaikhan (iNaturalist), wszelkie prawa zastrzeżone (prawo cytatu) – https://www.inaturalist.org/observations/316423328
+- tra_ciemna.jpg – Владимир (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/285995382
+- tra_woda.jpg – Антон Виноградов (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/377343107

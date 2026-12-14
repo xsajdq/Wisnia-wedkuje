@@ -2942,5 +2942,53 @@
   "autor": "Danila Melentev (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/396713133"
+ },
+ "tra_pudelko": {
+  "plik": "ryby/tra_pudelko.jpg",
+  "wycinek": "ryby/tra_pudelko.png",
+  "oryginal": "photos/tra_pudelko.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   124,
+   164,
+   808,
+   413
+  ],
+  "autor": "Ariunbold Jargalsaikhan (iNaturalist)",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/316423328"
+ },
+ "tra_ciemna": {
+  "plik": "ryby/tra_ciemna.jpg",
+  "wycinek": "ryby/tra_ciemna.png",
+  "oryginal": "photos/tra_ciemna.jpg",
+  "w": 1024,
+  "h": 603,
+  "bbox": [
+   48,
+   130,
+   961,
+   406
+  ],
+  "autor": "Владимир (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/285995382"
+ },
+ "tra_woda": {
+  "plik": "ryby/tra_woda.jpg",
+  "wycinek": "ryby/tra_woda.png",
+  "oryginal": "photos/tra_woda.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   52,
+   162,
+   1005,
+   451
+  ],
+  "autor": "Антон Виноградов (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/377343107"
  }
 }

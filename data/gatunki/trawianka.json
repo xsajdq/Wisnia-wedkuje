@@ -1,0 +1,236 @@
+{
+ "nr": 4,
+ "seria": "GATUNKI INWAZYJNE",
+ "nazwa": "Trawianka",
+ "lacina": "Perccottus glenii",
+ "rodzaj": "z",
+ "tagi": [
+  "rotan",
+  "znad Amuru",
+  "drapieżnik"
+ ],
+ "nastepny": "dorsz",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Złowiłeś ją?",
+ "hook": {
+  "tekst": "Tę rybę opisał Polak",
+  "wyroznienie": "zesłany na Syberię!",
+  "zrodla": [
+   "wiki_pl",
+   "wiki_dyb"
+  ],
+  "napisy_od": "benedykt",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Oczy wysoko na głowie",
+   "px": [
+    168,
+    297
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "oczach"
+  },
+  {
+   "tekst": "Wysunięta dolna szczęka",
+   "px": null,
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "dolna"
+  },
+  {
+   "tekst": "Dwie płetwy grzbietowe tuż obok siebie",
+   "px": [
+    440,
+    205
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "dwie"
+  },
+  {
+   "tekst": "Płetwy brzuszne niezrośnięte – inaczej niż babka",
+   "px": null,
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "brzuszne"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "długość",
+   "wartosc": "25",
+   "jednostka": "cm",
+   "opis": "tyle może osiągnąć (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "dorasta"
+  },
+  {
+   "etykieta": "masa",
+   "wartosc": "250",
+   "jednostka": "g",
+   "opis": "najcięższy zmierzony okaz (Wikipedia en)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "najcięższa"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Pochodzi z dorzecza Amuru",
+    "przy": "pochodzi"
+   },
+   {
+    "ikona": "🏞️",
+    "tekst": "W Polsce: dolna i środkowa Wisła",
+    "przy": "polsce"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Je larwy, skorupiaki i narybek",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Samiec pilnuje ikry",
+    "przy": "samiec"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "wiki_en"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Ryba od Dybowskiego",
+  "tekst": "Benedykt Dybowski zbadał kraj Amurski w 1868 roku jako zesłaniec. Opisał też 116 gatunków skorupiaków z Bajkału.",
+  "zrodla": [
+   "wiki_dyb"
+  ]
+ },
+ "rekord": "Trawianka",
+ "bez_rekordu": {
+  "tytul": "Rekord Polski? <span>Brak!</span>",
+  "masa": {
+   "v": "250",
+   "j": "g",
+   "k": "masa",
+   "kto": "najcięższy okaz",
+   "rok": "(Wikipedia en)"
+  },
+  "dlugosc": {
+   "v": "25",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największe okazy",
+   "rok": "(Wikipedia)"
+  },
+  "dopisek": "Trawianka nie ma oficjalnego rekordu Polski Wiadomości Wędkarskich.",
+  "zrodla": [
+   "ww",
+   "wiki_pl",
+   "wiki_en"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "ćwierć",
+  "dlugosc": "dwudziestu",
+  "kto": "rekordu"
+ },
+ "przepisy": {
+  "tytul": "Złowiłeś? <span>Nie wypuszczaj!</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "dopisek": "Gatunek z unijnej listy inwazyjnych gatunków obcych (Dz.U. 2022 poz. 2649, zał. 1). Nie wolno jej wypuszczać do wody ani przewozić żywej.",
+  "zrodla": [
+   "rozp2023",
+   "igo2022",
+   "pzw"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "tra_pudelko"
+  },
+  "karta": {
+   "nazwa": "tra_ciemna"
+  },
+  "rozpoznanie": {
+   "nazwa": "tra_pudelko"
+  },
+  "rozmiary": {
+   "nazwa": "tra_woda"
+  },
+  "tlo": {
+   "nazwa": "tra_pudelko"
+  },
+  "ciekawostka": {
+   "nazwa": "tra_ciemna"
+  },
+  "rekord": {
+   "nazwa": "tra_woda"
+  },
+  "cta": {
+   "nazwa": "tra_pudelko"
+  }
+ },
+ "zrodla": {
+  "rozp2023": "Rozporządzenie MRiRW z 12.07.2023 (Dz.U. 2023 poz. 1373) – trawianka: brak wymiaru i okresu ochronnego",
+  "igo2022": "Rozporządzenie RM z 9.12.2022 (Dz.U. 2022 poz. 2649), zał. 1 – lista IGO stwarzających zagrożenie dla Unii, lp. 85",
+  "pzw": "Regulaminy PZW 2026: Olsztyn, Poznań, Zielona Góra – zakaz wypuszczania trawianki",
+  "ww": "Wiadomości Wędkarskie – Oficjalne rekordy Polski (brak trawianki, stan na 14.12.2026)",
+  "wiki_pl": "Wikipedia: Trawianka",
+  "wiki_en": "Wikipedia (en): Chinese sleeper",
+  "wiki_dyb": "Wikipedia: Benedykt Dybowski"
+ },
+ "lektor": [
+  "Nie zgadłbyś, że tę rybę opisał dla nauki Polak zesłany na Syberię! Benedykt Dybowski nazwał ją w tysiąc osiemset siedemdziesiątym siódmym roku.",
+  "To trawianka, nazywana też rotanem. Drapieżna ryba okoniokształtna znad Amuru, w Polsce gatunek inwazyjny.",
+  "Poznasz ją po oczach osadzonych wysoko na głowie. Dolna szczęka jest wysunięta do przodu. Dwie płetwy grzbietowe stoją tuż obok siebie. Płetwy brzuszne nie są zrośnięte, i tym różni się od babki.",
+  "Dorasta do dwudziestu pięciu centymetrów. Najcięższa zmierzona trawianka ważyła ćwierć kilograma.",
+  "Pochodzi z dorzecza Amuru w Azji. W Polsce żyje licznie w dolnej i środkowej Wiśle oraz w jej dorzeczu. Je larwy, drobne skorupiaki i narybek. Samiec pilnuje ikry.",
+  "Ciekawostka: Benedykt Dybowski badał kraj Amurski w tysiąc osiemset sześćdziesiątym ósmym roku, jako zesłaniec po powstaniu styczniowym. Opisał też sto szesnaście gatunków skorupiaków z Bajkału.",
+  "Trawianka nie ma rekordu Polski. Najcięższy okaz ważył ćwierć kilograma, a największe dorastają do dwudziestu pięciu centymetrów.",
+  "Według przepisów państwowych trawianka nie ma wymiaru ani okresu ochronnego. Ale jako gatunku z unijnej listy nie wolno jej wypuszczać do wody ani przewozić, a regulaminy PZW każą ją uśmiercić po złowieniu. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: dorsz."
+ ],
+ "napisy_zamiany": [
+  [
+   "tysiąc osiemset siedemdziesiątym siódmym roku",
+   "1877 roku"
+  ],
+  [
+   "tysiąc osiemset sześćdziesiątym ósmym roku",
+   "1868 roku"
+  ],
+  [
+   "dwudziestu pięciu centymetrów",
+   "25 cm"
+  ],
+  [
+   "ćwierć kilograma",
+   "250 g"
+  ],
+  [
+   "sto szesnaście",
+   "116"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}
