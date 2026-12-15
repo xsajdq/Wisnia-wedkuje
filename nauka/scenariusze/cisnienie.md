@@ -5,7 +5,7 @@ Film: `atlas3d/cisnienie_film.js` (ciągłe ujęcie w jeziorze z odc. 1). Lektor
 ## Lektor (sceny)
 1. (hook) Barometr leci w dół, a wszyscy mówią: dziś bez brań. Tylko czy ta ryba w ogóle to czuje?  
    Źródła: –
-2. (odpowiedz) Krótko: badania tego nie potwierdzają. A pokażą to dwie proste liczby.  
+2. (odpowiedz) Krótko mówiąc: badania tego nie potwierdzają. A żeby zobaczyć dlaczego, wystarczą dwie proste liczby.
    Źródła: kuparinen, shaw
 3. (fizyka) Pierwsza: jeden hektopaskal to mniej więcej tyle, ile dokłada centymetr wody. Nawet bomba pogodowa, czyli wyjątkowo gwałtowny niż, to około dwudziestu czterech hektopaskali w ciągu doby. Dla ryby – jakby podpłynęła ćwierć metra w górę.  
    Źródła: hydro, metoffice
@@ -13,7 +13,7 @@ Film: `atlas3d/cisnienie_film.js` (ciągłe ujęcie w jeziorze z odc. 1). Lektor
    Źródła: hydro, metoffice
 5. (badanie) A co na łowiskach? W Niemczech przez lata badano połowy szczupaków z jeziora w Brandenburgii. Ciśnienie nie miało wpływu na brania. Liczyły się wiatr, chłodniejsza woda, świt i zmierzch.  
    Źródła: kuparinen, arlinghaus
-6. (badanie) W Stanach sprawdzono trzynaście lat połowów amerykańskich kuzynów sandacza i szczupaka. Ciśnienie nie odegrało dużej roli. Ważniejsze były słońce, temperatura powietrza i wiatr.  
+6. (badanie) Podobnie w Stanach: przez trzynaście lat sprawdzano połowy amerykańskich kuzynów sandacza i szczupaka. Ciśnienie nie odegrało dużej roli. Ważniejsze były słońce, temperatura powietrza i wiatr.
    Źródła: shaw
 7. (front) Skąd więc ten mit? Front to nie tylko ciśnienie. Przynosi wiatr, chmury i zmianę temperatury – a to naprawdę wpływa na brania. W badaniu z Norwegii przy niskim ciśnieniu brań było nawet trochę więcej, ale autor podejrzewa, że stały za tym wiatr i chmury.  
    Źródła: kuparinen, shaw, roste
