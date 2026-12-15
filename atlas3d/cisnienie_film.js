@@ -10,7 +10,7 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const BURZA = { ...LATO, niebo: ['#4d6380', '#7d93ad', '#b9c6d4'], mgla: '#9aa8b8', slonceI: 1.6 };
 
 // ---------- czasy scen (s) – do makiety ok. 3,2 słowa/s; po lektorze dopasowane do plan.json ----------
-const D = [6.6, 4.6, 12.2, 9.0, 9.8, 8.2, 14.8, 21.0, 8.6];
+const D = [5.8333, 5.6667, 13.0833, 8.75, 10.625, 10.2917, 14.0, 20.75, 8.5833];   /* dopasowane do lektora (narzedzia/lektor_cisnienie.py → audio/cisnienie/plan.json) */
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
 
@@ -115,7 +115,7 @@ function UJECIE(n) {
   lata(bx, bz);
   const oL = postaw(okon3d(.25, { mina: 'spokojny' }), ...OKL(S0[n - 1])); oL.userData.ruch = g => { const p = OKL(g); return { x: p[0], y: p[1], z: p[2] }; };
   if (n === 3) {
-    pas(bx - .25, bz + .3, () => Y0 + 24 * CM + .1, () => Y0 + .1, '#ffd400', T(3, 6.0), 1e9, 14);
+    pas(bx - .25, bz + .3, () => Y0 + 24 * CM + .1, () => Y0 + .1, '#ffd400', T(3, 7.9), 1e9, 14);
     etykieta('24 cm ≈ 24 hPa', bx + .6, Y0 + .2, bz + .3, 'z', 6.2);
   }
   if (n === 4) {
@@ -172,24 +172,24 @@ const BAROMETR = (top, od) => `<div class="barometr" style="top:${top}px" data-o
 const SC = {
   1: () => { UJECIE(1); anim.push(g => { const e = document.getElementById('igla'); if (e) e.setAttribute('transform', `rotate(${lerp(28, -62, sm((g - .8) / 3.2))} 60 64)`); });
     return `<h1 style="top:250px" data-od=".3">Barometr mówi:<br><span>dziś bez brań?</span></h1>${BAROMETR(1090, .2)}`; },
-  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".4">Badania mówią:<br><span>raczej nie</span></h1>
-      <div class="karta" style="top:1250px" data-od="2.4">Wyjaśnią to 2 liczby<small>ciśnienie z pogody kontra ciśnienie wody</small></div>${zr('Kuparinen i in. 2010, Fish. Res. · Shaw i in. 2021, PLOS ONE')}`; },
-  3: () => { UJECIE(3); return `<h1 style="top:250px" data-od=".5">1 hPa<br><span>≈ 1 cm wody</span></h1>
-      <div class="karta" style="top:1260px" data-od="4.0">Bomba pogodowa: ok. 24 hPa na dobę<small data-od="9.0">dla ryby jak podpłynięcie o ok. <b data-licz="24"></b> w górę</small></div>${zr('Met Office: Weather bomb · ciśnienie hydrostatyczne (1 cm wody ≈ 0,98 hPa)')}`; },
-  4: () => { UJECIE(4); anim.push(g => { for (const [id, w, od] of [['sl1', 24, 4.4], ['sl2', 98, 4.9]]) { const e = document.getElementById(id); if (e) e.style.width = (w * sm((g - T(4, od)) / 1.2)).toFixed(1) + '%'; } });
-    return `<div class="slupki" style="top:250px" data-od=".3"><div class="tyt">1 metr w górę <span>≈ 100 hPa</span></div><div data-od="4.3"><div class="w">Bomba pogodowa <b>24 hPa · doba</b></div><div class="s"><div id="sl1" style="background:#ffd400"></div></div>
-        <div class="w">Okoń +1 m <b>98 hPa</b></div><div class="s"><div id="sl2" style="background:#e0263b"></div></div></div><small data-od="6.4">4× więcej – i to w kilka sekund</small></div>${zr('Met Office · ciśnienie hydrostatyczne (wyliczenie)')}`; },
-  5: () => { UJECIE(5); return `<div class="chip" data-od=".5">NIEMCY · SZCZUPAK</div>
-      <div class="lista" style="top:960px" data-od="3.6">${W('barometr', 'Ciśnienie', 'bez wpływu na brania', 3.6, 'zle', 'nie')}${W('wiatr', 'Wiatr', '', 6.3)}${W('termometr', 'Chłodniejsza woda', '', 6.9)}${W('swit', 'Świt i zmierzch', '', 7.9)}</div>${zr('Kuparinen, Klefoth, Arlinghaus 2010, Fish. Res. 105 · Arlinghaus i in. 2017')}`; },
-  6: () => { UJECIE(6); return `<div class="chip" data-od=".3">USA · 13 LAT DANYCH</div>
-      <div class="lista" style="top:960px" data-od="3.6">${W('barometr', 'Ciśnienie', 'mała rola', 3.6, 'zle', 'nie')}${W('slonce', 'Słońce', '', 5.6)}${W('termometr', 'Temp. powietrza', '', 6.1)}${W('wiatr', 'Wiatr', '', 7.0)}</div>${zr('Shaw, Renik, Sass 2021, PLOS ONE 16(9): e0257882 (walleye i muskie, Wisconsin)')}`; },
+  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od="1.0">Badania mówią:<br><span>raczej nie</span></h1>
+      <div class="karta" style="top:1250px" data-od="2.75">Wyjaśnią to 2 liczby<small>ciśnienie z pogody kontra ciśnienie wody</small></div>${zr('Kuparinen i in. 2010, Fish. Res. · Shaw i in. 2021, PLOS ONE')}`; },
+  3: () => { UJECIE(3); return `<h1 style="top:250px" data-od="1.0">1 hPa<br><span>≈ 1 cm wody</span></h1>
+      <div class="karta" style="top:1260px" data-od="4.7">Bomba pogodowa: ok. 24 hPa na dobę<small data-od="10.35">dla ryby jak podpłynięcie o ok. <b data-licz="24"></b> w górę</small></div>${zr('Met Office: Weather bomb · ciśnienie hydrostatyczne (1 cm wody ≈ 0,98 hPa)')}`; },
+  4: () => { UJECIE(4); anim.push(g => { for (const [id, w, od] of [['sl1', 24, 5.4], ['sl2', 98, 5.9]]) { const e = document.getElementById(id); if (e) e.style.width = (w * sm((g - T(4, od)) / 1.2)).toFixed(1) + '%'; } });
+    return `<div class="slupki" style="top:250px" data-od="1.2"><div class="tyt">1 metr w górę <span>≈ 100 hPa</span></div><div data-od="5.3"><div class="w">Bomba pogodowa <b>24 hPa · doba</b></div><div class="s"><div id="sl1" style="background:#ffd400"></div></div>
+        <div class="w">Okoń +1 m <b>98 hPa</b></div><div class="s"><div id="sl2" style="background:#e0263b"></div></div></div><small data-od="7.5">4× więcej – i to w kilka sekund</small></div>${zr('Met Office · ciśnienie hydrostatyczne (wyliczenie)')}`; },
+  5: () => { UJECIE(5); return `<div class="chip" data-od="2.25">NIEMCY · SZCZUPAK</div>
+      <div class="lista" style="top:960px" data-od="5.65">${W('barometr', 'Ciśnienie', 'bez wpływu na brania', 5.65, 'zle', 'nie')}${W('wiatr', 'Wiatr', '', 8.15)}${W('termometr', 'Chłodniejsza woda', '', 8.6)}${W('swit', 'Świt i zmierzch', '', 9.55)}</div>${zr('Kuparinen, Klefoth, Arlinghaus 2010, Fish. Res. 105 · Arlinghaus i in. 2017')}`; },
+  6: () => { UJECIE(6); return `<div class="chip" data-od="1.25">USA · 13 LAT DANYCH</div>
+      <div class="lista" style="top:960px" data-od="5.3">${W('barometr', 'Ciśnienie', 'mała rola', 5.3, 'zle', 'nie')}${W('slonce', 'Słońce', '', 8.0)}${W('termometr', 'Temp. powietrza', '', 8.55)}${W('wiatr', 'Wiatr', '', 9.6)}</div>${zr('Shaw, Renik, Sass 2021, PLOS ONE 16(9): e0257882 (walleye i muskie, Wisconsin)')}`; },
   7: () => { UJECIE(7); return `<h1 style="top:250px" data-od="1.6">Front to nie<br><span>tylko ciśnienie</span></h1>
-      <div class="ikony rzad3" style="top:880px">${IKO('wiatr', 'Wiatr', '', 3.6)}${IKO('chmura', 'Chmury', '', 4.0)}${IKO('termometr', 'Temp.', '', 4.6)}</div>
-      <div class="karta" style="top:1200px;font-size:36px" data-od="8.6">Norwegia: przy niskim ciśnieniu nawet trochę więcej brań<small data-od="11.6">autor podejrzewa, że to wiatr i chmury</small></div>${zr('Kuparinen i in. 2010 · Shaw i in. 2021 · Røste 2020, NMBU')}`; },
-  8: () => { UJECIE(8); return `<h1 style="top:250px" data-od="1.8">Każda woda<br><span>jest inna</span></h1>
-      <div class="ikony rzad3" style="top:1150px">${IKO('zegar', 'Czas i miejsce', 'najwięcej dają; przewodnicy znali jezioro', 6.4)}${IKO('barometr_nie', 'Jedź', 'nie odpuszczaj przez sam barometr', 13.0)}${IKO('dziennik', 'Notuj', 'pogodę, miejsce, godzinę i brania', 15.0)}</div>${zr('Arlinghaus i in. 2017, Fish. Res. 186 · Shaw i in. 2021, PLOS ONE · Kuparinen i in. 2010 · Røste 2020')}`; },
-  9: () => { UJECIE(9); return `<h1 style="top:1040px" data-od="1.6">Czy ryby<br><span>widzą kolory?</span></h1>
-      <div class="opis" style="top:1290px" data-od="4.6">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
+      <div class="ikony rzad3" style="top:880px">${IKO('wiatr', 'Wiatr', '', 3.5)}${IKO('chmura', 'Chmury', '', 4.05)}${IKO('termometr', 'Temp.', '', 4.85)}</div>
+      <div class="karta" style="top:1200px;font-size:36px" data-od="7.55">Norwegia: przy niskim ciśnieniu nawet trochę więcej brań<small data-od="11.2">autor podejrzewa, że to wiatr i chmury</small></div>${zr('Kuparinen i in. 2010 · Shaw i in. 2021 · Røste 2020, NMBU')}`; },
+  8: () => { UJECIE(8); return `<h1 style="top:250px" data-od="1.75">Każda woda<br><span>jest inna</span></h1>
+      <div class="ikony rzad3" style="top:1150px">${IKO('zegar', 'Czas i miejsce', 'najwięcej dają; przewodnicy znali jezioro', 5.6)}${IKO('barometr_nie', 'Jedź', 'nie odpuszczaj przez sam barometr', 11.85)}${IKO('dziennik', 'Notuj', 'pogodę, miejsce, godzinę i brania', 13.95)}</div>${zr('Arlinghaus i in. 2017, Fish. Res. 186 · Shaw i in. 2021, PLOS ONE · Kuparinen i in. 2010 · Røste 2020')}`; },
+  9: () => { UJECIE(9); return `<h1 style="top:1040px" data-od="2.75">Czy ryby<br><span>widzą kolory?</span></h1>
+      <div class="opis" style="top:1290px" data-od="4.5">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 9, tytul: 'RYBIA NAUKA <b>#02</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1 && n < 9, dlugosc: n => D[n - 1],
   kadry: [[1, 1], [1, 4], [2, 3], [3, 4], [3, 10], [4, 6], [5, 8], [6, 1.5], [6, 7.5], [7, 12], [8, 3.6], [8, 17], [9, 5]] });
