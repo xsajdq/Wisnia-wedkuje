@@ -70,8 +70,8 @@ function klucze() {
     [T(4, 1.4), ...ze(PL, T(4, 1.4), [.1, .12, -1.25], [0, -.05, 0])],                // 4: płocie i karaś z bliska
     [T(4, D[3]), ...ze(PL, T(4, D[3]), [.05, .1, -1.15], [0, -.05, 0])],
     [T(5, 1.6), ...ze(SZCZ, T(5, 1.6), [.35, .5, 1.75], [0, -.3, 0]), [-12, 2.4, 8]],  // 5: przelot do roślin – szczupak
-    [T(5, 5.6), ...ze(SZCZ, T(5, 5.6), [.3, .5, 1.7], [0, -.3, 0])],
-    [T(5, 8.0), ...ze(SA, T(5, 8.0), [.1, .32, 1.5], [0, .08, -.2]), [-4, 1.5, 6]],    //   w głąb – sandacz przy dnie
+    [T(5, 5.2), ...ze(SZCZ, T(5, 5.2), [.3, .5, 1.7], [0, -.3, 0])],
+    [T(5, 8.4), ...ze(SA, T(5, 8.4), [.1, .32, 1.5], [0, .08, -.2]), [-4, 1.5, 6]],    //   w głąb – sandacz przy dnie
     [T(5, D[4]), ...ze(SA, T(5, D[4]), [.1, .32, 1.45], [0, .08, -.2])],
     ...[[1.4, -.7], [6.2, -.7], [7.4, .7], [D[5], .7]].map(([t, dx]) => { const x = kol.x0 + dx - .06, yc = (kol.y(1) + kol.y(10)) / 2 - .06;   // 6: czysta kolumna → przelot do brązowej
       return [T(6, t), [x, yc + .02, kol.z0 - 2.0], [x, yc, kol.z0]]; }),   /* patrzymy od brzegu w głąb jeziora – w tle tylko toń */
