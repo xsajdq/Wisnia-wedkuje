@@ -9,7 +9,7 @@ import { THREE, add, kam, postaw, wedkarz3d, okon3d, sandacz, szczupak, plotka3d
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- czasy scen (s) – do makiety ok. 3,2 słowa/s; po lektorze dopasowane do plan.json ----------
-const D = [8.4, 5.9, 16.8, 7.1, 13.4, 9.3, 13.1, 11.5, 16.2, 9.6, 6.5];
+const D = [7.3333, 7.1667, 15.9167, 8.6667, 12.5417, 12.6667, 13.125, 10.5, 16.7083, 9.5833, 6.7917];   /* dopasowane do lektora (narzedzia/lektor_kolory.py → audio/kolory/plan.json) */
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
 
@@ -73,7 +73,7 @@ function klucze() {
     [T(5, 5.6), ...ze(SZCZ, T(5, 5.6), [.3, .5, 1.7], [0, -.3, 0])],
     [T(5, 8.0), ...ze(SA, T(5, 8.0), [.1, .32, 1.5], [0, .08, -.2]), [-4, 1.5, 6]],    //   w głąb – sandacz przy dnie
     [T(5, D[4]), ...ze(SA, T(5, D[4]), [.1, .32, 1.45], [0, .08, -.2])],
-    ...[[1.4, -.7], [3.3, -.7], [4.5, .7], [D[5], .7]].map(([t, dx]) => { const x = kol.x0 + dx - .06, yc = (kol.y(1) + kol.y(10)) / 2 - .06;   // 6: czysta kolumna → przelot do brązowej
+    ...[[1.4, -.7], [6.2, -.7], [7.4, .7], [D[5], .7]].map(([t, dx]) => { const x = kol.x0 + dx - .06, yc = (kol.y(1) + kol.y(10)) / 2 - .06;   // 6: czysta kolumna → przelot do brązowej
       return [T(6, t), [x, yc + .02, kol.z0 - 2.0], [x, yc, kol.z0]]; }),   /* patrzymy od brzegu w głąb jeziora – w tle tylko toń */
     [T(7, 1.8), ...QQ([-.1, .15, -1.8], [-.12, -.3, 0]), [-6, 1.2, 9]],               // 7: z powrotem do okonia przy twisterach
     [T(7, D[6]), ...QQ([0, .18, -1.7], [-.12, -.3, 0])],
@@ -131,7 +131,7 @@ function UJECIE(n) {
           const c = '#' + cc.getHexString();
           const tw = PRZYNETY.twister({ dl: .15, kolor: c, glowka: c }); add(tw, x + .28 - i * .14, y, z - .02);
           anim.push(t => { tw.rotation.z = .08 * Math.sin(t * 1.3 + i + d); tw.position.y = y + .006 * Math.sin(t * 1.7 + i); }); });
-        if (n === 6) etykieta(`${d} m`, x + .44, y + .03, z, 'z', woda === 'czysta' ? 1.5 : 4.6, woda === 'czysta' ? 3.5 : 99);   /* wejście dopiero, gdy kamera stoi – w przelocie etykiety nie nadążały */ }); } }
+        if (n === 6) etykieta(`${d} m`, x + .44, y + .03, z, 'z', woda === 'czysta' ? 1.5 : 7.6, woda === 'czysta' ? 6.9 : 99);   /* wejście dopiero, gdy kamera stoi – w przelocie etykiety nie nadążały */ }); } }
 
   // ławica płoci (sc. 4) i karaś przy dnie
   for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.32, .1, .12, 1.1], [-.3, -.08, .2, 2.3], [.6, -.05, -.1, .7], [-.55, .12, -.05, 1.8], [.15, -.18, .35, 2.9], [.9, .08, .25, 3.6]]) {
@@ -171,21 +171,21 @@ const WODA = (top, od) => { const sl = (id, k, h, o) => `<div id="${id}" data-h=
     <div style="background:#7a5a32"><div class="n">Brązowa</div><div class="sl">${sl('w5', 'czer', 100, 6.6)}${sl('w6', 'pom', 90, 6.8)}${sl('w7', 'ziel', 55, 7.0)}${sl('w8', 'nieb', 25, 7.4)}</div><small>niebieski ginie pierwszy</small></div></div>`; };
 // przekrój oka ryby: rogówka (prawie nie łamie światła pod wodą), kulista soczewka przesuwana mięśniem, stała źrenica, siatkówka z pręcikami i czopkami
 const OKO_SVG = top => `<div class="przekroj" style="top:${top}px" data-od="1.4"><svg viewBox="0 0 760 520" font-family="Anton" font-size="30" stroke-linecap="round" stroke-linejoin="round">
-  <g data-od="1.6"><path d="M150 108 Q96 260 150 412" fill="#cfe9f7" stroke="#241726" stroke-width="7"/></g>
+  <g data-od="2.0"><path d="M150 108 Q96 260 150 412" fill="#cfe9f7" stroke="#241726" stroke-width="7"/></g>
   <circle cx="330" cy="260" r="190" fill="#f4efe2" stroke="#241726" stroke-width="8"/>
   <path d="M400 83 A190 190 0 0 1 400 437" fill="none" stroke="#e46a7e" stroke-width="22"/>
-  <g stroke="#ffd400" stroke-width="5" opacity=".9" data-od="4.4"><path d="M30 200 L215 232 L505 268"/><path d="M30 320 L215 288 L505 252"/></g>
+  <g stroke="#ffd400" stroke-width="5" opacity=".9" data-od="4.6"><path d="M30 200 L215 232 L505 268"/><path d="M30 320 L215 288 L505 252"/></g>
   <path d="M152 150 L196 160 M152 370 L196 360" stroke="#241726" stroke-width="16"/>
   <g id="soczewka"><circle cx="215" cy="260" r="62" fill="#ffd98a" stroke="#241726" stroke-width="7"/><circle cx="196" cy="240" r="16" fill="#fff6d8"/>
-    <path d="M232 318 Q290 400 380 418" fill="none" stroke="#c0563a" stroke-width="12" data-od="6.4"/></g>
-  <g data-od="12.6"><circle cx="640" cy="130" r="98" fill="#fff" stroke="#241726" stroke-width="7"/><path d="M510 200 L560 196" stroke="#241726" stroke-width="5"/>
-    <g data-od="13.4" fill="#9aa3ad" stroke="#241726" stroke-width="4"><rect x="582" y="70" width="14" height="110" rx="7"/><rect x="606" y="70" width="14" height="110" rx="7"/><rect x="682" y="70" width="14" height="110" rx="7"/></g>
-    <g data-od="14.4" stroke="#241726" stroke-width="4"><path d="M630 180 L644 92 L658 180 Z" fill="#2fb35a"/><path d="M660 180 L668 112 L676 180 Z" fill="#e0263b"/><path d="M700 180 L708 112 L716 180 Z" fill="#2f6fd0"/></g></g>
+    <path d="M232 318 Q290 400 380 418" fill="none" stroke="#c0563a" stroke-width="12" data-od="7.6"/></g>
+  <g data-od="12.75"><circle cx="640" cy="130" r="98" fill="#fff" stroke="#241726" stroke-width="7"/><path d="M510 200 L560 196" stroke="#241726" stroke-width="5"/>
+    <g data-od="13.55" fill="#9aa3ad" stroke="#241726" stroke-width="4"><rect x="582" y="70" width="14" height="110" rx="7"/><rect x="606" y="70" width="14" height="110" rx="7"/><rect x="682" y="70" width="14" height="110" rx="7"/></g>
+    <g data-od="14.8" stroke="#241726" stroke-width="4"><path d="M630 180 L644 92 L658 180 Z" fill="#2fb35a"/><path d="M660 180 L668 112 L676 180 Z" fill="#e0263b"/><path d="M700 180 L708 112 L716 180 Z" fill="#2f6fd0"/></g></g>
   <g fill="#241726" stroke="#fff" stroke-width="8" paint-order="stroke">
-    <text x="18" y="80" data-od="1.8">ROGÓWKA</text><text x="160" y="490" data-od="4.6">KULISTA SOCZEWKA</text>
-    <text x="400" y="470" data-od="6.4" fill="#c0563a">MIĘSIEŃ</text><text x="250" y="60" data-od="10.0">ŹRENICA STAŁA</text>
-    <text x="430" y="300" data-od="12.6" fill="#b3192b">SIATKÓWKA</text>
-    <text x="560" y="262" font-size="24" data-od="13.4">PRĘCIKI – PÓŁMROK</text><text x="560" y="292" font-size="24" data-od="14.4">CZOPKI – KOLORY</text></g></svg></div>`;
+    <text x="18" y="80" data-od="2.1">ROGÓWKA</text><text x="160" y="490" data-od="4.8">KULISTA SOCZEWKA</text>
+    <text x="400" y="470" data-od="7.6" fill="#c0563a">MIĘSIEŃ</text><text x="250" y="60" data-od="10.2">ŹRENICA STAŁA</text>
+    <text x="430" y="300" data-od="12.75" fill="#b3192b">SIATKÓWKA</text>
+    <text x="560" y="262" font-size="24" data-od="13.55">PRĘCIKI – PÓŁMROK</text><text x="560" y="292" font-size="24" data-od="14.8">CZOPKI – KOLORY</text></g></svg></div>`;
 // „policjant”: niebieski i czerwony na przeciwnych końcach tęczy; w czystej wodzie w głębi czerwień ciemnieje, niebieski zostaje
 const TECZA = (top, od) => `<div class="karta" style="top:${top}px;padding:16px 24px" data-od="${od}"><div style="height:34px;border-radius:17px;border:4px solid #241726;background:linear-gradient(90deg,#e0263b,#ff8a1a,#ffd400,#2fb35a,#2f6fd0,#6b3fd1)"></div>
   <div style="display:flex;justify-content:space-between;font:400 34px Anton;text-transform:uppercase;margin-top:8px"><span style="color:#e0263b">czerwony</span><span style="font:700 24px Inter;text-transform:none;align-self:center">przeciwne końce tęczy</span><span style="color:#2f6fd0">niebieski</span></div></div>`;
@@ -197,32 +197,32 @@ const KAFEL = (t, tlo, kol, s, od) => `<div style="background:${tlo}" data-od="$
 
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".3">Płoć widzi kolory,<br><span>których ty nie</span></h1>
-      <div class="karta" style="top:1180px" data-od="3.2">A szczupak – mniej niż ty</div>
-      <div class="chip" style="top:1330px" data-od="5.4">${I('przyneta')}40 kolorów gum?</div>`; },
+      <div class="karta" style="top:1180px" data-od="2.75">A szczupak – mniej niż ty</div>
+      <div class="chip" style="top:1330px" data-od="5.9">${I('przyneta')}40 kolorów gum?</div>`; },
   2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".3">Widzą kolory –<br><span>każda inaczej</span></h1>
-      <div class="karta" style="top:1250px" data-od="2.8">Sam kolor przynęty zmieniał niewiele<small>w badaniach połowów</small></div>${zr('Jokela-Määttä i in. 2019, J. Fish Biol. · Moraga i in. 2015, Fish. Res. · CJFAS 2026')}`; },
-  3: () => { UJECIE(3); anim.push(g => { const e = document.getElementById('soczewka'); if (e) e.setAttribute('transform', `translate(${(-26 * Math.sin(Math.PI * sm((g - T(3, 6.6)) / 2.6))).toFixed(1)} 0)`); });
+      <div class="karta" style="top:1250px" data-od="3.1">Sam kolor przynęty zmieniał niewiele<small>w badaniach połowów</small></div>${zr('Jokela-Määttä i in. 2019, J. Fish Biol. · Moraga i in. 2015, Fish. Res. · CJFAS 2026')}`; },
+  3: () => { UJECIE(3); anim.push(g => { const e = document.getElementById('soczewka'); if (e) e.setAttribute('transform', `translate(${(-26 * Math.sin(Math.PI * sm((g - T(3, 7.0)) / 2.6))).toFixed(1)} 0)`); });
     return `<h1 style="top:250px" data-od=".3">Zajrzyjmy<br><span>rybie w oko</span></h1>${OKO_SVG(880)}${zr('Vision in fish, Wikipedia (soczewka, mięsień retractor lentis, źrenica, pręciki i czopki)')}`; },
   4: () => { UJECIE(4); return `<div class="czopki" style="top:250px" data-od=".3"><div class="tyt">Czopki w oku</div>
-      <div class="w" data-od=".4">${I('oko').replace('<img', '<img style="width:58px;height:58px"')}Człowiek${kropki(['nieb', 'ziel', 'czer'])}</div>
-      <div class="w" data-od="2.6">Płoć${kropki(['uv', 'nieb', 'ziel', 'czer'])}</div><small data-od="4.6">karaś złocisty też widzi ultrafiolet</small></div>${zr('Douglas 1986, J. Comp. Physiol. A (płoć) · Neumeyer 1985, 1992 (karaś złocisty)')}`; },
-  5: () => { UJECIE(5); return `<div class="czopki" style="top:250px" data-od=".3"><div class="w" style="border:0" data-od=".3">Okoń · szczupak · sandacz${kropki(['ziel', 'czer'])}</div><small data-od="1.8">tylko 2 rodzaje czopków: zieleń i czerwień</small></div>
-      <div class="karta" style="top:1200px" data-od="8.4">Sandacz: lusterko w oku<small data-od="10.0">w półmroku min. 2× lepiej niż szczupak</small></div>${zr('Jokela-Määttä i in. 2019, J. Fish Biol. 95: 200–213 (jeziora fińskie) · Cameron 1982, Vision Res.')}`; },
+      <div class="w" data-od="2.85">${I('oko').replace('<img', '<img style="width:58px;height:58px"')}Człowiek${kropki(['nieb', 'ziel', 'czer'])}</div>
+      <div class="w" data-od="4.15">Płoć${kropki(['uv', 'nieb', 'ziel', 'czer'])}</div><small data-od="6.5">karaś złocisty też widzi ultrafiolet</small></div>${zr('Douglas 1986, J. Comp. Physiol. A (płoć) · Neumeyer 1985, 1992 (karaś złocisty)')}`; },
+  5: () => { UJECIE(5); return `<div class="czopki" style="top:250px" data-od=".3"><div class="w" style="border:0" data-od="1.15">Okoń · szczupak · sandacz${kropki(['ziel', 'czer'])}</div><small data-od="3.5">tylko 2 rodzaje czopków: zieleń i czerwień</small></div>
+      <div class="karta" style="top:1200px" data-od="8.05">Sandacz: lusterko w oku<small data-od="9.85">w półmroku min. 2× lepiej niż szczupak</small></div>${zr('Jokela-Määttä i in. 2019, J. Fish Biol. 95: 200–213 (jeziora fińskie) · Cameron 1982, Vision Res.')}`; },
   6: () => { UJECIE(6);
-    return `<div class="brudna" data-od="3.4"></div><h1 style="top:250px" data-od=".3">Woda<br><span>zjada kolory</span></h1><div class="uwaga" style="top:1300px" data-od="1.5" data-do="3.5">Czysta: czerwień znika pierwsza</div><div class="uwaga" style="top:1300px;border-left-color:#a0662a;background:#3a2414" data-od="3.6">Brudna: niebieski ginie pierwszy</div>${zr('absorpcja światła w wodzie: Pope i Fry 1997 (poglądowo) · Jokela-Määttä i in. 2019 (woda brudna, humusowa: najdalej ok. 630 nm) · Nieman i in. 2020 (mętna woda)')}`; },
-  7: () => { UJECIE(7); return `<div class="chip" data-od=".4">BADANIA NA ŁOWISKACH</div>
-      <div class="lista" style="top:880px" data-od="1.8">${R('przyneta', 'Okoń · 331 ryb', 'fluo i zwykłe gumy łowiły tak samo', 1.8)}${R('miejsce', 'Szczupak · Finlandia', 'kolor bez wpływu, liczył się rodzaj przynęty', 5.6)}${R('oko', 'Bass · Kanada', '6 kolorów gum – tyle samo brań', 10.0)}</div>
+    return `<div class="brudna" data-od="7.2"></div><h1 style="top:250px" data-od="3.6">Woda<br><span>zjada kolory</span></h1><div class="uwaga" style="top:1300px" data-od="5.35" data-do="7.0">Czysta: czerwień znika pierwsza</div><div class="uwaga" style="top:1300px;border-left-color:#a0662a;background:#3a2414" data-od="7.3">Brudna: niebieski ginie pierwszy</div>${zr('absorpcja światła w wodzie: Pope i Fry 1997 (poglądowo) · Jokela-Määttä i in. 2019 (woda brudna, humusowa: najdalej ok. 630 nm) · Nieman i in. 2020 (mętna woda)')}`; },
+  7: () => { UJECIE(7); return `<div class="chip" data-od="1.5">BADANIA NA ŁOWISKACH</div>
+      <div class="lista" style="top:880px" data-od="2.35">${R('przyneta', 'Okoń · 331 ryb', 'fluo i zwykłe gumy łowiły tak samo', 2.35)}${R('miejsce', 'Szczupak · Finlandia', 'kolor bez wpływu, liczył się rodzaj przynęty', 6.35)}${R('oko', 'Bass · Kanada', '6 kolorów gum – tyle samo brań', 10.2)}</div>
       ${zr('CJFAS 83 (2026), doi 10.1139/cjfas-2025-0084 · Fish. Manage. Ecol. 2026, doi 10.1111/fme.70090 · Moraga, Wilson, Cooke 2015, Fish. Res. 172')}`; },
-  8: () => { UJECIE(8); return `<h1 style="top:250px" data-od="1.4">Kolor działa<br><span>przez kontrast</span></h1>
-      <div class="chip" style="top:560px" data-od="3.2">JEZIORO ERIE · SANDACZ AMERYKAŃSKI</div>
-      <div class="kafle" style="top:1010px">${KAFEL('Czysta', '#3f88b8', '#ffffff', 'białe', 5.0)}${KAFEL('Muł', '#8a6a3e', '#ffd400', 'żółte', 7.6)}${KAFEL('Glony', '#5f8a2e', '#151515', 'czarne', 9.2)}</div>
+  8: () => { UJECIE(8); return `<h1 style="top:250px" data-od="1.8">Kolor działa<br><span>przez kontrast</span></h1>
+      <div class="chip" style="top:560px" data-od="3.4">JEZIORO ERIE · SANDACZ AMERYKAŃSKI</div>
+      <div class="kafle" style="top:1010px">${KAFEL('Czysta', '#3f88b8', '#ffffff', 'białe', 4.4)}${KAFEL('Muł', '#8a6a3e', '#ffd400', 'żółte', 7.1)}${KAFEL('Glony', '#5f8a2e', '#151515', 'czarne', 8.9)}</div>
       ${zr('Nieman, Bruskotter, Braig, Gray 2020, J. Great Lakes Res. 46: 589–596')}`; },
-  9: () => { UJECIE(9); return `<h1 style="top:250px" data-od=".3">„Policjant”<br><span>niebiesko-czerwony</span></h1>
-      ${TECZA(1000, 4.2)}${POLICJANT(1170, 9.6)}<div class="uwaga" style="top:1400px;font-size:30px" data-od="13.2">nikt go osobno nie badał – ale to kontrast</div>${zr('absorpcja światła w wodzie (Wikipedia) · Jokela-Määttä i in. 2019 · nazwa „policjant” – mowa wędkarzy')}`; },
-  10: () => { UJECIE(10); return `<h1 style="top:250px" data-od="1.4">Najpierw<br><span>miejsce</span></h1>
-      <div class="ikony rzad3" style="top:1130px">${IKO('miejsce', 'Miejsce', '', 2.4)}${IKO('przyneta', 'Przynęta', 'rodzaj', 3.6)}${IKO('kontrast', 'Kontrast', 'odcina się od tła', 6.0)}</div>${zr('Fish. Manage. Ecol. 2026 · Nieman i in. 2020 · Arlinghaus i in. 2017, Fish. Res.')}`; },
-  11: () => { UJECIE(11); return `<h1 style="top:1040px" data-od=".4">Czy ryby słyszą<br><span>rozmowę?</span></h1>
-      <div class="opis" style="top:1290px" data-od="3.0">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
+  9: () => { UJECIE(9); return `<h1 style="top:250px" data-od="3.0">„Policjant”<br><span>niebiesko-czerwony</span></h1>
+      ${TECZA(1000, 5.45)}${POLICJANT(1170, 9.4)}<div class="uwaga" style="top:1400px;font-size:30px" data-od="13.3">nikt go osobno nie badał – ale to kontrast</div>${zr('absorpcja światła w wodzie (Wikipedia) · Jokela-Määttä i in. 2019 · nazwa „policjant” – mowa wędkarzy')}`; },
+  10: () => { UJECIE(10); return `<h1 style="top:250px" data-od="1.5">Najpierw<br><span>miejsce</span></h1>
+      <div class="ikony rzad3" style="top:1130px">${IKO('miejsce', 'Miejsce', '', 1.95)}${IKO('przyneta', 'Przynęta', 'rodzaj', 2.55)}${IKO('kontrast', 'Kontrast', 'odcina się od tła', 6.8)}</div>${zr('Fish. Manage. Ecol. 2026 · Nieman i in. 2020 · Arlinghaus i in. 2017, Fish. Res.')}`; },
+  11: () => { UJECIE(11); return `<h1 style="top:1040px" data-od="1.45">Czy ryby słyszą<br><span>rozmowę?</span></h1>
+      <div class="opis" style="top:1290px" data-od="3.3">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 11, tytul: 'RYBIA NAUKA <b>#03</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
-  kadry: [[1, 6.5], [2, 4], [3, 2], [3, 8], [3, 16], [4, 6], [5, 3.5], [5, 11.5], [6, 2.8], [6, 8.5], [7, 12], [8, 10.5], [9, 8], [9, 15.5], [10, 7.5], [11, 4.5]] });
+  kadry: [[1, 6.5], [2, 4], [3, 2], [3, 8], [3, 16], [4, 6], [5, 3.5], [5, 11.5], [6, 6], [6, 10], [7, 12], [8, 10.5], [9, 8], [9, 15.5], [10, 7.5], [11, 4.5]] });
