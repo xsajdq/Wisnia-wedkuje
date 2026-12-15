@@ -39,7 +39,7 @@
     },
     {
       "typ": "odpowiedz",
-      "lektor": "Ryby widzą kolory, ale każda inaczej. A w badaniach sam kolor przynęty zmieniał zaskakująco mało.",
+      "lektor": "Bo ryby kolory widzą, tylko każda trochę inaczej. A w badaniach sam kolor przynęty zmieniał zaskakująco mało. Dlaczego?",
       "zrodla": [
         "jokela",
         "moraga",
@@ -48,14 +48,14 @@
     },
     {
       "typ": "budowa_oka",
-      "lektor": "Zajrzyjmy rybie w oko. Pod wodą rogówka prawie nie łamie światła, więc całą robotę robi kulista soczewka. Ostrość ryba ustawia, przesuwając soczewkę mięśniem, a nie zmieniając jej kształtu jak my. Źrenica zwykle się nie zwęża. Z tyłu oka jest siatkówka: pręciki do półmroku i czopki do kolorów.",
+      "lektor": "Zajrzyjmy rybie w oko. Pod wodą rogówka prawie nie łamie światła, więc całą robotę robi kulista soczewka. Ostrość ryba ustawia, przesuwając ją mięśniem, a nie zmieniając jej kształtu jak my. Źrenica zwykle się nie zwęża. A z tyłu oka jest siatkówka: pręciki do półmroku i czopki do kolorów.",
       "zrodla": [
         "wzrok_wiki"
       ]
     },
     {
       "typ": "oko",
-      "lektor": "Człowiek ma w oku trzy rodzaje czopków. Płoć ma cztery i widzi też ultrafiolet. Podobnie karaś złocisty, krewny karpia.",
+      "lektor": "I to właśnie czopki decydują, ile kolorów widać. My mamy trzy rodzaje. Płoć ma cztery, więc widzi też ultrafiolet. Podobnie karaś złocisty, krewny karpia.",
       "zrodla": [
         "douglas",
         "neumeyer"
@@ -63,7 +63,7 @@
     },
     {
       "typ": "drapiezniki",
-      "lektor": "Okoń, szczupak i sandacz z fińskich jezior miały tylko dwa: na zieleń i na czerwień. Kolory widzą, ale skromniej niż my. Za to sandacz ma w oku lusterko i w półmroku widzi co najmniej dwa razy lepiej niż szczupak.",
+      "lektor": "A drapieżniki? Okoń, szczupak i sandacz z fińskich jezior miały tylko dwa: na zieleń i na czerwień. Czyli kolory widzą, ale skromniej niż my. Za to sandacz ma w oku lusterko i w półmroku widzi co najmniej dwa razy lepiej niż szczupak.",
       "zrodla": [
         "jokela",
         "cameron"
@@ -71,7 +71,7 @@
     },
     {
       "typ": "woda",
-      "lektor": "Do tego woda zjada kolory. W czystej najszybciej znika czerwień. Ale w brudnej, mętnej wodzie jest odwrotnie: najdalej dociera czerwień i pomarańcz, a niebieski ginie pierwszy.",
+      "lektor": "Tylko że nawet najlepsze oko nie zobaczy koloru, który do niego nie dotrze. A woda zjada kolory. W czystej najszybciej znika czerwień. W brudnej, mętnej jest odwrotnie: najdalej dociera czerwień i pomarańcz, a niebieski ginie pierwszy.",
       "zrodla": [
         "woda",
         "jokela"
@@ -79,7 +79,7 @@
     },
     {
       "typ": "badania",
-      "lektor": "A co na łowiskach? Trzysta trzydzieści jeden okoni: gumy fluo i zwykłe łowiły tak samo. Szczupaki w Finlandii też nie wybierały koloru, ważniejszy był rodzaj przynęty. A bassy w Kanadzie brały tak samo na gumy w sześciu kolorach.",
+      "lektor": "No dobrze, a jak to wygląda na łowiskach? Trzysta trzydzieści jeden okoni: gumy fluo i zwykłe łowiły tak samo. Szczupaki w Finlandii też nie wybierały koloru, ważniejszy był rodzaj przynęty. A bassy w Kanadzie brały tak samo na gumy w sześciu kolorach.",
       "zrodla": [
         "okon_fluo",
         "szczupak_fi",
@@ -95,7 +95,7 @@
     },
     {
       "typ": "policjant",
-      "lektor": "Spinningiści mają na to swoją nazwę: policjant, czyli przynęta niebiesko-czerwona. Te dwa kolory leżą na przeciwnych końcach tęczy, więc razem mocno się odcinają. A w czystej wodzie, gdy w głębi czerwień ciemnieje, niebieski dalej jest widoczny. Osobno nikt tego nie badał, ale pasuje to do zasady kontrastu.",
+      "lektor": "Zresztą wędkarze dawno to wyczuli. Na spinningu mówią na to policjant: przynęta niebiesko-czerwona. Te dwa kolory leżą na przeciwnych końcach tęczy, więc razem mocno się odcinają. A gdy w głębi czystej wody czerwień ciemnieje, niebieski dalej jest widoczny. Osobno nikt tego nie badał, ale pasuje to do zasady kontrastu.",
       "zrodla": [
         "woda",
         "jokela"
@@ -112,7 +112,7 @@
     },
     {
       "typ": "cta",
-      "lektor": "A czy ryby słyszą, jak rozmawiasz na brzegu? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+      "lektor": "Wiesz już, jak ryby widzą. A czy słyszą, jak rozmawiasz na brzegu? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
       "zrodla": []
     }
   ]

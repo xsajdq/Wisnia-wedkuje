@@ -6,28 +6,28 @@ okoń pod pomostem przy trzech kolorowych twisterach). Lektor: `data/nauka/kolor
 ## Lektor (sceny)
 1. (hook) Płoć widzi kolory, których ty nie zobaczysz. A szczupak – mniej kolorów niż ty. To po co nam w pudełku czterdzieści kolorów gum?
    Źródła: douglas, jokela
-2. (odpowiedz) Ryby widzą kolory, ale każda inaczej. A w badaniach sam kolor przynęty zmieniał zaskakująco mało.
+2. (odpowiedz) Bo ryby kolory widzą, tylko każda trochę inaczej. A w badaniach sam kolor przynęty zmieniał zaskakująco mało. Dlaczego?
    Źródła: jokela, moraga, okon_fluo
-3. (budowa_oka) Zajrzyjmy rybie w oko. Pod wodą rogówka prawie nie łamie światła, więc całą robotę robi kulista soczewka. Ostrość ryba ustawia, przesuwając soczewkę mięśniem, a nie zmieniając jej kształtu jak my. Źrenica zwykle się nie zwęża. Z tyłu oka jest siatkówka: pręciki do półmroku i czopki do kolorów.
+3. (budowa_oka) Zajrzyjmy rybie w oko. Pod wodą rogówka prawie nie łamie światła, więc całą robotę robi kulista soczewka. Ostrość ryba ustawia, przesuwając ją mięśniem, a nie zmieniając jej kształtu jak my. Źrenica zwykle się nie zwęża. A z tyłu oka jest siatkówka: pręciki do półmroku i czopki do kolorów.
    Źródła: wzrok_wiki
-4. (oko) Człowiek ma w oku trzy rodzaje czopków. Płoć ma cztery i widzi też ultrafiolet. Podobnie karaś złocisty, krewny karpia.
+4. (oko) I to właśnie czopki decydują, ile kolorów widać. My mamy trzy rodzaje. Płoć ma cztery, więc widzi też ultrafiolet. Podobnie karaś złocisty, krewny karpia.
    Źródła: douglas, neumeyer
-5. (drapiezniki) Okoń, szczupak i sandacz z fińskich jezior miały tylko dwa: na zieleń i na czerwień. Kolory widzą, ale skromniej niż my. Za to sandacz ma w oku lusterko i w półmroku widzi co najmniej dwa razy lepiej niż szczupak.
+5. (drapiezniki) A drapieżniki? Okoń, szczupak i sandacz z fińskich jezior miały tylko dwa: na zieleń i na czerwień. Czyli kolory widzą, ale skromniej niż my. Za to sandacz ma w oku lusterko i w półmroku widzi co najmniej dwa razy lepiej niż szczupak.
    Źródła: jokela, cameron
-6. (woda) Do tego woda zjada kolory. W czystej najszybciej znika czerwień. Ale w brudnej, mętnej wodzie jest odwrotnie: najdalej dociera czerwień i pomarańcz, a niebieski ginie pierwszy.
+6. (woda) Tylko że nawet najlepsze oko nie zobaczy koloru, który do niego nie dotrze. A woda zjada kolory. W czystej najszybciej znika czerwień. W brudnej, mętnej jest odwrotnie: najdalej dociera czerwień i pomarańcz, a niebieski ginie pierwszy.
    Źródła: woda, jokela
-7. (badania) A co na łowiskach? Trzysta trzydzieści jeden okoni: gumy fluo i zwykłe łowiły tak samo. Szczupaki w Finlandii też nie wybierały koloru, ważniejszy był rodzaj przynęty. A bassy w Kanadzie brały tak samo na gumy w sześciu kolorach.
+7. (badania) No dobrze, a jak to wygląda na łowiskach? Trzysta trzydzieści jeden okoni: gumy fluo i zwykłe łowiły tak samo. Szczupaki w Finlandii też nie wybierały koloru, ważniejszy był rodzaj przynęty. A bassy w Kanadzie brały tak samo na gumy w sześciu kolorach.
    Źródła: okon_fluo, szczupak_fi, moraga
 8. (kontrast) Czyli kolor nie ma znaczenia? Ma, ale przez kontrast. Na jeziorze Erie w czystej wodzie ryby najczęściej brały na białe przynęty, w mętnej od mułu na żółte, a w zakwicie glonów na czarne.
    Źródła: nieman
-9. (policjant) Spinningiści mają na to swoją nazwę: policjant, czyli przynęta niebiesko-czerwona. Te dwa kolory leżą na przeciwnych końcach tęczy, więc razem mocno się odcinają. A w czystej wodzie, gdy w głębi czerwień ciemnieje, niebieski dalej jest widoczny. Osobno nikt tego nie badał, ale pasuje to do zasady kontrastu.
+9. (policjant) Zresztą wędkarze dawno to wyczuli. Na spinningu mówią na to policjant: przynęta niebiesko-czerwona. Te dwa kolory leżą na przeciwnych końcach tęczy, więc razem mocno się odcinają. A gdy w głębi czystej wody czerwień ciemnieje, niebieski dalej jest widoczny. Osobno nikt tego nie badał, ale pasuje to do zasady kontrastu.
    Źródła: woda, jokela
 10. (rady) Co z tego wynika dla nas? Najpierw miejsce i rodzaj przynęty, dopiero potem kolor. A kolor dobieraj tak, żeby przynęta mocno odcinała się od tła tej wody.
    Źródła: szczupak_fi, nieman, arlinghaus
-11. (cta) A czy ryby słyszą, jak rozmawiasz na brzegu? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
+11. (cta) Wiesz już, jak ryby widzą. A czy słyszą, jak rozmawiasz na brzegu? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
    Źródła: –
 
-331 słów → ok. 100–105 s po przyspieszeniu ×1,1 (11 scen; po poprawkach użytkownika: budowa oka i „policjant”).
+363 słów → ok. 105–110 s po przyspieszeniu ×1,1 (11 scen; lektor płynie scena w scenę – zdania-łączniki na początku scen).
 
 ## Hook – ranking (hookscore, wersja EN)
 - 80,2 STRONG – „Stop buying lures by colour. 331 perch just proved why.” – mocny, ale przesadza (kolor działa przez kontrast) → odrzucony jako hook główny, liczba 331 przeniesiona do sceny 6.

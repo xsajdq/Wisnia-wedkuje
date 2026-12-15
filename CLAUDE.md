@@ -57,6 +57,7 @@
   w `data/gatunki/<g>.json` (pokazuje się jako żółta karta „na wodach PZW najczęściej”). Lektor mówi oba,
   np. „według przepisów państwowych 45 cm, ale na wodach PZW najczęściej 50 cm”. Dane okręgów: `data/przepisy_pzw.json`
   – dla nowego gatunku najpierw dopisz wartości z regulaminów okręgów (ze źródłem i rokiem).
+- **Lektor płynie scena w scenę (decyzja użytkownika)**: tekst ma brzmieć naturalnie, jak opowieść, a nie jak lista osobnych kart. Każda scena (poza hookiem) zaczyna się łącznikiem, który wynika z poprzedniej („Bo…”, „I to właśnie…”, „A drapieżniki?”, „Tylko że…”, „No dobrze, a…”, „Zresztą…”), a scena może kończyć się pytaniem, na które odpowiada następna. Bez sztywnych wejść typu „Człowiek ma…” po zupełnie innym temacie. Wzór: `data/nauka/kolory.json` (RN03).
 - **Koniec sceny przepisów**: lektor zawsze mówi dokładnie „Zawsze sprawdź swoje zezwolenie.” (decyzja użytkownika).
 - **Słownictwo**: zamiast „krępsza” mów „bardziej krępa” (decyzja użytkownika).
 - Docelowa długość rolki: 60–80 s (zaakceptowane przez użytkownika; lektor przyspieszany ×1,1). Nie skracaj tekstu na siłę.

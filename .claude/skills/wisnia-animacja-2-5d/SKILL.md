@@ -220,6 +220,7 @@ QA po każdej zmianie:
 - **Komentarz `//` w środku jednolinijkowego kodu połyka resztę linii.** Komentarze na końcu linii albo w `/* */`.
 
 ## Lektor i długość scen
+- **Lektor płynie scena w scenę (decyzja użytkownika)**: tekst ma brzmieć naturalnie, jak opowieść, a nie jak lista osobnych kart. Każda scena (poza hookiem) zaczyna się łącznikiem, który wynika z poprzedniej („Bo…”, „I to właśnie…”, „A drapieżniki?”, „Tylko że…”, „No dobrze, a…”, „Zresztą…”), a scena może kończyć się pytaniem, na które odpowiada następna. Bez sztywnych wejść typu „Człowiek ma…” po zupełnie innym temacie. Wzór: `data/nauka/kolory.json` (RN03).
 - Akapity tnij w NAJCICHSZYM punkcie między ostatnim słowem a pierwszym słowem następnego akapitu (okno ±0,12 s, ramki 20 ms),
   a nie według czasów słów ze Scribe (są ok. 0,1 s za późne). Akapit nie może kończyć się sylabą następnego ani ucinać własnej pierwszej głoski.
   Wzór: `narzedzia/lektor_szczupak_v5.py` (punkty cięć w `audio/<film>/ciecia_v5.json`).
