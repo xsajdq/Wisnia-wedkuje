@@ -9,9 +9,9 @@ Film: `atlas3d/cisnienie_film.js` (ciągłe ujęcie w jeziorze z odc. 1). Lektor
    Źródła: kuparinen, shaw
 3. (fizyka) Pierwsza: jeden hektopaskal to mniej więcej tyle, ile dokłada centymetr wody. Nawet bomba pogodowa, czyli wyjątkowo gwałtowny niż, to około dwudziestu czterech hektopaskali w ciągu doby. Dla ryby – jakby podpłynęła ćwierć metra w górę.  
    Źródła: hydro, metoffice
-4. (porownanie) Druga: okoń, który podpłynie metr wyżej, czuje spadek o prawie sto hektopaskali. Cztery razy więcej niż przy bombie pogodowej – i to w kilka sekund.  
+4. (porownanie) A teraz druga: okoń, który podpłynie metr wyżej, czuje spadek o prawie sto hektopaskali. Cztery razy więcej niż przy bombie pogodowej – i to w kilka sekund.
    Źródła: hydro, metoffice
-5. (badanie) A co na łowiskach? W Niemczech przez lata badano połowy szczupaków z jeziora w Brandenburgii. Ciśnienie nie miało wpływu na brania. Liczyły się wiatr, chłodniejsza woda, świt i zmierzch.  
+5. (badanie) Tyle teorii. A co na łowiskach? W Niemczech przez lata badano połowy szczupaków z jeziora w Brandenburgii. Ciśnienie nie miało wpływu na brania. Liczyły się wiatr, chłodniejsza woda, świt i zmierzch.
    Źródła: kuparinen, arlinghaus
 6. (badanie) Podobnie w Stanach: przez trzynaście lat sprawdzano połowy amerykańskich kuzynów sandacza i szczupaka. Ciśnienie nie odegrało dużej roli. Ważniejsze były słońce, temperatura powietrza i wiatr.
    Źródła: shaw
