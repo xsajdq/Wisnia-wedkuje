@@ -13,12 +13,14 @@ const POZIOM = new URLSearchParams(location.search).get('poziom') === '1', W = P
 if (POZIOM) document.body.classList.add('poziom');
 // ?skala=0.5 – szybki podgląd: grafika liczona w mniejszej rozdzielczości (układ napisów bez zmian, kontur skalowany razem z obrazem)
 const SK = Math.min(1, Math.max(.25, Number(new URLSearchParams(location.search).get('skala')) || 1)), RW = Math.round(W * SK), RH = Math.round(H * SK);
+const PROF = new URLSearchParams(location.search).has('prof'), PROF_PX = new Uint8Array(4);   // pomiar czasu przebiegów renderu (atlas3d/test_szybkosc.mjs)
 const NOINK = 3;                // warstwa bez tuszu świata (efekty, woda, niebo)
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const EKSP = new URLSearchParams(location.search).get('eksp') || '';   // eksperymenty wydajności (tylko pomiar): aa0, msaa0, cien0, cien1k, ub
+const renderer = new THREE.WebGLRenderer({ antialias: !EKSP.includes('aa0'), preserveDrawingBuffer: true });
 renderer.setPixelRatio(SK); renderer.setSize(W, H);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = !EKSP.includes('cien0'); renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
 
 // ---------- pomocnicze ----------
@@ -36,7 +38,7 @@ const glebiaRT = (w, h) => { const t = new THREE.WebGLRenderTarget(w, h, { depth
 const rtN = glebiaRT(RW, RH);                       // normalne + głębia świata
 const rtM = glebiaRT(RW, RH);                       // maska + głębia postaci 2D
 const rtB = glebiaRT(RW, RH);                       // maska samych brył ciała (ryby) – do konturu sylwetki ciała
-const rtC = new THREE.WebGLRenderTarget(RW, RH, { samples: 4, type: THREE.HalfFloatType });
+const rtC = new THREE.WebGLRenderTarget(RW, RH, { samples: EKSP.includes('msaa0') ? 0 : 4, type: EKSP.includes('ub') ? THREE.UnsignedByteType : THREE.HalfFloatType });
 renderer.localClippingEnabled = true;
 // PRZEKRÓJ LODU (ujęcie pół na pół przez lód): pionowa płaszczyzna tnie lód po stronie kamery; drugi warunek (clipIntersection) – tylko powyżej spodu lodu,
 // więc ryby, dno i rośliny pod lodem nigdy nie są cięte. Nieaktywny = płaszczyzna w nieskończoności.
@@ -134,7 +136,9 @@ const kompozycja = new THREE.ShaderMaterial({
         col += vec3(.06, .085, .07) * smoothstep(.55, .95, ka) * exp(-gl * .35) * (1. - lod);
       }
       // linia menisku
-      float m = (1. - smoothstep(.0, .0045, abs(dy))) * bliskoTafli;
+      // tylko gdy obiektyw jest w tafli (tryb pół na pół, ten sam próg co cy): poza nim linia horyzontu nie pokrywa się z prawdziwym brzegiem wody
+      // na bliskich obiektach (pomost, burta) i menisk „wychodził nad wodę”, a potem „chował się pod nią”
+      float m = (1. - smoothstep(.0, .0045, abs(dy))) * bliskoTafli * (abs(camY) < .12 && lod < .5 ? 1. : 0.);
       col = mix(col, vec3(.95, 1., 1.), m * .9);
       vec2 p = vUv * 2. - 1.; col *= 1. - vig * smoothstep(.55, 1.45, length(p * vec2(1., .8)));
       col = col * przyc.w * mix(vec3(1.), przyc.rgb, 1. - przyc.w);   // całościowe przyciemnienie (noc): wszystko ciemniej i chłodniej
@@ -202,7 +206,7 @@ const wedkarz = (wys, o = {}) => { const g = stworzWedkarza({ wys, zima: o.zima,
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // wędkarz 3D (bryła) – to samo API co wedkarz()
 const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi, dlWedki: o.dlWedki, kiwok: o.kiwok, czapka: o.czapka }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
-  b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, glowa: g.userData.wedkarz.glowa, miednica: g.userData.wedkarz.miednica, klatka: g.userData.wedkarz.klatka, lewa: g.userData.wedkarz.lewa, prawa: g.userData.wedkarz.prawa, st: o.st || {} }; return b; };
+  b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, glowa: g.userData.wedkarz.glowa, miednica: g.userData.wedkarz.miednica, klatka: g.userData.wedkarz.klatka, lewa: g.userData.wedkarz.lewa, wedkaUchwyt: g.userData.wedkarz.wedkaUchwyt, prawa: g.userData.wedkarz.prawa, st: o.st || {} }; return b; };
 // dowolny asset 2D (sprzęt, przynęta na planszy) jako element sceny zwrócony do kamery, z własną animacją części
 const element = (g, st = {}) => { const b = owin(g, 1); b.userData.animuj = t => (g.userData.sprzet || g.userData.przyneta)?.anim(t, st); return b; };
 
@@ -226,7 +230,7 @@ function nowaScena(p) {
   camera.layers.enable(NOINK); camera.layers.enable(POSTACIE);
   scene.add(new THREE.HemisphereLight(p.hemiG || '#dcecff', p.hemiD || '#8a7a60', p.hemiI ?? 1.1));
   sun = new THREE.DirectionalLight(p.slonceK || '#fff3e0', p.slonceI ?? 2.6); sun.position.set(...(p.slonceP || [30, 45, 25]));
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 200 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = .04;
+  sun.castShadow = true; sun.shadow.mapSize.set(EKSP.includes('cien1k') ? 1024 : 2048, EKSP.includes('cien1k') ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 200 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = .04;
   scene.add(sun);
   kompozycja.uniforms.fogC.value = C(p.mgla); kompozycja.uniforms.fogR.value.set(p.mglaOd || 70, p.mglaDo || 320);
   { const pc = p.przyciemnij; kompozycja.uniforms.przyc.value.set(...(pc ? [...C(pc.kolor).toArray(), pc.jasnosc] : [1, 1, 1, 1])); }
@@ -1147,17 +1151,20 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
   WODA_NAD.value = camera.position.y > .12 ? 1 : 0;   // przygaszanie zanurzonych obiektów tylko przy patrzeniu znad wody   // kamera w tafli: płaszczyzna wody widziana na krawędź zasłaniała brzeg – wtedy wodę rysuje tylko menisk
   kolysz.forEach((g, i) => { g.rotation.z = .04 * Math.sin(t * 1.4 + i); g.rotation.x = .03 * Math.sin(t * 1.1 + i * 2); });
   for (const fn of anim) fn(t);
+  if (window.KAM_TEST) { const [p, l] = window.KAM_TEST(t); camera.position.set(...p); camera.lookAt(...l); camera.updateMatrixWorld(); }   // kamera testowa (kontrola zbliżeniem, np. dłonie w łódce)
   // render: kolor → normalne + głębia świata (warstwa 0) → maska + głębia postaci → kompozycja (tusz + woda)
-  renderer.setRenderTarget(rtC); renderer.render(scene, camera);
+  const PR = PROF ? [performance.now()] : null, pz = () => { if (PR) { const g = renderer.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, PROF_PX); PR.push(performance.now()); } };
+  renderer.setRenderTarget(rtC); renderer.render(scene, camera); pz();
   const bg = scene.background, fog = scene.fog, mask = camera.layers.mask; scene.background = null; scene.fog = null;
   NORM_KAMY.value = camera.position.y; scene.overrideMaterial = normMat; camera.layers.set(0);
-  renderer.setRenderTarget(rtN); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
+  renderer.setRenderTarget(rtN); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); pz();
   scene.overrideMaterial = null; camera.layers.set(POSTACIE);
-  renderer.setRenderTarget(rtM); renderer.clear(); renderer.render(scene, camera);
+  renderer.setRenderTarget(rtM); renderer.clear(); renderer.render(scene, camera); pz();
   camera.layers.mask = mask; scene.background = bg; scene.fog = fog;
   const u = kompozycja.uniforms; u.cn.value = camera.near; u.cf.value = camera.far; u.czas.value = t;
   u.invProj.value.copy(camera.projectionMatrixInverse); u.camWorld.value.copy(camera.matrixWorld); u.camPos.value.copy(camera.position);
-  renderer.setRenderTarget(null); renderer.render(fsScene, fsCam);
+  renderer.setRenderTarget(null); renderer.render(fsScene, fsCam); pz();
+  if (PR) { window.profil = window.profil || [0, 0, 0, 0, 0]; for (let i = 1; i < PR.length; i++) window.profil[i - 1] += PR[i] - PR[i - 1]; window.profil[4]++; }   // ?prof=1: czas przebiegów (kolor+cienie, normalne, maska, kompozycja)
   // HTML: wejścia „pop”, liczniki, etykiety przypięte do świata; T0 = opóźnienie na przejście
   const tt = tk - T0, wd = x => REAL ? tk - chwila(T0 + x) : tt - x;   // w trybie rzeczywistym: pop 0,35 s w czasie rzeczywistym, start na słowo
   for (const el of ui.querySelectorAll('[data-od]')) {

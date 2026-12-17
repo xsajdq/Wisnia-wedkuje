@@ -52,7 +52,11 @@ const PB = () => [WED[0] + .4, PMY, WED[2] + 1.6];              // koniec przej�
 const trap = (u, f = .25) => { u = Math.max(0, Math.min(1, u)); const v = 1 / (1 - f);   // droga przy trapezowym profilu prędkości (rozpęd i hamowanie f)
   return u < f ? v * u * u / (2 * f) : u > 1 - f ? 1 - v * (1 - u) ** 2 / (2 * f) : v * (u - f / 2); };
 const obrot = (a, b, u) => a + (b - a) * sm(Math.max(0, Math.min(1, u)));
-const T_WEJ = () => T_WS() + .7 + 2.0 + .5;                      // chwila postawienia nogi w łódce (od niej wędkarz jest częścią łódki)
+const T_WEJ = () => T_WS() + .7 + 2.0 + .5;
+window.LODZ_TEST = g => [LODZ(g)[0], LODZ_Y(g), LODZ(g)[1]];   // pozycja łódki (kamera testowa)
+const T_ODL = () => T_WS() + 5.4, T_POD = () => T_STOP() + .3;   // odłożenie wędki na dno łódki (po uklęknięciu) i podniesienie jej (po zatrzymaniu łódki)
+const WED_LOZ = new THREE.Vector3(-.5, .085, -.32), WED_LOZQ = (() => { const Y = new THREE.Vector3(1, .065, 0).normalize(), Z = new THREE.Vector3(.065, -1, 0).normalize();   // leży NA ławkach (środkowa x −0,07, góra 0,10; dziobowa x 0,94, góra 0,17),
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(Y, Z), Y, Z)); })();   // szczytówką do dziobu, kołowrotek zwisa między ławkami nad dnem
 function BOHATER(g) {
   const t0 = T_WS(), A = WED, B = PB(), kAB = Math.atan2(B[0] - A[0], B[2] - A[2]);
   const t1 = t0 + .7, t2 = t1 + 2.0, t3 = t2 + .5, t4 = t3 + 1.0, t5 = t4 + 1.2;
@@ -63,7 +67,7 @@ function BOHATER(g) {
   if (g < t4) { const s = trap((g - t3) / 1.0, .35);                                                  // krok nad burtą (łukiem) – już w układzie łódki
     return { ...nic, p: B, mix: s, luk: .22 * Math.sin(Math.PI * s), kier: Math.PI / 2, chod: chodW(t3, t4) * .7, krok: Math.PI * s }; }
   const u = (g - t4) / 1.2;                                                                            // obrót ku dziobowi i klęknięcie
-  return { ...nic, lokal: SIEDZ, kier: obrot(Math.PI / 2, Math.PI, u), kl: sm(Math.max(0, Math.min(1, (u - .2) / .8))), korba: g > t5 + .4 && g > T(7, 1.4) };
+  return { ...nic, lokal: SIEDZ, kier: obrot(Math.PI / 2, Math.PI, u), kl: sm(Math.max(0, Math.min(1, (u - .2) / .8))), korba: g > T_POD() + 1.6 };   // kręci dopiero z wędką podniesioną po zatrzymaniu łódki (w czasie płynięcia wędka leży)
 }
 
 // ---------- tory ryb (czas rzeczywisty, płynnie) ----------
@@ -130,12 +134,12 @@ const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 50];
 // głos (sc. 1–2): łuk nad wodą rośnie od ust; po dotarciu do tafli odbity łuk (źródło lustrzane pod taflą) wraca w górę,
 // a pod wodę wchodzi tylko blady, cienki łuk (ok. 1/1000 energii – poglądowo).
 // drgania (sc. 6): pełne kręgi pod wodą wokół pala / burty (deski i burta stoją w wodzie).
-function luk(kolor, grub) {
+function luk(kolor, grub, wierzch = false) {   // wierzch: zawsze na wierzchu (bez testu głębi) – nogi, pomost ani łódka nie zasłaniają łuku
   const N = 72, poz = new Float32Array((N + 1) * 2 * 3), idx = [];
   for (let i = 0; i < N; i++) { const a = 2 * i, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(poz, 3)); geo.setIndex(idx);
-  const mat = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false });
-  const m = new THREE.Mesh(geo, mat); m.layers.set(NOINK); m.frustumCulled = false; m.renderOrder = 5; add(m, 0, 0, 0);
+  const mat = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, opacity: 0, depthWrite: false, depthTest: !wierzch, side: THREE.DoubleSide, fog: false });
+  const m = new THREE.Mesh(geo, mat); m.layers.set(NOINK); m.frustumCulled = false; m.renderOrder = wierzch ? 50 : 5; add(m, 0, 0, 0);
   const P = V3(), Rr = V3(), U = V3(0, 1, 0);
   // środek c, promień r, kąty a0..a1 (w płaszczyźnie: oś pozioma prostopadła do kamery i pion); pion = false → płaski krąg w poziomie
   m.userData.ustaw = (c, r, a0, a1, op, pion = true) => {
@@ -150,7 +154,7 @@ function luk(kolor, grub) {
   return m;
 }
 function falaGlosu(t0, { v = 1.25, rMax = 3.6 } = {}) {
-  const gora = luk('#fff4c2', .035), odb = luk('#fff4c2', .03), pod = luk('#cfeeff', .012), c = V3(...UST), cL = V3(UST[0], -UST[1], UST[2]);
+  const gora = luk('#fff4c2', .035, true), odb = luk('#fff4c2', .03, true), pod = luk('#cfeeff', .012, true), c = V3(...UST), cL = V3(UST[0], -UST[1], UST[2]);
   anim.push(g => { const r = (g - t0) * v, op = g < t0 ? 0 : .9 * (1 - sm((r - rMax * .55) / (rMax * .45)));
     const h = UST[1], a0 = Math.asin(Math.max(-1, Math.min(1, -h / Math.max(r, 1e-3))));
     gora.userData.ustaw(c, r, a0, Math.PI - a0, op);                              // łuk nad taflą
@@ -263,7 +267,13 @@ function UJECIE(n) {
     w.userData.ruch = g => { const b = stan(g), p = b.lokal ? V3(...b.lokal) : b.mix !== undefined ? naLodz(g, b.p).lerp(V3(...SIEDZ), b.mix).add(V3(0, b.luk, 0)) : w.parent === lb ? naLodz(g, b.p) : V3(...b.p); return { x: p.x, y: p.y, z: p.z }; };
     const ustawW = g => { const b = stan(g), wLodzi = g >= T_WEJ();
       if (wLodzi && w.parent !== lb) lb.add(w); else if (!wLodzi && w.parent === lb) w.parent.remove(w), lb.parent.add(w);
-      w.userData.kierunek = wLodzi ? b.kier - Math.PI / 2 : b.kier; st.chod = b.chod; st.krok = b.krok; st.kleczy = b.kl; st.korba = b.korba; };
+      w.userData.kierunek = wLodzi ? b.kier - Math.PI / 2 : b.kier; st.chod = b.chod; st.krok = b.krok; st.kleczy = b.kl; st.korba = b.korba;
+      // wędka w łódce: po uklęknięciu odkłada ją na dno (płynie bez wędki w ręku), po zatrzymaniu łódki sięga po nią i podnosi (płynnie, dłoń prowadzona IK)
+      const o = sm((g - T_ODL()) / .6) * (1 - sm((g - T_ODL() - 1.0) / .6)), wN = sm((g - T_ODL() - .35) / .5) * (1 - sm((g - T_POD() - .6) / .7)),
+        pd = sm((g - T_POD()) / .6) * (1 - sm((g - T_POD() - .6) / .7)), reka = Math.max(o, pd), wolna = g > T_ODL() - .1 && g < T_POD() + 1.2;
+      st.wedkaNa = lb; st.wedkaNaPoz = WED_LOZ; st.wedkaNaQ = WED_LOZQ; st.wedkaNaW = wN;
+      st.celP = reka > .001 ? w.userData.postac.wedkaUchwyt(lb, WED_LOZ, WED_LOZQ) : null; st.wP = reka;
+      st.chwytP = wN > .99 && reka < .5 ? .35 : .95; st.chwytL = wolna ? .35 : .9; st.ulozL = wolna ? undefined : 'gw'; st.ulozP = reka > .3 || (wN > .99) ? undefined : 'gora'; st.wzdluzP = !(wN > .99 && reka < .5); };
     ustawW.dwa = true; anim.push(ustawW); }
 
   // drgania (sc. 6): tupnięcie na pomoście → kręgi wokół pali; pudełko upuszczone w łódce → kręgi wokół burty

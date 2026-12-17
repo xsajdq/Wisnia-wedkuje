@@ -1692,6 +1692,14 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       R.nadg.updateMatrixWorld(true); const dl2 = d.clone().applyQuaternion(R.nadg.getWorldQuaternion(new THREE.Quaternion()).invert()); R.dl.rotation.set(0, Math.atan2(dl2.x, dl2.z) - R.kciuk, 0); }
     // odkładanie wędki: st.wedkaQ (kwaternion świata) z wagą st.wedkaW; st.odlozona – wędka zostaje w świecie (np. leży w łodzi), dłoń wolna
     if (wedka.parent === Pr.nadg && st.wedkaQ) { grupa.updateMatrixWorld(true); wedka.quaternion.copy(wedka.quaternion.clone().slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(st.wedkaQ), st.wedkaW ?? 1)); }
+    // wędka odkładana na przedmiot i podnoszona z niego (np. leży na dnie łódki w czasie płynięcia): st.wedkaNa = obiekt (łódka),
+    // st.wedkaNaPoz / st.wedkaNaQ = położenie i obrót wędki w jego układzie, st.wedkaNaW 0..1 (0 – w dłoni, 1 – leży). Pośrednie wagi: płynne przejście
+    // między dłonią a miejscem odłożenia – dłoń prowadzi IK do uchwytu (st.celP = wedkaUchwyt()), więc wędka nie „teleportuje się”.
+    if (wedka.parent === Pr.nadg && st.wedkaNa && (st.wedkaNaW ?? 0) > 0) { const w = Math.min(1, st.wedkaNaW); grupa.updateMatrixWorld(true); st.wedkaNa.updateMatrixWorld(true);
+      const pH = wedka.getWorldPosition(new THREE.Vector3()), qH = wedka.getWorldQuaternion(new THREE.Quaternion()), sW = wedka.getWorldScale(new THREE.Vector3());
+      const pR = new THREE.Vector3(), qR = new THREE.Quaternion(), sR = new THREE.Vector3(); st.wedkaNa.matrixWorld.clone().multiply(new THREE.Matrix4().compose(st.wedkaNaPoz, st.wedkaNaQ, new THREE.Vector3(1, 1, 1))).decompose(pR, qR, sR);
+      const M = Pr.nadg.matrixWorld.clone().invert().multiply(new THREE.Matrix4().compose(pH.lerp(pR, w), qH.slerp(qR, w), sW)), s0 = new THREE.Vector3();
+      M.decompose(wedka.position, wedka.quaternion, s0); wedka.updateMatrixWorld(true); }
     if (st.odlozona && wedka.parent === Pr.nadg) { let r = grupa; while (r.parent) r = r.parent; grupa.updateMatrixWorld(true); r.attach(wedka); }
     wedka.visible = !st.bezWedki;   // wędka odłożona (np. leży w łodzi jako osobny rekwizyt)
     for (const [R, c] of [[L, st.chwytL ?? (kw > .5 ? .9 : .35)], [Pr, st.chwytP ?? (st.bezWedki ? .35 : .95)]]) { R.cs += (c - R.cs) * k;   // chwyt: 0 luźno … 1 pięść
@@ -1707,7 +1715,8 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   anim(0, {}); ustawKorbe();
   const czubek = () => czubekObj.localToWorld(new THREE.Vector3());
   const dlon = () => L.uchwyt.getWorldPosition(new THREE.Vector3());
-  grupa.userData.wedkarz = { anim, czubek, dlon, glowa, miednica, klatka, galka: () => galka.getWorldPosition(new THREE.Vector3()), lewa: L, prawa: Pr, pozy: POZY, rod: () => [wedka.localToWorld(new THREE.Vector3(0, -.1 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .3 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .69 * H, 0)), glowa.getWorldPosition(new THREE.Vector3())], dbg: () => ({ korp: korp.getWorldPosition(new THREE.Vector3()), strona: stronaKorby, reel: reel.getWorldPosition(new THREE.Vector3()), os: korbaOs.getWorldPosition(new THREE.Vector3()) }) };
+  const wedkaUchwyt = (obj, poz, q) => { obj.updateMatrixWorld(true); return new THREE.Vector3(0, -.02 * H, 0).applyQuaternion(q).add(poz).applyMatrix4(obj.matrixWorld); };   // uchwyt wędki odłożonej (cel st.celP przy odkładaniu i podnoszeniu)
+  grupa.userData.wedkarz = { anim, czubek, dlon, wedkaUchwyt, glowa, miednica, klatka, galka: () => galka.getWorldPosition(new THREE.Vector3()), lewa: L, prawa: Pr, pozy: POZY, rod: () => [wedka.localToWorld(new THREE.Vector3(0, -.1 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .3 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .69 * H, 0)), glowa.getWorldPosition(new THREE.Vector3())], dbg: () => ({ korp: korp.getWorldPosition(new THREE.Vector3()), strona: stronaKorby, reel: reel.getWorldPosition(new THREE.Vector3()), os: korbaOs.getWorldPosition(new THREE.Vector3()) }) };
   return grupa;
 }
 

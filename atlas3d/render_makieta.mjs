@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(
 const nazwa = process.argv[2] || 'okon_gdzie';
 const argi = process.argv.slice(3), TEST = argi.includes('--test'), FILM = TEST || argi.includes('--film'), ANIM = FILM || argi.includes('--animacja'), FPS = argi.includes('--fps') ? Number(argi[argi.indexOf('--fps') + 1]) : TEST ? 5 : FILM ? 24 : 24, SKALA = argi.includes('--skala') ? Number(argi[argi.indexOf('--skala') + 1]) : TEST ? .5 : 1;   // domyślnie 24 kl./s (wystarcza na IG/TikTok)
 const DL = argi.includes('--dl') ? Number(argi[argi.indexOf('--dl') + 1]) : (FILM ? 4.3 : 3.6);
-const lista = argi.find((a, i) => /^\d/.test(a) && argi[i - 1] !== '--dl' && argi[i - 1] !== '--fps' && argi[i - 1] !== '--skala' && argi[i - 1] !== '--popraw' && argi[i - 1] !== '--watki' && argi[i - 1] !== '--ss');   // liczby po opcjach to nie lista scen
+const lista = argi.find((a, i) => /^\d/.test(a) && argi[i - 1] !== '--dl' && argi[i - 1] !== '--fps' && argi[i - 1] !== '--skala' && argi[i - 1] !== '--popraw' && argi[i - 1] !== '--watki' && argi[i - 1] !== '--ss' && argi[i - 1] !== '--czesc' && argi[i - 1] !== '--lektor');   // liczby po opcjach to nie lista scen
 const OUT = path.join(ROOT, 'atlas3d/out', nazwa); fs.mkdirSync(OUT, { recursive: true });
 
 const typy = { '.svg': 'image/svg+xml', '.png': 'image/png', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css' };
@@ -55,7 +55,7 @@ if (ANIM) {
   const SC = path.join(OUT, 'sceny' + (TEST ? '_test' : '') + (POZ ? '_poziom' : '') + `_${Math.round(1080 * SKALA)}p${FPS}`); fs.mkdirSync(SC, { recursive: true });
   const t0 = Date.now(), zdarzenia = [], tla = [], segmenty = [], bledy = [], podWodaSc = []; let start = 0, ostatnia = null, klatek = 0;
   // --watki K: K przeglądarek renderuje sceny równolegle (scena n → przeglądarka n mod K); proces główny czeka na pozostałe i skleja film.
-  // --czesc i/K (wewnętrzne): proces pomocniczy renderuje tylko swoje sceny i kończy (bez sklejania). Wymaga karty graficznej albo wolnego CPU.
+  // --czesc i/K (wewnętrzne): proces pomocniczy renderuje tylko swoje sceny i kończy (bez sklejania). Na 4 rdzeniach CPU (llvmpipe) --watki 2 daje ok. 1,3–1,5× (pomiar 12.2026).
   const WATKI = argi.includes('--watki') ? Number(argi[argi.indexOf('--watki') + 1]) : 1;
   const CZ = argi.includes('--czesc') ? argi[argi.indexOf('--czesc') + 1].split('/').map(Number) : null;
   const moja = n => !CZ || kadry.indexOf(n) % CZ[1] === CZ[0];
