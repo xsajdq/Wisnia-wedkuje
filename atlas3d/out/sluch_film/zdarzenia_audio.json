@@ -1,0 +1,71 @@
+{
+ "zdarzenia": [
+  {
+   "t": 0,
+   "typ": "plusk",
+   "gl": 1
+  },
+  {
+   "t": 0.3,
+   "typ": "pop",
+   "gl": 1
+  },
+  {
+   "t": 2,
+   "typ": "slizg",
+   "gl": 1
+  }
+ ],
+ "tla": [
+  {
+   "od": 0,
+   "do": 6.5,
+   "typ": "jezioro"
+  },
+  {
+   "od": 6.5,
+   "do": 15,
+   "typ": "jezioro"
+  },
+  {
+   "od": 15,
+   "do": 25,
+   "typ": "jezioro"
+  },
+  {
+   "od": 25,
+   "do": 36,
+   "typ": "jezioro"
+  },
+  {
+   "od": 36,
+   "do": 46.5,
+   "typ": "jezioro"
+  },
+  {
+   "od": 46.5,
+   "do": 60.5,
+   "typ": "jezioro"
+  },
+  {
+   "od": 60.5,
+   "do": 72,
+   "typ": "jezioro"
+  },
+  {
+   "od": 72,
+   "do": 78.5,
+   "typ": "jezioro"
+  },
+  {
+   "od": 78.5,
+   "do": 89,
+   "typ": "jezioro"
+  },
+  {
+   "od": 89,
+   "do": 97,
+   "typ": "jezioro"
+  }
+ ]
+}
