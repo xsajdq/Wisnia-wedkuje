@@ -6,7 +6,7 @@
 // → łódka z silnikiem odpływa od pomostu (płocie uciekają, okonie chwilę niespokojne, szczupak bez zmian) → łódka staje, wędkarz rzuca
 // → pomost: rady → zapowiedź.
 import { THREE, add, kam, postaw, wedkarz3d, okon3d, szczupak, plotka3d, karp3d, leszcz3d, karas3d, lin3d, klen3d, wzdrega3d, ukleja3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro,
-  pomost, LATO, etykieta, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, camera } from './silnik.js';
+  pomost, LATO, etykieta, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, camera, bezRoslin } from './silnik.js';
 import { REKWIZYTY } from './rekwizyty.js';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -43,6 +43,28 @@ const drogaLodzi = g => { const a = T_SIL(), b = T_STOP(); if (g <= a) return 0;
   const sB = ruch(b - a), u = Math.min(g - b, 3); return sB + V_LODZ * (u - u * u / 6); };   // hamowanie: v = V·(1 − u/3)
 const LODZ = g => [LB0[0], LB0[1] - drogaLodzi(g)];
 const silnikPracuje = g => g > T_SIL() && g < T_STOP() + 2.5;
+const LODZ_Y = g => .2 + .02 * Math.sin(g * 1.7) + .02 * (silnikPracuje(g) ? 1 : 0) * Math.sin(g * 23);
+const LODZ_PRZECHYL = g => { const v = silnikPracuje(g) ? Math.min(1, (drogaLodzi(g + .05) - drogaLodzi(g)) * 20) : 0; return .012 * Math.sin(g * 1.3) + .05 * Math.min(1, v / 1.7); };
+// ---------- wędkarz: z pomostu do łódki (sc. 6) – płynne obroty, chód z trapezowym profilem prędkości, krok nad burtą, klęknięcie ----------
+const T_WS = () => T(6, 16.4);                                   // start: odwraca się od wody
+const SIEDZ = [-.9, -.12, 0];                                    // miejsce w łódce (układ łódki: +x = dziób); kolana na dnie
+const PB = () => [WED[0] + .4, PMY, WED[2] + 1.6];              // koniec przejścia po pomoście, naprzeciw miejsca w łódce
+const trap = (u, f = .25) => { u = Math.max(0, Math.min(1, u)); const v = 1 / (1 - f);   // droga przy trapezowym profilu prędkości (rozpęd i hamowanie f)
+  return u < f ? v * u * u / (2 * f) : u > 1 - f ? 1 - v * (1 - u) ** 2 / (2 * f) : v * (u - f / 2); };
+const obrot = (a, b, u) => a + (b - a) * sm(Math.max(0, Math.min(1, u)));
+const T_WEJ = () => T_WS() + .7 + 2.0 + .5;                      // chwila postawienia nogi w łódce (od niej wędkarz jest częścią łódki)
+function BOHATER(g) {
+  const t0 = T_WS(), A = WED, B = PB(), kAB = Math.atan2(B[0] - A[0], B[2] - A[2]);
+  const t1 = t0 + .7, t2 = t1 + 2.0, t3 = t2 + .5, t4 = t3 + 1.0, t5 = t4 + 1.2;
+  const LAB = Math.hypot(B[0] - A[0], B[2] - A[2]), chodW = (a, b) => Math.max(0, Math.min(1, (g - a) / .3, (b - g) / .3)), nic = { chod: 0, krok: 0, kl: 0, korba: false };
+  if (g < t1) return { ...nic, p: A, kier: obrot(Math.PI, kAB, (g - t0) / .7) };                       // odwraca się od wody
+  if (g < t2) { const s = trap((g - t1) / 2.0); return { ...nic, p: [lerp(A[0], B[0], s), PMY, lerp(A[2], B[2], s)], kier: kAB, chod: chodW(t1, t2), krok: 2 * Math.PI * s * LAB / 1.1 }; }
+  if (g < t3) return { ...nic, p: B, kier: obrot(kAB, Math.PI / 2, (g - t2) / .5) };                 // obraca się ku łódce
+  if (g < t4) { const s = trap((g - t3) / 1.0, .35);                                                  // krok nad burtą (łukiem) – już w układzie łódki
+    return { ...nic, p: B, mix: s, luk: .22 * Math.sin(Math.PI * s), kier: Math.PI / 2, chod: chodW(t3, t4) * .7, krok: Math.PI * s }; }
+  const u = (g - t4) / 1.2;                                                                            // obrót ku dziobowi i klęknięcie
+  return { ...nic, lokal: SIEDZ, kier: obrot(Math.PI / 2, Math.PI, u), kl: sm(Math.max(0, Math.min(1, (u - .2) / .8))), korba: g > t5 + .4 && g > T(7, 1.4) };
+}
 
 // ---------- tory ryb (czas rzeczywisty, płynnie) ----------
 const OK = g => { const [qx, qy, qz] = Q(); return [qx - .26 + .05 * Math.sin(g * .21), qy - .05 + .02 * Math.sin(g * 1.3), qz + .03 * Math.sin(g * .17)]; };
@@ -50,7 +72,7 @@ const OK = g => { const [qx, qy, qz] = Q(); return [qx - .26 + .05 * Math.sin(g 
 const T_PL = () => T_SIL() + .6;
 const drogaPloci = g => { const u = g - T_PL(), e = u <= 0 ? 0 : u <= 1.2 ? u * u / 2.4 : u <= 5 ? u - .6 : u <= 7 ? 4.4 + (u - 5) - (u - 5) ** 2 / 4 : 5.4;   // zryw ok. 5 s, potem płynnie zwalnia
   return .08 * g + .52 * e; };
-const PL0 = () => { const q = Q(); return [q[0] + .5, q[1] - .1, q[2] - 1.2]; };
+const PL0 = () => { const q = Q(); return [q[0] + .5, q[1] - .1, q[2] - 1.9]; };   // za kamerą ze sceny 3 (nie wpada w obiektyw)
 const PL = g => { const p = PL0(), s = drogaPloci(g) - .08 * T(4, 3); return [p[0] + s, p[1] + .03 * Math.sin(g * .7), p[2] - .25 * Math.sin(s * .25)]; };
 const KA = g => { const p = PL0(), x = p[0] + .08 * (g - T(4, 3)) + .45 - 2.4 * (1 - sm((g - T(4, 1.2)) / 4.4)); return [x, Math.max(TEREN(x, p[2] - .45) + .2, p[1] - .14), p[2] - .45]; };   // karp tuż za płociami – wpływa w kadr z lewej przy słowie „Karp”, płynie z ławicą (+x), płynnie zwalnia
 const SZCZ = g => { const { WE, yWE } = miejsca(), u = g - T(5, 0); return [WE[0] - .35 + .03 * u, yWE + .55 + .02 * Math.sin(g * .9), WE[1] + .2]; };
@@ -84,12 +106,12 @@ function klucze() {
     [T(7, 1.0), ...lodz(T(7, 1.0), [6.4, .12, -2.2], [0, .15, -1.2])],                     // 7: łódka odpływa – kamera z boku, pół na pół
     ...[3.5, 6, 8.5].map(t => [T(7, t), ...lodz(T(7, t), [6.6, .06, -2.4 + .1 * t], [0, -.32, -.8])]),
     [T(7, D[6]), ...lodz(T(7, D[6]), [6.8, .06, -1.6], [0, -.32, -.6])],
-    [T(8, 2.2), ...lodz(T(8, 2.2), [4.2, .9, -3.2], [0, .7, 0])],                         // 8: łódka stoi, wędkarz rzuca
-    [T(8, D[7]), ...lodz(T(8, D[7]), [4.0, .9, -3.0], [0, .7, 0])],
-    [T(9, 3.2), [px + 4.4, 1.5, pz - 6.4], [px + 1.4, 1.2, pz + .3], [px + 6, 3, pz - 9]],   // 9: z powrotem na pomost – rady
-    [T(9, D[8]), [px + 4.2, 1.45, pz - 6.1], [px + 1.4, 1.2, pz + .3]],
-    [T(10, 1.4), [px + 4.6, 1.3, pz - 6.2], [px + 1.6, 1.15, pz + .4]],                   // 10: zapowiedź
-    [T(10, D[9]), [px + 4.4, 1.3, pz - 6.0], [px + 1.6, 1.15, pz + .4]],
+    [T(8, 2.2), ...lodz(T(8, 2.2), [4.4, .95, -2.6], [0, .7, .55])],                         // 8: łódka stoi, wędkarz rzuca
+    [T(8, D[7]), ...lodz(T(8, D[7]), [4.3, .95, -2.5], [0, .7, .55])],
+    [T(9, 3.2), ...lodz(T(9, 3.2), [4.9, 1.3, -3.3], [0, .62, .6])],                   // 9: wędkarz w łódce (silnik wyłączony) – rady
+    [T(9, D[8]), ...lodz(T(9, D[8]), [4.7, 1.28, -3.1], [0, .62, .6])],
+    [T(10, 1.4), ...lodz(T(10, 1.4), [4.3, 1.2, -2.7], [0, .7, .65])],                  // 10: zapowiedź
+    [T(10, D[9]), ...lodz(T(10, D[9]), [4.2, 1.2, -2.6], [0, .7, .65])],
   ];
 }
 const herm = (K, g, j) => {
@@ -171,12 +193,12 @@ function UJECIE(n) {
   JEZIORO(); ujecie(S0[n - 1]);
   const m = miejsca(), q = Q();
   KL = klucze(); const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 50, sciezka: CAM });
-  const ob = [[px, pz - 2], [px, pz - 2], [q[0], q[2]], [q[0] + 2, q[2] - 1], m.WE, [q[0], q[2]], [LB0[0], LB0[1] - 8], [LB0[0], LB0[1] - 16], [px, pz - 1], [px, pz - 1]][n - 1];
+  const ob = [[px, pz - 2], [px, pz - 2], [q[0], q[2]], [q[0] + 2, q[2] - 1], m.WE, [q[0], q[2]], [LB0[0], LB0[1] - 8], [LB0[0], LB0[1] - 16], [LB0[0], LB0[1] - 20], [LB0[0], LB0[1] - 20]][n - 1];
   ustawObszar(...ob); babelki(); mul(); promienie(6, .3); kregi();
+  { const P = PL0(); bezRoslin(P[0] - .6, P[0] + 3.2, P[2] + .3, P[2] + 2.4); }   // tor kamery w sc. 4 (płocie z przodu) – bez liści przy obiektywie; we wszystkich scenach, żeby nic nie znikało
 
   // wędkarz na pomoście (koniec odc. 3): wędka w prawej, lewa przy korbce; w sc. 1–2 mówi (fale głosu)
-  { const st = { mina: n === 10 ? 'zdziwiony' : 'zadowolony', korba: true, obrotyKorby: 0, ulozP: 'gora', ulozL: 'gw', chwytL: .9, chwytP: .95, wzdluzP: true };
-    postaw(wedkarz3d(1.9, { kierunek: Math.PI, st }), ...WED); }
+  // (wędkarz: patrz niżej, przy łódce – ta sama postać przez cały film, w sc. 6 przechodzi z pomostu do łódki)
   if (n <= 2) for (let t = .4; t < D[0] + D[1]; t += .75) falaGlosu(t);
 
   // okoń-bohater przed pomostem
@@ -193,7 +215,7 @@ function UJECIE(n) {
   // ławica płoci i karp (sc. 4); w sc. 7 płocie przyspieszają po odpaleniu silnika
   for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.32, .1, .12, 1.1], [-.3, -.08, .2, 2.3], [.6, -.05, -.1, .7], [-.55, .12, -.05, 1.8], [.15, -.18, .35, 2.9], [.9, .08, .25, 3.6]]) {
     const r = postaw(plotka3d(.11), ...PL(S0[n - 1])); r.userData.ruch = g => { const p = PL(g); return { x: p[0] + dx + .05 * Math.sin(g * .9 + f), y: p[1] + dy + .03 * Math.sin(g * 1.3 + f), z: p[2] + dz, patrzNa: [p[0] + 3, p[2] + dz] }; }; }
-  { const k = postaw(karp3d(.2), ...KA(S0[n - 1])); k.userData.ruch = g => { const p = KA(g); return { x: p[0], y: p[1] + .02 * Math.sin(g), z: p[2], patrzNa: [p[0] + 2, p[2]] }; }; }
+  if (n >= 4) { const k = postaw(karp3d(.2), ...KA(S0[n - 1])); k.userData.ruch = g => { const p = KA(g); return { x: p[0], y: p[1] + .02 * Math.sin(g), z: p[2], patrzNa: [p[0] + 2, p[2]] }; }; }
 
 
   // ---------- inne gatunki (decyzja użytkownika: nie tylko okoń i szczupak; ryba nazwana w lektorze wpływa w kadr przy swoim słowie) ----------
@@ -204,7 +226,7 @@ function UJECIE(n) {
   // pod pomostem (sc. 1–3, 6, 9–10): ławica ukleji pod taflą, wzdręgi przy roślinach, kleń
   if (n !== 7 && n !== 8) {   // tło pod pomostem – poza trasą łódki (sc. 7–8 mają własne ryby na trasie)
   for (let i = 0; i < 6; i++) plyw(postaw(ukleja3d(.075), ...Q()), elipsa([q[0] + 1.4 + .25 * Math.sin(i * 2.1), -.34 - .05 * (i % 3), q[2] - 2.6 + .2 * Math.cos(i * 1.7)], 1.3, .55, .16, i * .09, .02), .3);
-  for (const [dx, dz, f] of [[-1.9, -1.0, 0], [-1.6, -1.35, .5], [-2.2, -.7, 1.1]]) plyw(postaw(wzdrega3d(.1), ...Q()), elipsa([q[0] + dx, -.5, q[2] + dz], .45, .25, .12, f, .03), .25);
+  for (const [dx, dz, f] of [[-2.9, .2, 0], [-2.6, -.15, .5], [-3.2, .5, 1.1]]) plyw(postaw(wzdrega3d(.1), ...Q()), elipsa([q[0] + dx, -.5, q[2] + dz], .45, .25, .12, f, .03), .25);
   plyw(postaw(klen3d(.17), ...Q()), elipsa([q[0] + 2.2, q[1] - .1, q[2] - 3.6], 1.6, .7, .07, 2.0, .04), .3); }
   // sc. 4 – inne karpiowate (też mają aparat Webera) przy dnie za płociami: leszcze, karaś, lin; dryfują razem z kadrem
   if (n === 4) { const P0 = PL0(), dr = g => .07 * (g - T(4, 0));
@@ -228,18 +250,27 @@ function UJECIE(n) {
   // łódka przy pomoście z silnikiem zaburtowym; w sc. 7 odpływa, w sc. 8 stoi, a wędkarz w niej rzuca
   { const lb = wstaw(REKWIZYTY.lodz({ wiosla: false }), LB0[0], LB0[1], { y: .2, rot: Math.PI / 2, cienie: false }); lb.rotation.order = 'YXZ';   // dziób w stronę −z (jezioro)
     const sil = silnikZaburtowy(); sil.position.set(-1.86, .12, 0); lb.add(sil);
-    anim.push(g => { const [x, z] = LODZ(g), pr = silnikPracuje(g) ? 1 : 0, v = pr ? Math.min(1, drogaLodzi(g + .05) - drogaLodzi(g)) * 20 : 0;
-      lb.position.x = x; lb.position.z = z; lb.position.y = .2 + .02 * Math.sin(g * 1.7) + .02 * pr * Math.sin(g * 23);
-      lb.rotation.z = .012 * Math.sin(g * 1.3) + .05 * Math.min(1, v / 1.7); sil.userData.sruba.rotation.x = pr ? g * 60 : 0; });
-    if (n >= 7 && n <= 8) { const st = { mina: 'skupiony', korba: true, obrotyKorby: n === 8 ? .8 : 0, ulozP: 'gora', ulozL: 'gw', chwytL: .9, chwytP: .95, wzdluzP: true };
-      const w = postaw(wedkarz3d(1.9, { siedzi: true, kierunek: Math.PI, st }), LB0[0], 0, LB0[1] + .9);
-      w.userData.ruch = g => { const [x, z] = LODZ(g); return { x, y: .02 * Math.sin(g * 1.7), z: z + .9 }; }; } }
+    const ruchLodzi = g => { const [x, z] = LODZ(g);
+      lb.position.set(x, LODZ_Y(g), z); lb.rotation.z = LODZ_PRZECHYL(g); sil.userData.sruba.rotation.x = silnikPracuje(g) ? g * 60 : 0; };
+    ruchLodzi.dwa = true; anim.push(ruchLodzi);   // .dwa: łódka ustawiona PRZED postaciami – wędkarz w łódce bez opóźnienia o klatkę
+
+    // wędkarz: ta sama postać przez cały film (bez teleportów). Do T_WS stoi na końcu pomostu; potem odwraca się, idzie po pomoście,
+    // przechodzi do łódki, obraca się ku dziobowi i klęka. Od wejścia do łódki jest jej dzieckiem – kołysze się i przechyla razem z nią.
+    const st = { mina: n === 10 ? 'zdziwiony' : 'zadowolony', korba: false, obrotyKorby: n === 8 ? .8 : 0, ulozP: 'gora', ulozL: 'gw', chwytL: .9, chwytP: .95, wzdluzP: true, kleczy: 0, chod: 0, krok: 0 };
+    const w = postaw(wedkarz3d(1.9, { kierunek: Math.PI, st }), ...WED);
+    const stan = g => BOHATER(g), naLodz = (g, p) => V3(...p).applyMatrix4(new THREE.Matrix4().compose(V3(LODZ(g)[0], LODZ_Y(g), LODZ(g)[1]),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, LODZ_PRZECHYL(g), 'YXZ')), V3(1, 1, 1)).invert());
+    w.userData.ruch = g => { const b = stan(g), p = b.lokal ? V3(...b.lokal) : b.mix !== undefined ? naLodz(g, b.p).lerp(V3(...SIEDZ), b.mix).add(V3(0, b.luk, 0)) : w.parent === lb ? naLodz(g, b.p) : V3(...b.p); return { x: p.x, y: p.y, z: p.z }; };
+    const ustawW = g => { const b = stan(g), wLodzi = g >= T_WEJ();
+      if (wLodzi && w.parent !== lb) lb.add(w); else if (!wLodzi && w.parent === lb) w.parent.remove(w), lb.parent.add(w);
+      w.userData.kierunek = wLodzi ? b.kier - Math.PI / 2 : b.kier; st.chod = b.chod; st.krok = b.krok; st.kleczy = b.kl; st.korba = b.korba; };
+    ustawW.dwa = true; anim.push(ustawW); }
 
   // drgania (sc. 6): tupnięcie na pomoście → kręgi wokół pali; pudełko upuszczone w łódce → kręgi wokół burty
   if (n === 6) { const zb = (() => { let z = pz + 1; while (z < 21 && TEREN(px + 2.6, z) < -.12) z += .05; return z - .3; })();   // brzeg przy pomoście: kroki i gałąź
     falaDrgan(px + 2.6, -.08, zb, T(6, 7.0), { rMax: 2.4 }); falaDrgan(px + 3.4, -.08, zb, T(6, 8.0), { rMax: 2.4 });
     for (const [x, z] of PAL) falaDrgan(x, -.45, z, T(6, 9.3)); falaDrgan(LB0[0], -.3, LB0[1], T(6, 10.6), { rMax: 2.2 }); }
-  if (n >= 9) wazka(px + 1.5, 1.3, pz - 2.5);
+  if (n >= 9) { const [bx, bz] = LODZ(T(9, 0)); wazka(bx + 1.4, 1.3, bz - 1.6); }
   return {};
 }
 
@@ -282,8 +313,8 @@ const UCHO_B = `<svg class="pan" viewBox="0 0 810 380" data-od="13.0" data-do="2
 // panel C: słoje przyrostu na otolicie – po nich liczy się wiek ryby (Otolith, Wikipedia)
 const UCHO_C = `<svg class="pan" viewBox="0 0 810 380" data-od="27.8" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">
   <ellipse cx="300" cy="190" rx="230" ry="150" fill="#f4ead2" stroke="#241726" stroke-width="7"/>
-  ${[1, 2, 3, 4, 5, 6].map(i => `<ellipse cx="${300 - i * 4}" cy="190" rx="${30 + i * 32}" ry="${20 + i * 21}" fill="none" stroke="#a88f62" stroke-width="${i % 2 ? 6 : 3}" data-od="${(28.6 + i * .25).toFixed(2)}"/>`).join('')}
-  <circle cx="296" cy="190" r="10" fill="#7d6e4e"/>
+  ${[1, 2, 3, 4, 5, 6].map(i => `<ellipse cx="300" cy="190" rx="${22 + i * 33}" ry="${15 + i * 22}" fill="none" stroke="#a88f62" stroke-width="${i % 2 ? 6 : 3}" data-od="${(28.6 + i * .25).toFixed(2)}"/>`).join('')}
+  <ellipse cx="300" cy="190" rx="13" ry="9" fill="#7d6e4e"/>
   <g fill="#241726" stroke="#fffdf6" stroke-width="8" paint-order="stroke">
     <text x="600" y="150" font-size="44" data-od="29.3">SŁOJE</text><text x="600" y="194" font-size="28" data-od="29.3">jak w drzewie</text>
     <text x="600" y="262" font-size="40" fill="#b3192b" data-od="32.0">= WIEK RYBY</text></g></svg>`;
@@ -360,17 +391,17 @@ const SC = {
   5: () => { UJECIE(5); return `<h1 style="top:250px" data-od="1.0">Bez<br><span>wzmacniacza</span></h1>
       <div class="chip" style="top:520px" data-od="1.4">OKOŃ · SZCZUPAK</div>
       <div class="kafle2" style="top:1020px">
-        <div class="ok" data-od="5.4"><span>Karp</span><b>500–1000 Hz</b><small>najlepszy słuch · słyszy kilka tysięcy Hz</small></div>
-        <div class="zle" data-od="6.6"><span>Okoń</span><b>100–300 Hz</b><small>najlepszy słuch · dużo mniej czuły</small></div></div>
+        <div class="ok" data-od="5.4"><span>Karp</span><small>najlepiej słyszy</small><b>500–1000 Hz</b><small>bardzo czuły · słyszy do kilku tysięcy Hz</small></div>
+        <div class="zle" data-od="6.6"><span>Okoń</span><small>najlepiej słyszy</small><b>100–300 Hz</b><small>tylko niskie tony · dużo mniej czuły</small></div></div>
       ${zr('Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542 (Uniwersytet Wiedeński)')}`; },
   6: () => { UJECIE(6); return `<div class="chip" style="top:250px" data-od="2.6">ruch wody · drgania · poniżej 100 Hz</div>
-      <div class="kafle2 cztery" style="top:1060px">
-        <div data-od="7.0"><img src="/atlas3d/ikony/stopa.svg"><span>kroki</span><small>na brzegu</small></div>
-        <div data-od="8.0"><img src="/atlas3d/ikony/galaz.svg"><span>gałąź</span><small>trzask pod butem</small></div>
-        <div data-od="9.3"><img src="/atlas3d/ikony/pomost.svg"><span>tupnięcie</span><small>na pomoście</small></div>
-        <div data-od="10.6"><img src="/atlas3d/ikony/pudelko.svg"><span>pudełko</span><small>w łódce</small></div></div>
-      <div class="uwaga" style="top:1268px" data-od="13.6">drgania idą przez ziemię, pale i burtę prosto do wody</div>
-      <div class="uwaga" style="top:1378px;font-size:30px;border-left-color:#9aa3ad" data-od="17.3">nikt dokładnie nie zmierzył, jak bardzo płoszą ryby</div>${zr('Lateral line · Fish anatomy (Wikipedia) · Hawkins, Hazelwood, Popper, Macey 2021, JASA 149: 2782')}`; },
+      <div class="kafle2 cztery" style="top:1040px">
+        <div data-od="7.0"><img src="/atlas3d/ikony/stopa.svg"><i><span>kroki</span><small>na brzegu</small></i></div>
+        <div data-od="8.0"><img src="/atlas3d/ikony/galaz.svg"><i><span>gałąź</span><small>trzask pod butem</small></i></div>
+        <div data-od="9.3"><img src="/atlas3d/ikony/pomost.svg"><i><span>tupnięcie</span><small>na pomoście</small></i></div>
+        <div data-od="10.6"><img src="/atlas3d/ikony/pudelko.svg"><i><span>pudełko</span><small>w łódce</small></i></div></div>
+      <div class="uwaga" style="top:340px" data-od="13.6">drgania idą przez ziemię, pale i burtę prosto do wody</div>
+      <div class="uwaga" style="top:470px;font-size:30px;border-left-color:#9aa3ad" data-od="17.3">nikt dokładnie nie zmierzył, jak bardzo płoszą ryby</div>${zr('Lateral line · Fish anatomy (Wikipedia) · Hawkins, Hazelwood, Popper, Macey 2021, JASA 149: 2782')}`; },
   7: () => { UJECIE(7); return `<div class="chip" data-od="1.2">DANIA · NADAJNIKI NA RYBACH</div>
       <div class="kafle2 trzy" style="top:1250px">
         <div class="zle" data-od="5.6"><span>Płoć</span><b>szybciej</b><small>zaraz po starcie silnika</small></div>
@@ -387,4 +418,4 @@ const SC = {
       <div class="opis" style="top:1290px" data-od="4.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 10, tytul: 'RYBIA NAUKA <b>#04</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
-  kadry: [[1, 5], [2, 12], [3, 11], [3, 22], [3, 32.5], [4, 11], [4, 20], [4, 24], [5, 8], [6, 3], [6, 12], [6, 19], [7, 6], [7, 11.5], [8, 4], [9, 9], [10, 6], [4, 3.6], [5, 2.6], [7, 8.6], [7, 11]] });
+  kadry: [[1, 5], [2, 12], [3, 11], [3, 22], [3, 32.5], [4, 11], [4, 20], [4, 24], [5, 8], [6, 3], [6, 12], [6, 18.2], [7, 6], [7, 11.5], [8, 4], [9, 9], [10, 6], [4, 3.6], [5, 2.6], [7, 8.6], [7, 11]] });

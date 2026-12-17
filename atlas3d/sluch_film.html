@@ -97,8 +97,12 @@
   .tablica .krok { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; padding: 0 20px; }
   .tablica .krok b { flex: none; width: 50px; height: 50px; border-radius: 50%; background: #241726; color: #ffd400; display: grid; place-items: center; font: 400 30px/1 Anton; }
   .tablica .krok span { font: 800 27px/1.15 Inter; color: #241726; }
-  .kafle2.cztery { gap: 10px; } .kafle2.cztery > div { padding: 10px 4px 12px; } .kafle2.cztery > div img { width: 64px; height: 64px; }
-  .kafle2.cztery > div span { font-size: 32px; } .kafle2.cztery > div small { font-size: 18px; }
+  /* 4 kafle w siatce 2×2: duża ikona z lewej, nazwa i podpis z prawej (bez pustego miejsca) */
+  .kafle2.cztery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .kafle2.cztery > div { flex-direction: row; justify-content: flex-start; text-align: left; gap: 14px; padding: 12px 14px; }
+  .kafle2.cztery > div img { width: 104px; height: 104px; flex: none; }
+  .kafle2.cztery > div > i { display: flex; flex-direction: column; font-style: normal; gap: 2px; min-width: 0; }
+  .kafle2.cztery > div span { font-size: 40px; } .kafle2.cztery > div small { font-size: 21px; }
 </style>
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
 </head>
