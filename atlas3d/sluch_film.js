@@ -5,7 +5,7 @@
 // → okoń z boku (linia boczna) → pale pomostu i łódka przy pomoście: drgania idą prosto do wody
 // → łódka z silnikiem odpływa od pomostu (płocie uciekają, okonie chwilę niespokojne, szczupak bez zmian) → łódka staje, wędkarz rzuca
 // → pomost: rady → zapowiedź.
-import { THREE, add, kam, postaw, wedkarz3d, okon3d, szczupak, plotka3d, karp3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro,
+import { THREE, add, kam, postaw, wedkarz3d, okon3d, szczupak, plotka3d, karp3d, leszcz3d, karas3d, lin3d, klen3d, wzdrega3d, ukleja3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro,
   pomost, LATO, etykieta, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, camera } from './silnik.js';
 import { REKWIZYTY } from './rekwizyty.js';
 
@@ -52,7 +52,7 @@ const drogaPloci = g => { const u = g - T_PL(), e = u <= 0 ? 0 : u <= 1.2 ? u * 
   return .08 * g + .52 * e; };
 const PL0 = () => { const q = Q(); return [q[0] + .5, q[1] - .1, q[2] - 1.2]; };
 const PL = g => { const p = PL0(), s = drogaPloci(g) - .08 * T(4, 3); return [p[0] + s, p[1] + .03 * Math.sin(g * .7), p[2] - .25 * Math.sin(s * .25)]; };
-const KA = g => { const q = Q(); return [q[0] + 3.4 - .04 * (g - T(4, 0)), TEREN(q[0] + 3.4, q[2] - .6) + .35, q[2] - .6]; };   // karp przy dnie
+const KA = g => { const p = PL0(), x = p[0] + .08 * (g - T(4, 3)) + .45 - 2.4 * (1 - sm((g - T(4, 1.2)) / 4.4)); return [x, Math.max(TEREN(x, p[2] - .45) + .2, p[1] - .14), p[2] - .45]; };   // karp tuż za płociami – wpływa w kadr z lewej przy słowie „Karp”, płynie z ławicą (+x), płynnie zwalnia
 const SZCZ = g => { const { WE, yWE } = miejsca(), u = g - T(5, 0); return [WE[0] - .35 + .03 * u, yWE + .55 + .02 * Math.sin(g * .9), WE[1] + .2]; };
 
 // ---------- kamera ----------
@@ -80,7 +80,7 @@ function klucze() {
     [T(6, 5.6), ...QQ([.05, .03, -1.0], [-.22, -.05, 0])],
     [T(6, 7.6), [px + 7.4, .2, pz - 6.6], [px + .3, .6, pz + 1.0]],
     [T(6, 14), [px + 7.6, .2, pz - 6.4], [px + .6, .55, pz + 2.0]],                     //   pale pomostu i łódka – pół na pół
-    [T(6, D[5]), [px + 7.5, .2, pz - 6.2], [px + .7, .55, pz + 2.2]],
+    [T(6, D[5] - 1.4), [px + 7.5, .2, pz - 6.2], [px + .7, .55, pz + 2.2]],
     [T(7, 1.0), ...lodz(T(7, 1.0), [6.4, .12, -2.2], [0, .15, -1.2])],                     // 7: łódka odpływa – kamera z boku, pół na pół
     ...[3.5, 6, 8.5].map(t => [T(7, t), ...lodz(T(7, t), [6.6, .06, -2.4 + .1 * t], [0, -.32, -.8])]),
     [T(7, D[6]), ...lodz(T(7, D[6]), [6.8, .06, -1.6], [0, -.32, -.6])],
@@ -193,7 +193,34 @@ function UJECIE(n) {
   // ławica płoci i karp (sc. 4); w sc. 7 płocie przyspieszają po odpaleniu silnika
   for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.32, .1, .12, 1.1], [-.3, -.08, .2, 2.3], [.6, -.05, -.1, .7], [-.55, .12, -.05, 1.8], [.15, -.18, .35, 2.9], [.9, .08, .25, 3.6]]) {
     const r = postaw(plotka3d(.11), ...PL(S0[n - 1])); r.userData.ruch = g => { const p = PL(g); return { x: p[0] + dx + .05 * Math.sin(g * .9 + f), y: p[1] + dy + .03 * Math.sin(g * 1.3 + f), z: p[2] + dz, patrzNa: [p[0] + 3, p[2] + dz] }; }; }
-  { const k = postaw(karp3d(.2), ...KA(S0[n - 1])); k.userData.ruch = g => { const p = KA(g); return { x: p[0], y: p[1] + .02 * Math.sin(g), z: p[2], patrzNa: [p[0] - 2, p[2]] }; }; }
+  { const k = postaw(karp3d(.2), ...KA(S0[n - 1])); k.userData.ruch = g => { const p = KA(g); return { x: p[0], y: p[1] + .02 * Math.sin(g), z: p[2], patrzNa: [p[0] + 2, p[2]] }; }; }
+
+
+  // ---------- inne gatunki (decyzja użytkownika: nie tylko okoń i szczupak; ryba nazwana w lektorze wpływa w kadr przy swoim słowie) ----------
+  // plyw: tor fn(g) → pozycja; ryba zawsze w wodzie (nad dnem, pod taflą), głową w kierunku ruchu (kierunek z toru 0,4 s naprzód)
+  const plyw = (r, fn, h = .18) => { r.userData.ruch = g => { const k = p => { const yb = TEREN(p[0], p[2]); return [p[0], Math.min(-.28, Math.max(yb + h, p[1])), p[2]]; };
+    const a = k(fn(g)), b = fn(g + .4), dx = b[0] - a[0], dz = b[2] - a[2], d = Math.hypot(dx, dz) || 1e-6; return { x: a[0], y: a[1], z: a[2], patrzNa: [a[0] + 3 * dx / d, a[2] + 3 * dz / d] }; }; return r; };
+  const elipsa = (c, rx, rz, w, f, dy = 0) => g => [c[0] + rx * Math.cos(w * g + f), c[1] + dy * Math.sin(1.3 * g + f), c[2] + rz * Math.sin(w * g + f)];
+  // pod pomostem (sc. 1–3, 6, 9–10): ławica ukleji pod taflą, wzdręgi przy roślinach, kleń
+  if (n !== 7 && n !== 8) {   // tło pod pomostem – poza trasą łódki (sc. 7–8 mają własne ryby na trasie)
+  for (let i = 0; i < 6; i++) plyw(postaw(ukleja3d(.075), ...Q()), elipsa([q[0] + 1.4 + .25 * Math.sin(i * 2.1), -.34 - .05 * (i % 3), q[2] - 2.6 + .2 * Math.cos(i * 1.7)], 1.3, .55, .16, i * .09, .02), .3);
+  for (const [dx, dz, f] of [[-1.9, -1.0, 0], [-1.6, -1.35, .5], [-2.2, -.7, 1.1]]) plyw(postaw(wzdrega3d(.1), ...Q()), elipsa([q[0] + dx, -.5, q[2] + dz], .45, .25, .12, f, .03), .25);
+  plyw(postaw(klen3d(.17), ...Q()), elipsa([q[0] + 2.2, q[1] - .1, q[2] - 3.6], 1.6, .7, .07, 2.0, .04), .3); }
+  // sc. 4 – inne karpiowate (też mają aparat Webera) przy dnie za płociami: leszcze, karaś, lin; dryfują razem z kadrem
+  if (n === 4) { const P0 = PL0(), dr = g => .07 * (g - T(4, 0));
+    for (const [dx, dz, f] of [[-.4, -1.6, 0], [.5, -2.1, 1.4]]) plyw(postaw(leszcz3d(.2), ...Q()), g => [P0[0] + dx + dr(g) + .25 * Math.sin(.2 * g + f), P0[1] - .05, P0[2] + dz + .1 * Math.sin(.3 * g + f)], .28);
+    plyw(postaw(karas3d(.13), ...Q()), g => [P0[0] - 1.0 + dr(g) + .2 * Math.sin(.25 * g), P0[1] - .1, P0[2] - 1.3], .22);
+    plyw(postaw(lin3d(.14), ...Q()), g => [P0[0] + 1.2 + .8 * dr(g), P0[1] - .12, P0[2] - 1.5 + .1 * Math.sin(.2 * g)], .2); }
+  // sc. 5 – przy słowie „Okoń” obok szczupaka w roślinach przepływa okoń
+  { const { WE, yWE } = miejsca(); plyw(postaw(okon3d(.19), ...Q()), g => [WE[0] - 2.0 + 1.45 * sm((g - T(5, .6)) / 4.5) + .03 * (g - T(5, 0)), yWE + .4 + .03 * Math.sin(g), WE[1] + .45], .3); }
+  // sc. 7 – kamera jedzie z łódką i mija ryby w momencie ich nazwy: okonie (krążą żywiej – pierwsza godzina), dalej szczupak stoi bez zmian
+  { const miej = t => { const [x, z] = LODZ(T(7, t)); return [x + 2.5, z - 1.3]; }, [ox, oz] = miej(8.4), [sx, sz2] = miej(10.9);
+    for (const [dx, dz, f] of [[0, 0, 0], [.5, -.4, 2.1], [-.4, .35, 4.2]]) plyw(postaw(okon3d(.19), ox + dx, -.5, oz + dz), elipsa([ox + dx, -.42, oz + dz], .45, .3, .55, f, .05), .3);
+    // ławica płoci na trasie łódki: po odpaleniu silnika płynnie przyspiesza (0,1 → 0,5 m/s, ciągła prędkość) – kamera mija ją przy słowie „Płocie”
+    { const [cx0, cz] = miej(5.6), cx = cx0 + 1.0, dr = g => { const u = g - T(7, 1.6); return u <= 0 ? .1 * u : .1 * u + .4 * (u - 1.5 * (1 - Math.exp(-u / 1.5))); }, d0 = dr(T(7, 5.6));
+      for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.3, .08, .15, 1.1], [-.28, -.06, .22, 2.3], [.55, -.04, -.12, .7], [-.5, .1, -.08, 1.8], [.15, -.12, .33, 2.9]])
+        plyw(postaw(plotka3d(.1), cx, -.5, cz), g => [cx + dx + .04 * Math.sin(.9 * g + f), -.45 + dy, cz + d0 - dr(g) + dz], .3); }   // uciekają przed łódką w poprzek kadru (−z)
+    plyw(postaw(szczupak(.15, { mina: 'spokojny' }), sx, -.5, sz2), g => [sx + .03 * (g - T(7, 0)) - .3, -.42, sz2], .3); }
 
   // szczupak w roślinach (sc. 5; w sc. 7 bez zmian – stoi w tym samym miejscu)
   const sz = postaw(szczupak(.16, { mina: 'spokojny' }), ...SZCZ(S0[n - 1])); sz.userData.ruch = g => { const p = SZCZ(g); return { x: p[0], y: p[1], z: p[2] }; };
@@ -345,7 +372,7 @@ const SC = {
       <div class="uwaga" style="top:1268px" data-od="13.6">drgania idą przez ziemię, pale i burtę prosto do wody</div>
       <div class="uwaga" style="top:1378px;font-size:30px;border-left-color:#9aa3ad" data-od="17.3">nikt dokładnie nie zmierzył, jak bardzo płoszą ryby</div>${zr('Lateral line · Fish anatomy (Wikipedia) · Hawkins, Hazelwood, Popper, Macey 2021, JASA 149: 2782')}`; },
   7: () => { UJECIE(7); return `<div class="chip" data-od="1.2">DANIA · NADAJNIKI NA RYBACH</div>
-      <div class="kafle2 trzy" style="top:1050px">
+      <div class="kafle2 trzy" style="top:1250px">
         <div class="zle" data-od="5.6"><span>Płoć</span><b>szybciej</b><small>zaraz po starcie silnika</small></div>
         <div class="sred" data-od="8.2"><span>Okoń</span><b>żywiej</b><small>tylko 1. godzinę</small></div>
         <div class="ok" data-od="10.8"><span>Szczupak</span><b>bez zmian</b><small>&nbsp;</small></div></div>
@@ -360,4 +387,4 @@ const SC = {
       <div class="opis" style="top:1290px" data-od="4.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 10, tytul: 'RYBIA NAUKA <b>#04</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
-  kadry: [[1, 5], [2, 12], [3, 11], [3, 22], [3, 32.5], [4, 11], [4, 20], [4, 24], [5, 8], [6, 3], [6, 12], [6, 19], [7, 5], [7, 11.5], [8, 4], [9, 9], [10, 6]] });
+  kadry: [[1, 5], [2, 12], [3, 11], [3, 22], [3, 32.5], [4, 11], [4, 20], [4, 24], [5, 8], [6, 3], [6, 12], [6, 19], [7, 6], [7, 11.5], [8, 4], [9, 9], [10, 6], [4, 3.6], [5, 2.6], [7, 8.6], [7, 11]] });
