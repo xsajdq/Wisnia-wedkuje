@@ -8,24 +8,24 @@ Lektor: `data/nauka/sluch.json`.
    Źródła: wiki_akustyka, wiki_dzwiek, wiki_gestosc, godin
 2. (tafla) Bo dla dźwięku tafla wody to lustro. Woda jest ponad osiemset razy gęstsza od powietrza, a dźwięk biegnie w niej ponad cztery razy szybciej. Razem to ponad trzy tysiące razy większy opór akustyczny, więc prawie cały dźwięk się odbija.
    Źródła: wiki_akustyka, wiki_dzwiek, wiki_gestosc, godin
-3. (ucho) A to, co przejdzie, ryba słyszy po swojemu. Nie ma ucha zewnętrznego ani środkowego, tylko wewnętrzne. Leżą w nim kamyczki, otolity. Gdy dźwięk kołysze rybą, cięższy kamyczek się spóźnia, a czułe komórki to wyczuwają.
-   Źródła: wiki_anatomia, wiki_zmysly, wiki_otolit
-4. (weber) Tylko że nie każda ryba słyszy tak samo. Karp i płoć mają aparat Webera: drobne kosteczki od pęcherza pławnego do ucha. Pęcherz działa jak wzmacniacz, więc karp słyszy nawet kilka tysięcy herców.
-   Źródła: wiki_weber, wiki_ostario, amoser
+3. (ucho) A to, co przejdzie, ryba słyszy po swojemu. Nie ma ucha zewnętrznego ani środkowego, tylko wewnętrzne, schowane w czaszce. Ciało ryby ma prawie taką gęstość jak woda, więc dźwięk przechodzi przez nie na wylot. Jak więc go usłyszeć? W uchu leżą kamyczki, otolity, dużo gęstsze od reszty ciała. Gdy fala kołysze rybą, cięższy kamyczek przez bezwładność się spóźnia. Pod nim stoją czułe komórki z rzęskami. Kamyczek przesuwa się względem nich, rzęski się wyginają, a komórki zamieniają ten ruch w sygnał dla mózgu. A ciekawostka: na otolitach przybywa słojów jak w drzewie i po nich naukowcy liczą wiek ryby.
+   Źródła: wiki_anatomia, dosits, wiki_otolit, wiki_rzeski
+4. (weber) Tylko że nie każda ryba słyszy tak samo. Karp i płoć mają w brzuchu pęcherz pławny, czyli worek z gazem. A gaz łatwo się ściska. Gdy przychodzi fala dźwięku, pęcherz kurczy się i rozszerza, trochę jak membrana głośnika. Z uchem łączą go cztery drobne kosteczki, które powstały z pierwszych kręgów. To aparat Webera. Kosteczki przenoszą drgania pęcherza prosto do ucha. Działa to jak wzmacniacz, więc karp słyszy bardzo ciche dźwięki, aż do kilku tysięcy herców.
+   Źródła: dosits, wiki_pecherz, wiki_weber, wiki_ostario, amoser
 5. (drapiezniki) A drapieżniki? Okoń i szczupak takiego wzmacniacza nie mają. W badaniach z Wiednia okoń był dużo mniej czuły niż karp i najlepiej słyszał niskie tony, od stu do trzystu herców.
    Źródła: amoser, wiki_ostario
-6. (linia) Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A tupnięcie na pomoście albo pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Drgają pale i burta, a one stoją w wodzie.
-   Źródła: wiki_linia, wiki_anatomia
+6. (linia) Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A kroki na brzegu, trzask gałęzi pod butem, tupnięcie na pomoście czy pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Te drgania idą przez ziemię, pale i burtę prosto do wody. Nikt dokładnie nie zmierzył, jak bardzo płoszą ryby, ale ryba ma czym je poczuć.
+   Źródła: wiki_linia, wiki_anatomia, substrat
 7. (badanie) Ile to znaczy, sprawdzili naukowcy z Danii. Założyli rybom w jeziorze nadajniki i pływali łódką z silnikiem. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były bardziej ruchliwe tylko przez pierwszą godzinę. A szczupaki? Bez zmian.
    Źródła: jacobsen
 8. (wedkowanie) Co ciekawe, rzucanie przynętą między przejazdami nic już nie dodało. Ryby płoszyła łódka, a nie sam wędkarz.
    Źródła: jacobsen
-9. (rady) Co z tego wynika dla nas? Rozmawiać możesz spokojnie. Ale po pomoście stąpaj cicho. W łódce nie rzucaj sprzętem. A silnik wyłącz z daleka i ostatni kawałek podpłyń wiosłem.
+9. (rady) Co z tego wynika dla nas? Rozmawiać możesz spokojnie. Ale po brzegu i po pomoście stąpaj cicho. W łódce nie rzucaj sprzętem. A silnik wyłącz z daleka i ostatni kawałek podpłyń wiosłem.
    Źródła: jacobsen, wiki_linia
 10. (cta) Wiesz już, że szeptać nie musisz. A czy ryby czują zapach twoich rąk na przynęcie? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
    Źródła: –
 
-301 słów → ok. 95–100 s po przyspieszeniu ×1,1 (10 scen; lektor płynie scena w scenę). Pętla: hook „Przestań szeptać” ↔ CTA „szeptać nie musisz”.
+434 słów → ok. 140–150 s po przyspieszeniu ×1,1 (10 scen; tablice w scenach 3 i 4 wydłużone na prośbę użytkownika, żeby widz zrozumiał schemat). Pętla: hook „Przestań szeptać” ↔ CTA „szeptać nie musisz”.
 
 ## Hook – ranking (hookscore, wersja EN)
 - 85,6 STRONG – „Stop whispering on the bank. Your boat motor is the real problem.” – za mocne uogólnienie (badanie dotyczy płoci i okoni w jednym jeziorze) → odrzucony.
@@ -54,8 +54,16 @@ Lektor: `data/nauka/sluch.json`.
 - **wiki_linia** – Lateral line (Wikipedia): wykrywa ruch, drgania i gradienty ciśnienia w wodzie; „particle velocities and accelerations with frequencies below 100 Hz”, w polu bliskim.
 - **jacobsen** – Jacobsen, Baktoft, Jepsen, Aarestrup, Berg, Skov 2014, J. Fish Biol. 84(6): 1768–1780 (rekord w repozytorium DTU Orbit – Duński Uniwersytet Techniczny; lektor: „naukowcy z Danii”): telemetria akustyczna płoci, okonia i szczupaka; 4 h zakłóceń: (1) pływanie łódką z małym silnikiem spalinowym, (2) to samo + spinning między przejazdami. Płoć: szybsze pływanie zaraz po starcie silnika, więcej w środku jeziora; okoń: „increased swimming activity during the first hour of disturbance but not during the following hours” (lektor: „bardziej ruchliwe tylko przez pierwszą godzinę”); szczupak: bez różnic; brak różnicy między (1) i (2) → głównym źródłem zakłóceń było pływanie łódką. (Streszczenie, strona DTU Orbit).
 
+- **dosits** – DOSITS (Uniwersytet Rhode Island), „How do fish hear?”: „Fishes are approximately the same density as water, so sound passes right through their bodies” (lektor: „ciało ryby ma prawie taką gęstość jak woda, więc dźwięk przechodzi przez nie na wylot”); otolity „much denser… move at a different amplitude and phase” (lektor: „cięższy kamyczek przez bezwładność się spóźnia”); „gas in the swim bladder can be easily compressed… changes in volume” (lektor: „gaz łatwo się ściska… pęcherz kurczy się i rozszerza”).
+- **wiki_rzeski** – Hair cell (Wikipedia): komórki zmysłowe z rzęskami (stereocilia) w uchu wewnętrznym i linii bocznej; wygięcie rzęsek otwiera kanały jonowe → sygnał nerwowy (lektor: „rzęski się wyginają, a komórki zamieniają ten ruch w sygnał dla mózgu”).
+- **wiki_pecherz** – Swim bladder (Wikipedia): worek z gazem; u Ostariophysi połączony z uchem kosteczkami Webera.
+- **wiki_weber** (uzupełnienie) – cztery kosteczki: claustrum, scaphium, intercalarium, tripus, powstałe z pierwszych kręgów (lektor: „cztery drobne kosteczki, które powstały z pierwszych kręgów”).
+- **wiki_otolit** (uzupełnienie) – roczne przyrosty (słoje) na otolitach służą do określania wieku ryb (lektor: „po nich naukowcy liczą wiek ryby”).
+- **substrat** – Hawkins, Hazelwood, Popper, Macey 2021, JASA 149: 2782, „Substrate vibrations and their potential effects upon fishes and invertebrates”: drgania podłoża przenoszą się do wody, ryby mają czym je wyczuć (linia boczna, ucho), ale danych o reakcjach jest mało.
+
 ## Wnioski i uproszczenia
-- „Drgają pale i burta, a one stoją w wodzie” – wniosek fizyczny (drgające ciało stałe w kontakcie z wodą promieniuje dźwięk wprost do wody): źródło drgań w kontakcie z wodą nie traci energii na granicy powietrze–woda. Żadne badanie nie mierzyło wprost kroków na pomoście ani upuszczonego pudełka (przegląd: „Substrate vibrations and their potential effects upon fishes and invertebrates”, JASA 2021 – mało danych), dlatego w lektorze nie ma liczb ani słowa „płoszy” przy krokach.
+- „Kroki na brzegu, trzask gałęzi, tupnięcie na pomoście, pudełko w łódce” (scena 6, prośba użytkownika): nie znalazłem recenzowanego badania, które mierzyłoby, jak kroki wędkarza płoszą ryby – są tylko blogi wędkarskie. Dlatego lektor mówi uczciwie „Nikt dokładnie nie zmierzył, jak bardzo płoszą ryby, ale ryba ma czym je poczuć” (fizyka drogi drgań + linia boczna + przegląd „substrat”).
+- „Drgają pale i burta, a one stoją w wodzie" – wniosek fizyczny (drgające ciało stałe w kontakcie z wodą promieniuje dźwięk wprost do wody): źródło drgań w kontakcie z wodą nie traci energii na granicy powietrze–woda. Żadne badanie nie mierzyło wprost kroków na pomoście ani upuszczonego pudełka (przegląd: „Substrate vibrations and their potential effects upon fishes and invertebrates”, JASA 2021 – mało danych), dlatego w lektorze nie ma liczb ani słowa „płoszy” przy krokach.
 - Rady (stąpaj cicho, nie rzucaj sprzętem, ostatni kawałek wiosłem) – praktyczny wniosek z Jacobsen 2014 i linii bocznej, nie wynik osobnego badania.
 
 ## Celowo pominięte
