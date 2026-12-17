@@ -16,7 +16,7 @@ Lektor: `data/nauka/sluch.json`.
    Źródła: amoser, wiki_ostario
 6. (linia) Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A kroki na brzegu, trzask gałęzi pod butem, tupnięcie na pomoście czy pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Te drgania idą przez ziemię, pale i burtę prosto do wody. Nikt dokładnie nie zmierzył, jak bardzo płoszą ryby, ale ryba ma czym je poczuć.
    Źródła: wiki_linia, wiki_anatomia, substrat
-7. (badanie) Ile to znaczy, sprawdzili naukowcy z Danii. Założyli rybom w jeziorze nadajniki i pływali łódką z silnikiem. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były bardziej ruchliwe tylko przez pierwszą godzinę. A szczupaki? Bez zmian.
+7. (badanie) A łódka z silnikiem? To akurat sprawdzili naukowcy z Danii. Założyli rybom w jeziorze nadajniki i pływali taką łódką. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były bardziej ruchliwe tylko przez pierwszą godzinę. A szczupaki? Bez zmian.
    Źródła: jacobsen
 8. (wedkowanie) Co ciekawe, rzucanie przynętą między przejazdami nic już nie dodało. Ryby płoszyła łódka, a nie sam wędkarz.
    Źródła: jacobsen
