@@ -11,7 +11,7 @@
    "gl": 1
   },
   {
-   "t": 2,
+   "t": 2.3,
    "typ": "slizg",
    "gl": 1
   }
@@ -19,52 +19,52 @@
  "tla": [
   {
    "od": 0,
-   "do": 6.5,
+   "do": 7,
    "typ": "jezioro"
   },
   {
-   "od": 6.5,
-   "do": 15,
+   "od": 7,
+   "do": 20,
    "typ": "jezioro"
   },
   {
-   "od": 15,
-   "do": 25,
+   "od": 20,
+   "do": 54,
    "typ": "jezioro"
   },
   {
-   "od": 25,
-   "do": 36,
+   "od": 54,
+   "do": 80,
    "typ": "jezioro"
   },
   {
-   "od": 36,
-   "do": 46.5,
+   "od": 80,
+   "do": 90.5,
    "typ": "jezioro"
   },
   {
-   "od": 46.5,
-   "do": 60.5,
+   "od": 90.5,
+   "do": 113,
    "typ": "jezioro"
   },
   {
-   "od": 60.5,
-   "do": 72,
+   "od": 113,
+   "do": 125,
    "typ": "jezioro"
   },
   {
-   "od": 72,
-   "do": 78.5,
+   "od": 125,
+   "do": 131.5,
    "typ": "jezioro"
   },
   {
-   "od": 78.5,
-   "do": 89,
+   "od": 131.5,
+   "do": 143,
    "typ": "jezioro"
   },
   {
-   "od": 89,
-   "do": 97,
+   "od": 143,
+   "do": 151,
    "typ": "jezioro"
   }
  ]
