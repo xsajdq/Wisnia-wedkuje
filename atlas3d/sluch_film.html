@@ -66,6 +66,31 @@
   .przekroj svg { display: block; width: 100%; height: auto; }
   .kafle > div svg { display: block; margin: 14px auto 10px; width: 200px; height: 64px; }
   .kafle > div small { display: block; font: 700 24px/1.2 Inter; text-transform: none; text-shadow: none; color: #fff; }
+  /* RN04: tablice (sc. 3–4), równanie (sc. 2), kafle uszu (sc. 3) */
+  .tablica { position: absolute; left: 40px; right: 230px; background: #fffdf6; border: 5px solid #241726; border-radius: 28px; box-shadow: 0 9px 0 #241726, 0 18px 40px rgba(0,0,0,.35); overflow: hidden; }
+  .tablica .nag { background: #241726; color: #ffd400; font: 400 44px/1 Anton; text-transform: uppercase; letter-spacing: 1px; padding: 14px 26px 12px; }
+  .tablica svg { display: block; width: 100%; height: auto; padding: 8px 6px 4px; box-sizing: border-box; }
+  .rownanie { position: absolute; left: 40px; right: 230px; display: flex; align-items: center; gap: 8px; }
+  .rownanie > div { flex: 1; background: #fff; color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 8px 14px; text-align: center; font: 400 34px/1 Anton; text-transform: uppercase; }
+  .rownanie > div b { display: block; font: 400 64px/1.05 Anton; color: #2f6fd0; }
+  .rownanie > div.wyn { background: var(--zolty); } .rownanie > div.wyn b { color: #b3192b; }
+  .rownanie > div small { display: block; font: 700 19px/1.2 Inter; text-transform: none; margin-top: 6px; }
+  .rownanie > i { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #241726; color: #ffd400; font: 400 40px/1 Anton; font-style: normal; }
+  .ucha { position: absolute; left: 40px; right: 230px; display: flex; gap: 12px; }
+  .ucha > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 6px; font: 400 34px/1 Anton; text-transform: uppercase; background: #fff; color: #241726; }
+  .ucha > div img { width: 64px; height: 64px; }
+  .ucha > div.zle { background: #f3e9e9; color: #8a1f2d; text-decoration: line-through 4px; }
+  .ucha > div.ok { background: #e3f7ea; color: #1b6e3c; }
+  .kafle2 { position: absolute; left: 40px; right: 230px; display: flex; gap: 14px; }
+  .kafle2 > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 14px 10px 16px; background: #fff; color: #241726; }
+  .kafle2 > div img { width: 72px; height: 72px; }
+  .kafle2 > div span { font: 400 40px/1 Anton; text-transform: uppercase; }
+  .kafle2 > div b { font: 400 58px/1.05 Anton; text-transform: uppercase; }
+  .kafle2 > div small { font: 700 22px/1.2 Inter; }
+  .kafle2.trzy > div b { font-size: 44px; } .kafle2.trzy > div span { font-size: 34px; }
+  .kafle2 > div.ok { background: #e3f7ea; } .kafle2 > div.ok b { color: #1b6e3c; }
+  .kafle2 > div.zle { background: #fbe7e2; } .kafle2 > div.zle b { color: #b3192b; }
+  .kafle2 > div.sred { background: #fff4cc; } .kafle2 > div.sred b { color: #a86300; }
 </style>
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
 </head>

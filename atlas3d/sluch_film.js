@@ -12,7 +12,7 @@ import { REKWIZYTY } from './rekwizyty.js';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- czasy scen (s) – do makiety ok. 3 słowa/s; po lektorze dopasowane do plan.json ----------
-const D = [6.5, 8.5, 10, 11, 10.5, 14, 11.5, 6.5, 10.5, 8];
+const D = [7, 13, 11.5, 11, 10.5, 14, 12, 6.5, 10.5, 8];
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
 
@@ -50,8 +50,8 @@ const OK = g => { const [qx, qy, qz] = Q(); return [qx - .26 + .05 * Math.sin(g 
 const T_PL = () => T_SIL() + .6;
 const drogaPloci = g => { const u = g - T_PL(), e = u <= 0 ? 0 : u <= 1.2 ? u * u / 2.4 : u <= 5 ? u - .6 : u <= 7 ? 4.4 + (u - 5) - (u - 5) ** 2 / 4 : 5.4;   // zryw ok. 5 s, potem płynnie zwalnia
   return .08 * g + .52 * e; };
-const PL0 = () => { const q = Q(); return [q[0] + 2.6, q[1] - .1, q[2] - 1.2]; };
-const PL = g => { const p = PL0(), s = drogaPloci(g) - .08 * T(4, 3); return [p[0] - s, p[1] + .03 * Math.sin(g * .7), p[2] - .25 * Math.sin(s * .25)]; };
+const PL0 = () => { const q = Q(); return [q[0] + .5, q[1] - .1, q[2] - 1.2]; };
+const PL = g => { const p = PL0(), s = drogaPloci(g) - .08 * T(4, 3); return [p[0] + s, p[1] + .03 * Math.sin(g * .7), p[2] - .25 * Math.sin(s * .25)]; };
 const KA = g => { const q = Q(); return [q[0] + 3.4 - .04 * (g - T(4, 0)), TEREN(q[0] + 3.4, q[2] - .6) + .35, q[2] - .6]; };   // karp przy dnie
 const SZCZ = g => { const { WE, yWE } = miejsca(), u = g - T(5, 0); return [WE[0] - .35 + .03 * u, yWE + .55 + .02 * Math.sin(g * .9), WE[1] + .2]; };
 
@@ -77,11 +77,11 @@ function klucze() {
     [T(5, D[4]), ...ze(SZCZ, T(5, D[4]), [.3, .45, 1.7], [0, -.25, 0])],
     [T(6, 2.6), ...QQ([.1, .02, -1.05], [-.2, -.05, 0]), [-12, 1, 6]],                    // 6: okoń z boku – linia boczna
     [T(6, 5.6), ...QQ([.05, .03, -1.0], [-.22, -.05, 0])],
-    [T(6, 8.0), [px + 5.6, .02, pz - 3.4], [px + .9, -.3, pz + .9]],                     //   pale pomostu i łódka – pół na pół
-    [T(6, D[5]), [px + 5.5, .02, pz - 3.2], [px + .9, -.3, pz + 1.0]],
+    [T(6, 8.0), [px + 6.6, .12, pz - 4.4], [px + .7, .25, pz + .9]],                     //   pale pomostu i łódka – pół na pół
+    [T(6, D[5]), [px + 6.5, .12, pz - 4.2], [px + .7, .25, pz + 1.0]],
     [T(7, 1.0), ...lodz(T(7, 1.0), [6.4, .12, -2.2], [0, .15, -1.2])],                     // 7: łódka odpływa – kamera z boku, pół na pół
-    ...[3.5, 6, 8.5].map(t => [T(7, t), ...lodz(T(7, t), [6.6, .12, -2.4 + .1 * t], [0, .05, -.8])]),
-    [T(7, D[6]), ...lodz(T(7, D[6]), [6.8, .12, -1.6], [0, .05, -.6])],
+    ...[3.5, 6, 8.5].map(t => [T(7, t), ...lodz(T(7, t), [6.6, .06, -2.4 + .1 * t], [0, -.32, -.8])]),
+    [T(7, D[6]), ...lodz(T(7, D[6]), [6.8, .06, -1.6], [0, -.32, -.6])],
     [T(8, 2.2), ...lodz(T(8, 2.2), [4.2, .9, -3.2], [0, .7, 0])],                         // 8: łódka stoi, wędkarz rzuca
     [T(8, D[7]), ...lodz(T(8, D[7]), [4.0, .9, -3.0], [0, .7, 0])],
     [T(9, 3.2), [px + 4.4, 1.5, pz - 6.4], [px + 1.4, 1.2, pz + .3], [px + 6, 3, pz - 9]],   // 9: z powrotem na pomost – rady
@@ -166,7 +166,7 @@ function UJECIE(n) {
   // okoń-bohater przed pomostem
   const oK = postaw(okon3d(.24, { mina: n === 1 ? 'zdziwiony' : 'spokojny' }), ...OK(S0[n - 1])); oK.userData.ruch = g => { const p = OK(g); return { x: p[0], y: p[1], z: p[2], patrzNa: [q[0] + 2, q[2]] }; };
   if (n === 3) { const A = oK.userData.ryba.anat;
-    wskaz('ucho wewnętrzne', 0, 0, 0, -160, 150, 'z', 3.4); przypnij(oK, [A.oko[0] - .09 * A.Lb, A.oko[1] - .02 * A.Lb, 0]); }
+    wskaz('ucho wewnętrzne', 0, 0, 0, -160, 150, 'z', 5.3); przypnij(oK, [A.oko[0] - .09 * A.Lb, A.oko[1] - .02 * A.Lb, 0]); }
   if (n === 6) { const A = oK.userData.ryba.anat;
     wskaz('linia boczna', 0, 0, 0, 60, -210, 'z', .8, 6.6); przypnij(oK, [A.oko[0] - .45 * A.Lb, A.oko[1] - .02 * A.Lb, 0]); }
   // kilka okoni w tle (sc. 7: przez pierwsze chwile po odpaleniu silnika krążą żywiej)
@@ -176,7 +176,7 @@ function UJECIE(n) {
 
   // ławica płoci i karp (sc. 4); w sc. 7 płocie przyspieszają po odpaleniu silnika
   for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.32, .1, .12, 1.1], [-.3, -.08, .2, 2.3], [.6, -.05, -.1, .7], [-.55, .12, -.05, 1.8], [.15, -.18, .35, 2.9], [.9, .08, .25, 3.6]]) {
-    const r = postaw(plotka3d(.11), ...PL(S0[n - 1])); r.userData.ruch = g => { const p = PL(g); return { x: p[0] + dx + .05 * Math.sin(g * .9 + f), y: p[1] + dy + .03 * Math.sin(g * 1.3 + f), z: p[2] + dz, patrzNa: [p[0] - 3, p[2] + dz] }; }; }
+    const r = postaw(plotka3d(.11), ...PL(S0[n - 1])); r.userData.ruch = g => { const p = PL(g); return { x: p[0] + dx + .05 * Math.sin(g * .9 + f), y: p[1] + dy + .03 * Math.sin(g * 1.3 + f), z: p[2] + dz, patrzNa: [p[0] + 3, p[2] + dz] }; }; }
   { const k = postaw(karp3d(.2), ...KA(S0[n - 1])); k.userData.ruch = g => { const p = KA(g); return { x: p[0], y: p[1] + .02 * Math.sin(g), z: p[2], patrzNa: [p[0] - 2, p[2]] }; }; }
 
   // szczupak w roślinach (sc. 5; w sc. 7 bez zmian – stoi w tym samym miejscu)
@@ -202,54 +202,99 @@ function UJECIE(n) {
 const zr = t => `<div class="zrodlo3d" data-od=".3">Źródło: ${t}</div>`;
 const I = n => `<img src="/atlas3d/ikony/${n}.svg">`;
 const R = (ik, t, s, od) => `<div data-od="${od}">${I(ik)}<div>${t}${s ? `<small>${s}</small>` : ''}</div></div>`;
-// ucho ryby: woreczek z płynem, otolit (kamyczek) na komórkach rzęsatych; dźwięk porusza kamyczkiem
-const UCHO_SVG = top => `<div class="przekroj" style="top:${top}px" data-od="5.0"><svg viewBox="0 0 760 330" font-family="Anton" font-size="30" stroke-linecap="round" stroke-linejoin="round">
-  <ellipse cx="250" cy="170" rx="210" ry="120" fill="#cfe9f7" stroke="#241726" stroke-width="8"/>
-  <g stroke="#e46a7e" stroke-width="6">${Array.from({ length: 9 }, (_, i) => `<path d="M${130 + i * 30} 262 L${130 + i * 30} 218"/>`).join('')}</g>
-  <path d="M110 268 Q250 290 390 268" fill="none" stroke="#c0563a" stroke-width="12"/>
-  <g id="otolit"><path d="M140 205 Q170 150 250 152 Q340 150 360 205 Q300 222 250 220 Q180 222 140 205 Z" fill="#f4efe2" stroke="#241726" stroke-width="7"/>
-    <path d="M190 190 Q250 172 320 190" fill="none" stroke="#9aa3ad" stroke-width="5"/></g>
-  <g stroke="#ffd400" stroke-width="6" fill="none" data-od="7.0"><path d="M520 120 q14 14 0 28"/><path d="M545 105 q26 29 0 58"/><path d="M570 90 q38 44 0 88"/></g>
-  <g fill="#241726" stroke="#fff" stroke-width="8" paint-order="stroke">
-    <text x="440" y="60" data-od="5.0">OTOLIT – KAMYCZEK</text><text x="440" y="250" data-od="7.6" fill="#b3192b">CZUŁE KOMÓRKI</text>
-    <text x="440" y="290" font-size="22" data-od="7.6">wyczuwają ruch kamyczka</text></g></svg></div>`;
-// aparat Webera: pęcherz pławny (dwie komory) → kosteczki → ucho wewnętrzne
-const WEBER_SVG = top => `<div class="przekroj" style="top:${top}px" data-od="2.8"><svg viewBox="0 0 760 330" font-family="Anton" font-size="30" stroke-linecap="round" stroke-linejoin="round">
-  <g data-od="2.8"><circle cx="110" cy="150" r="48" fill="#cfe9f7" stroke="#241726" stroke-width="7"/><path d="M95 140 q15 -18 30 0" fill="none" stroke="#9aa3ad" stroke-width="5"/></g>
-  <g data-od="4.5" fill="#f4efe2" stroke="#241726" stroke-width="6"><circle cx="205" cy="160" r="14"/><circle cx="250" cy="168" r="12"/><circle cx="292" cy="176" r="12"/><circle cx="336" cy="184" r="15"/>
-    <path d="M158 152 L192 158 M218 162 L238 166 M262 170 L280 174 M305 178 L322 181" fill="none" stroke-width="7"/></g>
-  <g data-od="5.6"><ellipse cx="540" cy="190" rx="170" ry="70" fill="#ffd98a" stroke="#241726" stroke-width="7"/><ellipse cx="410" cy="190" rx="70" ry="56" fill="#ffd98a" stroke="#241726" stroke-width="7"/>
-    <path d="M350 190 L340 186" stroke="#241726" stroke-width="7"/></g>
-  <g stroke="#2f6fd0" stroke-width="6" fill="none" data-od="8.0"><path d="M640 60 q-14 14 0 28"/><path d="M670 45 q-26 29 0 58"/></g>
-  <g fill="#241726" stroke="#fff" stroke-width="8" paint-order="stroke">
-    <text x="40" y="60" data-od="6.6">UCHO</text><text x="170" y="250" font-size="26" data-od="4.5">KOSTECZKI</text>
-    <text x="420" y="300" data-od="5.6">PĘCHERZ PŁAWNY</text><text x="530" y="40" font-size="26" data-od="8.0" fill="#2f6fd0">WZMACNIACZ</text></g></svg></div>`;
-// zakres słuchu: karp (specjalista) a okoń (Amoser i Ladich 2005)
-const SLUCH = (top, od) => `<div class="lista" style="top:${top}px" data-od="${od}">
-  <div data-od="${od}">Karp<i style="font:700 26px/1.2 Inter;text-transform:none;margin-left:auto">najlepiej 500–1000 Hz,<br>słyszy kilka tysięcy Hz</i></div>
-  <div class="zle" data-od="${od + 1.5}">Okoń<i style="font:700 26px/1.2 Inter;text-transform:none;margin-left:auto;color:#241726">najlepiej 100–300 Hz,<br>dużo słabszy słuch</i></div></div>`;
-
+// ---------- tablica sc. 3: ucho wewnętrzne – woreczek z płynem, komórki rzęsate, otolit ----------
+// Animacja (od „Gdy dźwięk kołysze rybą”): woreczek i komórki kołyszą się z rybą, cięższy otolit spóźnia się (faza),
+// rzęski wyginają się między podstawą a kamyczkiem – to właśnie czują komórki (Otolith, Wikipedia: bezwładność kamyczka).
+const RZESKI = Array.from({ length: 9 }, (_, i) => 150 + i * 38);
+const UCHO_SVG = top => `<div class="tablica" style="top:${top}px" data-od="6.3"><div class="nag">Ucho wewnętrzne ryby</div>
+  <svg viewBox="0 0 810 340" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">
+  <defs><radialGradient id="plyn" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#e6f5fd"/><stop offset="1" stop-color="#a9d6ef"/></radialGradient>
+    <linearGradient id="kam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d9cdb4"/></linearGradient></defs>
+  <g id="ucho-ruch">
+    <path d="M70 70 Q70 30 140 30 H440 Q510 30 510 100 V250 Q510 300 450 300 H130 Q70 300 70 250 Z" fill="url(#plyn)" stroke="#241726" stroke-width="7"/>
+    <rect x="110" y="238" width="360" height="40" rx="12" fill="#f2a9b6" stroke="#241726" stroke-width="5"/>
+    ${RZESKI.map(x => `<path d="M${x - 8} 238 Q${x - 8} 222 ${x} 222 Q${x + 8} 222 ${x + 8} 238" fill="#e46a7e" stroke="#241726" stroke-width="4"/>`).join('')}
+  </g>
+  <g id="rzeski" stroke="#241726" stroke-width="4" fill="none">${RZESKI.map((x, i) => `<path id="rz${i}" d="M${x} 222 L${x} 172"/>`).join('')}</g>
+  <g id="otolit"><path d="M118 168 Q150 92 290 88 Q430 92 462 168 Q380 186 290 184 Q200 186 118 168 Z" fill="url(#kam)" stroke="#241726" stroke-width="7"/>
+    <path d="M170 150 Q290 118 410 150" fill="none" stroke="#b9ad93" stroke-width="5"/><path d="M200 166 Q290 146 380 166" fill="none" stroke="#b9ad93" stroke-width="4"/></g>
+  <g data-od="8.3"><path d="M548 120 H780" stroke="#2f6fd0" stroke-width="7"/><path d="M548 120 l20 -14 v28 Z M780 120 l-20 -14 v28 Z" fill="#2f6fd0" stroke="#2f6fd0" stroke-width="5"/></g>
+  <g fill="#241726" stroke="#fffdf6" stroke-width="8" paint-order="stroke" font-size="34">
+    <text x="300" y="72" text-anchor="middle" data-od="6.3">OTOLIT – KAMYCZEK</text>
+    <text x="548" y="96" font-size="28" fill="#2f6fd0" data-od="8.3">dźwięk kołysze rybą</text>
+    <text x="548" y="176" font-size="28" data-od="9.4">kamyczek się spóźnia</text>
+    <text x="548" y="236" font-size="28" fill="#b3192b" data-od="10.4">czułe komórki</text>
+    <text x="548" y="270" font-size="28" fill="#b3192b" data-od="10.4">to wyczuwają</text></g></svg></div>`;
+function animUcha() {   // kołysanie od T(3, 8.3); otolit z opóźnieniem fazy; rzęski łączą podstawę (ruch woreczka) z kamyczkiem
+  anim.push(g => { const k = sm((g - T(3, 8.3)) / .6), w = 2 * Math.PI * 1.1, A = 16 * k, xs = A * Math.sin(w * g), xo = A * .55 * Math.sin(w * g - 1.2);
+    const e1 = document.getElementById('ucho-ruch'), e2 = document.getElementById('otolit'); if (!e1 || !e2) return;
+    e1.setAttribute('transform', `translate(${xs.toFixed(1)} 0)`); e2.setAttribute('transform', `translate(${xo.toFixed(1)} 0)`);
+    RZESKI.forEach((x, i) => { const r = document.getElementById('rz' + i); if (r) r.setAttribute('d', `M${(x + xs).toFixed(1)} 222 Q${(x + xs).toFixed(1)} 196 ${(x + (xs + xo) / 2).toFixed(1)} 186 T${(x + xo).toFixed(1)} 172`); }); });
+}
+// ---------- tablica sc. 4: aparat Webera u karpia – pęcherz pławny (2 komory) → łańcuch kosteczek → ucho ----------
+const KOST = [[262, 168, 11], [292, 172, 10], [320, 177, 10], [350, 183, 13]];
+const WEBER_SVG = top => `<div class="tablica" style="top:${top}px" data-od="3.6"><div class="nag">Aparat Webera · karp, płoć</div>
+  <svg viewBox="0 0 810 330" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="cialo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c79a"/><stop offset=".55" stop-color="#f3e7c6"/><stop offset="1" stop-color="#fbf6e8"/></linearGradient>
+    <radialGradient id="pech" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#f2c96a"/></radialGradient></defs>
+  <path d="M60 175 Q70 110 170 90 Q330 52 520 78 Q620 92 680 150 L760 92 Q742 160 760 236 L680 190 Q620 252 520 262 Q330 286 170 262 Q70 244 60 175 Z" fill="url(#cialo)" stroke="#241726" stroke-width="7"/>
+  <path d="M160 96 Q140 175 160 258" fill="none" stroke="#241726" stroke-width="5" opacity=".55"/>
+  <circle cx="102" cy="150" r="11" fill="#241726"/>
+  <path d="M240 160 Q450 150 680 168" fill="none" stroke="#9a8a66" stroke-width="10"/>
+  ${Array.from({ length: 14 }, (_, i) => `<path d="M${380 + i * 21} ${152 + i * .7} v16" stroke="#7d6e4e" stroke-width="5"/>`).join('')}
+  <g id="ucho4" data-od="6.9"><circle cx="205" cy="160" r="30" fill="#cfe9f7" stroke="#241726" stroke-width="6"/><circle id="ucho4b" cx="205" cy="160" r="30" fill="none" stroke="#2f6fd0" stroke-width="6" opacity="0"/>
+    <ellipse cx="205" cy="164" rx="13" ry="8" fill="#f4efe2" stroke="#241726" stroke-width="4"/></g>
+  <g id="pecherz" data-od="6.0"><ellipse cx="412" cy="210" rx="50" ry="38" fill="url(#pech)" stroke="#241726" stroke-width="6"/>
+    <ellipse cx="545" cy="214" rx="92" ry="42" fill="url(#pech)" stroke="#241726" stroke-width="6"/><path d="M462 212 h-4" stroke="#241726" stroke-width="8"/></g>
+  <g data-od="4.8">${KOST.map(([x, y, r], i) => `<circle id="ko${i}" cx="${x}" cy="${y}" r="${r}" fill="#fffaf0" stroke="#241726" stroke-width="5"/>`).join('')}
+    <path d="M233 163 L251 166 M273 170 L282 171 M302 174 L310 175 M332 179 L337 180 M363 186 L374 194" stroke="#241726" stroke-width="6"/></g>
+  <g id="fale4" stroke="#2f6fd0" stroke-width="6" fill="none" data-od="8.3"><path d="M612 296 q14 -16 28 0"/><path d="M600 312 q26 -30 52 0"/><path d="M588 328 q38 -44 76 0"/></g>
+  <g fill="#241726" stroke="#fffdf6" stroke-width="8" paint-order="stroke" font-size="30">
+    <text x="205" y="226" text-anchor="middle" data-od="6.9">UCHO</text>
+    <text x="320" y="128" text-anchor="middle" font-size="26" data-od="4.8">KOSTECZKI WEBERA</text>
+    <text x="480" y="300" text-anchor="middle" data-od="6.0">PĘCHERZ PŁAWNY</text>
+    <text x="545" y="222" text-anchor="middle" font-size="24" fill="#2f6fd0" data-od="8.3">WZMACNIACZ</text></g></svg></div>`;
+function animWebera() {   // od T(4, 8.3): fale uderzają w pęcherz → pęcherz pulsuje → impuls biegnie kosteczkami → ucho świeci
+  anim.push(g => { const u = g - T(4, 8.3); if (u < 0) return; const f = 1.4, faza = (u * f) % 1;
+    const p = document.getElementById('pecherz'); if (p) { const s = 1 + .05 * Math.max(0, Math.sin(Math.PI * Math.min(1, faza / .35))); p.setAttribute('transform', `translate(${480 * (1 - s)} ${212 * (1 - s)}) scale(${s})`); }
+    KOST.forEach((_, i) => { const e = document.getElementById('ko' + i); if (!e) return; const d = faza - .3 - (3 - i) * .09; e.setAttribute('fill', d > 0 && d < .16 ? '#ffd400' : '#fffaf0'); });
+    const b = document.getElementById('ucho4b'); if (b) { const d = faza - .72; b.setAttribute('opacity', d > 0 ? (1 - d / .28).toFixed(2) : '0'); b.setAttribute('r', (30 + 40 * Math.max(0, d)).toFixed(1)); } });
+}
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".3">Przestań<br><span>szeptać</span></h1>
-      <div class="karta" style="top:1180px" data-od="2.0">Do ryby dociera<br>ok. <b style="color:#e0263b">1/1000</b> głosu</div>`; },
+      <div class="karta" style="top:1250px" data-od="2.3">Przez taflę przechodzi<br>najwyżej <b style="color:#e0263b">1/1000</b> głosu</div>`; },
   2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".3">Tafla<br><span>to lustro</span></h1>
-      <div class="karta" style="top:1150px" data-od="2.4">Woda: ponad 3000× większy opór dla dźwięku<small data-od="6.0">prawie cały głos się odbija</small></div>${zr('Underwater acoustics, Wikipedia (stosunek impedancji woda/powietrze ok. 3600)')}`; },
-  3: () => { UJECIE(3); anim.push(g => { const e = document.getElementById('otolit'); if (e) e.setAttribute('transform', `translate(${(6 * Math.sin(g * 26) * sm((g - T(3, 7.0)) / .3)).toFixed(1)} 0)`); });
-    return `<div class="lista" style="top:250px" data-od=".8">${R('nie', 'Ucho zewnętrzne', '', 1.2)}${R('nie', 'Ucho środkowe', '', 1.9)}${R('ok', 'Ucho wewnętrzne', '', 2.8)}</div>${UCHO_SVG(1120)}${zr('Fish anatomy · Sensory systems in fish · Otolith (Wikipedia)')}`; },
-  4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".3">Aparat<br><span>Webera</span></h1>
-      <div class="chip" style="top:520px" data-od="1.6">KARP · PŁOĆ</div>${WEBER_SVG(960)}
-      <div class="uwaga" style="top:1340px" data-od="9.5">karp: nawet kilka tysięcy Hz</div>${zr('Weberian apparatus, Wikipedia · Amoser i Ladich 2005, J. Exp. Biol. 208: 3533')}`; },
+      <div class="rownanie" style="top:1070px">
+        <div data-od="3.0"><b>829×</b>gęstsza<small>woda niż powietrze</small></div><i data-od="5.6">×</i>
+        <div data-od="5.6"><b>4,3×</b>szybciej<small>dźwięk w wodzie</small></div><i data-od="8.4">=</i>
+        <div class="wyn" data-od="8.4"><b>3580×</b>opór<small>akustyczny</small></div></div>
+      <div class="uwaga" style="top:1330px" data-od="11.2">przechodzi ok. 0,1% – reszta się odbija</div>
+      ${zr('Speed of sound · Density of air · Water (data page) · Underwater acoustics (Wikipedia); 20 °C')}`; },
+  3: () => { UJECIE(3); animUcha();
+    return `<div class="ucha" style="top:250px">
+        <div class="zle" data-od="3.0"><img src="/atlas3d/ikony/nie.svg">zewnętrzne</div>
+        <div class="zle" data-od="4.1"><img src="/atlas3d/ikony/nie.svg">środkowe</div>
+        <div class="ok" data-od="5.1"><img src="/atlas3d/ikony/ok.svg">wewnętrzne</div></div>${UCHO_SVG(1000)}${zr('Fish anatomy · Sensory systems in fish · Otolith (Wikipedia)')}`; },
+  4: () => { UJECIE(4); animWebera(); return `<h1 style="top:250px" data-od=".3">Nie każda<br><span>słyszy tak samo</span></h1>
+      ${WEBER_SVG(930)}<div class="uwaga" style="top:1366px" data-od="9.8">karp: nawet kilka tysięcy Hz</div>${zr('Weberian apparatus · Ostariophysi (Wikipedia) · Amoser i Ladich 2005, J. Exp. Biol. 208: 3533')}`; },
   5: () => { UJECIE(5); return `<h1 style="top:250px" data-od="1.0">Bez<br><span>wzmacniacza</span></h1>
-      <div class="chip" style="top:520px" data-od="1.4">OKOŃ · SZCZUPAK</div>${SLUCH(1060, 5.4)}${zr('Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542 (Uniwersytet Wiedeński)')}`; },
+      <div class="chip" style="top:520px" data-od="1.4">OKOŃ · SZCZUPAK</div>
+      <div class="kafle2" style="top:1020px">
+        <div class="ok" data-od="5.4"><span>Karp</span><b>500–1000 Hz</b><small>najlepszy słuch · słyszy kilka tysięcy Hz</small></div>
+        <div class="zle" data-od="6.6"><span>Okoń</span><b>100–300 Hz</b><small>najlepszy słuch · dużo mniej czuły</small></div></div>
+      ${zr('Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542 (Uniwersytet Wiedeński)')}`; },
   6: () => { UJECIE(6); return `<div class="chip" style="top:250px" data-od="3.0">ruch wody · drgania · poniżej 100 Hz</div>
       <div class="lista" style="top:1000px" data-od="6.8">${R('stopa', 'Tupnięcie', 'na pomoście', 6.8)}${R('pudelko', 'Pudełko', 'upuszczone w łódce', 8.6)}</div>
       <div class="uwaga" style="top:1330px" data-od="11.3">deski i burta stoją w wodzie</div>${zr('Lateral line · Fish anatomy (Wikipedia)')}`; },
   7: () => { UJECIE(7); return `<div class="chip" data-od="1.2">DANIA · NADAJNIKI NA RYBACH</div>
-      <div class="lista" style="top:930px" data-od="5.8"><div data-od="5.8">Płoć<i style="font:700 26px/1.2 Inter;text-transform:none;margin-left:auto">przyspiesza od razu</i></div>
-        <div data-od="8.3">Okoń<i style="font:700 26px/1.2 Inter;text-transform:none;margin-left:auto">tylko 1. godzinę</i></div>
-        <div data-od="10.3">Szczupak<i style="font:700 26px/1.2 Inter;text-transform:none;margin-left:auto">bez zmian</i></div></div>
+      <div class="kafle2 trzy" style="top:1050px">
+        <div class="zle" data-od="5.6"><span>Płoć</span><b>szybciej</b><small>zaraz po starcie silnika</small></div>
+        <div class="sred" data-od="8.2"><span>Okoń</span><b>żywiej</b><small>tylko 1. godzinę</small></div>
+        <div class="ok" data-od="10.8"><span>Szczupak</span><b>bez zmian</b><small>&nbsp;</small></div></div>
       ${zr('Jacobsen, Baktoft, Jepsen, Aarestrup, Berg, Skov 2014, J. Fish Biol. 84(6): 1768–1780')}`; },
-  8: () => { UJECIE(8); return `<div class="lista" style="top:420px" data-od="1.2">${R('silnik', 'Łódka', 'płoszy ryby', 4.0)}${R('ok', 'Wędkowanie', 'nic nie dodało', 1.2)}</div>
+  8: () => { UJECIE(8); return `<div class="kafle2" style="top:400px">
+        <div class="ok" data-od="1.2"><img src="/atlas3d/ikony/przyneta.svg"><span>Rzuty przynętą</span><b>bez różnicy</b><small>między przejazdami nic nie dodały</small></div>
+        <div class="zle" data-od="3.9"><img src="/atlas3d/ikony/silnik.svg"><span>Łódka</span><b>płoszy</b><small>to ona niepokoiła ryby</small></div></div>
       ${zr('Jacobsen i in. 2014, J. Fish Biol. 84(6): 1768–1780')}`; },
   9: () => { UJECIE(9); return `<div class="lista" style="top:870px" data-od="2.2">${R('dymek', 'Rozmawiaj', 'spokojnie', 2.2)}${R('stopa', 'Stąpaj cicho', 'po pomoście', 4.3)}${R('pudelko', 'Nie rzucaj', 'sprzętem w łódce', 5.8)}${R('wioslo', 'Silnik wyłącz', 'z daleka, dopłyń wiosłem', 7.4)}</div>
       ${zr('Jacobsen i in. 2014 · Lateral line (Wikipedia)')}`; },
@@ -257,4 +302,4 @@ const SC = {
       <div class="opis" style="top:1290px" data-od="4.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 10, tytul: 'RYBIA NAUKA <b>#04</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => n > 1, dlugosc: n => D[n - 1],
-  kadry: [[1, 4], [2, 6], [3, 8], [4, 9], [5, 8], [6, 3], [6, 9.5], [7, 4], [7, 9], [8, 4], [9, 9], [10, 6]] });
+  kadry: [[1, 5], [2, 12], [3, 10.8], [4, 10.5], [5, 8], [6, 3], [6, 9.5], [7, 5], [7, 11.5], [8, 4], [9, 9], [10, 6]] });

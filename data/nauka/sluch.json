@@ -11,7 +11,10 @@
     "wiki_ostario": "Ostariophysi, Wikipedia (karpiokształtne, sumokształtne…)",
     "wiki_linia": "Lateral line, Wikipedia (ruch wody i drgania, poniżej 100 Hz, pole bliskie)",
     "amoser": "Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542",
-    "jacobsen": "Jacobsen, Baktoft, Jepsen, Aarestrup, Berg, Skov 2014, J. Fish Biol. 84(6): 1768–1780"
+    "jacobsen": "Jacobsen, Baktoft, Jepsen, Aarestrup, Berg, Skov 2014, J. Fish Biol. 84(6): 1768–1780",
+    "wiki_dzwiek": "Speed of sound, Wikipedia (woda słodka 1481 m/s, powietrze 343 m/s przy 20 °C; „slightly more than 4.3 times as fast”)",
+    "wiki_gestosc": "Density of air (1,2041 kg/m³ przy 20 °C) i Water (data page) (0,9982 g/cm³ przy 20 °C), Wikipedia",
+    "godin": "Godin 2006, Phys. Rev. Lett. 97: 164301 (arXiv physics/0609019) – przepuszczalność granicy woda–powietrze"
   },
   "linki": {
     "wiki_akustyka": "https://en.wikipedia.org/wiki/Underwater_acoustics",
@@ -22,26 +25,35 @@
     "wiki_ostario": "https://en.wikipedia.org/wiki/Ostariophysi",
     "wiki_linia": "https://en.wikipedia.org/wiki/Lateral_line",
     "amoser": "https://homepage.univie.ac.at/friedrich.ladich/Amoser%20&%20Ladich%202005.pdf",
-    "jacobsen": "https://orbit.dtu.dk/en/publications/effect-of-boat-noise-and-angling-on-lake-fish-behaviour/"
+    "jacobsen": "https://orbit.dtu.dk/en/publications/effect-of-boat-noise-and-angling-on-lake-fish-behaviour/",
+    "wiki_dzwiek": "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "wiki_gestosc": "https://en.wikipedia.org/wiki/Water_(data_page)",
+    "godin": "https://arxiv.org/abs/physics/0609019"
   },
   "sceny": [
     {
       "typ": "hook",
-      "lektor": "Przestań szeptać na brzegu. Do ryby dociera mniej więcej jedna tysięczna twojego głosu. Płoszy ją coś zupełnie innego.",
+      "lektor": "Przestań szeptać na brzegu. Przez taflę do ryby przechodzi najwyżej jedna tysięczna twojego głosu. Płoszy ją coś zupełnie innego.",
       "zrodla": [
-        "wiki_akustyka"
+        "wiki_akustyka",
+        "wiki_dzwiek",
+        "wiki_gestosc",
+        "godin"
       ]
     },
     {
       "typ": "tafla",
-      "lektor": "Bo dla dźwięku tafla wody to lustro. Woda stawia mu ponad trzy tysiące razy większy opór niż powietrze, więc prawie cały dźwięk się od niej odbija.",
+      "lektor": "Bo dla dźwięku tafla wody to lustro. Woda jest ponad osiemset razy gęstsza od powietrza, a dźwięk biegnie w niej ponad cztery razy szybciej. Razem to ponad trzy tysiące razy większy opór akustyczny, więc prawie cały dźwięk się odbija.",
       "zrodla": [
-        "wiki_akustyka"
+        "wiki_akustyka",
+        "wiki_dzwiek",
+        "wiki_gestosc",
+        "godin"
       ]
     },
     {
       "typ": "ucho",
-      "lektor": "A to, co przejdzie, ryba słyszy po swojemu. Nie ma ucha zewnętrznego ani środkowego, tylko wewnętrzne. Leżą w nim kamyczki, otolity. Dźwięk je porusza, a czułe komórki to wyczuwają.",
+      "lektor": "A to, co przejdzie, ryba słyszy po swojemu. Nie ma ucha zewnętrznego ani środkowego, tylko wewnętrzne. Leżą w nim kamyczki, otolity. Gdy dźwięk kołysze rybą, cięższy kamyczek się spóźnia, a czułe komórki to wyczuwają.",
       "zrodla": [
         "wiki_anatomia",
         "wiki_zmysly",
@@ -67,7 +79,7 @@
     },
     {
       "typ": "linia",
-      "lektor": "Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A tupnięcie na pomoście albo pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Drgają deski i burta, a one stoją w wodzie.",
+      "lektor": "Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A tupnięcie na pomoście albo pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Drgają pale i burta, a one stoją w wodzie.",
       "zrodla": [
         "wiki_linia",
         "wiki_anatomia"
@@ -75,7 +87,7 @@
     },
     {
       "typ": "badanie",
-      "lektor": "Ile to znaczy, sprawdzili duńscy naukowcy. Założyli rybom w jeziorze nadajniki i pływali łódką z silnikiem. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były niespokojne tylko przez pierwszą godzinę. A szczupaki? Bez zmian.",
+      "lektor": "Ile to znaczy, sprawdzili naukowcy z Danii. Założyli rybom w jeziorze nadajniki i pływali łódką z silnikiem. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były bardziej ruchliwe tylko przez pierwszą godzinę. A szczupaki? Bez zmian.",
       "zrodla": [
         "jacobsen"
       ]
