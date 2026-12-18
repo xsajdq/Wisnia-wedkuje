@@ -13,12 +13,13 @@
  "cta_slowo": "serię",
  "cta_pytanie": "Łowiłeś dorsze?",
  "hook": {
-  "tekst": "Ta ryba zjada",
-  "wyroznienie": "własne młode!",
+  "tekst": "Ta ryba składa",
+  "wyroznienie": "9 milionów jaj!",
   "zrodla": [
-   "wiki_pl"
+   "wiki_pl",
+   "ue2025"
   ],
-  "napisy_od": "im",
+  "napisy_od": "mimo",
   "pokaz_zrodlo": true
  },
  "rozpoznanie": [
@@ -83,14 +84,14 @@
    "przy": "największe"
   },
   {
-   "etykieta": "ikra",
-   "wartosc": "9",
-   "jednostka": "mln",
-   "opis": "jaj może złożyć duża samica (Wikipedia)",
+   "etykieta": "wiek",
+   "wartosc": "20+",
+   "jednostka": "lat",
+   "opis": "tyle może przeżyć dorsz (Wikipedia)",
    "zrodla": [
     "wiki_pl"
    ],
-   "przy": "duża"
+   "przy": "przeżyć"
   }
  ],
  "wystepowanie": {
@@ -196,10 +197,10 @@
   "wiki_pl": "Wikipedia: Dorsz atlantycki"
  },
  "lektor": [
-  "Nie zgadłbyś, że ta ryba zjada własne młode, nawet czterdziestocentymetrowe! Im większy okaz, tym częściej poluje na młode swojego gatunku.",
+  "Ta ryba może złożyć nawet dziewięć milionów jaj! Mimo to w dwa tysiące dwudziestym szóstym roku nie wolno zabrać z Bałtyku ani jednej sztuki.",
   "To dorsz, a w Bałtyku dorsz bałtycki, z kaszubskiego nazywany pomuchlą. Drapieżna ryba morska, największa z dorszowatych.",
   "Poznasz go po jednym wąsie na podbródku. Ma trzy płetwy grzbietowe i dwie odbytowe. Jasna linia boczna wygina się łukiem nad płetwami piersiowymi. Grzbiet i boki są gęsto nakrapiane.",
-  "W Bałtyku zwykle mierzy od trzydziestu do siedemdziesięciu centymetrów. Największe dorsze bałtyckie dochodzą do metra trzydziestu. Duża samica może złożyć nawet dziewięć milionów jaj.",
+  "W Bałtyku zwykle mierzy od trzydziestu do siedemdziesięciu centymetrów. Największe dorsze bałtyckie dochodzą do metra trzydziestu. Dorsz może przeżyć ponad dwadzieścia lat.",
   "Żyje w północnym Atlantyku i w Bałtyku, zwykle do dwustu dwudziestu metrów głębokości. Młode trzymają się płytkich wód przy brzegu, a dorosłe otwartego morza. Je głównie śledzie, babki i skorupiaki. Tarło w Bałtyku ma w Głębi Bornholmskiej, od marca do sierpnia.",
   "Ciekawostka: na wyspie Kildin w Arktyce żyje osobny podgatunek dorsza. Od około dziesiątego wieku jest zamknięty w małym jeziorze, odciętym od morza.",
   "Wędkarski rekord Polski to dorsz ważący dwadzieścia osiem i dziewięć dziesiątych kilograma, przy długości stu trzydziestu siedmiu centymetrów. Złowiono go w tysiąc dziewięćset dziewięćdziesiątym siódmym roku.",
@@ -207,10 +208,6 @@
   "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: stornia."
  ],
  "napisy_zamiany": [
-  [
-   "czterdziestocentymetrowe",
-   "40-centymetrowe"
-  ],
   [
    "od trzydziestu do siedemdziesięciu centymetrów",
    "30–70 cm"
@@ -250,6 +247,14 @@
   [
    "Wiśnia Wędkuje",
    "@wisnia_wedkuje"
+  ],
+  [
+   "dziewięć milionów",
+   "9 milionów"
+  ],
+  [
+   "ponad dwadzieścia lat",
+   "ponad 20 lat"
   ]
  ],
  "audio": "lektor.mp3"

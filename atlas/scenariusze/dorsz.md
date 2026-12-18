@@ -2,7 +2,7 @@
 Seria 3 (morskie) – plakietka „RYBY BAŁTYKU”, numeracja od 01.
 
 ## Hook (ig-reel, wersja angielska)
-- **72,1 STRONG „You'd never guess this fish eats its own young up to 40 cm long.” – wybrany** (PL: „Nie zgadłbyś, że ta ryba zjada własne młode, nawet czterdziestocentymetrowe!”).
+- Hook zmieniony na prośbę użytkownika (forma „Ta ryba…”): „Ta ryba może złożyć nawet dziewięć milionów jaj! Mimo to w 2026 nie wolno zabrać z Bałtyku ani jednej sztuki.”
 - 69,4 OK – 9 mln jaj; 61,6 OK – zakaz w 2026; 54,4 OK – rekord 28,9 kg.
 
 ## Źródła faktów
