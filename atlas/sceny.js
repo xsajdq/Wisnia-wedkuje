@@ -107,7 +107,7 @@ window.zbudujSceny = function () {
             PZW.okres ? `okres ochronny często ${PZW.okres}` : '',
             PZW.uwaga || '',
             PZW.zakres[0] === PZW.zakres[1] ? '' : `${PZW.n} okręgów`].filter(Boolean).join(' · ')}</div></div></div>` : ''}
-        <div class="uwaga" data-a="dol" data-przy="${PZW ? (PZW.przy_uwaga || 'sprawdź') : 'pzw'}">${G.przepisy.dopisek}</div></div>
+        <div class="uwaga" data-a="dol" data-przy="${G.przepisy.przy_uwaga || (PZW ? (PZW.przy_uwaga || 'sprawdź') : 'pzw')}">${G.przepisy.dopisek}</div></div>
       <div class="zrodlo">${zr(G.przepisy.zrodla)}${PZW ? ` · regulaminy ${PZW.n} okręgów PZW (2023–2026)` : ''}</div>`,
     // 9. CTA
     () => `${ryba('cta', { ...SZER, y: 240, h: 480 }, { wycinek: true, margines: 0.03 })}${pasek(8)}

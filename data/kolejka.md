@@ -1,6 +1,6 @@
 # Kolejka odcinków – Atlas Ryb Polski
 
-Stan: seria 2 „GATUNKI INWAZYJNE” zakończona (01–04 filmy gotowe); następna seria 3 – morskie (dorsz).
+Stan: seria 3 „RYBY BAŁTYKU” (01 Dorsz – makieta czeka na akceptację).
 Rekordy Polski (Wiadomości Wędkarskie, „Oficjalne rekordy Polski” i „Normy medalowe”) obejmują tylko 30 gatunków
 słodkowodnych – mają je tylko gatunki 1–5 poniżej. Pozostałe nie mają oficjalnego rekordu, więc scena 7 potrzebuje
 innej treści (propozycja: „Największe okazy” wg FishBase/Wikipedii albo druga ciekawostka – do akceptacji przy 1. takim odcinku).

@@ -270,3 +270,7 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - tra_pudelko.jpg – Ariunbold Jargalsaikhan (iNaturalist), wszelkie prawa zastrzeżone (prawo cytatu) – https://www.inaturalist.org/observations/316423328
 - tra_ciemna.jpg – Владимир (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/285995382
 - tra_woda.jpg – Антон Виноградов (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/377343107
+- dor_ton.jpg – The Harbors Video Project (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/98220938
+- dor_piasek.jpg – Stepan Markin (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/298677379
+- dor_las.jpg – Kim Nesbitt (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/381337670
+- dor_pomost.jpg – fedorpaskhin (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/169267339

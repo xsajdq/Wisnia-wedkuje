@@ -1,0 +1,256 @@
+{
+ "nr": 1,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Dorsz",
+ "lacina": "Gadus morhua",
+ "rodzaj": "m",
+ "tagi": [
+  "pomuchla",
+  "ryba morska",
+  "drapieżnik"
+ ],
+ "nastepny": "stornia",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Łowiłeś dorsze?",
+ "hook": {
+  "tekst": "Ta ryba zjada",
+  "wyroznienie": "własne młode!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "im",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Jeden wąs na podbródku",
+   "px": null,
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "jednym"
+  },
+  {
+   "tekst": "Trzy płetwy grzbietowe, dwie odbytowe",
+   "px": [
+    425,
+    245
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "trzy"
+  },
+  {
+   "tekst": "Jasna linia boczna wygięta łukiem",
+   "px": null,
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "jasna"
+  },
+  {
+   "tekst": "Grzbiet i boki gęsto nakrapiane",
+   "px": [
+    600,
+    330
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "grzbiet"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "30–70",
+   "jednostka": "cm",
+   "opis": "tyle mierzy dorsz w Bałtyku (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "maks.",
+   "wartosc": "1,3",
+   "jednostka": "m",
+   "opis": "największe dorsze bałtyckie (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "największe"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "9",
+   "jednostka": "mln",
+   "opis": "jaj może złożyć duża samica (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "duża"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Północny Atlantyk i Bałtyk, do 220 m",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Młode przy brzegu, dorosłe na otwartym morzu",
+    "przy": "młode"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Je śledzie, babki i skorupiaki",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło: Głębia Bornholmska, III–VIII",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Dorsz z jeziora",
+  "tekst": "Na wyspie Kildin w Arktyce żyje osobny podgatunek dorsza. Od około X wieku jest zamknięty w małym jeziorze, odciętym od morza.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord": "Dorsz",
+ "bez_rekordu": {
+  "tytul": "Rekord <span>Polski</span>",
+  "masa": {
+   "v": "28,9",
+   "j": "kg",
+   "k": "masa",
+   "kto": "wędkarski rekord Polski",
+   "rok": "1997 (Wikipedia)"
+  },
+  "dlugosc": {
+   "v": "137",
+   "j": "cm",
+   "k": "długość",
+   "kto": "ten sam okaz",
+   "rok": "1997 (Wikipedia)"
+  },
+  "dopisek": "Rekord wędkarski z 1997 roku według Wikipedii.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "dwadzieścia",
+  "dlugosc": "stu",
+  "kto": "złowiono"
+ },
+ "przepisy": {
+  "tytul": "Złowiłeś? <span>Wypuść!</span>",
+  "wymiar": "zakaz",
+  "okres": "cały rok",
+  "przy_uwaga": "przypadkowo",
+  "dopisek": "Rozporządzenie Rady (UE) 2025/2454: w 2026 r. zakaz połowu rekreacyjnego dorsza w całym Bałtyku (podobszary 22–32). Przypadkowo złowionego dorsza od razu wypuść.",
+  "zrodla": [
+   "ue2025"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "dor_las"
+  },
+  "karta": {
+   "nazwa": "dor_ton"
+  },
+  "rozpoznanie": {
+   "nazwa": "dor_piasek"
+  },
+  "rozmiary": {
+   "nazwa": "dor_pomost"
+  },
+  "tlo": {
+   "nazwa": "dor_las"
+  },
+  "ciekawostka": {
+   "nazwa": "dor_ton"
+  },
+  "rekord": {
+   "nazwa": "dor_pomost"
+  },
+  "cta": {
+   "nazwa": "dor_las"
+  }
+ },
+ "zrodla": {
+  "ue2025": "Rozporządzenie Rady (UE) 2025/2454 z 1.12.2025 – uprawnienia do połowów w Morzu Bałtyckim na 2026 r.: zakaz rekreacyjnego połowu dorsza w podobszarach 22–32",
+  "wiki_pl": "Wikipedia: Dorsz atlantycki"
+ },
+ "lektor": [
+  "Nie zgadłbyś, że ta ryba zjada własne młode, nawet czterdziestocentymetrowe! Im większy okaz, tym częściej poluje na młode swojego gatunku.",
+  "To dorsz, a w Bałtyku dorsz bałtycki, z kaszubskiego nazywany pomuchlą. Drapieżna ryba morska, największa z dorszowatych.",
+  "Poznasz go po jednym wąsie na podbródku. Ma trzy płetwy grzbietowe i dwie odbytowe. Jasna linia boczna wygina się łukiem nad płetwami piersiowymi. Grzbiet i boki są gęsto nakrapiane.",
+  "W Bałtyku zwykle mierzy od trzydziestu do siedemdziesięciu centymetrów. Największe dorsze bałtyckie dochodzą do metra trzydziestu. Duża samica może złożyć nawet dziewięć milionów jaj.",
+  "Żyje w północnym Atlantyku i w Bałtyku, zwykle do dwustu dwudziestu metrów głębokości. Młode trzymają się płytkich wód przy brzegu, a dorosłe otwartego morza. Je głównie śledzie, babki i skorupiaki. Tarło w Bałtyku ma w Głębi Bornholmskiej, od marca do sierpnia.",
+  "Ciekawostka: na wyspie Kildin w Arktyce żyje osobny podgatunek dorsza. Od około dziesiątego wieku jest zamknięty w małym jeziorze, odciętym od morza.",
+  "Wędkarski rekord Polski to dorsz ważący dwadzieścia osiem i dziewięć dziesiątych kilograma, przy długości stu trzydziestu siedmiu centymetrów. Złowiono go w tysiąc dziewięćset dziewięćdziesiątym siódmym roku.",
+  "W dwa tysiące dwudziestym szóstym roku dorsza z Bałtyku nie wolno zabrać, bez względu na wymiar. Tak stanowi rozporządzenie Unii o połowach rekreacyjnych, a okres zakazu obejmuje cały rok. Przypadkowo złowionego dorsza od razu wypuść. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: stornia."
+ ],
+ "napisy_zamiany": [
+  [
+   "czterdziestocentymetrowe",
+   "40-centymetrowe"
+  ],
+  [
+   "od trzydziestu do siedemdziesięciu centymetrów",
+   "30–70 cm"
+  ],
+  [
+   "metra trzydziestu",
+   "1,3 m"
+  ],
+  [
+   "dziewięć milionów",
+   "9 mln"
+  ],
+  [
+   "dwustu dwudziestu metrów",
+   "220 m"
+  ],
+  [
+   "dziesiątego wieku",
+   "X wieku"
+  ],
+  [
+   "dwadzieścia osiem i dziewięć dziesiątych kilograma",
+   "28,9 kg"
+  ],
+  [
+   "stu trzydziestu siedmiu centymetrów",
+   "137 cm"
+  ],
+  [
+   "tysiąc dziewięćset dziewięćdziesiątym siódmym roku",
+   "1997 roku"
+  ],
+  [
+   "dwa tysiące dwudziestym szóstym roku",
+   "2026 roku"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

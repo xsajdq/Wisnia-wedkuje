@@ -2990,5 +2990,69 @@
   "autor": "Антон Виноградов (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/377343107"
+ },
+ "dor_ton": {
+  "plik": "ryby/dor_ton.jpg",
+  "wycinek": "ryby/dor_ton.png",
+  "oryginal": "photos/dor_ton.jpg",
+  "w": 1024,
+  "h": 408,
+  "bbox": [
+   41,
+   74,
+   958,
+   369
+  ],
+  "autor": "The Harbors Video Project (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/98220938"
+ },
+ "dor_piasek": {
+  "plik": "ryby/dor_piasek.jpg",
+  "wycinek": "ryby/dor_piasek.png",
+  "oryginal": "photos/dor_piasek.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   4,
+   202,
+   1019,
+   545
+  ],
+  "autor": "Stepan Markin (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/298677379"
+ },
+ "dor_las": {
+  "plik": "ryby/dor_las.jpg",
+  "wycinek": "ryby/dor_las.png",
+  "oryginal": "photos/dor_las.jpg",
+  "w": 1024,
+  "h": 631,
+  "bbox": [
+   224,
+   105,
+   687,
+   431
+  ],
+  "autor": "Kim Nesbitt (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/381337670"
+ },
+ "dor_pomost": {
+  "plik": "ryby/dor_pomost.jpg",
+  "wycinek": "ryby/dor_pomost.png",
+  "oryginal": "photos/dor_pomost.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   43,
+   219,
+   952,
+   556
+  ],
+  "autor": "fedorpaskhin (iNaturalist)",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/169267339"
  }
 }
