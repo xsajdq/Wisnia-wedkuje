@@ -274,3 +274,4 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - dor_piasek.jpg – Stepan Markin (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/298677379
 - dor_las.jpg – Kim Nesbitt (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/381337670
 - dor_pomost.jpg – fedorpaskhin (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/169267339
+- dor_deski.jpg – uconnbirdfish (iNaturalist), CC BY-NC-ND (prawo cytatu) – https://www.inaturalist.org/observations/19930613

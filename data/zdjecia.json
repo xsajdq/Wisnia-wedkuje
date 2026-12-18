@@ -3054,5 +3054,21 @@
   "autor": "fedorpaskhin (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/169267339"
+ },
+ "dor_deski": {
+  "plik": "ryby/dor_deski.jpg",
+  "wycinek": "ryby/dor_deski.png",
+  "oryginal": "photos/dor_deski.jpg",
+  "w": 1024,
+  "h": 465,
+  "bbox": [
+   26,
+   71,
+   998,
+   393
+  ],
+  "autor": "uconnbirdfish (iNaturalist)",
+  "licencja": "CC BY-NC-ND",
+  "zrodlo": "https://www.inaturalist.org/observations/19930613"
  }
 }

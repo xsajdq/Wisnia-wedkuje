@@ -34,8 +34,8 @@
   {
    "tekst": "Trzy płetwy grzbietowe, dwie odbytowe",
    "px": [
-    425,
-    245
+    560,
+    150
    ],
    "zrodla": [
     "wiki_pl"
@@ -44,7 +44,10 @@
   },
   {
    "tekst": "Jasna linia boczna wygięta łukiem",
-   "px": null,
+   "px": [
+    600,
+    232
+   ],
    "zrodla": [
     "wiki_pl"
    ],
@@ -53,8 +56,8 @@
   {
    "tekst": "Grzbiet i boki gęsto nakrapiane",
    "px": [
-    600,
-    330
+    400,
+    240
    ],
    "zrodla": [
     "wiki_pl"
@@ -171,13 +174,13 @@
    "nazwa": "dor_las"
   },
   "karta": {
-   "nazwa": "dor_pomost"
+   "nazwa": "dor_deski"
   },
   "rozpoznanie": {
-   "nazwa": "dor_piasek"
+   "nazwa": "dor_deski"
   },
   "rozmiary": {
-   "nazwa": "dor_las"
+   "nazwa": "dor_pomost"
   },
   "tlo": {
    "nazwa": "dor_las"
@@ -186,7 +189,7 @@
    "nazwa": "dor_ton"
   },
   "rekord": {
-   "nazwa": "dor_pomost"
+   "nazwa": "dor_piasek"
   },
   "cta": {
    "nazwa": "dor_las"
