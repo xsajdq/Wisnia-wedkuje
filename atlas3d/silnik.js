@@ -14,6 +14,7 @@ if (POZIOM) document.body.classList.add('poziom');
 // ?skala=0.5 – szybki podgląd: grafika liczona w mniejszej rozdzielczości (układ napisów bez zmian, kontur skalowany razem z obrazem)
 const SK = Math.min(1, Math.max(.25, Number(new URLSearchParams(location.search).get('skala')) || 1)), RW = Math.round(W * SK), RH = Math.round(H * SK);
 const PROF = new URLSearchParams(location.search).has('prof'), PROF_PX = new Uint8Array(4);   // pomiar czasu przebiegów renderu (atlas3d/test_szybkosc.mjs)
+const NAKLADKA = 30;           // nakładki objaśniające: rysowane PO kompozycji, prosto na obraz (tusz ich nie przecina)
 const NOINK = 3;                // warstwa bez tuszu świata (efekty, woda, niebo)
 const EKSP = new URLSearchParams(location.search).get('eksp') || '';   // eksperymenty wydajności (tylko pomiar): aa0, msaa0, cien0, cien1k, ub
 const renderer = new THREE.WebGLRenderer({ antialias: !EKSP.includes('aa0'), preserveDrawingBuffer: true });
@@ -1164,6 +1165,11 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
   const u = kompozycja.uniforms; u.cn.value = camera.near; u.cf.value = camera.far; u.czas.value = t;
   u.invProj.value.copy(camera.projectionMatrixInverse); u.camWorld.value.copy(camera.matrixWorld); u.camPos.value.copy(camera.position);
   renderer.setRenderTarget(null); renderer.render(fsScene, fsCam); pz();
+  {   // nakładki (kręgi dźwięku, strzałki): po tuszu i wodzie, zawsze na wierzchu
+    const bg2 = scene.background, fog2 = scene.fog, ac = renderer.autoClear, su = renderer.shadowMap.autoUpdate, m2 = camera.layers.mask;
+    scene.background = null; scene.fog = null; renderer.autoClear = false; renderer.shadowMap.autoUpdate = false; camera.layers.set(NAKLADKA);
+    renderer.render(scene, camera);
+    camera.layers.mask = m2; renderer.autoClear = ac; renderer.shadowMap.autoUpdate = su; scene.background = bg2; scene.fog = fog2; }
   if (PR) { window.profil = window.profil || [0, 0, 0, 0, 0]; for (let i = 1; i < PR.length; i++) window.profil[i - 1] += PR[i] - PR[i - 1]; window.profil[4]++; }   // ?prof=1: czas przebiegów (kolor+cienie, normalne, maska, kompozycja)
   // HTML: wejścia „pop”, liczniki, etykiety przypięte do świata; T0 = opóźnienie na przejście
   const tt = tk - T0, wd = x => REAL ? tk - chwila(T0 + x) : tt - x;   // w trybie rzeczywistym: pop 0,35 s w czasie rzeczywistym, start na słowo
@@ -1317,7 +1323,7 @@ export function uruchom(cfg) {
 }
 
 export { bezRoslin };
-export { przekrojGl, otoczka, THREE, W, H, NOINK, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, wedkarz, wedkarz3d,
+export { przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };

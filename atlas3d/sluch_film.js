@@ -6,7 +6,7 @@
 // → łódka z silnikiem odpływa od pomostu (płocie uciekają, okonie chwilę niespokojne, szczupak bez zmian) → łódka staje, wędkarz rzuca
 // → pomost: rady → zapowiedź.
 import { THREE, add, kam, postaw, wedkarz3d, okon3d, szczupak, plotka3d, karp3d, leszcz3d, karas3d, lin3d, klen3d, wzdrega3d, ukleja3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro,
-  pomost, LATO, etykieta, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, camera, bezRoslin } from './silnik.js';
+  pomost, LATO, etykieta, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, NAKLADKA, camera, bezRoslin } from './silnik.js';
 import { REKWIZYTY } from './rekwizyty.js';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -139,7 +139,7 @@ function luk(kolor, grub, wierzch = false) {   // wierzch: zawsze na wierzchu (b
   for (let i = 0; i < N; i++) { const a = 2 * i, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(poz, 3)); geo.setIndex(idx);
   const mat = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, opacity: 0, depthWrite: false, depthTest: !wierzch, side: THREE.DoubleSide, fog: false });
-  const m = new THREE.Mesh(geo, mat); m.layers.set(NOINK); m.frustumCulled = false; m.renderOrder = wierzch ? 50 : 5; add(m, 0, 0, 0);
+  const m = new THREE.Mesh(geo, mat); m.layers.set(wierzch ? NAKLADKA : NOINK); m.frustumCulled = false; m.renderOrder = wierzch ? 50 : 5; add(m, 0, 0, 0);
   const P = V3(), Rr = V3(), U = V3(0, 1, 0);
   // środek c, promień r, kąty a0..a1 (w płaszczyźnie: oś pozioma prostopadła do kamery i pion); pion = false → płaski krąg w poziomie
   m.userData.ustaw = (c, r, a0, a1, op, pion = true) => {
