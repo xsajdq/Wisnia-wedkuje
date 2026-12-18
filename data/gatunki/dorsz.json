@@ -25,7 +25,10 @@
  "rozpoznanie": [
   {
    "tekst": "Jeden wąs na podbródku",
-   "px": null,
+   "px": [
+    75,
+    235
+   ],
    "zrodla": [
     "wiki_pl"
    ],
