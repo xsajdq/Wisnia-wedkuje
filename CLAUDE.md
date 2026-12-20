@@ -108,8 +108,8 @@
 - **Zawsze renderuj przez `atlas3d/przegladarka.mjs`** (wszystkie skrypty `atlas3d/*.mjs` już go używają): Chromium na Xvfb z Mesa llvmpipe
   i szybki zapis klatek przez CDP – ten sam obraz, ok. 5× szybciej niż SwiftShader + `page.screenshot`. Nowe skrypty też tylko przez ten moduł
   (`przegladarka()`, `zrzutnik()` / `zrzutStrony()`), nigdy bezpośrednio `chromium.launch` ze SwiftShaderem.
-- **Render równoległy: `--watki 2` (decyzja użytkownika: szybciej bez utraty jakości)**: na 4 rdzeniach CPU (bez GPU) dwie przeglądarki liczą sceny na zmianę – obraz identyczny, ok. 1,3–1,5× szybciej (pomiar 12.2026: `atlas3d/test_szybkosc.mjs`; 3 przeglądarki już prawie nic nie dają). Wyłączenie cieni lub MSAA przyspiesza ok. 20%, ale psuje obraz – NIE wyłączamy. Pełny film: `node atlas3d/render_makieta.mjs <film> --film --watki 2 --lektor audio/<g>/lektor.wav`.
-- Filmy: `node atlas3d/render_makieta.mjs <film> --film ...` renderuje PO SCENACH (od razu jakość końcowa crf 21 / slow – bez osobnego przekodowania; sklejanie bez ponownego kodowania), `--wznow` po awarii, `--wznow --popraw 5,7`
+- **Render równoległy: `--watki 2` (decyzja użytkownika: szybciej bez utraty jakości)**: na 4 rdzeniach CPU (bez GPU) dwie przeglądarki liczą sceny na zmianę – obraz identyczny, ok. 1,3–1,5× szybciej (pomiar 12.2026: `atlas3d/test_szybkosc.mjs`; 3 przeglądarki już prawie nic nie dają; `LP_NUM_THREADS=2` na przeglądarkę też nic nie daje – 82 s vs 81 s, pomiar 12.2026). Wyłączenie cieni lub MSAA przyspiesza ok. 20%, ale psuje obraz – NIE wyłączamy. Pełny film: `node atlas3d/render_makieta.mjs <film> --film --watki 2 --lektor audio/<g>/lektor.wav`.
+- Filmy: `node atlas3d/render_makieta.mjs <film> --film ...` renderuje PO SCENACH (od razu jakość końcowa crf 20 / slow / `-tune animation` – bez osobnego przekodowania; sklejanie bez ponownego kodowania), `--wznow` po awarii, `--wznow --popraw 5,7`
   dla poprawek pojedynczych scen. Sprawdzaj wypisaną na końcu kontrolę kadrów (czarne/białe plamy).
 
 ## Animacje 2.5D (Atlas 3D, decyzje użytkownika)

@@ -6,7 +6,7 @@
 // --film --lektor audio/<film>/lektor.mp3: film z lektorem → wideo/<nazwa>.mp4
 // --test: szybki podgląd filmu (5 kl./s, 540×960) → wideo/<nazwa>_test.mp4 – do sprawdzania tempa, czytelności i synchronizacji
 // --skala 0.6667: mniejsza rozdzielczość (np. 720×1280) – plik wideo/<nazwa>_720p<fps>.mp4
-// Render filmu PO SCENACH: każda scena → atlas3d/out/<nazwa>/sceny/sNN.mp4 (od razu crf 21, sklejane na końcu bez ponownego kodowania).
+// Render filmu PO SCENACH: każda scena → atlas3d/out/<nazwa>/sceny/sNN.mp4 (od razu crf 20 / tune animation, sklejane na końcu bez ponownego kodowania).
 // --wznow: sceny już wyrenderowane zostają (po awarii / po poprawce), --popraw 5,7: te sceny renderuj od nowa mimo --wznow.
 // Silnik: Mesa llvmpipe na Xvfb (atlas3d/przegladarka.mjs), szybki zapis klatek przez CDP, kontrola kadrów (czarne/białe plamy).
 import { przegladarka, zrzutnik, KONTROLA, zlyKadr } from './przegladarka.mjs';
@@ -85,10 +85,10 @@ if (ANIM) {
     if ((WZNOW || przebieg === 1) && !(przebieg === 0 && POPRAW.includes(n)) && fs.existsSync(seg) && fs.existsSync(ost)) { ostatnia = fs.readFileSync(ost); console.log(`scena ${n}: jest, pomijam`); continue; }
     // przejście: ostatnia klatka poprzedniej sceny odpływa z falą (scena sama rysuje nakładkę)
     if (ostatnia) await page.evaluate(u => window.ustawPrzejscie(u), 'data:image/png;base64,' + ostatnia.toString('base64'));
-    // film: PNG → x264 od razu w jakości końcowej (crf 21, preset slow – jedno kodowanie, plik < 100 MB dla GitHuba, bez osobnego przekodowania na końcu);
+    // film: PNG → x264 od razu w jakości końcowej (crf 20, preset slow, tune animation – pomiar 12.2026 na RN04 sc. 3: lepsza jakość niż crf 21 bez tune, SSIM 0,9935 vs 0,9930, plik +3%; jedno kodowanie, plik < 100 MB dla GitHuba, bez osobnego przekodowania na końcu);
     // podgląd/test w JPEG (szybciej). Sceny sklejane bez ponownego kodowania, więc --popraw podmienia tylko poprawione sceny.
     const fmt = FILM && !TEST ? 'png' : 'jpeg';
-    const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', FILM && !TEST ? 'slow' : 'medium', '-pix_fmt', 'yuv420p', '-crf', FILM && !TEST ? '21' : '20', '-r', String(FPS), seg], { stdio: ['pipe', 'ignore', 'pipe'] }); let ffErr = ''; ff.stderr.on('data', d => { ffErr += d; }); ff.on('close', k => { if (k) console.error('ffmpeg (scena ' + n + '):', ffErr.slice(-600)); });
+    const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', FILM && !TEST ? 'slow' : 'medium', ...(FILM && !TEST ? ['-tune', 'animation'] : []), '-pix_fmt', 'yuv420p', '-crf', '20', '-r', String(FPS), seg], { stdio: ['pipe', 'ignore', 'pipe'] }); let ffErr = ''; ff.stderr.on('data', d => { ffErr += d; }); ff.on('close', k => { if (k) console.error('ffmpeg (scena ' + n + '):', ffErr.slice(-600)); });
     const ts = Date.now(), podWoda = [];
     for (let i = 0; i < N; i++) {
       // rozmycie ruchu: w szybkich chwilach (window.rozmycie) średnia z kilku pod-klatek, poza nimi zwykła klatka
