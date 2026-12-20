@@ -16,3 +16,4 @@ atlas3d/out/szczupak_jak/
 
 # kopie plików podglądu 3D (generuje atlas3d/podglad_artefakt.mjs)
 atlas3d/out/*/podglad/
+atlas3d/out/*/kontrola_tmp/
