@@ -76,17 +76,33 @@ function napis(i, ts) {
   d.firstChild.textContent = 'Lektor – tekst, szacowany czas (przed nagraniem)';
   for (let j = a; j <= b && w.length; j++) { const e = document.createElement(j === k ? 'b' : 'span'); e.textContent = w[j][0] + ' '; d.append(e); }
 }
+// cięcie sceny: budowa świata i kompilacja shaderów trwają chwilę (na telefonie ok. 0,5–3 s) – lektor czeka,
+// obraz rusza od pierwszej klatki nowej sceny i dopiero wtedy wznawiamy dźwięk (nic nie przeskakuje, obraz i lektor razem)
+let buduje = false;
 function petla(n) {
-  if (!gra) return;
-  if (audio && !audio.paused && audio.currentTime < (audio.duration || 1e9) - .05) t = audio.currentTime;   // zegar = lektor (obraz dogania dźwięk)
-  else t += Math.min(.1, (n - ost) / 1000);
+  if (!gra || buduje) return;
+  const dt = Math.min(.1, (n - ost) / 1000);
+  // zegar = lektor (obraz dogania dźwięk); gdy dźwięk nie dał się przewinąć (odstaje o > 1 s), liczymy czas sami i raz próbujemy go dociągnąć
+  if (audio && !audio.paused && audio.currentTime < (audio.duration || 1e9) - .05 && Math.abs(audio.currentTime - t) < 1) t = audio.currentTime;
+  else { t += dt; if (audio && !audio.paused && Math.abs(audio.currentTime - t) >= 1 && n - (petla.prob || 0) > 2000) { petla.prob = n; audio.currentTime = t; } }
   ost = n;
   if (t >= CALOSC) { t = CALOSC - .01; graj(false); }
+  const i = ktora(t);
+  if (gra && i !== scena) {
+    buduje = true; if (audio) audio.pause(); t = START[i]; $('psc').textContent = `Scena ${i + 1} / ${N} – wczytuję…`;
+    setTimeout(() => {   // najpierw pokaż napis, potem ciężka praca
+      rysuj();   // zbuduj(i + 1) + pierwsza klatka (kompilacja shaderów)
+      requestAnimationFrame(() => { window.klatka(0); requestAnimationFrame(() => {   // druga klatka już bez kompilacji – dopiero teraz ruszamy
+        buduje = false; $('psc').textContent = `Scena ${i + 1} / ${N}`;
+        if (!gra) return; if (audio) { audio.currentTime = t; audio.play().catch(() => {}); } ost = performance.now(); requestAnimationFrame(petla); }); });
+    }, 30);
+    return;
+  }
   rysuj(); requestAnimationFrame(petla);
 }
 function graj(on) {
   gra = on; $('pp').textContent = on ? '❚❚ Pauza' : '▶ Odtwórz';
-  if (on) { if (t >= CALOSC - .05) t = 0; if (audio) { audio.currentTime = t; audio.play().catch(() => {}); } ost = performance.now(); requestAnimationFrame(petla); }
+  if (on) { if (buduje) return; if (t >= CALOSC - .05) t = 0; if (audio) { audio.currentTime = t; audio.play().catch(() => {}); } ost = performance.now(); requestAnimationFrame(petla); }
   else if (audio) audio.pause();
 }
 function skocz(x) { t = Math.max(0, Math.min(CALOSC - .01, x)); if (audio) audio.currentTime = t; rysuj(); }
