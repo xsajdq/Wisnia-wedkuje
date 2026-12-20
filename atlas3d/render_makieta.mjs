@@ -6,7 +6,7 @@
 // --film --lektor audio/<film>/lektor.mp3: film z lektorem → wideo/<nazwa>.mp4
 // --test: szybki podgląd filmu (5 kl./s, 540×960) → wideo/<nazwa>_test.mp4 – do sprawdzania tempa, czytelności i synchronizacji
 // --skala 0.6667: mniejsza rozdzielczość (np. 720×1280) – plik wideo/<nazwa>_720p<fps>.mp4
-// Render filmu PO SCENACH: każda scena → atlas3d/out/<nazwa>/sceny/sNN.mp4 (bezstratnie, sklejane na końcu).
+// Render filmu PO SCENACH: każda scena → atlas3d/out/<nazwa>/sceny/sNN.mp4 (od razu crf 21, sklejane na końcu bez ponownego kodowania).
 // --wznow: sceny już wyrenderowane zostają (po awarii / po poprawce), --popraw 5,7: te sceny renderuj od nowa mimo --wznow.
 // Silnik: Mesa llvmpipe na Xvfb (atlas3d/przegladarka.mjs), szybki zapis klatek przez CDP, kontrola kadrów (czarne/białe plamy).
 import { przegladarka, zrzutnik, KONTROLA, zlyKadr } from './przegladarka.mjs';
@@ -85,9 +85,10 @@ if (ANIM) {
     if ((WZNOW || przebieg === 1) && !(przebieg === 0 && POPRAW.includes(n)) && fs.existsSync(seg) && fs.existsSync(ost)) { ostatnia = fs.readFileSync(ost); console.log(`scena ${n}: jest, pomijam`); continue; }
     // przejście: ostatnia klatka poprzedniej sceny odpływa z falą (scena sama rysuje nakładkę)
     if (ostatnia) await page.evaluate(u => window.ustawPrzejscie(u), 'data:image/png;base64,' + ostatnia.toString('base64'));
-    // bezstratnie (PNG → x264 crf 16) – bez podwójnej kompresji JPEG; podgląd/test w JPEG (szybciej)
+    // film: PNG → x264 od razu w jakości końcowej (crf 21, preset slow – jedno kodowanie, plik < 100 MB dla GitHuba, bez osobnego przekodowania na końcu);
+    // podgląd/test w JPEG (szybciej). Sceny sklejane bez ponownego kodowania, więc --popraw podmienia tylko poprawione sceny.
     const fmt = FILM && !TEST ? 'png' : 'jpeg';
-    const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-crf', FILM && !TEST ? '16' : '20', '-r', String(FPS), seg], { stdio: ['pipe', 'ignore', 'pipe'] }); let ffErr = ''; ff.stderr.on('data', d => { ffErr += d; }); ff.on('close', k => { if (k) console.error('ffmpeg (scena ' + n + '):', ffErr.slice(-600)); });
+    const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', FILM && !TEST ? 'slow' : 'medium', '-pix_fmt', 'yuv420p', '-crf', FILM && !TEST ? '21' : '20', '-r', String(FPS), seg], { stdio: ['pipe', 'ignore', 'pipe'] }); let ffErr = ''; ff.stderr.on('data', d => { ffErr += d; }); ff.on('close', k => { if (k) console.error('ffmpeg (scena ' + n + '):', ffErr.slice(-600)); });
     const ts = Date.now(), podWoda = [];
     for (let i = 0; i < N; i++) {
       // rozmycie ruchu: w szybkich chwilach (window.rozmycie) średnia z kilku pod-klatek, poza nimi zwykła klatka
@@ -149,7 +150,7 @@ if (ANIM) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', plik, ...we, ...(FF7 ? ['-/filter_complex', plikFil] : ['-filter_complex_script', plikFil]), '-map', '0:v:0', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', start.toFixed(3), '-movflags', '+faststart', wynik]);
     fs.writeFileSync(path.join(OUT, 'zdarzenia_audio.json'), JSON.stringify({ zdarzenia, tla }, null, 1));
     fs.unlinkSync(plik);   // sceny zostają w atlas3d/out/<nazwa>/sceny_* (wznawianie, poprawki pojedynczych scen)
-    console.log(wynik);
+    const mb = fs.statSync(wynik).size / 1048576; console.log(wynik, `(${mb.toFixed(1)} MB${mb > 95 ? ' – UWAGA: GitHub przyjmuje pliki do 100 MB' : ''})`);
   } else console.log(plik);
   process.exit(0);
 }

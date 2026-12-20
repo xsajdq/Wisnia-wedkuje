@@ -1,6 +1,6 @@
 // Podgląd 3D na żywo przed renderem (decyzja użytkownika): film odtwarzany w przeglądarce telefonu z lektorem
 // i uwagami przypiętymi do sekundy, publikowany jako artefakt claude.ai.
-// node atlas3d/podglad_artefakt.mjs <film> [--lektor audio/<g>/lektor.wav] [--skala 0.5]
+// node atlas3d/podglad_artefakt.mjs <film> [--lektor audio/<g>/lektor.wav | --tekst data/nauka/<g>.json] [--skala 0.5]
 //   → atlas3d/out/<film>/podglad/ (index.html + pliki) i pliki.json (mapa plików do publikacji artefaktu)
 import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process';
 import { przegladarka, serwer } from './przegladarka.mjs';
@@ -10,12 +10,16 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const OUT = path.join(A3, 'out', film, 'podglad'); fs.mkdirSync(OUT, { recursive: true });
 const SKALA = Number(opt('--skala') || .5);
 
-// 1. długości scen (tak jak liczy je render: zbuduj(n) zwraca długość sceny)
-const srv = serwer(), { przegladarka: b } = await przegladarka();
-const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-await pg.goto(`http://localhost:${srv.address().port}/atlas3d/${film}.html?skala=.25`); await pg.waitForFunction(() => window.gotowe, null, { timeout: 120000 });
-const dl = await pg.evaluate(() => { const o = []; for (let n = 1; n <= window.liczbaScen; n++) o.push(+window.zbuduj(n).toFixed(4)); return o; });
-await b.close(); srv.close();
+// 1. długości scen: z tablicy D w kodzie filmu (bez uruchamiania przeglądarki – szybciej); kontrola_podgladu.mjs sprawdza je potem z zbuduj(n).
+//    Gdy filmu nie da się tak odczytać – pomiar w przeglądarce (zbuduj(n) zwraca długość sceny, tak jak w renderze).
+const kodFilmu = fs.readFileSync(path.join(A3, `${film}.js`), 'utf8'), mD = kodFilmu.match(/^const D = \[([\d.,\s]+)\]/m);
+let dl = mD ? mD[1].split(',').map(Number).filter(x => x > 0) : null;
+if (!dl) {
+  const srv = serwer(), { przegladarka: b } = await przegladarka();
+  const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await pg.goto(`http://localhost:${srv.address().port}/atlas3d/${film}.html?skala=.25`); await pg.waitForFunction(() => window.gotowe, null, { timeout: 120000 });
+  dl = await pg.evaluate(() => { const o = []; for (let n = 1; n <= window.liczbaScen; n++) o.push(+window.zbuduj(n).toFixed(4)); return o; });
+  await b.close(); srv.close(); }
 console.log('sceny:', dl.length, 'długość:', dl.reduce((a, x) => a + x, 0).toFixed(1), 's');
 
 // 2. pliki: moduły JS (graf importów), css, czcionki, ikony i inne grafiki wskazane w kodzie
@@ -36,10 +40,23 @@ for (const f of pliki) { const d = path.join(OUT, f); fs.mkdirSync(path.dirname(
 let audio = null; const L = opt('--lektor');
 if (L) { execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.resolve(ROOT, L), '-c:a', 'libmp3lame', '-b:a', '96k', path.join(OUT, 'lektor.mp3')]); audio = 'lektor.mp3'; pliki.add('lektor.mp3'); }
 
+// 3b. przed nagraniem lektora (--tekst data/nauka/<g>.json): szacowane napisy lektora w podglądzie – poprawki scenariusza bez kredytów ElevenLabs.
+//     Tempo dopasowane do lektora RN02–RN04 (×1,1): słowo = 0,04 s + 0,115 s na sylabę (samogłoskę), +0,35 s po zdaniu, +0,1 s po przecinku;
+//     głos startuje 0,15 s po początku sceny. Błąd długości sceny: średnio ok. 0%, najwyżej ok. 12%.
+let napisy = null; const TX = opt('--tekst');
+if (TX && !audio) {
+  const sc = JSON.parse(fs.readFileSync(path.resolve(ROOT, TX), 'utf8')).sceny;
+  if (sc.length !== dl.length) console.log(`UWAGA: tekst ma ${sc.length} scen, film ${dl.length}`);
+  napisy = sc.map((s, n) => { let t = .15 + (n ? 0 : .15); return (s.lektor || '').split(/\s+/).filter(Boolean).map(w => { const o = [w, +t.toFixed(2)];
+    t += .04 + .115 * Math.max(1, (w.match(/[aeiouyąęó]/gi) || []).length) + (/[.?!…]$/.test(w) ? .35 : /[,:;–]$/.test(w) ? .1 : 0); return o; }); });
+  napisy.forEach((s, n) => { if (!s.length) return; const w = s[s.length - 1][0], koniec = s[s.length - 1][1] + .04 + .115 * Math.max(1, (w.match(/[aeiouyąęó]/gi) || []).length);
+    console.log(`scena ${n + 1}: lektor ok. ${koniec.toFixed(1)} s (±10%), scena ${dl[n].toFixed(1)} s${koniec + .45 > dl[n] ? '  <-- prawdopodobnie za krótka, wydłuż D' : ''}`); });
+}
+
 // 4. strona: three z CDN (ta sama wersja co lokalnie), ustawienia podglądu, odtwarzacz
 const wer = JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/three/package.json'), 'utf8')).version;
 const tytul = (html0.match(/<title>([^<]*)<\/title>/) || [, film])[1].replace(/\s*\(.*\)\s*$/, '');
-const P = { skala: SKALA, dl, audio, tytul, wersja: new Date().toISOString().slice(0, 16) };
+const P = { skala: SKALA, dl, audio, napisy, tytul, wersja: new Date().toISOString().slice(0, 16) };
 let html = html0.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script>window.PODGLAD = ${JSON.stringify(P).replace(/</g, '\\u003c')}; try { if (localStorage.getItem('podglad_hd') === '1') PODGLAD.skala = 1; } catch (e) {} if (window.__SKALA) PODGLAD.skala = window.__SKALA;</script>\n<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@${wer}/build/three.module.js" } }</script>`)
   .replace(/<title>[^<]*<\/title>/, `<title>Podgląd: ${tytul.replace(/[<&]/g, '')}</title>`)
   .replaceAll('/atlas3d/', '');

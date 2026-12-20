@@ -1,5 +1,5 @@
 // Podgląd 3D na żywo (bez renderu): odtwarza film w przeglądarce w czasie rzeczywistym, z lektorem.
-// Strona filmu dostaje przed modułami: window.PODGLAD = { skala, dl: [długości scen], audio: 'lektor.mp3', tytul }.
+// Strona filmu dostaje przed modułami: window.PODGLAD = { skala, dl: [długości scen], audio: 'lektor.mp3' | napisy: [[[słowo, czas]…] na scenę], tytul }.
 // Budowanie: node atlas3d/podglad_artefakt.mjs <film> → katalog z plikami do publikacji jako artefakt.
 const P = window.PODGLAD || {}, DL = P.dl || [], N = DL.length, START = [];
 let suma = 0; for (const d of DL) { START.push(suma); suma += d; }
@@ -29,6 +29,9 @@ html{background:#0b1720;overflow:hidden;height:100%}
 #pd form{display:flex;gap:8px}
 #pd form input{flex:1;min-height:44px;border:2px solid #3a5468;border-radius:10px;background:#11222e;color:#fff;padding:0 12px;font:500 16px Inter,system-ui,sans-serif}
 #pd .msg{font-weight:500;font-size:13px;opacity:.8}
+#pn{font:600 16px/1.35 Inter,system-ui,sans-serif;min-height:44px}
+#pn small{display:block;font-size:12px;font-weight:500;opacity:.6}
+#pn b{color:#ffd400}
 #lu{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:2px}
 #lu div{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #23384a;font-weight:500;overflow-wrap:anywhere}
 #lu div.ok span{opacity:.55;text-decoration:line-through}
@@ -36,7 +39,7 @@ html{background:#0b1720;overflow:hidden;height:100%}
 #lu button{min-height:36px;padding:0 10px;font-size:14px}`;
 document.head.append(css);
 const panel = document.createElement('div'); panel.id = 'pd';
-panel.innerHTML = `<div class="r"><button id="pp">▶ Odtwórz</button><span class="sc" id="psc">${P.tytul || ''}</span><button class="b" id="phd" title="Pełna rozdzielczość jak w renderze">${(P.skala || 1) >= 1 ? "HD ✓" : "HD"}</button><button class="b" id="pfs">⛶</button></div>
+panel.innerHTML = `<div id="pn" hidden></div><div class="r"><button id="pp">▶ Odtwórz</button><span class="sc" id="psc">${P.tytul || ''}</span><button class="b" id="phd" title="Pełna rozdzielczość jak w renderze">${(P.skala || 1) >= 1 ? "HD ✓" : "HD"}</button><button class="b" id="pfs">⛶</button></div>
 <div class="r"><div class="os"><div id="znk"></div><input id="pos" type="range" min="0" max="${CALOSC.toFixed(2)}" step="0.05" value="0" aria-label="Czas filmu"></div><span class="t" id="pt">0:00 / ${fmt(CALOSC)}</span></div>
 <form id="pf" hidden><input id="pu" maxlength="500" autocomplete="off" placeholder="Uwaga: co poprawić w tym miejscu?" aria-label="Uwaga"><button>Dodaj</button></form>
 <div class="r" id="pu2" hidden><span class="msg" id="pm">Uwaga zapisze się przy bieżącej sekundzie.</span><button class="b" id="pl" type="button">Uwagi (0)</button></div>
@@ -52,6 +55,7 @@ function dopasuj() {   // body 1080×1920 → mieści się nad panelem
   Object.assign(document.body.style, { transformOrigin: '0 0', transform: `translate(${(innerWidth - 1080 * k) / 2}px,0) scale(${k})`, position: 'absolute', left: 0, top: 0 });
 }
 addEventListener('resize', dopasuj);
+if (P.napisy) $('pn').hidden = false;
 
 let t = 0, gra = false, scena = 0, ost = 0, przewijam = false;
 const ktora = x => { let i = 0; while (i < N - 1 && x >= START[i + 1] - 1e-6) i++; return i; };
@@ -60,6 +64,17 @@ function rysuj() {
   if (i !== scena) { scena = i; window.zbuduj(i + 1); $('psc').textContent = `Scena ${i + 1} / ${N}`; }
   window.klatka(Math.min(t - START[i], DL[i] - 1e-3));
   $('pt').textContent = fmt(t) + ' / ' + fmt(CALOSC); if (!przewijam) $('pos').value = t;
+  if (P.napisy) napis(i, t - START[i]);
+}
+// przed nagraniem lektora: szacowane napisy (zdanie, w którym jest lektor, bieżące słowo na żółto)
+let napOst = '';
+function napis(i, ts) {
+  const w = P.napisy[i] || []; let k = -1; while (k < w.length - 1 && w[k + 1][1] <= ts) k++;
+  let a = Math.max(0, k), b = a; while (a > 0 && !/[.?!…]$/.test(w[a - 1][0])) a--; while (b < w.length - 1 && !/[.?!…]$/.test(w[b][0])) b++;
+  const klucz = i + ':' + a + ':' + k; if (klucz === napOst) return; napOst = klucz;
+  const d = $('pn'); d.replaceChildren(document.createElement('small'));
+  d.firstChild.textContent = 'Lektor – tekst, szacowany czas (przed nagraniem)';
+  for (let j = a; j <= b && w.length; j++) { const e = document.createElement(j === k ? 'b' : 'span'); e.textContent = w[j][0] + ' '; d.append(e); }
 }
 function petla(n) {
   if (!gra) return;
