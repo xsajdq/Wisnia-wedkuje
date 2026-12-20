@@ -1,0 +1,121 @@
+// Podgląd 3D na żywo (bez renderu): odtwarza film w przeglądarce w czasie rzeczywistym, z lektorem.
+// Strona filmu dostaje przed modułami: window.PODGLAD = { skala, dl: [długości scen], audio: 'lektor.mp3', tytul }.
+// Budowanie: node atlas3d/podglad_artefakt.mjs <film> → katalog z plikami do publikacji jako artefakt.
+const P = window.PODGLAD || {}, DL = P.dl || [], N = DL.length, START = [];
+let suma = 0; for (const d of DL) { START.push(suma); suma += d; }
+const CALOSC = suma;
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+// panel sterowania poza skalowanym <body> (body ma stałe 1080×1920 – skalujemy je do ekranu)
+const css = document.createElement('style');
+css.textContent = `
+html{background:#0b1720;overflow:hidden;height:100%}
+#pd{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;flex-direction:column;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0b1720ee;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#fff}
+#pd .r{display:flex;align-items:center;gap:10px}
+#pd [hidden]{display:none!important}
+#pd button{white-space:nowrap}
+#pd button{min-height:44px;min-width:44px;border:0;border-radius:10px;background:#ffd400;color:#241726;font:800 16px Inter,system-ui,sans-serif;padding:0 16px;cursor:pointer}
+#pd button.b{background:#23384a;color:#fff}
+#pd input{flex:1;accent-color:#ffd400;height:32px}
+#pd .t{font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+#pd .sc{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.8}
+#pdl{position:fixed;inset:0;z-index:98;display:grid;place-content:center;text-align:center;gap:8px;background:#0b1720;color:#fff;font:700 18px Inter,system-ui,sans-serif;padding:24px}
+#pdl small{font-weight:500;opacity:.75}
+#pd .os{position:relative;flex:1;display:flex;align-items:center}
+#pd .os input{width:100%}
+#znk{position:absolute;left:8px;right:8px;top:-4px;height:10px;pointer-events:none}
+#znk i{position:absolute;top:0;width:4px;height:10px;margin-left:-2px;border-radius:2px;background:#ff6b5a}
+#znk i.ok{background:#3ddc84}
+#pd form{display:flex;gap:8px}
+#pd form input{flex:1;min-height:44px;border:2px solid #3a5468;border-radius:10px;background:#11222e;color:#fff;padding:0 12px;font:500 16px Inter,system-ui,sans-serif}
+#pd .msg{font-weight:500;font-size:13px;opacity:.8}
+#lu{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:2px}
+#lu div{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #23384a;font-weight:500;overflow-wrap:anywhere}
+#lu div.ok span{opacity:.55;text-decoration:line-through}
+#lu small{display:block;color:#9fe0ff;text-decoration:none}
+#lu button{min-height:36px;padding:0 10px;font-size:14px}`;
+document.head.append(css);
+const panel = document.createElement('div'); panel.id = 'pd';
+panel.innerHTML = `<div class="r"><button id="pp">▶ Odtwórz</button><span class="sc" id="psc">${P.tytul || ''}</span><button class="b" id="pfs">⛶</button></div>
+<div class="r"><div class="os"><div id="znk"></div><input id="pos" type="range" min="0" max="${CALOSC.toFixed(2)}" step="0.05" value="0" aria-label="Czas filmu"></div><span class="t" id="pt">0:00 / ${fmt(CALOSC)}</span></div>
+<form id="pf" hidden><input id="pu" maxlength="500" autocomplete="off" placeholder="Uwaga: co poprawić w tym miejscu?" aria-label="Uwaga"><button>Dodaj</button></form>
+<div class="r" id="pu2" hidden><span class="msg" id="pm">Uwaga zapisze się przy bieżącej sekundzie.</span><button class="b" id="pl" type="button">Uwagi (0)</button></div>
+<div id="lu" hidden></div>`;
+const zasl = document.createElement('div'); zasl.id = 'pdl';
+zasl.innerHTML = `<div>Wczytuję świat 3D…</div><small>Podgląd na żywo, bez renderu. Pierwsza scena buduje się kilka sekund.</small>`;
+document.documentElement.append(panel, zasl);
+const $ = id => document.getElementById(id);
+const audio = P.audio ? new Audio(P.audio) : null; if (audio) audio.preload = 'auto';
+
+function dopasuj() {   // body 1080×1920 → mieści się nad panelem
+  const h = innerHeight - panel.offsetHeight, k = Math.min(innerWidth / 1080, h / 1920);
+  Object.assign(document.body.style, { transformOrigin: '0 0', transform: `translate(${(innerWidth - 1080 * k) / 2}px,0) scale(${k})`, position: 'absolute', left: 0, top: 0 });
+}
+addEventListener('resize', dopasuj);
+
+let t = 0, gra = false, scena = 0, ost = 0, przewijam = false;
+const ktora = x => { let i = 0; while (i < N - 1 && x >= START[i + 1] - 1e-6) i++; return i; };
+function rysuj() {
+  const i = ktora(t);
+  if (i !== scena) { scena = i; window.zbuduj(i + 1); $('psc').textContent = `Scena ${i + 1} / ${N}`; }
+  window.klatka(Math.min(t - START[i], DL[i] - 1e-3));
+  $('pt').textContent = fmt(t) + ' / ' + fmt(CALOSC); if (!przewijam) $('pos').value = t;
+}
+function petla(n) {
+  if (!gra) return;
+  if (audio && !audio.paused && audio.currentTime < (audio.duration || 1e9) - .05) t = audio.currentTime;   // zegar = lektor (obraz dogania dźwięk)
+  else t += Math.min(.1, (n - ost) / 1000);
+  ost = n;
+  if (t >= CALOSC) { t = CALOSC - .01; graj(false); }
+  rysuj(); requestAnimationFrame(petla);
+}
+function graj(on) {
+  gra = on; $('pp').textContent = on ? '❚❚ Pauza' : '▶ Odtwórz';
+  if (on) { if (t >= CALOSC - .05) t = 0; if (audio) { audio.currentTime = t; audio.play().catch(() => {}); } ost = performance.now(); requestAnimationFrame(petla); }
+  else if (audio) audio.pause();
+}
+function skocz(x) { t = Math.max(0, Math.min(CALOSC - .01, x)); if (audio) audio.currentTime = t; rysuj(); }
+
+$('pp').onclick = () => graj(!gra);
+$('pos').oninput = e => { przewijam = true; const g = gra; if (g) graj(false); skocz(+e.target.value); przewijam = false; };
+$('pfs').onclick = () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen?.())?.catch?.(() => {}); };
+
+(async () => {
+  while (!window.gotowe) await new Promise(r => setTimeout(r, 50));
+  await document.fonts?.ready;
+  dopasuj();
+  window.zbuduj(1); scena = 0; $('psc').textContent = `Scena 1 / ${N}`; window.klatka(0);
+  zasl.remove(); dopasuj(); rysuj();
+})();
+
+// ---- uwagi przypięte do sekundy (baza artefaktu: kolekcja „uwagi”; Claude czyta je przed poprawkami) ----
+let db = null, uwagi = [];
+const el = (n, tx, k) => { const e = document.createElement(n); if (tx != null) e.textContent = tx; if (k) e.className = k; return e; };
+function pokazUwagi() {
+  uwagi.sort((a, b) => (a.t || 0) - (b.t || 0));
+  $('pl').textContent = `Uwagi (${uwagi.filter(u => !u.zrobione).length})`;
+  $('znk').replaceChildren(...uwagi.map(u => { const i = el('i', null, u.zrobione ? 'ok' : ''); i.style.left = (100 * (u.t || 0) / CALOSC) + '%'; return i; }));
+  $('lu').replaceChildren(...uwagi.map(u => {
+    const r = el('div', null, u.zrobione ? 'ok' : ''), g = el('button', fmt(u.t || 0), 'b'), x = el('button', 'Usuń', 'b'), m = el('span', String(u.tekst ?? ''));
+    g.type = x.type = 'button';
+    if (u.odp) m.append(el('small', 'Claude: ' + String(u.odp)));
+    g.onclick = () => { graj(false); skocz(u.t || 0); };
+    x.onclick = async () => { try { await db.doc('uwagi/' + u.id).delete(); } catch (e) { $('pm').textContent = 'Nie udało się usunąć uwagi.'; } };
+    r.append(g, m, x); return r; }));
+}
+$('pl').onclick = () => { $('lu').hidden = !$('lu').hidden; dopasuj(); };
+$('pu').onfocus = () => { graj(false); $('pm').textContent = `Uwaga do ${fmt(t)} (scena ${scena + 1})`; };
+$('pf').onsubmit = async e => {
+  e.preventDefault(); const v = $('pu').value.trim(); if (!v || !db) return;
+  const tt = Math.round(t * 10) / 10;
+  try { await db.doc('uwagi/u' + Date.now()).set({ t: tt, scena: scena + 1, wScenie: Math.round((t - START[scena]) * 10) / 10, tekst: v, zrobione: false, odp: '', wersja: P.wersja || '' });
+    $('pu').value = ''; $('pm').textContent = `Zapisane przy ${fmt(tt)}. Napisz Claude: „popraw według uwag”.`; }
+  catch (x) { $('pm').textContent = 'Nie udało się zapisać. Spróbuj jeszcze raz.'; }
+};
+(async () => {
+  try { db = await window.claude?.use?.('db'); } catch (e) {}
+  if (!db) return;   // bez bazy: sam podgląd
+  $('pf').hidden = false; $('pu2').hidden = false; dopasuj();
+  db.collection('uwagi').onSnapshot(sn => { uwagi = sn.docs.map(d => ({ ...d.data(), id: d.id })); pokazUwagi(); dopasuj(); },
+    () => { $('pm').textContent = 'Brak połączenia z uwagami.'; });
+})();

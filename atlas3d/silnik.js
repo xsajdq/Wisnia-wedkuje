@@ -12,7 +12,7 @@ import { REKWIZYTY, ustawLosowanie } from './rekwizyty.js';
 const POZIOM = new URLSearchParams(location.search).get('poziom') === '1', W = POZIOM ? 1920 : 1080, H = POZIOM ? 1080 : 1920;
 if (POZIOM) document.body.classList.add('poziom');
 // ?skala=0.5 – szybki podgląd: grafika liczona w mniejszej rozdzielczości (układ napisów bez zmian, kontur skalowany razem z obrazem)
-const SK = Math.min(1, Math.max(.25, Number(new URLSearchParams(location.search).get('skala')) || 1)), RW = Math.round(W * SK), RH = Math.round(H * SK);
+const SK = Math.min(1, Math.max(.25, Number(window.PODGLAD?.skala || new URLSearchParams(location.search).get('skala')) || 1)), RW = Math.round(W * SK), RH = Math.round(H * SK);
 const PROF = new URLSearchParams(location.search).has('prof'), PROF_PX = new Uint8Array(4);   // pomiar czasu przebiegów renderu (atlas3d/test_szybkosc.mjs)
 const NAKLADKA = 30;           // nakładki objaśniające: rysowane PO kompozycji, prosto na obraz (tusz ich nie przecina)
 const NOINK = 3;                // warstwa bez tuszu świata (efekty, woda, niebo)

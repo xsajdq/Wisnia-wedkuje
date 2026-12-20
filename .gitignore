@@ -13,3 +13,6 @@ atlas3d/out/okon_lod_film/*.png
 wideo/szczupak_jak_*.mp4
 audio/szczupak_jak/*.wav
 atlas3d/out/szczupak_jak/
+
+# kopie plików podglądu 3D (generuje atlas3d/podglad_artefakt.mjs)
+atlas3d/out/*/podglad/
