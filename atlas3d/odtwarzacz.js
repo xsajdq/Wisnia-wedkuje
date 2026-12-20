@@ -36,7 +36,7 @@ html{background:#0b1720;overflow:hidden;height:100%}
 #lu button{min-height:36px;padding:0 10px;font-size:14px}`;
 document.head.append(css);
 const panel = document.createElement('div'); panel.id = 'pd';
-panel.innerHTML = `<div class="r"><button id="pp">▶ Odtwórz</button><span class="sc" id="psc">${P.tytul || ''}</span><button class="b" id="pfs">⛶</button></div>
+panel.innerHTML = `<div class="r"><button id="pp">▶ Odtwórz</button><span class="sc" id="psc">${P.tytul || ''}</span><button class="b" id="phd" title="Pełna rozdzielczość jak w renderze">${(P.skala || 1) >= 1 ? "HD ✓" : "HD"}</button><button class="b" id="pfs">⛶</button></div>
 <div class="r"><div class="os"><div id="znk"></div><input id="pos" type="range" min="0" max="${CALOSC.toFixed(2)}" step="0.05" value="0" aria-label="Czas filmu"></div><span class="t" id="pt">0:00 / ${fmt(CALOSC)}</span></div>
 <form id="pf" hidden><input id="pu" maxlength="500" autocomplete="off" placeholder="Uwaga: co poprawić w tym miejscu?" aria-label="Uwaga"><button>Dodaj</button></form>
 <div class="r" id="pu2" hidden><span class="msg" id="pm">Uwaga zapisze się przy bieżącej sekundzie.</span><button class="b" id="pl" type="button">Uwagi (0)</button></div>
@@ -77,6 +77,7 @@ function graj(on) {
 function skocz(x) { t = Math.max(0, Math.min(CALOSC - .01, x)); if (audio) audio.currentTime = t; rysuj(); }
 
 $('pp').onclick = () => graj(!gra);
+$('phd').onclick = () => { try { localStorage.setItem('podglad_hd', (P.skala || 1) >= 1 ? '0' : '1'); } catch (e) {} location.reload(); };   // HD = skala 1, identycznie jak render
 $('pos').oninput = e => { przewijam = true; const g = gra; if (g) graj(false); skocz(+e.target.value); przewijam = false; };
 $('pfs').onclick = () => { const d = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : d.requestFullscreen?.())?.catch?.(() => {}); };
 

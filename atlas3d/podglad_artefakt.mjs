@@ -24,6 +24,7 @@ const kolej = [`${film}.js`];
 while (kolej.length) { const f = kolej.pop(); if (pliki.has(f) && f !== 'odtwarzacz.js') continue; pliki.add(f);
   for (const m of fs.readFileSync(path.join(A3, f), 'utf8').matchAll(/from\s+'\.\/([\w.-]+\.js)'/g)) if (!pliki.has(m[1])) kolej.push(m[1]); }
 for (const f of fs.readdirSync(path.join(A3, 'fonty'))) pliki.add('fonty/' + f);
+for (const f of fs.readdirSync(path.join(A3, 'ikony'))) if (f.endsWith('.svg')) pliki.add('ikony/' + f);   // ikony bywają wskazane nazwą w zmiennej (`ikony/${n}.svg`) – bierzemy wszystkie (małe pliki)
 const html0 = fs.readFileSync(path.join(A3, `${film}.html`), 'utf8');
 for (const f of [...pliki].filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(A3, f), 'utf8')).concat(html0))
   for (const m of f.matchAll(/['"(`](?:\/atlas3d\/)?((?:ikony|tekstury|obrazy|assets)\/[\w./-]+\.(?:svg|png|jpg|jpeg|webp))/g)) if (fs.existsSync(path.join(A3, m[1]))) pliki.add(m[1]);
@@ -39,7 +40,7 @@ if (L) { execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.resolve(
 const wer = JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/three/package.json'), 'utf8')).version;
 const tytul = (html0.match(/<title>([^<]*)<\/title>/) || [, film])[1].replace(/\s*\(.*\)\s*$/, '');
 const P = { skala: SKALA, dl, audio, tytul, wersja: new Date().toISOString().slice(0, 16) };
-let html = html0.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script>window.PODGLAD = ${JSON.stringify(P).replace(/</g, '\\u003c')};</script>\n<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@${wer}/build/three.module.js" } }</script>`)
+let html = html0.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script>window.PODGLAD = ${JSON.stringify(P).replace(/</g, '\\u003c')}; try { if (localStorage.getItem('podglad_hd') === '1') PODGLAD.skala = 1; } catch (e) {} if (window.__SKALA) PODGLAD.skala = window.__SKALA;</script>\n<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@${wer}/build/three.module.js" } }</script>`)
   .replace(/<title>[^<]*<\/title>/, `<title>Podgląd: ${tytul.replace(/[<&]/g, '')}</title>`)
   .replaceAll('/atlas3d/', '');
 html = html.replace(/<meta charset="utf-8">/, '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">');
