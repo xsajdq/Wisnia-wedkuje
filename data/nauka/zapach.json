@@ -1,0 +1,100 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 5,
+ "tytul": "Czy ryby czują zapach twoich rąk na przynęcie?",
+ "zrodla": {
+  "frb1954": "Fisheries Research Board of Canada, Annual Report of the Pacific Biological Station for 1954 (Nanaimo), s. 12–13: „Adult salmon repellent” – próg ok. 1 część na 80 000 000 000",
+  "frb1956": "Fisheries Research Board of Canada, Annual Report 1955–56 (Pacific Fisheries Experimental Station), Summary No. 1: Idler, Fagerlund, Mayoh, we współpracy z Brett i Alderdice – „The salmon repellent in mammalian skin”",
+  "idler1956": "Idler, Fagerlund, Mayoh 1956, J. Gen. Physiol. 39(6): 889–892 „Olfactory perception in migrating salmon. I. L-serine, a salmon repellent in mammalian skin”",
+  "olivares2019": "Olivares i Schmachtenberg 2019, PeerJ 7: e7808 „An update on anatomy and function of the teleost olfactory system” (CC BY)",
+  "kermen2013": "Kermen, Franco, Wyatt, Yaksi 2013, Front. Neural Circuits 7: 62 „Neural circuits mediating olfactory-driven behavior in fish”",
+  "wiki_barbel": "Barbel (zoology), Wikipedia",
+  "wiki_zmysly": "Sensory systems in fish, Wikipedia",
+  "wiki_basen": "Olympic-size swimming pool (2500 m³) i Drop (unit) (0,05 ml), Wikipedia"
+ },
+ "linki": {
+  "frb1954": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/350454.pdf",
+  "frb1956": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/351145.pdf",
+  "idler1956": "https://europepmc.org/article/PMC/PMC2147578",
+  "olivares2019": "https://peerj.com/articles/7808/",
+  "kermen2013": "https://www.frontiersin.org/articles/10.3389/fncir.2013.00062/full",
+  "wiki_barbel": "https://en.wikipedia.org/wiki/Barbel_(zoology)",
+  "wiki_zmysly": "https://en.wikipedia.org/wiki/Sensory_systems_in_fish",
+  "wiki_basen": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Twoje ręce pachną zagrożeniem. Ta ryba wyczuje je nawet w proporcji jeden do osiemdziesięciu miliardów.",
+   "zrodla": [
+    "frb1954"
+   ]
+  },
+  {
+   "typ": "losos",
+   "lektor": "To łosoś. W latach pięćdziesiątych badacze w Kanadzie wlewali do rzeki wodę, w której opłukali dłonie. Łososie płynące w górę przepławki przerywały wędrówkę co najmniej na pięć minut, a czasem cofały się niżej.",
+   "zrodla": [
+    "frb1956",
+    "frb1954"
+   ]
+  },
+  {
+   "typ": "ile",
+   "lektor": "I wystarczyło naprawdę niewiele. Badacze oszacowali, że ryby reagują już na jedną część na osiemdziesiąt miliardów części wody. To jak jedna kropla na ponad półtora basenu olimpijskiego.",
+   "zrodla": [
+    "frb1954",
+    "wiki_basen"
+   ]
+  },
+  {
+   "typ": "seryna",
+   "lektor": "Co tak płoszy łososia? W wodzie z rąk badacze znaleźli serynę, aminokwas z naszego potu. Sama seryna też płoszyła ryby, choć słabiej niż woda z rąk. A podobnie działała skóra foki i lwa morskiego, czyli drapieżników łososia.",
+   "zrodla": [
+    "frb1956",
+    "idler1956"
+   ]
+  },
+  {
+   "typ": "nos",
+   "lektor": "Ale jak ryba w ogóle wącha? Ma dwie jamki nosowe, po jednej z każdej strony pyska, a każda ma dwa otworki. Woda wpływa przednim i wypływa tylnym, a po drodze opływa rozetę z cienkich blaszek węchowych. Pcha ją ruch ryby i drobne rzęski. Ten nos nie łączy się z oddychaniem, więc ryba nim tylko wącha.",
+   "zrodla": [
+    "kermen2013",
+    "olivares2019"
+   ]
+  },
+  {
+   "typ": "czulosc",
+   "lektor": "I jest niezwykle czuły. Aminokwasy to dla ryb przede wszystkim zapach jedzenia. Na niektóre z nich nos ryby reaguje już wtedy, gdy jeden gram rozpuścisz w dziesięciu milionach litrów wody.",
+   "zrodla": [
+    "olivares2019"
+   ]
+  },
+  {
+   "typ": "smak",
+   "lektor": "Do tego dochodzi smak. Ryby mają kubki smakowe nie tylko w pysku. Karp i sum noszą je na wąsikach i szukają nimi jedzenia w mętnej wodzie. A wiele dużych sumów czuje smak całym ciałem.",
+   "zrodla": [
+    "wiki_barbel",
+    "wiki_zmysly"
+   ]
+  },
+  {
+   "typ": "polskie",
+   "lektor": "No dobrze, a karp, płoć albo okoń? Czy uciekają przed zapachem rąk? Tego nikt dokładnie nie sprawdził. Ale jedno badacze zauważyli: każde kolejne płukanie tej samej dłoni płoszyło łososie słabiej.",
+   "zrodla": [
+    "frb1956"
+   ]
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego wynika dla nas? Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. Nie zaszkodzi, a może pomóc.",
+   "zrodla": [
+    "frb1956"
+   ]
+  },
+  {
+   "typ": "cta",
+   "lektor": "Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+   "zrodla": []
+  }
+ ]
+}
