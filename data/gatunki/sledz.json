@@ -13,13 +13,13 @@
  "cta_slowo": "serię",
  "cta_pytanie": "Łowiłeś śledzie?",
  "hook": {
-  "tekst": "Ta ryba",
-  "wyroznienie": "puszcza bąki!",
+  "tekst": "Ta ryba oszukała szwedzką marynarkę",
+  "wyroznienie": "swoimi bąkami!",
   "zrodla": [
    "royal",
    "asd"
   ],
-  "napisy_od": "przez",
+  "napisy_od": "wojskowi",
   "pokaz_zrodlo": true
  },
  "rozpoznanie": [
@@ -208,7 +208,7 @@
   "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
  },
  "lektor": [
-  "Ta ryba puszcza bąki! Przez te dźwięki szwedzka marynarka szukała w Bałtyku obcych okrętów podwodnych.",
+  "Ta ryba oszukała szwedzką marynarkę swoimi bąkami! Wojskowi brali te dźwięki w Bałtyku za obce okręty podwodne.",
   "To śledź, a w Bałtyku śledź bałtycki, nazywany też sałaką.",
   "Poznasz go po zielononiebieskim grzbiecie i srebrnych bokach. Ogon jest głęboko wcięty. Płetwa grzbietowa zaczyna się przed brzusznymi, a u podobnego szprota jest odwrotnie. Linii bocznej nie widać, a łuski łatwo wypadają.",
   "Śledź bałtycki dorasta do około dwudziestu czterech centymetrów. W Atlantyku zwykle ma około trzydziestu. Samica składa nawet sto tysięcy jaj.",

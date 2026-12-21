@@ -1,7 +1,7 @@
 # Śledź – RYBY BAŁTYKU 04
 
 ## Lektor
-1. Ta ryba puszcza bąki! Przez te dźwięki szwedzka marynarka szukała w Bałtyku obcych okrętów podwodnych.
+1. Ta ryba oszukała szwedzką marynarkę swoimi bąkami! Wojskowi brali te dźwięki w Bałtyku za obce okręty podwodne.
 2. To śledź, a w Bałtyku śledź bałtycki, nazywany też sałaką.
 3. Poznasz go po zielononiebieskim grzbiecie i srebrnych bokach. Ogon jest głęboko wcięty. Płetwa grzbietowa zaczyna się przed brzusznymi, a u podobnego szprota jest odwrotnie. Linii bocznej nie widać, a łuski łatwo wypadają.
 4. Śledź bałtycki dorasta do około dwudziestu czterech centymetrów. W Atlantyku zwykle ma około trzydziestu. Samica składa nawet sto tysięcy jaj.
