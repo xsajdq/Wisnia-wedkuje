@@ -33,15 +33,17 @@ const NAD = (p, h = .45) => [p[0], Math.max(p[1], TEREN(p[0], p[2]) + h), p[2]];
 // =====================================================================================================
 // JEZIORO (sc. 1, 7–10): ten sam świat co w odc. 1–4; łódka stoi na kotwicy (tam, gdzie skończył się odc. 4)
 // =====================================================================================================
-const PM = [-20, 11.4];
-function JEZIORO() { nowaScena({ ...LATO, seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); pomost(PM[0], 21.5, PM[1]); }
+const PM = [-20, 11.4], WODA5 = { wodaC: '#4cc3d2', wodaG: '#1f7fa6', wodaK: .07 };   // woda jaśniejsza i czystsza niż domyślna (większy kontrast ryb)
+function JEZIORO() { nowaScena({ ...LATO, ...WODA5, seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); pomost(PM[0], 21.5, PM[1]); }
 const LB = [-18.25, -7.6];                                     // łódka (dziób w stronę −z)
-const LODZ_Y = g => .2 + .02 * Math.sin(g * 1.7);
+const LODZ_Y = g => .15 + .02 * Math.sin(g * 1.7);
+const PLF = g => sm((g - T(9, 1.2)) / 1.3) * (1 - sm((g - T(9, D[8] - .7)) / .7));   // sc. 9: wychylenie nad burtę (0..1)
+const LODZ_PRW = g => .19 * PLF(g);              // łódka przechyla się pod ciężarem ku burcie
 const LODZ_PRZ = g => .012 * Math.sin(g * 1.3);
 const SIEDZ = [-.9, -.12, 0];                                  // miejsce w łódce (układ łódki: +x = dziób, +z = prawa burta → świat +x)
 const WED_LOZ = new THREE.Vector3(-.5, .085, -.32), WED_LOZQ = (() => { const Y = new THREE.Vector3(1, .065, 0).normalize(), Z = new THREE.Vector3(.065, -1, 0).normalize();   // wędka leży NA ławkach
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(Y, Z), Y, Z)); })();
-const macLodzi = g => new THREE.Matrix4().compose(V3(LB[0], LODZ_Y(g), LB[1]), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, LODZ_PRZ(g), 'YXZ')), V3(1, 1, 1));
+const macLodzi = g => new THREE.Matrix4().compose(V3(LB[0], LODZ_Y(g), LB[1]), new THREE.Quaternion().setFromEuler(new THREE.Euler(LODZ_PRW(g), Math.PI / 2, LODZ_PRZ(g), 'YXZ')), V3(1, 1, 1));
 const zLodzi = (g, p) => V3(...p).applyMatrix4(macLodzi(g));     // punkt z układu łódki do świata
 window.LODZ_TEST = g => [LB[0], LODZ_Y(g), LB[1]];
 // płukanie dłoni za prawą burtą (sc. 9): 3 płukania od „opłucz”
@@ -98,6 +100,25 @@ const LOS = (k, g) => { torLososi(); const { out, dt, gl } = TOR_L[k], i = Math.
   return [x, y, z, th]; };
 const RYBA_5 = 4, RYBY_L = [];   // łosoś do zbliżenia głowy (sc. 5) – stoi w rzece przed przepławką
 
+// ---------- hook (sc. 1): przynęta z zapachem rąk wpada do wody, ryba podpływa i gwałtownie zawraca ----------
+const RZUT = 1.95, WPAD = 2.45, G1 = [LB[0] + 1.75, -.78, LB[1] + .75];
+const tor1 = (() => { let O = null; return g => { if (!O) { O = []; const dt = .02, rx = .66, rz = -.75; let x = G1[0] + rx * 2.3, z = G1[2] + rz * 2.3, th = Math.atan2(-rz, -rx), v = 1.5;
+    for (let t = 0; t <= 9; t += dt) { if (t > 2.2) { const uc = t > 4.35, cel = uc ? Math.atan2(-.85, -.35) : Math.atan2(G1[2] - z, G1[0] - x), d0 = Math.hypot(G1[0] - x, G1[2] - z), vc = uc ? (t > 4.8 ? 1.4 : .8) : Math.min(1.5, Math.max(.05, (d0 - .62) * 1.6));
+          let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); if (uc && Math.abs(d) > 1.2) d = Math.abs(d); th += Math.sign(d) * Math.min(Math.abs(d), (uc ? 3.3 : 1.2) * dt); v += (vc - v) * Math.min(1, 5 * dt); x += Math.cos(th) * v * dt; z += Math.sin(th) * v * dt; }
+        O.push([x, z, th]); } }
+  const i = Math.max(0, Math.min(O.length - 2, g / .02)), k = Math.floor(i), f = i - k; return [lerp(O[k][0], O[k + 1][0], f), lerp(O[k][1], O[k + 1][1], f), O[k][2]]; }; })();
+function hook() {
+  const t1 = PRZYNETY.twister({ dl: .16 }); add(t1, 0, 0, 0);
+  const poz = g => { const A = zLodzi(Math.min(g, RZUT), [SIEDZ[0] + .02, .66, .42]); if (g <= RZUT) return A; if (g < WPAD) { const u = (g - RZUT) / (WPAD - RZUT); return V3(lerp(A.x, G1[0], u), lerp(A.y, 0, u) + 1.1 * u * (1 - u), lerp(A.z, G1[2], u)); }
+    const u = g - WPAD; return V3(G1[0] + .02 * Math.sin(3 * u), G1[1] * (1 - Math.exp(-1.7 * u)), G1[2]); };
+  const lin = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(), V3(), V3()]), new THREE.LineBasicMaterial({ color: '#f4f7fa', transparent: true, opacity: .8 })); lin.frustumCulled = false; lin.layers.set(NOINK); add(lin, 0, 0, 0);
+  anim.push(g => { const p = poz(g), w = sm((g - RZUT) / .4); t1.position.copy(p); t1.rotation.set(0, lerp(Math.PI / 2, .85, w), .15 + .25 * w * Math.sin(5 * g) * Math.exp(-.8 * Math.max(0, g - WPAD)));
+    t1.updateMatrixWorld(true); const n0 = t1.localToWorld((t1.userData.przyneta.nos.clone())), h = zLodzi(g, [SIEDZ[0] - .07, .68, .45]), a = lin.geometry.attributes.position; lin.visible = g > RZUT;
+    a.setXYZ(0, n0.x, n0.y, n0.z); a.setXYZ(1, (n0.x + h.x) / 2, (n0.y + h.y) / 2 - .05, (n0.z + h.z) / 2); a.setXYZ(2, h.x, h.y, h.z); a.needsUpdate = true; });
+  chmura(110, (g, i, r) => { const t0 = WPAD + 2.6 * r[3], u = g - t0; if (u < 0) return null; const p = poz(t0), a = r[0] * 6.28, s = .05 + .2 * u; return [p.x + Math.cos(a) * s * r[1] + .1 * u, Math.min(-.04, p.y + (r[2] - .5) * .5 * s + .03 * u), p.z + Math.sin(a) * s * r[1] - .12 * u, Math.min(1, u * 4) * Math.max(0, 1 - u / 5)]; }, { r: .012, op: .8 });
+  const l = postaw(losos3d(.28), G1[0] + 2, -.8, G1[2] - 2); l.userData.ruch = g => { const [x, z, th] = tor1(g); return { x, y: Math.max(TEREN(x, z) + .3, G1[1] - .02), z, patrzNa: [x + 3 * Math.cos(th), z + 3 * Math.sin(th)] }; };
+}
+
 // ---------- przepławka: betonowe baseny, przelewy z kaskadami, kładka dla badacza ----------
 function przeplawka() {
   const g = new THREE.Group(), gw = new THREE.Group(), beton = toon('#b9b4a8'), ciemny = toon('#9b968a'), wodaM = new THREE.MeshBasicMaterial({ color: '#4fb3c9', transparent: true, opacity: .35, depthWrite: false, fog: false });
@@ -149,14 +170,16 @@ function kluczeJezioro() {
   const q = JQ(), Qk = (g, o, c, l) => { const r = [g, NAD([q[0] + o[0], o[1], q[2] + o[2]]), [q[0] + c[0], c[1], q[2] + c[2]]]; if (l) r.push(l); return r; };
   return [
     L(0, [3.7, 1.15, .55], [0, .72, .9]),                                   // 1: wędkarz z przynętą w dłoniach (z przodu, nad wodą)
-    L(T(1, D[0]), [3.2, 1.1, .75], [0, .72, .9]),
+    L(T(1, 1.7), [3.4, 1.1, .7], [.1, .7, .9]),                                 //   wrzuca przynętę – kamera nurkuje za nią
+    L(T(1, 3.0), [3.15, -.72, 1.95], [1.85, -.72, .7]),
+    L(T(1, D[0]), [3.05, -.72, 1.85], [2.05, -.78, .5]),
     Qk(T(7, 0), [-1.6, -.9, 2.6], [.2, -1.6, 0]),                           // 7: pod wodą przy dnie – karp i sum
     Qk(T(7, 4.8), [-1.0, -1.0, 2.0], [.2, -1.7, 0]),
     Qk(T(7, D[6]), [-.6, -1.1, 2.2], [.6, -1.7, -.2]),
-    Qk(T(8, 2.2), [-2.2, -.7, 2.8], [.4, -1.2, -.4]),                       // 8: karp, płoć, okoń
-    Qk(T(8, D[7] - .8), [-1.0, .06, 3.0], [-2.4, .1, .9]),                   //   wynurzenie: pół na pół przy burcie
-    L(T(9, 1.2), [2.5, .85, 3.3], [.55, .15, .9]),                            // 9: płukanie dłoni za burtą – pół na pół
-    L(T(9, D[8]), [2.4, .8, 3.4], [.55, .12, .9]),
+    Qk(T(8, 2.4), [-1.7, -.8, 2.1], [-.5, -1.3, .1]),                       // 8: karp, płoć, okoń
+    Qk(T(8, D[7] - .5), [-1.35, -.8, 1.9], [-.05, -1.15, .25]),                    //   do końca przy rybach; wynurzenie na początku sc. 9
+    L(T(9, .9), [2.3, .5, 2.9], [.6, -.1, .9]),                            // 9: płukanie dłoni za burtą – pół na pół
+    L(T(9, D[8]), [2.2, .46, 3.0], [.6, -.12, .9]),
     L(T(10, 1.6), [3.8, 1.2, .3], [0, .5, .9]),                              // 10: zapowiedź
     L(T(10, D[9]), [4.3, 1.35, 0], [0, .5, .9]),
   ];
@@ -168,16 +191,16 @@ function kluczeRzeka() {
     [T(2, 3.0), [XL - 5.0, 1.7, ZB0 + 3.4], [XL + .6, 1.0, ZB(2.5)]],         //   badacz wlewa wodę
     [T(2, 6.6), [XL - 3.3, 2.9, ZB0 + 2.4], [XL + .3, .15, ZB(1.6)]],                //   zapach spływa basenami, łososie stoją
     [T(2, 9.6), [XL - 3.6, .07, ZB0 + 3.6], [XL - .1, -.3, ZB0 + .2]],        //   pół na pół przy wejściu: łososie zawracają i spływają
-    [T(2, D[1]), [XL - 4.2, -.4, ZB0 + 5.2], [XL - .4, -.7, ZB0 + 2.6]],
-    [T(3, 5), [XL - 4.6, -.6, ZB0 + 7.2], [XL - .6, -.8, ZB0 + 3.4]],          // 3: pod wodą – chmura zapachu rozlewa się w dół nurtu
-    [T(3, D[2]), [XL - 4.8, -.7, ZB0 + 7.6], [XL - .7, -.9, ZB0 + 3.6]],
-    [T(4, 6), [XL - 4.4, -.6, ZB0 + 7.0], [XL - .8, -.8, ZB0 + 3.2]],          // 4: łososie wracają pod przepławkę
-    [T(4, D[3]), ...glowa(T(4, D[3]), [-1.7, .25, .9], [.1, -.05, 0]).slice(1)],
+    [T(2, D[1]), [XL - 2.7, -.7, ZB0 + 5.2], [XL - .4, -.55, ZB0 + 3.0]],
+    [T(3, 5), [XL - 2.6, -.75, ZB0 + 6.0], [XL - .5, -.62, ZB0 + 3.7]],          // 3: pod wodą – chmura zapachu rozlewa się w dół nurtu
+    [T(3, D[2]), [XL - 2.4, -.75, ZB0 + 5.2], [XL - .5, -.62, ZB0 + 2.9]],
+    [T(4, 6), [XL - 2.3, -.75, ZB0 + 4.6], [XL - .75, -.5, ZB0 + 2.4]],          // 4: łososie wracają pod przepławkę
+    [T(4, D[3]), ...glowa(T(4, D[3]), [-1.5, .15, .7], [.1, -.25, .1]).slice(1)],
     glowa(T(5, 2.0), [-.85, .02, .05], [.0, -.16, 0]),                           // 5: zbliżenie głowy łososia – jamki nosowe
     glowa(T(5, 8), [-.8, .0, .04], [.0, -.15, 0]),
     glowa(T(5, D[4]), [-.88, .04, .06], [.0, -.16, 0]),
-    glowa(T(6, 4), [-1.5, .3, 1.2], [.1, 0, 0]),                               // 6: odjazd – łososie w rzece
-    glowa(T(6, D[5]), [-2.6, .45, 2.2], [.2, 0, 0]),
+    glowa(T(6, 4), [-1.25, .1, .7], [.1, -.24, .15]),                               // 6: odjazd – łososie w rzece
+    glowa(T(6, D[5]), [-1.6, .15, 1.1], [.1, -.36, .15]),
   ];
 }
 
@@ -192,26 +215,27 @@ function UJECIE(n) {
 
   // łódka (kołysze się) + wędkarz klęczący, zwrócony do prawej burty (+z łódki = świat +x); wędka leży na ławkach
   const lb = wstaw(REKWIZYTY.lodz({ wiosla: false }), LB[0], LB[1], { y: .2, rot: Math.PI / 2, cienie: false }); lb.rotation.order = 'YXZ';
-  const ruchL = g => { lb.position.set(LB[0], LODZ_Y(g), LB[1]); lb.rotation.z = LODZ_PRZ(g); }; ruchL.dwa = true; anim.push(ruchL);
+  const ruchL = g => { lb.position.set(LB[0], LODZ_Y(g), LB[1]); lb.rotation.z = LODZ_PRZ(g); lb.rotation.x = LODZ_PRW(g); }; ruchL.dwa = true; anim.push(ruchL);
   const st = { mina: n === 10 ? 'zdziwiony' : 'zadowolony', korba: false, ulozL: undefined, ulozP: undefined, chwytL: .5, chwytP: .5, wzdluzP: false, kleczy: 1, chod: 0, krok: 0,
     wedkaNa: lb, wedkaNaPoz: WED_LOZ, wedkaNaQ: WED_LOZQ, wedkaNaW: 1 };
   const w = postaw(wedkarz3d(1.9, { kierunek: 0, st }), 0, 0, 0); lb.add(w); w.position.set(...SIEDZ); w.userData.kierunek = 0;
-  const plF = g => n === 9 ? sm((g - T(9, 1.6)) / 1.0) * (1 - sm((g - T(9, D[8] - .6)) / .6)) : 0;   // sc. 9: przesuwa się na kolanach ku burcie
-  w.userData.ruch = g => ({ x: SIEDZ[0], y: SIEDZ[1], z: SIEDZ[2] + .26 * plF(g) });
+  const plF = g => n === 9 ? PLF(g) : 0;   // sc. 9: przesuwa się na kolanach ku burcie
+  w.userData.ruch = g => ({ x: SIEDZ[0], y: SIEDZ[1] - .06 * plF(g), z: SIEDZ[2] + .26 * plF(g) });
   // przynęta w dłoniach (sc. 1, 10) – twister trzymany przed piersią
   const tw = PRZYNETY.twister({ dl: .16 }); lb.add(tw); tw.position.set(SIEDZ[0] + .02, .66, .42); tw.rotation.set(0, 0, .15);
   const dlonie = g => {
-    const pl = n === 9 ? sm((g - T(9, 1.6)) / 1.0) * (1 - sm((g - T(9, D[8] - .6)) / .6)) : 0;   // sc. 9: pochyla się nad burtą
-    st.schyl = 1.9 * pl; tw.visible = n === 1 || n === 10;
+    const pl = plF(g);   // sc. 9: pochyla się nad burtą
+    st.schyl = 2.35 * pl; tw.visible = n === 10;
     const loc = (x, y, z) => zLodzi(g, [x, y, z]);
-    if (n === 1 || n === 10) { st.celL = loc(SIEDZ[0] + .1, .66, .4); st.celP = loc(SIEDZ[0] - .07, .64, .38); st.wL = st.wP = 1; st.chwytL = .6; st.chwytP = .75; }
+    if (n === 1 || n === 10) { const rz = n === 1 ? sm((g - 1.75) / .25) * (1 - .6 * sm((g - 2.2) / .5)) : 0; st.celL = loc(SIEDZ[0] + .1, .66, .4); st.celP = loc(SIEDZ[0] - .07, .64 + .1 * rz, .38 + .2 * rz); st.wL = st.wP = 1; st.chwytL = .6; st.chwytP = .75; }
     else if (n === 9) { // płukanie: dłonie w wodzie za burtą, ruch tam i z powrotem (3 razy); między płukaniami dłonie unoszą się nad wodę
       const u = g - T_PLUK(), fazy = PLUK.map(t0 => sm((u - t0) / .25) * (1 - sm((u - t0 - .8) / .25))), f = Math.max(...fazy), k = Math.sin(u * 9) * .09 * f;
-      const yd = lerp(-.12, -.27, f);
-      st.celL = loc(SIEDZ[0] + .16 + k, lerp(.2, yd, pl), lerp(.3, .66, pl)); st.celP = loc(SIEDZ[0] - .16 - k, lerp(.2, yd, pl), lerp(.3, .68, pl)); st.wL = st.wP = pl; st.chwytL = st.chwytP = .3; }
+      const yd = lerp(-.06, -.26, f);
+      st.celL = loc(SIEDZ[0] + .16 + k, lerp(.2, yd, pl), lerp(.3, .78, pl)); st.celP = loc(SIEDZ[0] - .16 - k, lerp(.2, yd, pl), lerp(.3, .8, pl)); st.wL = st.wP = pl; st.chwytL = st.chwytP = .3; }
     else { st.celL = st.celP = null; st.wL = st.wP = 0; }
   };
   dlonie.dwa = true; anim.push(dlonie);
+  if (n === 1) hook();
 
   // zapach rąk (sc. 1): żółte cząstki unoszą się od dłoni i przynęty; sc. 10 – słabiej
   if (n === 1 || n === 10) chmura(n === 1 ? 70 : 30, (g, i, r) => { const u = ((g * .25 + r[0]) % 1), c = zLodzi(g, [SIEDZ[0] + .02, .66, .42]);
@@ -244,7 +268,7 @@ function UJECIE(n) {
 }
 
 function UJECIE_RZEKA(n) {
-  nowaScena({ ...LATO, seed: 8 }); swiatRzeka(); ujecie(S0[n - 1]);
+  nowaScena({ ...LATO, ...WODA5, seed: 8 }); swiatRzeka(); ujecie(S0[n - 1]);
   KL = kluczeRzeka(); const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 50, sciezka: CAM });
   ustawObszar(XL - 1.5, ZB0 + 3); babelki(); mul(); promienie(6, .3); kregi();
   przeplawka();
@@ -276,9 +300,10 @@ function UJECIE_RZEKA(n) {
 // punkt na rybie w jej własnym układzie (ułamki długości od pyska) → obiekt śledzący ten punkt w świecie (dla przypnij)
 function naRybie(r, fx, fy) { const o = new THREE.Object3D(), A = r.userData.ryba.anat;
   const f = () => { r.updateMatrixWorld(true); o.position.copy(r.userData.wnetrze.localToWorld(V3(A.pysk[0] + fx * A.Lb, A.pysk[1] + fy * A.Lb, 0))); }; anim.push(f); return o; }
+function naNozdrzu(r) { const o = new THREE.Object3D(); anim.push(() => { r.updateMatrixWorld(true); const A = r.userData.ryba.anat.nozdrza, P = A.map(a => r.userData.wnetrze.localToWorld(V3(...a))); o.position.copy(P[0].distanceTo(camera.position) < P[1].distanceTo(camera.position) ? P[0] : P[1]); }); return o; }
 function jamki() {   // wskaźnik przypięty do głowy łososia (nozdrza tuż przed okiem, nad pyskiem)
   const r = RYBY_L[RYBA_5], A = r.userData.ryba.anat;
-  void A; wskaz('jamka nosowa', 0, 0, 0, -60, -170, 'z', 2.2, 12.6); przypnij(naRybie(r, -.06, .05), [0, 0, 0]);
+  void A; wskaz('jamka nosowa', 0, 0, 0, -60, -170, 'z', 2.2, 12.6); przypnij(naNozdrzu(r), [0, .012, 0]);
 }
 
 // ---------- napisy (bez emoji: własne ikony SVG z atlas3d/ikony) ----------
@@ -359,21 +384,21 @@ const SC = {
       <div class="uwaga" style="top:1310px" data-od="7.8">przerwa w wędrówce: co najmniej 5 min</div>
       ${zr('Fisheries Research Board of Canada, Annual Report 1954 · Progress Reports 1955–56 (Brett, Idler i in.)')}`; },
   3: () => { UJECIE(3); return `<div class="kafle2" style="top:1020px">
-        <div data-od="4.4">${I('kropla')}<span>1 część</span><b>: 80 mld</b><small>części wody – i ryby już reagują</small></div>
-        <div class="sred" data-od="7.8">${I('basen')}<span>1 kropla</span><b>≈ 1,6</b><small>basenu olimpijskiego (0,05 ml : 4000 m³)</small></div></div>
+        <div data-od="4.4">${I('kropla')}<span>1 część</span><b>: 80 mld</b><small>ryby już reagują</small></div>
+        <div class="sred" data-od="7.8">${I('basen')}<span>1 kropla</span><b>≈ 1,6</b><small>basenu olimpijskiego</small></div></div>
       ${zr('FRB Canada Annual Report 1954 („1 part in 80,000,000,000”) · Drop (unit) · Olympic-size swimming pool (Wikipedia)')}`; },
   4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1">Co tak<br><span>płoszy łososia?</span></h1>
       <div class="kafle2 trzy" style="top:1060px">
         <div class="zle" data-od="1.6">${I('dlon')}<span>Woda z rąk</span><b>silnie</b><small>w niej seryna z potu</small></div>
-        <div class="sred" data-od="5.3">${I('kropla')}<span>Seryna</span><b>słabiej</b><small>aminokwas – sama też płoszy</small></div>
-        <div class="zle" data-od="8.5">${I('foka')}<span>Foka</span><b>też płoszy</b><small>i lew morski – drapieżniki</small></div></div>
+        <div class="sred" data-od="5.3">${I('kropla')}<span>Seryna</span><b>słabiej</b><small>sama też płoszy</small></div>
+        <div class="zle" data-od="8.5">${I('foka')}<span>Foka</span><b>też płoszy</b><small>i lew morski</small></div></div>
       ${zr('FRB Canada, Progress Reports 1955–56 · Idler, Fagerlund, Mayoh 1956, J. Gen. Physiol. 39: 889')}`; },
   5: () => { UJECIE(5); jamki(); animNosa(); return `${NOS_SVG(940)}${zr('Fish anatomy · Olfaction (Wikipedia) · Kermen i in. 2013, Front. Neural Circuits 7: 62')}`; },
   6: () => { UJECIE(6); return `<h1 style="top:250px" data-od="1.4">Zapach<br><span>jedzenia</span></h1>
       <div class="rownanie" style="top:1060px">
         <div data-od="6.8"><b>1 g</b>aminokwasu<small>np. seryny</small></div><i data-od="7.8">+</i>
         <div data-od="7.8"><b>10 mln l</b>wody<small>10 000 m³</small></div><i data-od="9.0">≈</i>
-        <div class="wyn" data-od="9.0"><b>4</b>baseny<small>olimpijskie – i nos czuje</small></div></div>
+        <div class="wyn" data-od="9.0"><b>4</b>baseny<small>olimpijskie</small></div></div>
       ${zr('Olivares i Schmachtenberg 2019, PeerJ 7: e7713 · Kermen i in. 2013 · próg ok. 10⁻⁹ M, seryna 105 g/mol')}`; },
   7: () => { UJECIE(7); return `<h1 style="top:250px" data-od=".8">A do tego<br><span>smak</span></h1>
       <div class="chip" style="top:520px" data-od="1.8">kubki smakowe nie tylko w pysku</div>
@@ -385,7 +410,7 @@ const SC = {
         <div class="sred" data-od="7.7">${I('dlon')}<span>2. płukanie</span><b>słabiej</b><small>&nbsp;</small></div>
         <div class="ok" data-od="8.1">${I('dlon')}<span>3. płukanie</span><b>jeszcze słabiej</b><small>&nbsp;</small></div></div>
       ${zr('FRB Canada, Progress Reports 1955–56 (kolejne płukania tej samej dłoni)')}`; },
-  9: () => { UJECIE(9); return `<div class="lista" style="top:1060px" data-od="1.7">${R('dlon', 'Opłucz dłonie', 'kilka razy, zanim złapiesz przynętę', 2.9)}${R('kropla', 'W wodzie z łowiska', 'nie z butelki', 4.3)}${R('ok', 'Nie zaszkodzi', 'a może pomóc', 5.5)}</div>
+  9: () => { UJECIE(9); return `<div class="lista" style="top:1060px">${R('dlon', 'Opłucz dłonie', 'kilka razy, zanim złapiesz przynętę', 2.9)}${R('kropla', 'W wodzie z łowiska', 'nie z butelki', 4.3)}${R('ok', 'Nie zaszkodzi', 'a może pomóc', 5.5)}</div>
       ${zr('FRB Canada, Progress Reports 1955–56 · wniosek praktyczny – patrz scenariusz')}`; },
   10: () => { UJECIE(10); return `<h1 style="top:1000px" data-od="2.7">Zimą najcieplej<br><span>na dnie?</span></h1>
       <div class="opis" style="top:1290px;max-width:740px" data-od="5.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },

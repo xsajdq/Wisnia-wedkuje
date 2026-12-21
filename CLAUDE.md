@@ -62,7 +62,7 @@
 - **Tablice i schematy dopracowane (decyzja użytkownika)**: plansze wyjaśniające (przekroje, schematy narządów, porównania liczb) to karta z ciemnym nagłówkiem, gradientami i czytelnymi etykietami bez nachodzenia; elementy wchodzą przy słowach lektora, a zjawisko jest animowane (np. otolit spóźnia się względem woreczka, impuls biegnie kosteczkami Webera). Porównania liczb jako kafle (duża liczba + podpis), nie drobny tekst w wierszu. Wzór: `atlas3d/sluch_film.js` (`UCHO_SVG`, `WEBER_SVG`, `.rownanie`, `.kafle2`).
 - **Koniec sceny przepisów**: lektor zawsze mówi dokładnie „Zawsze sprawdź swoje zezwolenie.” (decyzja użytkownika).
 - **Słownictwo**: zamiast „krępsza” mów „bardziej krępa” (decyzja użytkownika).
-- Docelowa długość rolki: 60–80 s (zaakceptowane przez użytkownika; lektor przyspieszany ×1,1). Nie skracaj tekstu na siłę.
+- **Długość filmu wynika z tematu (decyzja użytkownika)**: tak długo, jak trzeba, żeby w pełni odpowiedzieć na pytanie odcinka. Nie skracaj filmu ani tekstu i nie proponuj skracania; lektor przyspieszany ×1,1.
 
 ## Dźwięk i montaż
 - **Efekty dźwiękowe w każdej rolce**: biblioteka `audio/sfx/*.wav` (ElevenLabs SFX, wygenerowana raz – nie generuj ponownie).
@@ -179,3 +179,8 @@
 - **Wskaźniki i etykiety na rybie przypinaj do punktu ciała w świecie (decyzja: błąd RN05)**: `przypnij(obj, off)` dodaje `off` w układzie świata (bez obrotu i skali ryby), więc `A.pysk` wskazywał środek ciała. Używaj `przypnij(naRybie(r, fx, fy), [0, 0, 0])` (punkt `A.pysk + f·Lb` przeliczany co klatkę przez `r.userData.wnetrze.localToWorld`) – wzór `atlas3d/zapach_film.js`.
 - **Ryby w podwyższonych basenach (przepławka, akwarium nad poziomem wody)**: `userData.bezKolizji = true` i trzymaj je NAD taflą świata (y > 0) – tafla rzeki/jeziora zasłania wszystko pod y = 0 także wewnątrz basenu. Przezroczyste płaszczyzny wody trzymaj w osobnej grupie bez `otoczka()` (inaczej robią się nieprzezroczyste). `ujecie(off)` = globalny początek BIEŻĄCEJ sceny (`S0[n-1]`).
 - **Postać w łódce przy burcie**: zbliżaj ją do burty mało (≤ 0,26 m), resztę zasięgu daje pochylenie (`st.schyl` do ok. 1,9) – inaczej kolana wychodzą przez kadłub. Sprawdź kamerą pod wodą przy burcie.
+- **Hook ma od razu ruch i rybę (decyzja: przegląd wizualny RN05)**: w 1. scenie coś się dzieje (np. przynęta wpada do wody, kamera nurkuje za nią, ryba podpływa i reaguje), nie sam stojący wędkarz. Wzór: `hook()` w `atlas3d/zapach_film.js`.
+- **Ryby duże i w środku kadru**: pod wodą kamera blisko, celuje mniej więcej w wysokość ryby (ryba między tytułem a kafelkami, y ok. 500–1000 px), bez połowy kadru z pustym dnem i bez ryb schowanych za tytułem/kafelkami. Woda jaśniejsza: `WODA5` (`wodaC`, `wodaG`, `wodaK`).
+- **Bez pustych białych kart**: karta pojawia się razem ze swoim tekstem (każdy wiersz `.lista` to osobna karta), bez zarezerwowanych pustych linii. Podpisy w kafelkach min. ok. 26–30 px, źródło 24 px, liczba z jednostką w jednej linii.
+- **Szczegół, o którym mówi lektor, musi istnieć na modelu** (np. `nozdrza` łososia w `GATUNKI_KARP`), a strzałka kończy się tuż przy nim i go nie zasłania. Drobne ciemne elementy ryby przez `matPostaci` z `userData.jasnosc`, nie `MeshBasicMaterial` (pod wodą wychodzi biały).
+- **Dłonie „w wodzie” naprawdę zanurzone**: sprawdź zbliżeniem 1:1; w łódce pomaga przechył łódki ku burcie (`LODZ_PRW`), głębsze wychylenie i cel dłoni dalej od burty.
