@@ -1339,9 +1339,8 @@ function teksturaTulowia3(zima, H, y0, y1, badacz = false) {
   } else {
     krata(0, W, 0, Hc, '#b8352c', 'rgba(70,15,15,.42)');                                 // flanela
     // kamizelka khaki od pasa do barków, rozpięta z przodu (pas koszuli u = .228–.272), wycięcia na ramiona na bokach
-    const kam = () => { g.beginPath(); g.moveTo(U(.272), Y(.53)); g.lineTo(U(.272), Y(.745)); g.quadraticCurveTo(U(.29), Y(.78), U(.34), Y(.783)); g.lineTo(U(.425), Y(.783));
-      g.quadraticCurveTo(U(.45), Y(.74), U(.47), Y(.69)); g.lineTo(U(.53), Y(.69)); g.quadraticCurveTo(U(.55), Y(.74), U(.575), Y(.783)); g.lineTo(U(.925), Y(.783)); g.quadraticCurveTo(U(.95), Y(.74), U(.97), Y(.69)); g.lineTo(U(1.03), Y(.69));
-      g.quadraticCurveTo(U(1.05), Y(.74), U(1.075), Y(.783)); g.lineTo(U(1.16), Y(.783)); g.quadraticCurveTo(U(1.21), Y(.78), U(1.228), Y(.745)); g.lineTo(U(1.228), Y(.53)); g.closePath(); };
+    // barki zamknięte: przód i tył łączą się na górze barku, wycięcie na rękę to owal na boku (u = 0 i .5), schowany pod rękawem
+    const kam = () => { g.beginPath(); g.moveTo(U(.272), Y(.53)); g.lineTo(U(.272), Y(.745)); g.quadraticCurveTo(U(.29), Y(.78), U(.34), Y(.787)); g.lineTo(U(1.16), Y(.787)); g.quadraticCurveTo(U(1.21), Y(.78), U(1.228), Y(.745)); g.lineTo(U(1.228), Y(.53)); g.closePath(); };
     g.fillStyle = '#ab9c68'; g.strokeStyle = '#6f6440'; g.lineWidth = 7; g.lineJoin = 'round'; kam(); g.fill(); g.stroke(); g.save(); g.translate(-W, 0); kam(); g.fill(); g.stroke(); g.restore();
     g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(U(.272), Y(.53)); g.lineTo(U(.272), Y(.745)); g.moveTo(U(.228), Y(.53)); g.lineTo(U(.228), Y(.745)); g.stroke();
     g.lineWidth = 3; g.strokeStyle = 'rgba(80,70,40,.6)'; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(U(.262), Y(.54)); g.lineTo(U(.262), Y(.735)); g.moveTo(U(.238), Y(.54)); g.lineTo(U(.238), Y(.735)); g.stroke(); g.setLineDash([]);
@@ -1421,13 +1420,13 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const tulow = skora(gT, texT, [miednica, kregoslup, klatka], gr, grupa);
   // kamizelka: osobna warstwa nad koszulą (ta sama tekstura i kości), grubość i kontur na brzegach, wypukłe kieszenie z patkami
   let kamizelka = null;
-  if (!zima && !badacz) { const pk = [], uk = [], sk = [], wk = [], ik = [], MU = 72, MT = 168, wy = sm, okno = (v, a, b, m) => wy((v - a) / m + .5) * (1 - wy((v - b) / m + .5));
+  if (!zima && !badacz) { const pk = [], uk = [], sk = [], wk = [], ik = [], MU = 92, MT = 168, wy = sm, okno = (v, a, b, m) => wy((v - a) / m + .5) * (1 - wy((v - b) / m + .5));
     const KIESZ = [[.135, .565, .63, 70], [.29, .565, .63, 70], [.16, .67, .71, 50], [.29, .67, .71, 50]];
-    for (let i = 0; i <= MU; i++) { const y = .522 + i / MU * (.71 - .522), f = (y - y0) / (y1 - y0), [a, b, , n] = P(f), e = 2 / n;
+    for (let i = 0; i <= MU; i++) { const y = .462 + i / MU * (.72 - .462), f = (y - y0) / (y1 - y0), [a, b, , n] = P(f), e = 2 / n;
       for (let j = 0; j <= MT; j++) { const u = j / MT, th = u * Math.PI * 2, c = Math.cos(th), q = Math.sin(th), wyp = q > 0 ? 1 + .06 * q : 1;
-        const pp = Math.abs(u - .25), dekolt = .0225 + .03 * sm((y - .69) / .025), m = wy((pp - dekolt) / .006 + .5) * wy((y - .5285) / .004 + .5);   // rozpięta z przodu, dół tuż nad paskiem
-        let k = 0; for (const [uk0, ya, yb, w] of KIESZ) { const o = okno(u, uk0, uk0 + w / 1024, .008); k = Math.max(k, o * okno(y, ya, yb, .006) * (.0055 + .003 * wy((y - (yb - (yb - ya) * .36)) / .004 + .5))); }
-        const d = lerp(-.006, .0062 + .002 * (1 - sm((y - .53) / .05)) + k, m); pk.push(Math.sign(c) * Math.abs(c) ** e * (a + d) * H, (siedzi ? y - .1 : y) * H, Math.sign(q) * Math.abs(q) ** e * (b + d) * wyp * H); uk.push(u, f);
+        const pp = Math.abs(u - .25), dekolt = .0225 + .03 * sm((y - .69) / .025), m = wy((pp - dekolt) / .006 + .5) * wy((y - .4695) / .004 + .5);   // rozpięta z przodu, dół tuż nad paskiem
+        let k = 0; for (const [uk0, ya, yb, w] of KIESZ) { const o = okno(u, uk0, uk0 + w / 1024, .008); k = Math.max(k, o * okno(y, ya - .07, yb - .07, .006) * (.0055 + .003 * wy((y - (yb - .07 - (yb - ya) * .36)) / .004 + .5))); }
+        const d = lerp(-.006, .0062 + .002 * (1 - sm((y - .47) / .05)) + k, m); pk.push(Math.sign(c) * Math.abs(c) ** e * (a + d) * H, (siedzi ? y - .1 : y) * H, Math.sign(q) * Math.abs(q) ** e * (b + d) * wyp * H); uk.push(u, f);
         const wS = przejscie(y, .45, .53), wK = przejscie(y, .56, .64); if (wK > 0) { sk.push(1, 2, 0, 0); wk.push(1 - wK, wK, 0, 0); } else { sk.push(0, 1, 0, 0); wk.push(1 - wS, wS, 0, 0); } } }
     for (let i = 0; i < MU; i++) for (let j = 0; j < MT; j++) { const a = i * (MT + 1) + j, b = a + MT + 1; ik.push(a, b, a + 1, b, b + 1, a + 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pk, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uk, 2)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sk, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(wk, 4)); g.setIndex(ik); g.computeVertexNormals();
@@ -1611,7 +1610,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const korbaRam = new THREE.Group(); korbaOs.add(korbaRam);
   const RK = .028 * H;   // promień korbki
   korbaRam.add(odcinek3(V(0, 0, 0), V(0, 0, RK / H), .0035 * H, '#3b3f48', gr * .3));
-  const galka = bryla3(new THREE.CylinderGeometry(.007 * H, .007 * H, .022 * H, 12), '#33363d', gr * .3); galka.rotation.z = Math.PI / 2; galka.position.set(0, 0, RK); korbaRam.add(galka);
+  const galka = bryla3(new THREE.CylinderGeometry(.0068 * H, .0068 * H, .058 * H, 14), '#33363d', gr * .3); galka.rotation.z = Math.PI / 2; galka.position.set(0, 0, RK); korbaRam.add(galka);
   const NSEG = 6, LR = dlWedki, segs = []; let rodzic = new THREE.Bone(); rodzic.position.y = .07 * H; wedka.add(rodzic); segs.push(rodzic);
   for (let i = 1; i <= NSEG; i++) { const b = new THREE.Bone(); b.position.y = LR / NSEG * H; rodzic.add(b); segs.push(b); rodzic = b; }
   // geometria blanku w układzie grupy wędki (oś +y), wagi: liniowo między sąsiednimi kośćmi
@@ -1639,8 +1638,9 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const cien = new THREE.Mesh(new THREE.CircleGeometry(.2 * H, 24), new THREE.MeshBasicMaterial({ color: '#1e1428', transparent: true, opacity: .4, depthWrite: false }));
   cien.material.userData.jasnosc = .15; cien.rotation.x = -Math.PI / 2; cien.scale.set(1, siedzi ? 1.4 : .7, 1); cien.position.set(0, .004 * H, siedzi ? .1 * H : .02 * H); cien.layers.set(POSTACIE); grupa.add(cien);
   grupa.updateMatrixWorld(true); wiazania.forEach(w => w.wiaz());
-  let stronaKorby = -1; const KD = .03, KB = .07;   // oś korbki: niżej (KD·H) i dalej od korpusu (KB·H) – dłoń na gałce nie ociera o wędkę ani prawą dłoń
-  const laczn = new THREE.Group(); korbaOs.add(laczn); laczn.add(odcinek3(V(0, 0, 0), V(.136, .03, 0), .004 * H, '#3b3f48', gr * .3));   // oś korbki do korpusu kołowrotka (korpus w +x układu korbki)
+  let stronaKorby = -1; const KD = .03, KB = .042, GX = .03;   // GX: gałka wystaje na zewnątrz ramienia – dłoń krąży OBOK osi korbki, nigdy przez nią
+     // oś korbki: niżej (KD·H) i dalej od korpusu (KB·H) – dłoń na gałce nie ociera o wędkę ani prawą dłoń
+  const laczn = new THREE.Group(); korbaOs.add(laczn); laczn.add(odcinek3(V(0, 0, 0), V(.078, .03, 0), .004 * H, '#3b3f48', gr * .3));   // oś korbki do korpusu kołowrotka (korpus w +x układu korbki)
   const ustawKorbe = () => {};
   // korbka ustawiana co klatkę w układzie wędkarza: 7 cm na lewo od korpusu kołowrotka, oś obrotu pozioma (lewo–prawo), jak w kołowrotku spinningowym
   const qTmp = new THREE.Quaternion(), vTmp = new THREE.Vector3();
@@ -1648,7 +1648,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     { const dol = new THREE.Vector3(0, -1, 0).transformDirection(wedka.matrixWorld.clone().invert()); reel.rotation.y = Math.atan2(dol.x, dol.z); reel.updateMatrixWorld(true); }   // kołowrotek wisi pod wędką (obrót wokół osi wędki)
     const c = korp.getWorldPosition(new THREE.Vector3()), gq = grupa.getWorldQuaternion(new THREE.Quaternion());
     const strona = Math.sign(grupa.worldToLocal(L.bark.getWorldPosition(new THREE.Vector3())).x - grupa.worldToLocal(c.clone()).x) || 1;   // korbka od strony lewej ręki
-    laczn.rotation.y = strona > 0 ? Math.PI : 0;   // oś korbki skierowana do korpusu kołowrotka
+    laczn.rotation.y = strona > 0 ? Math.PI : 0; stronaKorby = strona; galka.position.x = strona * GX * H;   // oś korbki skierowana do korpusu kołowrotka
     vTmp.set(strona * (.036 + KB) * H, -KD * H, 0).applyQuaternion(gq).multiplyScalar(grupa.getWorldScale(new THREE.Vector3()).x); c.add(vTmp);
     korbaOs.position.copy(reel.worldToLocal(c)); korbaOs.quaternion.copy(reel.getWorldQuaternion(qTmp).invert().multiply(gq)); korbaOs.updateMatrixWorld(true); };
   grupa.traverse(o => { if (o.isMesh) o.renderOrder = kb; });
@@ -1783,11 +1783,13 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const doGalki = (T, w) => { const dv = T.clone().sub(Sb), dd = zasieg(dv.length(), a1 + b1), dir = dv.normalize(), alfa = Math.acos(Math.max(-1, Math.min(1, (a1 * a1 + dd * dd - b1 * b1) / (2 * a1 * dd))));
         const pole = biegL.clone().sub(dir.clone().multiplyScalar(biegL.dot(dir))).normalize(), E = Sb.clone().addScaledVector(dir, a1 * Math.cos(alfa)).addScaledVector(pole, a1 * Math.sin(alfa));   // łokieć lustrzanie do prawego
         L.bark.quaternion.copy(q0b.clone().slerp(new THREE.Quaternion().setFromUnitVectors(dolV, E.sub(Sb).normalize().applyQuaternion(odw(L.bark))), w)); L.bark.updateMatrixWorld(true);
-        const El = L.lokiec.getWorldPosition(new THREE.Vector3()); L.lokiec.quaternion.copy(q0l.clone().slerp(new THREE.Quaternion().setFromUnitVectors(dolV, T.clone().sub(El).normalize().applyQuaternion(odw(L.lokiec))), w)); L.nadg.rotation.x = lerp(-.1, .25, w); L.nadg.updateMatrixWorld(true); };
-      if (!st.ulozL && !st.wzdluzL) L.dl.rotation.set(0, Math.PI, 0);
+        const El = L.lokiec.getWorldPosition(new THREE.Vector3()); L.lokiec.quaternion.copy(q0l.clone().slerp(new THREE.Quaternion().setFromUnitVectors(dolV, T.clone().sub(El).normalize().applyQuaternion(odw(L.lokiec))), w)); L.nadg.rotation.x = lerp(-.1, .25, w); L.nadg.updateMatrixWorld(true);
+        if (wolnaL) { const qn = L.nadg.getWorldQuaternion(new THREE.Quaternion()), x = new THREE.Vector3(-stronaKorby * L.sx, 0, 0).applyQuaternion(grupa.getWorldQuaternion(new THREE.Quaternion())), y = new THREE.Vector3(0, 1, 0).applyQuaternion(qn); y.addScaledVector(x, -y.dot(x)).normalize();   // pięść ustawiona wzdłuż gałki, kciukiem do kołowrotka, obrót wokół nadgarstka
+          qL.setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)))), w); L.dl.quaternion.copy(qL); L.dl.position.set(0, -.03 * H, 0).applyQuaternion(qL); L.dl.updateMatrixWorld(true); } };
+      const wolnaL = !st.ulozL && !st.wzdluzL && !st.kciukL && !st.podRyba, qL = new THREE.Quaternion(); L.dl.position.set(0, -.03 * H, 0);
       const T = cel.clone(); for (let i = 0; i < 3; i++) { doGalki(T, 1); T.add(cel).sub(L.dl.localToWorld(PIESC.clone())); }   // w gałkę trafia środek pięści, nie nadgarstek
       doGalki(T, kw); }
-    else bezKolizji(L, 1);
+    else { L.dl.position.set(0, -.03 * H, 0); bezKolizji(L, 1); }
     // dłonie do punktów w świecie (st.celL / st.celP, wagi st.wL / st.wP mieszane płynnie): np. obie dłonie pod rybą, prawa ze szczypcami
     if (st.celL) celLo = st.celL; if (st.celP) celPo = st.celP;
     wLr += ((st.celL ? (st.wL ?? 1) : 0) - wLr) * k; wPr += ((st.celP ? (st.wP ?? 1) : 0) - wPr) * k; wLs = sm(wLr); wPs = sm(wPr);   // łagodny start i koniec sięgania
@@ -1817,7 +1819,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const y = F.clone().negate(), z = zz.normalize(), x = new THREE.Vector3().crossVectors(y, z);
       R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z))), wU)); };
     if (st.ulozL) ulozenie(L, st.ulozL); if (st.ulozP) ulozenie(Pr, st.ulozP);
-    if (!st.podRyba) for (const [R, d] of [[L, st.ulozL ? 'x' : st.kciukL], [Pr, st.ulozP ? 'x' : st.osP ? null : st.kciukP]]) { if (d === 'x') continue; if (R === Pr && st.osP && wPs > 1e-4) continue; if (!d) { R.dl.rotation.set(0, Math.PI, 0); continue; }   // pełne wyzerowanie (po chwycie „pod rybą” zostawał przechył dłoni)
+    if (!st.podRyba) for (const [R, d] of [[L, st.ulozL ? 'x' : st.kciukL], [Pr, st.ulozP ? 'x' : st.osP ? null : st.kciukP]]) { if (d === 'x') continue; if (R === Pr && st.osP && wPs > 1e-4) continue; if (!d) { if (R === L && kw > 1e-4 && !st.wzdluzL) continue; R.dl.rotation.set(0, Math.PI, 0); continue; }   // pełne wyzerowanie (po chwycie „pod rybą” zostawał przechył dłoni)
       R.nadg.updateMatrixWorld(true); const dl2 = d.clone().applyQuaternion(R.nadg.getWorldQuaternion(new THREE.Quaternion()).invert()); R.dl.rotation.set(0, Math.atan2(dl2.x, dl2.z) - R.kciuk, 0); }
     // odkładanie wędki: st.wedkaQ (kwaternion świata) z wagą st.wedkaW; st.odlozona – wędka zostaje w świecie (np. leży w łodzi), dłoń wolna
     if (wedka.parent === Pr.nadg && st.wedkaQ) { grupa.updateMatrixWorld(true); wedka.quaternion.copy(wedka.quaternion.clone().slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(st.wedkaQ), st.wedkaW ?? 1)); }
