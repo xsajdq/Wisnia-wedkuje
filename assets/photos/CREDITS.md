@@ -294,5 +294,5 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 ## Śledź (Clupea harengus)
 - sle_jasny – Jean-François Rousseau, CC BY-NC – https://www.inaturalist.org/observations/159835930
 - sle_zywy – Peter, © (prawo cytatu) – https://www.inaturalist.org/observations/51715545
-- sle_czern – SERC Fisheries, CC BY-NC – https://www.inaturalist.org/observations/209104292
+- sle_swiezy – William Dulac, © (prawo cytatu) – https://www.inaturalist.org/observations/129358376
 - sle_duzy – jelle_wissink, CC BY-NC – https://www.inaturalist.org/observations/409705681

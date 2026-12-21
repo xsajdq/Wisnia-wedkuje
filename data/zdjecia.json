@@ -3311,22 +3311,6 @@
   "licencja": "prawo cytatu",
   "zrodlo": "https://www.inaturalist.org/observations/51715545"
  },
- "sle_czern": {
-  "plik": "ryby/sle_czern.jpg",
-  "wycinek": "ryby/sle_czern.png",
-  "oryginal": "photos/sle_czern.jpg",
-  "w": 1024,
-  "h": 576,
-  "bbox": [
-   8,
-   154,
-   1005,
-   400
-  ],
-  "autor": "SERC Fisheries",
-  "licencja": "CC BY-NC",
-  "zrodlo": "https://www.inaturalist.org/observations/209104292"
- },
  "sle_duzy": {
   "plik": "ryby/sle_duzy.jpg",
   "wycinek": "ryby/sle_duzy.png",
@@ -3342,5 +3326,21 @@
   "autor": "jelle_wissink",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/409705681"
+ },
+ "sle_swiezy": {
+  "plik": "ryby/sle_swiezy.jpg",
+  "wycinek": "ryby/sle_swiezy.png",
+  "oryginal": "photos/sle_swiezy.jpg",
+  "w": 1024,
+  "h": 576,
+  "bbox": [
+   85,
+   187,
+   945,
+   455
+  ],
+  "autor": "William Dulac",
+  "licencja": "prawo cytatu",
+  "zrodlo": "https://www.inaturalist.org/observations/129358376"
  }
 }
