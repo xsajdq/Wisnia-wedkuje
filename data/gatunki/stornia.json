@@ -1,0 +1,254 @@
+{
+ "nr": 2,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Stornia",
+ "lacina": "Platichthys flesus",
+ "rodzaj": "z",
+ "tagi": [
+  "flądra",
+  "ryba płaska",
+  "ryba denna"
+ ],
+ "nastepny": "belona",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Łowiłeś flądry?",
+ "hook": {
+  "tekst": "Ta płaska ryba z morza",
+  "wyroznienie": "wpływa do rzek!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "często",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Oboje oczu po jednej stronie",
+   "px": [
+    815,
+    300
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "oboje"
+  },
+  {
+   "tekst": "Zwykle oczy po prawej, co trzecia odwrotnie",
+   "px": [
+    965,
+    450
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "tekst": "Szorstkie guzki wzdłuż linii bocznej",
+   "px": [
+    520,
+    390
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "szorstkie"
+  },
+  {
+   "tekst": "Rdzawe plamy na brązowym grzbiecie",
+   "px": [
+    640,
+    175
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "rdzawe"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "średnio",
+   "wartosc": "50",
+   "jednostka": "cm",
+   "opis": "średnia długość storni (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "średnio"
+  },
+  {
+   "etykieta": "maks.",
+   "wartosc": "60",
+   "jednostka": "cm",
+   "opis": "największe okazy (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "największe"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "2",
+   "jednostka": "mln",
+   "opis": "jaj może złożyć samica (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "samica"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Wybrzeża Atlantyku i Bałtyk, do 100 m",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🏞️",
+    "tekst": "Wpływa do zalewów i rzek",
+    "przy": "wpływa"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Je robaki, małże, skorupiaki i małe ryby",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło: głębie Bałtyku, III–V",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Oko w podróży",
+  "tekst": "Młoda stornia rodzi się symetryczna i pływa jak zwykła ryba. Gdy ma około centymetra, jedno oko wędruje na drugą stronę głowy.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord": "Stornia",
+ "bez_rekordu": {
+  "tytul": "Jak <span>rośnie?</span>",
+  "masa": {
+   "v": "600",
+   "j": "g",
+   "k": "masa",
+   "kto": "stornia ośmioletnia",
+   "rok": "południowy Bałtyk (Wikipedia)"
+  },
+  "dlugosc": {
+   "v": "35",
+   "j": "cm",
+   "k": "długość",
+   "kto": "w tym samym wieku",
+   "rok": "żyje 8–9 lat (Wikipedia)"
+  },
+  "dopisek": "Oficjalnego rekordu Polski dla storni nie podajemy – brak potwierdzonego źródła.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "sześćset",
+  "dlugosc": "trzydzieści",
+  "kto": "żyje"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "23 cm",
+  "okres": "brak",
+  "przy_uwaga": "zawsze",
+  "dopisek": "Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816): wymiar ochronny storni 23 cm, bez okresu ochronnego.",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "sto_plytko"
+  },
+  "karta": {
+   "nazwa": "sto_biale"
+  },
+  "rozpoznanie": {
+   "nazwa": "sto_biale"
+  },
+  "rozmiary": {
+   "nazwa": "sto_dno"
+  },
+  "tlo": {
+   "nazwa": "sto_plytko"
+  },
+  "ciekawostka": {
+   "nazwa": "sto_piasek"
+  },
+  "rekord": {
+   "nazwa": "sto_plaza"
+  },
+  "cta": {
+   "nazwa": "sto_dno"
+  }
+ },
+ "zrodla": {
+  "wiki_pl": "Wikipedia: Stornia",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta płaska ryba z morza wpływa do rzek! Często wędruje w górę rzek, daleko od Bałtyku, bo dobrze znosi słodką wodę.",
+  "To stornia, nad morzem zwana po prostu flądrą. Ryba płaska, która całe życie spędza przy dnie.",
+  "Poznasz ją po tym, że oboje oczu ma po jednej stronie ciała. Zwykle oczy są po prawej, ale co trzecia stornia ma je po lewej. Szorstkie, kostne guzki ciągną się wzdłuż linii bocznej. Rdzawe plamy zdobią brązowy grzbiet.",
+  "Średnio mierzy około pięćdziesięciu centymetrów. Największe dorastają do sześćdziesięciu. Jedna samica może złożyć nawet dwa miliony jaj.",
+  "Żyje przy wybrzeżach Atlantyku i w Bałtyku, do stu metrów głębokości. Wpływa do zalewów i rzek. Je robaki, małże, skorupiaki i małe ryby. Tarło ma w głębiach Bałtyku, od marca do maja.",
+  "Ciekawostka: młoda stornia rodzi się symetryczna i pływa jak zwykła ryba. Gdy ma około centymetra, jedno oko wędruje na drugą stronę głowy.",
+  "Rośnie powoli. W południowym Bałtyku ośmioletnia stornia waży około sześciuset gramów, przy długości trzydziestu pięciu centymetrów. Żyje osiem, dziewięć lat.",
+  "Według przepisów państwowych wymiar ochronny storni to dwadzieścia trzy centymetry, a okresu ochronnego nie ma. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: belona."
+ ],
+ "napisy_zamiany": [
+  [
+   "pięćdziesięciu centymetrów",
+   "50 cm"
+  ],
+  [
+   "sześćdziesięciu",
+   "60"
+  ],
+  [
+   "dwa miliony",
+   "2 mln"
+  ],
+  [
+   "stu metrów",
+   "100 m"
+  ],
+  [
+   "sześciuset gramów",
+   "600 g"
+  ],
+  [
+   "trzydziestu pięciu centymetrów",
+   "35 cm"
+  ],
+  [
+   "osiem, dziewięć",
+   "8–9"
+  ],
+  [
+   "dwadzieścia trzy centymetry",
+   "23 cm"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

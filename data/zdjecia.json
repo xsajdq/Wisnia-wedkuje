@@ -3070,5 +3070,117 @@
   "autor": "uconnbirdfish (iNaturalist)",
   "licencja": "CC BY-NC-ND",
   "zrodlo": "https://www.inaturalist.org/observations/19930613"
+ },
+ "sto_biale": {
+  "plik": "ryby/sto_biale.jpg",
+  "wycinek": "ryby/sto_biale.png",
+  "oryginal": "photos/sto_biale.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   72,
+   108,
+   968,
+   669
+  ],
+  "autor": "Irina Butorina",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/194446955"
+ },
+ "sto_piasek": {
+  "plik": "ryby/sto_piasek.jpg",
+  "wycinek": "ryby/sto_piasek.png",
+  "oryginal": "photos/sto_piasek.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   15,
+   171,
+   756,
+   687
+  ],
+  "autor": "charlienaysmith",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/52916318"
+ },
+ "sto_plaza": {
+  "plik": "ryby/sto_plaza.jpg",
+  "wycinek": "ryby/sto_plaza.png",
+  "oryginal": "photos/sto_plaza.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   65,
+   178,
+   953,
+   601
+  ],
+  "autor": "anonim (CC0)",
+  "licencja": "CC0",
+  "zrodlo": "https://www.inaturalist.org/observations/62554073"
+ },
+ "sto_skala": {
+  "plik": "ryby/sto_skala.jpg",
+  "wycinek": "ryby/sto_skala.png",
+  "oryginal": "photos/sto_skala.jpg",
+  "w": 1024,
+  "h": 769,
+  "bbox": [
+   0,
+   0,
+   1024,
+   769
+  ],
+  "autor": "terve",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/73606435"
+ },
+ "sto_kamienie": {
+  "plik": "ryby/sto_kamienie.jpg",
+  "wycinek": "ryby/sto_kamienie.png",
+  "oryginal": "photos/sto_kamienie.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   119,
+   212,
+   861,
+   591
+  ],
+  "autor": "Daniel Benák",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/230263393"
+ },
+ "sto_plytko": {
+  "plik": "ryby/sto_plytko.jpg",
+  "wycinek": "ryby/sto_plytko.png",
+  "oryginal": "photos/sto_plytko.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   107,
+   231,
+   934,
+   476
+  ],
+  "autor": "kathinkadalseg",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/142768632"
+ },
+ "sto_dno": {
+  "plik": "ryby/sto_dno.jpg",
+  "wycinek": "ryby/sto_dno.png",
+  "oryginal": "photos/sto_dno.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   157,
+   176,
+   957,
+   545
+  ],
+  "autor": "Julien Renoult",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/133803869"
  }
 }

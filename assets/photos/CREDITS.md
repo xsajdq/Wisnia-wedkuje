@@ -275,3 +275,10 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - dor_las.jpg – Kim Nesbitt (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/381337670
 - dor_pomost.jpg – fedorpaskhin (iNaturalist), CC BY-NC (prawo cytatu) – https://www.inaturalist.org/observations/169267339
 - dor_deski.jpg – uconnbirdfish (iNaturalist), CC BY-NC-ND (prawo cytatu) – https://www.inaturalist.org/observations/19930613
+
+## Stornia (Platichthys flesus)
+- sto_biale – Irina Butorina, CC BY-NC – https://www.inaturalist.org/observations/194446955
+- sto_plytko – kathinkadalseg, CC BY-NC – https://www.inaturalist.org/observations/142768632
+- sto_dno – Julien Renoult, CC BY – https://www.inaturalist.org/observations/133803869
+- sto_piasek – charlienaysmith, CC BY-NC – https://www.inaturalist.org/observations/52916318 (obrócone)
+- sto_plaza – CC0 – https://www.inaturalist.org/observations/62554073 (obrócone)
