@@ -86,14 +86,15 @@ function torLososi() {
       else { const zc = ZB0 + 1.2 + .6 * k; cel = z > zc ? -Math.PI / 2 + .2 * Math.sin(t * .5 + k) : -Math.PI / 2; vc = z > zc ? .35 : .08; }                  // po kilku minutach wraca (skrót filmowy)
       let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); th += Math.sign(d) * Math.min(Math.abs(d), 2.6 * dt);   // zwrot łukiem (ok. 150°/s)
       v += (vc - v) * Math.min(1, 2.2 * dt); x += Math.cos(th) * v * dt * .25; z += Math.sin(th) * v * dt;
-      x = Math.max(XL - (z < ZB0 ? SZB / 2 - .25 : 2.4), Math.min(XL + (z < ZB0 ? SZB / 2 - .25 : .3), x));
+      const wR = sm((z - ZB0 + .3) / 1.2); x = Math.max(XL - lerp(SZB / 2 - .25, 2.4, wR), Math.min(XL + lerp(SZB / 2 - .25, .3, wR), x));   // granice płynnie (bez skoku x na wejściu)
       out.push([x, z, th]); }
     TOR_L.push({ out, dt, gl }); });
 }
 const LOS = (k, g) => { torLososi(); const { out, dt, gl } = TOR_L[k], i = Math.max(0, Math.min(out.length - 2, Math.floor(g / dt))), f = Math.max(0, Math.min(1, g / dt - i)), a = out[i], b = out[i + 1];
   const x = lerp(a[0], b[0], f), z = lerp(a[1], b[1], f), th = a[2] + f * Math.atan2(Math.sin(b[2] - a[2]), Math.cos(b[2] - a[2]));
-  const wP = z < ZB0 ? Math.max(0, Math.min(NB - 1, Math.floor((ZB0 - z) / LBA))) : -1, yW = wP >= 0 ? YW(wP) : 0;
-  const y = wP >= 0 ? yW - Math.min(gl, Math.max(.1, yW - .1)) : Math.max(TEREN(x, z) + .25, -gl);   // w basenie nad poziomem rzeki (tafla rzeki zasłoniłaby rybę)
+  // poziom w przepławce płynnie: przy progu ryba podnosi się do wyższego basenu (bez skoku y); za wejściem płynnie schodzi w nurt
+  const fP = Math.max(0, (ZB0 - z) / LBA), iP = Math.min(NB - 1, Math.floor(fP)), yW = YW(iP) + .3 * sm((fP - iP - .8) / .2) * (iP < NB - 1 ? 1 : 0);
+  const yP = yW - Math.min(gl, Math.max(.1, yW - .1)), yR = Math.max(TEREN(x, z) + .25, -gl), y = lerp(yP, yR, sm((z - ZB0 + .2) / 1.4));   // w basenie nad poziomem rzeki (tafla rzeki zasłoniłaby rybę)
   return [x, y, z, th]; };
 const RYBA_5 = 4, RYBY_L = [];   // łosoś do zbliżenia głowy (sc. 5) – stoi w rzece przed przepławką
 
@@ -226,9 +227,9 @@ function UJECIE(n) {
   const yb = q[1];
   if (n === 7) {   // karp i sum przy dnie, ryją wąsikami
     const k = plyw(postaw(karp3d(.2), q[0], yb + .25, q[2]), g => [q[0] - .4 + .5 * Math.sin(.18 * (g - T(7, 0))), yb + .22, q[2] + .15 * Math.sin(.3 * g)], .18);
-    const s = plyw(postaw(sum3d(.22), q[0] + .4, yb + .2, q[2] - .9), g => [q[0] + 1.6 - .35 * (g - T(7, 0)) * .5, yb + .18, q[2] - .9 + .1 * Math.sin(.25 * g)], .15);
+    const s = plyw(postaw(sum3d(.22), q[0] + .4, yb + .2, q[2] - .9), g => [q[0] + 1.7 - .12 * (g - T(7, 0)), yb + .18, q[2] - .2 + .08 * Math.sin(.25 * g)], .15);   // sum przepływa przed kamerą przy „smak całym ciałem”
     const A = k.userData.ryba.anat; wskaz('wąsiki = kubki smakowe', 0, 0, 0, 80, -190, 'z', 5.0, 8.0); void A; przypnij(naRybie(k, -.02, -.05), [0, 0, 0]);
-    const B = s.userData.ryba.anat; wskaz('smak całym ciałem', 0, 0, 0, -40, -230, 'z', 8.4, D[6]); void B; przypnij(naRybie(s, -.45, .02), [0, 0, 0]); }
+    const B = s.userData.ryba.anat; wskaz('smak całym ciałem', 0, 0, 0, -40, 190, 'z', 8.4, D[6]); void B; przypnij(naRybie(s, -.45, .02), [0, 0, 0]); }
   if (n === 8) {   // karp, płoć, okoń wpływają w kadr przy swoich słowach
     const wej = (t0, z0, dz, y) => g => { const u = sm((g - T(8, t0)) / 3.2); return [q[0] - 4.4 + 4.0 * u + .03 * (g - T(8, t0)), yb + y, q[2] + z0 + dz * Math.sin(.3 * g)]; };
     plyw(postaw(karp3d(.2), q[0] - 4, yb + .4, q[2]), wej(.3, -.3, .1, .45), .25);
@@ -277,7 +278,7 @@ function naRybie(r, fx, fy) { const o = new THREE.Object3D(), A = r.userData.ryb
   const f = () => { r.updateMatrixWorld(true); o.position.copy(r.userData.wnetrze.localToWorld(V3(A.pysk[0] + fx * A.Lb, A.pysk[1] + fy * A.Lb, 0))); }; anim.push(f); return o; }
 function jamki() {   // wskaźnik przypięty do głowy łososia (nozdrza tuż przed okiem, nad pyskiem)
   const r = RYBY_L[RYBA_5], A = r.userData.ryba.anat;
-  void A; wskaz('jamka nosowa', 0, 0, 0, -60, -260, 'z', 2.2, 12.6); przypnij(naRybie(r, -.06, .05), [0, 0, 0]);
+  void A; wskaz('jamka nosowa', 0, 0, 0, -60, -170, 'z', 2.2, 12.6); przypnij(naRybie(r, -.06, .05), [0, 0, 0]);
 }
 
 // ---------- napisy (bez emoji: własne ikony SVG z atlas3d/ikony) ----------
@@ -387,7 +388,7 @@ const SC = {
   9: () => { UJECIE(9); return `<div class="lista" style="top:1060px" data-od="1.7">${R('dlon', 'Opłucz dłonie', 'kilka razy, zanim złapiesz przynętę', 2.9)}${R('kropla', 'W wodzie z łowiska', 'nie z butelki', 4.3)}${R('ok', 'Nie zaszkodzi', 'a może pomóc', 5.5)}</div>
       ${zr('FRB Canada, Progress Reports 1955–56 · wniosek praktyczny – patrz scenariusz')}`; },
   10: () => { UJECIE(10); return `<h1 style="top:1000px" data-od="2.7">Zimą najcieplej<br><span>na dnie?</span></h1>
-      <div class="opis" style="top:1290px" data-od="5.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
+      <div class="opis" style="top:1290px;max-width:740px" data-od="5.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 10, tytul: 'RYBIA NAUKA <b>#05</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => ![1, 2, 7].includes(n), dlugosc: n => D[n - 1],
   kadry: [[1, 4.5], [2, 1.5], [2, 4.2], [2, 8.4], [2, 11.5], [3, 8.5], [4, 9.5], [5, 4], [5, 9], [5, 15], [6, 9.5], [7, 6], [8, 9], [9, 4.2], [10, 6]] });
