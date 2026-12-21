@@ -8,7 +8,7 @@ const srv = http.createServer((req, res) => { const p = path.join(ROOT, decodeUR
   res.writeHead(200, { 'Content-Type': typy[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); }).listen(0);
 const browser = (await przegladarka()).przegladarka;
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } }); const zrzut = await zrzutStrony(page);
-page.on('pageerror', e => console.error('błąd strony:', e.message));
+page.on('console', m => { if (/ruch/.test(process.argv[2] || '')) console.log(m.text()); }); page.on('pageerror', e => console.error('błąd strony:', e.message));
 const NAZWA = process.argv[2] || 'postacie';   // "karta_ryba?gat=lin" → strona z parametrem, plik karta_karta_ryba_lin.png
 await page.goto(`http://localhost:${srv.address().port}/atlas3d/${NAZWA.replace(/^([^?]*)/, '$1.html')}`, { waitUntil: 'networkidle' });
 await page.waitForFunction(() => window.gotowe); await page.evaluate(() => document.fonts.ready);

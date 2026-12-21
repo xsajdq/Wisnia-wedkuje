@@ -211,8 +211,8 @@ function kluczeJezioro() {
     Q2(T(11, 7), [-.25, .98, 2.5], [.3, .48, -.2]),                           // 11: ławica płoci i rośliny (kryjówka)
     Q2(T(11, D[10]), [-.1, .95, 2.35], [.2, .42, 0]),
     Q2(T(12, D[11] - .5), [.1, .95, 2.3], [.2, .4, 0]),                      // 12: płoć, karp, okoń; wynurzenie na początku sc. 13
-    L(T(13, .9), [2.7, .75, 3.45], [.7, .02, .74]),                            // 9: płukanie dłoni za burtą – pół na pół
-    L(T(13, D[12]), [2.6, .7, 3.5], [.7, .0, .74]),
+    L(T(13, .9), [2.75, .82, 3.6], [.7, .16, .74]),                            // 9: płukanie dłoni za burtą – pół na pół
+    L(T(13, D[12]), [2.65, .76, 3.6], [.7, .1, .74]),
     L(T(14, 1.6), [3.8, 1.2, .3], [0, .5, .9]),                              // 10: zapowiedź
     L(T(14, D[13]), [4.3, 1.35, 0], [0, .5, .9]),
   ];
@@ -253,12 +253,12 @@ function UJECIE(n) {
     wedkaNa: lb, wedkaNaPoz: WED_LOZ, wedkaNaQ: WED_LOZQ, wedkaNaW: 1 };
   const w = postaw(wedkarz3d(1.9, { kierunek: 0, st }), 0, 0, 0); lb.add(w); w.position.set(...SIEDZ); w.userData.kierunek = 0;
   const plF = g => n === 13 ? PLF(g) : 0;   // sc. 9: przesuwa się na kolanach ku burcie
-  w.userData.ruch = g => ({ x: SIEDZ[0], y: SIEDZ[1] - .06 * plF(g), z: SIEDZ[2] + .26 * plF(g) });
+  w.userData.ruch = g => ({ x: SIEDZ[0], y: SIEDZ[1] - .1 * plF(g), z: SIEDZ[2] + .26 * plF(g) });
   // przynęta w dłoniach (sc. 1, 10) – twister trzymany przed piersią
   const tw = PRZYNETY.twister({ dl: .16 }); lb.add(tw); tw.position.set(SIEDZ[0] + .02, .66, .42); tw.rotation.set(0, 0, .15);
   const dlonie = g => {
     const pl = plF(g);   // sc. 9: pochyla się nad burtą
-    st.kleczy = pl; st.schyl = 1.25 * pl; st.zBioder = .72; st.glowaX = -.75 * pl; tw.visible = n === 14;
+    st.kleczy = pl; st.schyl = 1.33 * pl; st.zBioder = .72; st.glowaX = -.75 * pl; tw.visible = n === 14;
     const loc = (x, y, z) => zLodzi(g, [x, y, z]);
     if (n === 1 || n === 14) { const rz = n === 1 ? sm((g - 1.75) / .25) * (1 - .6 * sm((g - 2.2) / .5)) : 0; st.celL = loc(SIEDZ[0] + .1, .66, .4); st.celP = loc(SIEDZ[0] - .07, .64 + .1 * rz, .38 + .2 * rz); st.wL = st.wP = 1; st.chwytL = .6; st.chwytP = .75; }
     else if (n === 13) { // płukanie: dłonie w wodzie za burtą, ruch tam i z powrotem (3 razy); między płukaniami dłonie unoszą się nad wodę

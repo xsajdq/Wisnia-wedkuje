@@ -1646,8 +1646,11 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const v = Math.pow(Math.abs(p.x) / (a * H + rr), n) + Math.pow(Math.abs(p.z) / (b2 * wyp * H + rr), n); return [1 - v, p]; };
   const probki = R => { const pb = R.bark.getWorldPosition(new THREE.Vector3()), pl = R.lokiec.getWorldPosition(new THREE.Vector3()), pn = R.nadg.getWorldPosition(new THREE.Vector3()), pd = R.dl.getWorldPosition(new THREE.Vector3()), o = [];
     for (let i = 3; i <= 6; i++) o.push([pb.clone().lerp(pl, i / 6), (.04 - .006 * i / 6) * H * .85]); for (let i = 1; i <= 6; i++) o.push([pl.clone().lerp(pn, i / 6), (.034 - .005 * i / 6) * H * .85]); o.push([pd, .036 * H]); return o; };
-  const bezKolizji = (R, sx) => {
-    grupa.updateMatrixWorld(true);
+  const bezKolizji = (R, sx) => {   // korekta liczona krokami, ale nakładana płynnie (R.kor) – ręka nie przeskakuje
+    grupa.updateMatrixWorld(true); const x0 = R.bark.rotation.x, z0 = R.bark.rotation.z; szukajMiejsca(R, sx);
+    const cx = R.bark.rotation.x - x0, cz = R.bark.rotation.z - z0, kk = dtK <= 0 || dtK > .5 ? 1 : 1 - Math.exp(-dtK * 11); R.kor ??= [cx, cz]; R.kor[0] += (cx - R.kor[0]) * kk; R.kor[1] += (cz - R.kor[1]) * kk;
+    R.bark.rotation.x = x0 + R.kor[0]; R.bark.rotation.z = z0 + R.kor[1]; R.bark.updateMatrixWorld(true); };
+  let dtK = -1; const szukajMiejsca = (R, sx) => {
     let odw = 0;
     for (let it = 0; it < 24; it++) {
       R.bark.updateMatrixWorld(true); let max = 0;
@@ -1658,32 +1661,49 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     } };
   grupa.userData.debugRak = () => { grupa.updateMatrixWorld(true); return [Pr, L].map(R => ({ x: +R.bark.rotation.x.toFixed(2), z: +R.bark.rotation.z.toFixed(2), prob: probki(R).map(q => { const [g, p] = glebokosc(q[0], q[1]); return [+(p.x / H).toFixed(3), +(p.y / H).toFixed(3), +(p.z / H).toFixed(3), +g.toFixed(2)]; }) })); };
   grupa.userData.kolizjeRak = () => { grupa.updateMatrixWorld(true); let m = 0; for (const R of [Pr, L]) for (const q of probki(R)) m = Math.max(m, glebokosc(q[0], q[1])[0]); return m; };
-  const CHWYT = [-.035, .59, .14], KIER_WEDKI = [-.16, .8, .58], BIEG = [1, 0, .4], BIEGP = [-1, -.5, .4];   // BIEGP: biegun łokcia prawej ręki (w układzie postaci)
+  const CHWYT = [-.035, .59, .14], KIER_WEDKI = [-.16, .8, .58], BIEG = [1, -.55, .1], BIEGP = [-1, -.5, .4];   // BIEGP: biegun łokcia prawej ręki (w układzie postaci)
   grupa.userData.ustawKorbe3D = (c, b, bp) => { CHWYT.splice(0, 3, ...c); BIEG.splice(0, 3, ...b); if (bp) BIEGP.splice(0, 3, ...bp); };   // strojenie pozy kręcenia   // BIEG: biegun łokcia lewej ręki (prawa lustrzanie)   // ułamki H: chwyt prawą dłonią przed klatką, kierunek wędki (w górę, w prawo, do przodu)
   const wedkaQ0 = wedka.quaternion.clone();
   // IK dwóch kości (bark → łokieć → dłoń) do punktu T (świat); biegun łokcia w układzie wędkarza; waga w (0..1) miesza z pozą
+  const zasieg = (d, M) => { const k = .92 * M, r = .075 * M; return d < k ? d : k + r * (1 - Math.exp(-(d - k) / r)); };   // miękka granica zasięgu ręki – łokieć nie strzela przy prostowaniu
   const ik2 = (R, T, biegun, w) => { grupa.updateMatrixWorld(true); const Sb = R.bark.getWorldPosition(new THREE.Vector3()), s0 = R.bark.getWorldScale(new THREE.Vector3()).y;
-    const a1 = .125 * H * s0, b1 = .145 * H * s0, dv = T.clone().sub(Sb), dd = Math.min(dv.length(), (a1 + b1) * .995), dir = dv.normalize();
+    const a1 = .125 * H * s0, b1 = .145 * H * s0, dv = T.clone().sub(Sb), dd = zasieg(dv.length(), a1 + b1), dir = dv.normalize();
     const alfa = Math.acos(Math.max(-1, Math.min(1, (a1 * a1 + dd * dd - b1 * b1) / (2 * a1 * dd))));
     const pole = biegun.clone().applyQuaternion(grupa.getWorldQuaternion(new THREE.Quaternion())); pole.sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
     const E = Sb.clone().addScaledVector(dir, a1 * Math.cos(alfa)).addScaledVector(pole, a1 * Math.sin(alfa));
     const loc = (o, v) => v.applyQuaternion(o.parent.getWorldQuaternion(new THREE.Quaternion()).invert());
     R.bark.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), loc(R.bark, E.clone().sub(Sb).normalize())), w); R.bark.updateMatrixWorld(true);
     const El = R.lokiec.getWorldPosition(new THREE.Vector3()); R.lokiec.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), loc(R.lokiec, T.clone().sub(El).normalize())), w); R.lokiec.updateMatrixWorld(true); };
-  const stan = { ...POZY.spokoj, kleczy: 0 }; let tPop = null, kw = 0, katKorby = 0, wLs = 0, wPs = 0, celLo = null, celPo = null; const faza = Math.random() * 6;
+  // ---- NOGI: stopy stoją na ziemi (IK dwóch kości biodro → kolano → kostka), miednica porusza się nad nimi ----
+  const HK = .045, LU = .17, LG = .165;   // wysokość kostki nad ziemią, udo, goleń (ułamki H)
+  const stopaP = th => th >= 0 ? [HK * Math.cos(th) + .06 * Math.sin(th), .06 - .06 * Math.cos(th) + HK * Math.sin(th)] : [HK * Math.cos(th) - .045 * Math.sin(th), -.045 + .045 * Math.cos(th) + HK * Math.sin(th)];   // [y, dz] kostki przy przechyle stopy th wokół palców (pięta w górze) albo pięty (palce w górze)
+  // jeden krok nogi: faza jak w st.krok (podparcie od pi/2), Lk – długość kroku / H; podparcie 56% cyklu, stopa cofa się dokładnie w tempie marszu
+  const PODP = .56, cyklStopy = (faz, Lk) => { let q = ((faz - Math.PI / 2) / (2 * Math.PI)) % 1; if (q < 0) q += 1; const zF = .47 * Lk, zB = zF - 2 * PODP * Lk;
+    if (q < PODP) { const s = q / PODP, th = s < .16 ? -.3 * (1 - sm(s / .16)) : s > .48 ? .8 * ((s - .48) / .52) ** 1.7 : 0, [y, dz] = stopaP(th); return [y, zF - 2 * q * Lk + dz, th]; }
+    const u = (q - PODP) / (1 - PODP), m = -2 * (1 - PODP) * Lk, th = lerp(.8, -.3, sm(u)) + .25 * Math.sin(Math.PI * u) ** 2 * (1 - u), [y, dz] = stopaP(th), u2 = u * u, u3 = u2 * u;
+    return [y + .03 * Math.sin(Math.PI * u) ** 2, (2 * u3 - 3 * u2 + 1) * zB + (u3 - 2 * u2 + u) * m + (3 * u2 - 2 * u3) * zF + (u3 - u2) * m + dz, th]; };
+  const nogaIK = (nn, A, th, yaw, w) => { const qM = miednica.quaternion, Ph = nn.biodro.position.clone().applyQuaternion(qM).add(miednica.position), d = A.clone().sub(Ph), D = Math.min(d.length(), (LU + LG) * .998 * H), a1 = LU * H, b1 = LG * H; d.normalize();
+    const f = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), X = new THREE.Vector3().crossVectors(d.clone().negate(), f).normalize(), al = Math.acos(Math.max(-1, Math.min(1, (a1 * a1 + D * D - b1 * b1) / (2 * a1 * D)))), be = Math.PI - Math.acos(Math.max(-1, Math.min(1, (a1 * a1 + b1 * b1 - D * D) / (2 * a1 * b1))));
+    const Y = d.applyAxisAngle(X, -al).negate(), Qu = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y))), QX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), be);
+    nn.biodro.quaternion.slerp(qM.clone().invert().multiply(Qu), w); nn.kolano.quaternion.slerp(QX, w); nn.kostka.quaternion.slerp(Qu.clone().multiply(QX).invert().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(th, yaw, 0, 'YXZ'))), w); };
+  let Lkr = .62 / 1.9, pKr = null;   // długość kroku mierzona z przebytej drogi i fazy st.krok (stopy nie ślizgają się przy żadnym tempie); można podać st.dlKroku (m)
+  const stan = { ...POZY.spokoj, kleczy: 0 }; let tPop = null, kw = 0, kwR = 0, wLr = 0, wPr = 0, katKorby = 0, wLs = 0, wPs = 0, celLo = null, celPo = null; const faza = Math.random() * 6;
   const sk = o => o.getWorldScale(new THREE.Vector3()).y;   // skala świata (długości kości w metrach sceny)
   const anim = (t, st = {}) => {
     if (kiwokSegs.length) { const kat = (st.kiwok ?? .65) + (st.kiwokDrz ?? 0) * Math.sin(t * 31) * .5; kiwokSegs.forEach((sg, i) => { sg.rotation.x = i ? kat / (kiwokSegs.length - 1) : 0; }); }   /* ugięcie kiwoka w stronę spodu wędki (+z) */
     const cel = { ...(st.hol ? POZY.hol : st.trzyma ? POZY.trzyma : POZY.spokoj) }; cel.kleczy = st.kleczy ?? 0;
+    if ((st.bezWedki || (st.wedkaNaW ?? 0) > .99) && !st.celP && !st.hol && !st.trzyma) { cel.pSx = -.08; cel.pSz = .16; cel.pE = -.3; }   // pusta ręka zwisa swobodnie
     if (st.schyl) { cel.pochyl += .8 * st.schyl; cel.kolana += .5 * st.schyl * (1 - (st.kleczy ?? 0)); cel.gX += .3 * st.schyl; }   // schyl: pochylenie (i przysiad) – np. przy odkładaniu ryby
+    if (st.korba) cel.skret -= .2;   // przy kręceniu lewy bark lekko do przodu – ręka sięga gałki ugięta, nie wyprostowana
    // prowadzenie / hol z kręceniem: wędka przed brzuchem, kołowrotek w zasięgu lewej ręki
     if (st.rzut !== undefined) { const p = Math.min(1, Math.max(0, st.rzut)), a = p < .35 ? sm(p / .35) : 1 - sm((p - .35) / .4);
-      cel.pSx = lerp(-.4, -2.5, a) + (p > .35 ? -.25 * sm((p - .35) / .3) * (1 - sm((p - .7) / .3)) : 0); cel.pE = lerp(-1.2, -.5, a); cel.skret = .35 * a - .15 * sm((p - .4) / .3); cel.pochyl = -.1 * a + .1 * sm((p - .4) / .4); }
-    const dt = tPop === null ? -1 : t - tPop; tPop = t; const k = dt <= 0 || dt > .5 ? 1 : 1 - Math.exp(-dt * 7);
+      cel.pSx = lerp(-.4, -2.5, a) + (p > .35 ? -.25 * sm((p - .35) / .3) * (1 - sm((p - .7) / .3)) : 0); cel.pE = lerp(-1.2, -.5, a); cel.skret = .35 * a - .15 * sm((p - .4) / .3); cel.pochyl = -.17 * a + .17 * sm((p - .4) / .3) * (1 - .6 * sm((p - .75) / .25)); cel.kolana = .1 + .22 * sm(p / .3) * (1 - sm((p - .4) / .35)); cel.pWx = -.62 * a + .35 * sm((p - .5) / .15) * (1 - sm((p - .75) / .25)); cel.lSx = -.08 - .5 * a; cel.lE = -.3 - .5 * a; }
+    const dt = tPop === null ? -1 : t - tPop; tPop = t; dtK = dt; const k = dt <= 0 || dt > .5 ? 1 : 1 - Math.exp(-dt * (st.rzut !== undefined ? 13 : 7));
     for (const kl in cel) stan[kl] += (cel[kl] - stan[kl]) * k;
     const S = stan, odd = Math.sin(t * 2.2 + faza), drz = S.ugiecie * (.04 * Math.sin(t * 9) + .025 * Math.sin(t * 23)), kol = Math.sin(t * .6 + faza);
     const kl = S.kleczy ?? 0;   // klęczenie: uda pionowo, golenie płasko do tyłu, kolana na podłodze – biodra na wysokości uda
-    miednica.position.set(kol * .006 * H * (1 - kl), lerp((YM - .335 * (1 - Math.cos(.9 * S.kolana))) * H, .215 * H, kl), 0);   // przysiad: biodra opadają o tyle, ile skracają się zgięte nogi
+    const ch = siedzi ? 0 : st.chod ?? 0, fk = st.krok ?? 0;
+    miednica.position.set((kol * .011 * (1 - kl) * (1 - ch) + .012 * ch * Math.cos(fk) * -1) * H, lerp((YM - .335 * (1 - Math.cos(.9 * S.kolana))) * H, .228 * H, kl) + ch * (-.018 + .014 * Math.cos(2 * fk)) * H, 0);   /* w chodzie biodra kołyszą się nad nogą podpartą i opadają przy postawieniu stopy */   // przysiad: biodra opadają o tyle, ile skracają się zgięte nogi
     kregoslup.rotation.set(S.pochyl * .5, (S.skret + .05 * Math.sin(t * .4 + faza)) * .5, -kol * .012);
     klatka.rotation.set(S.pochyl * .5, (S.skret + .05 * Math.sin(t * .4 + faza)) * .5, -kol * .012);
     const zB = st.zBioder ?? 0, pB = S.pochyl * zB; miednica.rotation.x = pB; kregoslup.rotation.x *= 1 - zB; klatka.rotation.x *= 1 - zB;   // zBioder: skłon z bioder przy prostych plecach (0 – zgina się tylko kręgosłup)
@@ -1694,19 +1714,23 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
         if (st.kopanie) { const f = t * 7.5 + (sx > 0 ? 0 : Math.PI); biodro.rotation.x += .35 * st.kopanie * Math.sin(f); kolano.rotation.x += .5 * st.kopanie * Math.max(0, Math.sin(f + 1.2)); kostka.rotation.x += .4 * st.kopanie; }   // pracuje nogami (żabka/nożyce w wodzie)
         if (st.chod) { const f = (st.krok ?? 0) + (sx > 0 ? 0 : Math.PI), c = st.chod; biodro.rotation.x += -.42 * c * Math.sin(f); const zg = .75 * c * Math.max(0, Math.cos(f)); kolano.rotation.x += zg; kostka.rotation.x += -.35 * zg + .15 * c * Math.sin(f); } } });   // chód: st.krok – faza kroku (rad), st.chod – waga 0..1 (płynne ruszanie i zatrzymanie)
     if (pB) nogi.forEach(({ biodro }) => { biodro.rotation.x -= pB; });   // nogi zostają w miejscu
-    if (st.chod && !siedzi) miednica.position.y += .022 * H * st.chod * (.6 + .4 * Math.cos(2 * (st.krok ?? 0)));   // bujanie bioder w rytmie kroków – tylko w górę (zgięte kolano nie wciska stopy w podłoże)
-    glowa.rotation.set(S.gX + (st.glowaX ?? 0) + .025 * odd, .14 * Math.sin(t * .35 + faza) * (1 - S.ugiecie * .6), .03 * Math.sin(t * 1.1 + faza) + (st.glowa ?? 0));
+    if (ch) { miednica.rotation.y = -.13 * ch * Math.sin(fk); miednica.rotation.z = .035 * ch * Math.cos(fk); kregoslup.rotation.y += .15 * ch * Math.sin(fk); klatka.rotation.y += .14 * ch * Math.sin(fk); kregoslup.rotation.z -= .03 * ch * Math.cos(fk); kregoslup.rotation.x += .05 * ch; } else miednica.rotation.y = miednica.rotation.z = 0;   // przeciwskręt bioder i barków
+    if (ch) { grupa.updateWorldMatrix(true, false); const p = grupa.getWorldPosition(new THREE.Vector3()), sG = grupa.getWorldScale(new THREE.Vector3()).x; if (pKr && Math.abs(fk - pKr[1]) > 1e-4 && dt > 0 && dt < .5) { const L = Math.hypot(p.x - pKr[0].x, p.z - pKr[0].z) / Math.abs(fk - pKr[1]) * Math.PI / (H * sG); if (L > .15 && L < .48) Lkr += (L - Lkr) * (1 - Math.exp(-dt * 10)); } pKr = [p, fk]; if (st.dlKroku) Lkr = st.dlKroku / (H * sG); } else pKr = null;
+    const wN = siedzi ? 0 : 1 - Math.min(1, Math.max(st.kopanie ?? 0, st.nogiRoz ?? 0));
+    if (wN > 0) nogi.forEach(nn => { const { sx } = nn, [yc, zc, thc] = cyklStopy(fk + (sx > 0 ? 0 : Math.PI), Lkr), kk = sm(sx < 0 ? kl / .65 : (kl - .35) / .65), thk = 1.25 * kk, [yk, dk] = stopaP(thk);   // klękanie: najpierw cofa się jedna noga (kolano na ziemię), potem druga
+      const A = new THREE.Vector3(sx * lerp(lerp(.066, .05, ch), .062, kl) * H, lerp(yk + .014 * Math.sin(Math.PI * kk), yc, ch) * H, lerp(-.215 * kk + dk * (1 - kk * .35), zc, ch) * H); nogaIK(nn, A, lerp(thk, thc, ch), sx * .13 * (1 - .6 * ch) * (1 - kl), wN); });
+    glowa.rotation.set(S.gX + (st.glowaX ?? 0) + .025 * odd, (.14 * Math.sin(t * .35 + faza) + .05 * Math.sin(t * .83 + 2 * faza)) * (1 - S.ugiecie * .6) - .16 * ch * Math.sin(fk), .03 * Math.sin(t * 1.1 + faza) + (st.glowa ?? 0));
     const pod = st.podrywanie ? Math.max(0, Math.sin(t * 5)) ** 6 : 0;
     Pr.bark.rotation.set(S.pSx - .08 * pod + .02 * Math.sin(t * 1.4 + faza), 0, -S.pSz); Pr.lokiec.rotation.x = S.pE - .25 * pod; Pr.nadg.rotation.set(-.35 * pod + drz - (st.reka ?? 0) + (S.pWx ?? 0), 0, S.pWz ?? 0);   // pWx/pWz: nadgarstek prawej ręki (kąt wędki w dłoni)
     L.bark.rotation.set(S.lSx + .03 * Math.sin(t * 1.4 + faza + 1), 0, -S.lSz); L.lokiec.rotation.x = S.lE; L.nadg.rotation.x = -.1;
-    if (st.chod) { const k = st.krok ?? 0; L.bark.rotation.x += .32 * st.chod * Math.sin(k); Pr.bark.rotation.x += .32 * st.chod * Math.sin(k + Math.PI); }   // ręce w rytmie kroków (przeciwnie do nóg); cele IK nadpisują
+    if (st.chod) { const k = st.krok ?? 0; const am = .42 * st.chod, wp = st.bezWedki ? 1 : .35; L.bark.rotation.x += am * Math.sin(k); Pr.bark.rotation.x -= am * wp * Math.sin(k); L.lokiec.rotation.x -= st.chod * (.18 - .22 * Math.sin(k)); if (st.bezWedki) Pr.lokiec.rotation.x -= st.chod * (.18 + .22 * Math.sin(k)); }   // ręce w rytmie kroków (przeciwnie do nóg); cele IK nadpisują
     // kręcenie kołowrotkiem (st.korba): korbka obraca się (ok. 1,1 obr./s), lewa dłoń trzyma gałkę – ręka liczona z IK dwóch kości, płynnie wchodzi i schodzi (waga kw)
-    kw += ((st.korba ? 1 : 0) - kw) * k; const wK = 2 * Math.PI * (st.obrotyKorby ?? 1.1);   // korbka kręci się tylko, gdy wędkarz kręci (waga kw), inaczej stoi
+    kwR += ((st.korba ? 1 : 0) - kwR) * k; kw = sm(kwR); const wK = 2 * Math.PI * (st.obrotyKorby ?? 1.1);   // korbka kręci się tylko, gdy wędkarz kręci (waga kw), inaczej stoi
     katKorby = dt <= 0 || dt > .5 ? wK * t * kw : katKorby + wK * dt * kw; korbaRam.rotation.x = katKorby;   // kierunek jak przy zwijaniu: górą do przodu (od wędkarza)
     bezKolizji(Pr, -1);
     // KRĘCENIE: wędka ustawiona w układzie wędkarza (chwyt prawą dłonią po prawej od środka, szczytówka w górę i w prawo), prawa ręka dochodzi do chwytu
     // przez IK, lewa do gałki; łokcie lustrzanie – ręce symetryczne „jak do modlitwy”, bez krzyżowania
-    if (kw > .01) { grupa.updateMatrixWorld(true); const gq = grupa.getWorldQuaternion(new THREE.Quaternion()), gs = grupa.getWorldScale(new THREE.Vector3()).x;
+    if (kw > 1e-4) { grupa.updateMatrixWorld(true); const gq = grupa.getWorldQuaternion(new THREE.Quaternion()), gs = grupa.getWorldScale(new THREE.Vector3()).x;
       const CH = st.chwytWedki ?? CHWYT, G = grupa.localToWorld(new THREE.Vector3(CH[0] * H, CH[1] * H, CH[2] * H)),   /* st.chwytWedki / st.kierWedki: inna pozycja wędki (np. podlodowa: nisko, w stronę przerębli) */ Sp = Pr.bark.getWorldPosition(new THREE.Vector3());
       ik2(Pr, G, new THREE.Vector3(...BIEGP), kw);   // łokieć pod i za dłonią – przedramię w jednej linii z wędką (do przodu)
       // orientacja wędki: oś +y wędki wzdłuż D (w układzie wędkarza), roll tak, by kołowrotek (+z wędki) wisiał w dół
@@ -1728,9 +1752,9 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     if (wedka.parent === Pr.nadg) { wedka.userData.p0 ??= wedka.position.clone(); wedka.position.copy(wedka.userData.p0); }
     wzdluz(Pr, st.wzdluzP, true);
     polozKorbe();
-    if (kw > .01) { grupa.updateMatrixWorld(true);
+    if (kw > 1e-4) { grupa.updateMatrixWorld(true);
       const T = galka.getWorldPosition(new THREE.Vector3()), Sb = L.bark.getWorldPosition(new THREE.Vector3()), a1 = .125 * H * sk(L.bark), b1 = .145 * H * sk(L.bark);
-      const dv = T.clone().sub(Sb), dd = Math.min(dv.length(), (a1 + b1) * .995), dir = dv.normalize();
+      const dv = T.clone().sub(Sb), dd = zasieg(dv.length(), a1 + b1), dir = dv.normalize();
       const cosA = (a1 * a1 + dd * dd - b1 * b1) / (2 * a1 * dd), alfa = Math.acos(Math.max(-1, Math.min(1, cosA)));
       const pole = new THREE.Vector3(BIEG[0], BIEG[1], BIEG[2]).applyQuaternion(grupa.getWorldQuaternion(new THREE.Quaternion())); pole.sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();   // łokieć lustrzanie do prawego
       const E = Sb.clone().addScaledVector(dir, a1 * Math.cos(alfa)).addScaledVector(pole, a1 * Math.sin(alfa));
@@ -1742,7 +1766,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     else bezKolizji(L, 1);
     // dłonie do punktów w świecie (st.celL / st.celP, wagi st.wL / st.wP mieszane płynnie): np. obie dłonie pod rybą, prawa ze szczypcami
     if (st.celL) celLo = st.celL; if (st.celP) celPo = st.celP;
-    wLs += ((st.celL ? (st.wL ?? 1) : 0) - wLs) * k; wPs += ((st.celP ? (st.wP ?? 1) : 0) - wPs) * k;
+    wLr += ((st.celL ? (st.wL ?? 1) : 0) - wLr) * k; wPr += ((st.celP ? (st.wP ?? 1) : 0) - wPr) * k; wLs = sm(wLr); wPs = sm(wPr);   // łagodny start i koniec sięgania
     // IK celuje w środek DŁONI (nie w nadgarstek): po pierwszym przebiegu cel przesuwany o błąd dłoni i drugi przebieg – obie dłonie dokładnie w punktach
     const osDloni = (R, d) => { if (!d) return; R.nadg.updateMatrixWorld(true); const qn = R.nadg.getWorldQuaternion(new THREE.Quaternion()), y = new THREE.Vector3(0, 1, 0).applyQuaternion(qn), x = d.clone().normalize();
       y.addScaledVector(x, -y.dot(x)).normalize(); const z = new THREE.Vector3().crossVectors(x, y); R.dl.quaternion.copy(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)))); R.dl.updateMatrixWorld(true); };
@@ -1751,8 +1775,8 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     // dłoń nigdy za tułowiem: cel co najmniej 0,15 m przed linią barków (w układzie wędkarza)
     const przed = T => { grupa.updateMatrixWorld(true); const p = grupa.worldToLocal(T.clone()), zMin = (klatka.getWorldPosition(new THREE.Vector3()), .15 * H / 1.9 + grupa.worldToLocal(L.bark.getWorldPosition(new THREE.Vector3())).z); if (p.z < zMin) p.z = zMin; return grupa.localToWorld(p); };
     if (celLo) celLo = przed(celLo); if (celPo) celPo = przed(celPo);
-    if (wLs > .01 && celLo) doDloni(L, celLo, new THREE.Vector3(.6, -1, -.2), wLs, (st.chwytL ?? 0) > .7);   // L jest po stronie +x modelu – łokieć na zewnątrz
-    if (wPs > .01 && celPo) doDloni(Pr, celPo, new THREE.Vector3(-.6, -1, -.2), wPs, st.chwytKP ? 'kp' : (st.chwytP ?? 0) > .7, st.osP);
+    if (wLs > 1e-4 && celLo) doDloni(L, celLo, new THREE.Vector3(.6, -1, -.2), wLs, (st.chwytL ?? 0) > .7);   // L jest po stronie +x modelu – łokieć na zewnątrz
+    if (wPs > 1e-4 && celPo) doDloni(Pr, celPo, new THREE.Vector3(-.6, -1, -.2), wPs, st.chwytKP ? 'kp' : (st.chwytP ?? 0) > .7, st.osP);
     // kciuk w zadanym kierunku (np. wzdłuż szczypiec, w stronę szczęk): obrót dłoni wokół osi przedramienia
     // st.podRyba: dłonie wewnętrzną stroną do góry, palce od wędkarza (pod rybą, palce podwinięte na jej boki)
     if (st.podRyba) { grupa.updateMatrixWorld(true); const F = new THREE.Vector3(0, 0, 1).applyQuaternion(grupa.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize(), up = new THREE.Vector3(0, 1, 0);
@@ -1769,7 +1793,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const y = F.clone().negate(), z = zz.normalize(), x = new THREE.Vector3().crossVectors(y, z);
       R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z))), wU)); };
     if (st.ulozL) ulozenie(L, st.ulozL); if (st.ulozP) ulozenie(Pr, st.ulozP);
-    if (!st.podRyba) for (const [R, d] of [[L, st.ulozL ? 'x' : st.kciukL], [Pr, st.ulozP ? 'x' : st.osP ? null : st.kciukP]]) { if (d === 'x') continue; if (R === Pr && st.osP && wPs > .01) continue; if (!d) { R.dl.rotation.set(0, Math.PI, 0); continue; }   // pełne wyzerowanie (po chwycie „pod rybą” zostawał przechył dłoni)
+    if (!st.podRyba) for (const [R, d] of [[L, st.ulozL ? 'x' : st.kciukL], [Pr, st.ulozP ? 'x' : st.osP ? null : st.kciukP]]) { if (d === 'x') continue; if (R === Pr && st.osP && wPs > 1e-4) continue; if (!d) { R.dl.rotation.set(0, Math.PI, 0); continue; }   // pełne wyzerowanie (po chwycie „pod rybą” zostawał przechył dłoni)
       R.nadg.updateMatrixWorld(true); const dl2 = d.clone().applyQuaternion(R.nadg.getWorldQuaternion(new THREE.Quaternion()).invert()); R.dl.rotation.set(0, Math.atan2(dl2.x, dl2.z) - R.kciuk, 0); }
     // odkładanie wędki: st.wedkaQ (kwaternion świata) z wagą st.wedkaW; st.odlozona – wędka zostaje w świecie (np. leży w łodzi), dłoń wolna
     if (wedka.parent === Pr.nadg && st.wedkaQ) { grupa.updateMatrixWorld(true); wedka.quaternion.copy(wedka.quaternion.clone().slerp(Pr.nadg.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(st.wedkaQ), st.wedkaW ?? 1)); }
@@ -1797,7 +1821,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const czubek = () => czubekObj.localToWorld(new THREE.Vector3());
   const dlon = () => L.uchwyt.getWorldPosition(new THREE.Vector3());
   const wedkaUchwyt = (obj, poz, q) => { obj.updateMatrixWorld(true); return new THREE.Vector3(0, -.02 * H, 0).applyQuaternion(q).add(poz).applyMatrix4(obj.matrixWorld); };   // uchwyt wędki odłożonej (cel st.celP przy odkładaniu i podnoszeniu)
-  grupa.userData.wedkarz = { anim, czubek, dlon, wedkaUchwyt, glowa, miednica, klatka, galka: () => galka.getWorldPosition(new THREE.Vector3()), lewa: L, prawa: Pr, pozy: POZY, rod: () => [wedka.localToWorld(new THREE.Vector3(0, -.1 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .3 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .69 * H, 0)), glowa.getWorldPosition(new THREE.Vector3())], dbg: () => ({ korp: korp.getWorldPosition(new THREE.Vector3()), strona: stronaKorby, reel: reel.getWorldPosition(new THREE.Vector3()), os: korbaOs.getWorldPosition(new THREE.Vector3()) }) };
+  grupa.userData.wedkarz = { anim, czubek, dlon, wedkaUchwyt, glowa, miednica, klatka, nogi, galka: () => galka.getWorldPosition(new THREE.Vector3()), lewa: L, prawa: Pr, pozy: POZY, rod: () => [wedka.localToWorld(new THREE.Vector3(0, -.1 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .3 * H, 0)), wedka.localToWorld(new THREE.Vector3(0, .69 * H, 0)), glowa.getWorldPosition(new THREE.Vector3())], dbg: () => ({ korp: korp.getWorldPosition(new THREE.Vector3()), strona: stronaKorby, reel: reel.getWorldPosition(new THREE.Vector3()), os: korbaOs.getWorldPosition(new THREE.Vector3()) }) };
   return grupa;
 }
 
