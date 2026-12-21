@@ -286,6 +286,12 @@ function UJECIE(n) {
   return {};
 }
 
+// kierunek ryby z ograniczoną prędkością obrotu: kąt toru rozwinięty i dwa razy uśredniony w oknie ±okno s (zawrót 180° trwa ok. 1,5–2 s); tablica liczona raz, zależy tylko od czasu filmu
+function gladkiKat(kier, od, doT, okno = .75) { const F = 30, N = Math.ceil((doT - od) * F), A = []; let p = null;
+  for (let i = 0; i <= N; i++) { const [dx, dz] = kier(od + i / F); let a = Math.atan2(dz, dx); if (p !== null) a = p + Math.atan2(Math.sin(a - p), Math.cos(a - p)); A.push(p = a); }
+  const W = Math.round(okno * F), sr = X => X.map((_, i) => { let q = 0; for (let j = -W; j <= W; j++) q += X[Math.max(0, Math.min(N, i + j))]; return q / (2 * W + 1); }), B = sr(sr(A));
+  return g => { const u = Math.max(0, Math.min(N - 1e-6, (g - od) * F)), i = Math.floor(u); return B[i] + (B[i + 1] - B[i]) * (u - i); }; }
+
 // ---------- nasze ryby (sc. 6–12): każda wpływa w kadr przy swoim słowie i odpływa poza kadr; stan zależy tylko od czasu filmu (ciągłe ujęcie bez przeskoków) ----------
 function RYBY_JEZIORA(n, plyw) {
   const Q1 = JQ(), Q2 = JQ2(), wSc = (od, doT) => S0[n - 1] < doT && S0[n] > od;
@@ -305,13 +311,13 @@ function RYBY_JEZIORA(n, plyw) {
   const podpis = (r, t, dx, dy, od, doT) => { if (!r) return; wskaz(t, 0, 0, 0, dx, dy, 'z', od, doT); przypnij(naRybie(r, -.45, .06), [0, 0, 0]); };
 
   // 6: karaś i okoń – nos reaguje na alaninę (zapach jedzenia płynie ku nim)
-  const kar6 = gosc(() => karas3d(.24), T(6, 1.0), T(7, 1.4), { q: Q1, x: -.42, y: .42, z: .1, dryf: .02 });
+  const kar6 = gosc(() => karas3d(.24), T(6, 1.0), T(7, 2.6), { q: Q1, x: -.42, y: .42, z: .1, dryf: .02 });
   const oko6 = gosc(() => okon3d(.2), T(6, 1.8), T(7, .8), { q: Q1, x: .42, y: .84, z: -.15, kier: -1, f: 2, dryf: .02 });
-  if (n === 6) { podpis(kar6, 'karaś', -60, 170, 1.3, 6.2); podpis(oko6, 'okoń', 90, -150, 1.9, 6.2);
+  if (n === 6) { podpis(kar6, 'karaś', -60, 170, 1.3, 6.2); podpis(oko6, 'okoń', 20, -150, 2.3, 6.2);
     chmura(160, (g, i, r) => { const t = g - T(6, 3.2) - 8.5 * r[3]; if (t < 0 || t > 6) return null; const kr = i % 2 ? 1 : -1, R = i % 2 ? kar6 : oko6, P = R.userData.ryba.pysk(), d = 1.1 * (1 - t / 6); return [P.x + kr * d + .02 * Math.sin(3 * t + i), P.y + (r[1] - .5) * .5 * d + .02 * Math.sin(2 * t), P.z + (r[2] - .5) * .4 * d, Math.min(1, 2 * t) * Math.min(1, (6 - t) * 2)]; }, { kolor: '#ffe14a', r: .014, op: .95 }); }
   // 7–8: karp przy dnie; sum czeka, a potem rusza śladem ukleji
   const krp7 = gosc(() => karp3d(.23), T(7, 4.0), T(7, 9.2), { q: Q1, x: -.2, y: .72, z: -.1, dryf: .02 });
-  if (n === 7) { wskaz('wąsiki = kubki smakowe', 0, 0, 0, -60, -150, 'z', 5.0, 8.4); przypnij(naRybie(krp7, -.02, -.05), [0, 0, 0]); }
+  if (n === 7) { wskaz('wąsiki = kubki smakowe', 0, 0, 0, -100, -150, 'z', 5.0, 8.4); przypnij(naRybie(krp7, -.02, -.05), [0, 0, 0]); }
   if (n === 7 || n === 8 || n === 9) { const od = T(7, 2.6), start = T(8, 3.6), s = postaw(sum3d(.24), Q1[0] - 3, Q1[1] + .3, Q1[2]);
     const cel = g => { const u = 1 - Math.pow(1 - Math.max(0, Math.min(1, (g - od) / 3)), 2.2), a = [Q1[0] - 3.4 + 2.85 * u + .01 * (g - od), Q1[1] + .27, Q1[2] + .15], w = sm((g - start) / 2.4), b = tropem(Q1, g - ZWL); const p = a.map((v, i) => lerp(v, b[i], w)); if (g > T(8, D[7] - .6)) { const v = g - T(8, D[7] - .6); p[0] += .7 * v * v / (v + .8); } return p; };
     s.userData.ruch = g => { const a = cel(g), b = cel(g + .35); return { x: a[0], y: Math.max(TEREN(a[0], a[2]) + .2, a[1]), z: a[2], patrzNa: [a[0] + 20 * (b[0] - a[0] + .03), a[2] + 20 * (b[2] - a[2])] }; };
@@ -333,17 +339,17 @@ function RYBY_JEZIORA(n, plyw) {
   const ROSL = [.95, -.75];
   if (n >= 6 && n <= 12) for (const [dx, dz] of [[.6, -.95], [1.0, -.55], [1.35, -.9], [.95, -1.25], [1.5, -.45]]) rdestnice(Q2[0] + dx, Q2[2] + dz, 1.15);
   if (n === 11 || n === 12) { const od = T(11, 2.2), sc = T(11, 5.9), kr = T(11, 7.6), wy = T(12, .2);
-    const baza = g => { const a = 1 - Math.pow(1 - Math.max(0, Math.min(1, (g - od) / 2.8)), 2.2), h = sm((g - kr) / 2.2), w = sm((g - wy) / 2.6); return [Q2[0] - 3.1 + 2.8 * a + .03 * (g - od) + .95 * h - .9 * w, Q2[1] + .62 - .12 * h + .26 * w, Q2[2] + .1 - .85 * h + .5 * w]; };
+    const baza = g => { const a = 1 - Math.pow(1 - Math.max(0, Math.min(1, (g - od) / 2.8)), 2.2), h = sm((g - kr) / 2.2), w = sm((g - wy) / 2.6); return [Q2[0] - 3.1 + 2.8 * a + .03 * (g - od) + .95 * h - .9 * w - .07 * Math.max(0, g - wy), Q2[1] + .62 - .12 * h + .26 * w, Q2[2] + .1 - .85 * h + .5 * w]; };
     for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.42, .2, -.2, 1.1], [-.4, -.14, .12, 2.3], [.3, -.26, .1, .7], [-.34, .28, -.3, 3.1], [-.75, .06, -.1, 4]]) {
       const poz = g => { const b = baza(g), k = 1 - .48 * sm((g - sc) / 1.3); return [b[0] + dx * k + .02 * Math.sin(g + f), b[1] + dy * k + .015 * Math.sin(1.3 * g + f), b[2] + dz * k]; };
-      let kat = null; const kier = g => { const a = poz(g - .3), b = poz(g + .3), w = sm((g - wy) / 1.2) * (1 - sm((g - wy - 3) / 1.2)); void w; return [b[0] - a[0] + .06, b[2] - a[2]]; }; void kat;
-      const r = postaw(plotka3d(.11), ...poz(S0[n - 1])); r.userData.ruch = g => { const p = poz(g), d = kier(g); return { x: p[0], y: Math.max(TEREN(p[0], p[2]) + .14, p[1]), z: p[2], patrzNa: [p[0] + 20 * d[0], p[2] + 20 * d[1]] }; }; }
+      const kier = g => { const a = baza(g - .3), b = baza(g + .3); return [b[0] - a[0] + .06 * (1 - 2 * sm((g - wy) / 1)), b[2] - a[2]]; };   // głowa wzdłuż drogi całej ławicy: po wypłynięciu z roślin dalej w lewo, bez zawracania
+      const kt = gladkiKat(kier, od - 2, S0[12] + 2), r = postaw(plotka3d(.11), ...poz(S0[n - 1])); r.userData.ruch = g => { const p = poz(g), th = kt(g), d = [Math.cos(th), Math.sin(th)]; return { x: p[0], y: Math.max(TEREN(p[0], p[2]) + .14, p[1]), z: p[2], patrzNa: [p[0] + 20 * d[0], p[2] + 20 * d[1]] }; }; }
     if (n === 11) chmura(200, (g, i, r) => { const u = g - T(11, 4.0) - 2.6 * r[3]; if (u < 0 || u > 7) return null; return [Q2[0] - 1.5 + .5 * u + .25 * (r[0] - .5) * (1 + u), Q2[1] + .3 + .75 * r[1] + .03 * Math.sin(2 * u + i), Q2[2] + .25 - 1.0 * r[2], Math.min(1, u * 2) * (1 - u / 7) * 1.1]; }, { kolor: '#b7d84a', r: .012, op: .85 }); }
   for (const [i, [dx, dy, dz]] of [[0, .1, 0], [.35, .3, -.15], [.6, -.02, .1]].entries()) { const od = T(11, 8.2) + .25 * i, doT = T(11, 14); if (!(n === 11)) break;
     const fn = g => { const v = Math.max(0, g - od), s = .4 * v * v / (v + .7); return [Q2[0] + ROSL[0] + .2 + dx - .012 * (g - S0[10]) - s, Q2[1] + .45 + dy, Q2[2] + ROSL[1] + dz * .5 + .85 * sm(s / 1.1)]; }; void doT;
     const r = postaw(wzdrega3d(.13), ...fn(S0[10])); r.userData.ruch = g => { const a = fn(g), b = fn(g + .35); return { x: a[0], y: a[1], z: a[2], patrzNa: [a[0] + 20 * (b[0] - a[0] - .02), a[2] + 20 * (b[2] - a[2])] }; }; }
-  gosc(() => okon3d(.2), T(11, 12.1), T(12, 99), { x: .1, y: .56, z: .25, kier: -1, dryf: .03 });
-  gosc(() => karp3d(.23), T(12, 1.1), T(12, 99), { x: -.1, y: .5, z: -.35, dryf: .03 });
+  gosc(() => okon3d(.2), T(11, 12.1), T(12, 99), { x: .06, y: .54, z: .25, kier: -1, dryf: .012 });
+  gosc(() => karp3d(.23), T(12, 1.1), T(12, 99), { x: .42, y: .5, z: -.2, dryf: .03 });
   // tło: ukleje pod taflą
   const Q = n >= 9 ? Q2 : Q1; if (n !== 8) for (let i = 0; i < 6; i++) plyw(postaw(ukleja3d(.075), Q[0], -.4, Q[2]), g => [Q[0] - 1 + 1.3 * Math.cos(.15 * g + i * .5), -.38 - .05 * (i % 3), Q[2] - 2.4 + .5 * Math.sin(.15 * g + i * .5)], .3);
 }
@@ -458,14 +464,14 @@ function animNosa() {
 // ---------- ikony wody z rąk / seryna / foka (sc. 4) i kafle liczb ----------
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:1060px" data-od=".3">Twoje ręce<br><span>pachną zagrożeniem</span></h1>
-      <div class="chip" style="top:1348px" data-od="3.6">${I('kropla')}1 : 80 000 000 000</div>`; },
+      <div class="chip" style="top:1348px" data-od="3.6">${I('kropla_wody')}1 : 80 000 000 000</div>`; },
   2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".2">To<br><span>łosoś</span></h1>
       <div class="chip" style="top:520px" data-od="1.0">Kanada · lata 50.</div>
       <div class="uwaga" style="top:1180px" data-od="3.2">woda, w której opłukano dłonie</div>
       <div class="uwaga" style="top:1310px" data-od="7.8">przerwa w wędrówce: co najmniej 5 min</div>
       ${zr('Fisheries Research Board of Canada, Annual Report 1954 · Progress Reports 1955–56 (Brett, Idler i in.)')}`; },
   3: () => { UJECIE(3); return `<div class="kafle2" style="top:1020px">
-        <div data-od="4.4">${I('kropla')}<span>1 część</span><b>: 80 mld</b><small>ryby już reagują</small></div>
+        <div data-od="4.4">${I('kropla_wody')}<span>1 część</span><b>: 80 mld</b><small>ryby już reagują</small></div>
         <div class="sred" data-od="7.8">${I('basen')}<span>1 kropla</span><b>≈ 1,6</b><small>basenu olimpijskiego</small></div></div>
       ${zr('FRB Canada Annual Report 1954 („1 part in 80,000,000,000”) · Drop (unit) · Olympic-size swimming pool (Wikipedia)')}`; },
   4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1">Co tak<br><span>płoszy łososia?</span></h1>
@@ -523,7 +529,7 @@ const SC = {
         <div class="sred" data-od="8.2">${I('dlon')}<span>2. płukanie</span><b>słabiej</b></div>
         <div class="ok" data-od="9.4">${I('dlon')}<span>3. płukanie</span><b>jeszcze słabiej</b></div></div>
       ${zr('FRB Canada, Progress Reports 1955–56 (kolejne płukania tej samej dłoni)')}`; },
-  13: () => { UJECIE(13); return `<div class="lista" style="top:1100px">${R('dlon', 'Opłucz dłonie', 'kilka razy, zanim złapiesz przynętę', 2.9)}${R('kropla', 'W wodzie z łowiska', 'nie z butelki', 4.3)}${R('ok', 'Nie zaszkodzi', 'a może pomóc', 5.5)}</div>
+  13: () => { UJECIE(13); return `<div class="lista" style="top:1100px">${R('dlon', 'Opłucz dłonie', 'kilka razy, zanim złapiesz przynętę', 2.9)}${R('kropla_wody', 'W wodzie z łowiska', 'nie z butelki', 4.3)}${R('ok', 'Nie zaszkodzi', 'a może pomóc', 5.5)}</div>
       ${zr('FRB Canada, Progress Reports 1955–56 · wniosek praktyczny – patrz scenariusz')}`; },
   14: () => { UJECIE(14); return `<h1 style="top:1000px" data-od="2.7">Zimą najcieplej<br><span>na dnie?</span></h1>
       <div class="opis" style="top:1290px;max-width:740px" data-od="5.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
