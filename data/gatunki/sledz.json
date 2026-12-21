@@ -20,7 +20,8 @@
    "asd"
   ],
   "napisy_od": "wojskowi",
-  "pokaz_zrodlo": true
+  "pokaz_zrodlo": true,
+  "rozmiar": 100
  },
  "rozpoznanie": [
   {
