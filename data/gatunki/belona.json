@@ -1,0 +1,254 @@
+{
+ "nr": 3,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Belona",
+ "lacina": "Belone belone",
+ "rodzaj": "z",
+ "tagi": [
+  "ryba morska",
+  "drapieżnik",
+  "zielone kości"
+ ],
+ "nastepny": "śledź",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Łowiłeś belony?",
+ "hook": {
+  "tekst": "Ta ryba ma",
+  "wyroznienie": "zielone kości!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "za",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Długi dziób z ostrymi zębami",
+   "px": [
+    130,
+    297
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "długim"
+  },
+  {
+   "tekst": "Płetwy przesunięte do ogona",
+   "px": [
+    800,
+    325
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "płetwy"
+  },
+  {
+   "tekst": "Linia boczna nisko, przy brzuchu",
+   "px": [
+    400,
+    350
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "linia"
+  },
+  {
+   "tekst": "Grzbiet niebieskozielony, brzuch srebrny",
+   "px": [
+    600,
+    285
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "grzbiet"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "45",
+   "jednostka": "cm",
+   "opis": "typowa długość bez ogona (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "dorasta do",
+   "wartosc": "70",
+   "jednostka": "cm",
+   "opis": "najczęściej do tylu (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "najczęściej"
+  },
+  {
+   "etykieta": "kręgosłup",
+   "wartosc": "84",
+   "jednostka": "kręgi",
+   "opis": "nawet tyle kręgów (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "kręgosłup"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Wschodni Atlantyk i Bałtyk, przy powierzchni",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Pływa w stadach, je małe ryby i skorupiaki",
+    "przy": "pływa"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło: maj i czerwiec, m.in. Zatoka Pucka",
+    "przy": "tarło"
+   },
+   {
+    "ikona": "🏞️",
+    "tekst": "Ikra czepia się roślin i kamieni",
+    "przy": "ikra"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "natgeo"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Skąd ta zieleń?",
+  "tekst": "Kości belony barwi biliwerdyna, zielony barwnik. A gdy belona ucieka, wyskakuje ponad wodę.",
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "rekord": "Belona",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "1,4",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "104",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane ze świata, nie z Polski. Oficjalnego rekordu Polski belony nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "kilogram",
+  "dlugosc": "sto",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "60 cm",
+  "okres": "brak",
+  "przy_uwaga": "dziesięć",
+  "dopisek": "Limit: 10 sztuk na dobę. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "bel_noc"
+  },
+  "karta": {
+   "nazwa": "bel_plaza"
+  },
+  "rozpoznanie": {
+   "nazwa": "bel_skala"
+  },
+  "rozmiary": {
+   "nazwa": "bel_ton"
+  },
+  "tlo": {
+   "nazwa": "bel_noc"
+  },
+  "ciekawostka": {
+   "nazwa": "bel_blysk"
+  },
+  "rekord": {
+   "nazwa": "bel_mrok"
+  },
+  "cta": {
+   "nazwa": "bel_plaza"
+  }
+ },
+ "zrodla": {
+  "wiki_pl": "Wikipedia: Belona",
+  "wiki_en": "Wikipedia (EN): Garfish",
+  "fishbase": "FishBase: Belone belone",
+  "natgeo": "National Geographic Polska",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba ma zielone kości! Za chwilę dowiesz się, skąd ten kolor.",
+  "To belona, drapieżna ryba morska o ciele długim i smukłym jak igła.",
+  "Poznasz ją po długim dziobie z drobnymi, ostrymi zębami. Płetwy grzbietowa, brzuszne i odbytowa są przesunięte w stronę ogona. Linia boczna biegnie nisko, przy brzuchu. Grzbiet jest niebieskozielony, a brzuch srebrny.",
+  "Zwykle mierzy około czterdziestu pięciu centymetrów, nie licząc ogona. Najczęściej dorasta do siedemdziesięciu. Jej kręgosłup ma nawet osiemdziesiąt cztery kręgi.",
+  "Żyje we wschodnim Atlantyku i w Bałtyku, blisko powierzchni wody. Pływa w stadach i poluje na małe ryby i skorupiaki. Tarło ma w maju i czerwcu, na przykład w Zatoce Puckiej. Ikra ma długie nici, którymi czepia się roślin i kamieni.",
+  "Ciekawostka: kości belony barwi biliwerdyna, zielony barwnik. A gdy belona ucieka, wyskakuje ponad wodę.",
+  "Największa opisana belona ważyła kilogram i czterysta gramów. Najdłuższa miała sto cztery centymetry. To dane ze świata, nie z Polski.",
+  "Według przepisów państwowych wymiar ochronny belony na morzu to sześćdziesiąt centymetrów, a okresu ochronnego nie ma. Na dobę możesz zatrzymać dziesięć sztuk. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: śledź."
+ ],
+ "napisy_zamiany": [
+  [
+   "czterdziestu pięciu centymetrów",
+   "45 cm"
+  ],
+  [
+   "siedemdziesięciu",
+   "70 cm"
+  ],
+  [
+   "osiemdziesiąt cztery",
+   "84"
+  ],
+  [
+   "kilogram i czterysta gramów",
+   "1,4 kg"
+  ],
+  [
+   "sto cztery centymetry",
+   "104 cm"
+  ],
+  [
+   "sześćdziesiąt centymetrów",
+   "60 cm"
+  ],
+  [
+   "dziesięć sztuk",
+   "10 sztuk"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

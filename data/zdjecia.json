@@ -3182,5 +3182,101 @@
   "autor": "Julien Renoult",
   "licencja": "CC BY",
   "zrodlo": "https://www.inaturalist.org/observations/133803869"
+ },
+ "bel_plaza": {
+  "plik": "ryby/bel_plaza.jpg",
+  "wycinek": "ryby/bel_plaza.png",
+  "oryginal": "photos/bel_plaza.jpg",
+  "w": 1024,
+  "h": 683,
+  "bbox": [
+   169,
+   112,
+   893,
+   622
+  ],
+  "autor": "Dawid Wojtachnio",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/368086120"
+ },
+ "bel_skala": {
+  "plik": "ryby/bel_skala.jpg",
+  "wycinek": "ryby/bel_skala.png",
+  "oryginal": "photos/bel_skala.jpg",
+  "w": 1024,
+  "h": 547,
+  "bbox": [
+   40,
+   258,
+   992,
+   367
+  ],
+  "autor": "Yurij Ivancea",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/183961010"
+ },
+ "bel_noc": {
+  "plik": "ryby/bel_noc.jpg",
+  "wycinek": "ryby/bel_noc.png",
+  "oryginal": "photos/bel_noc.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   137,
+   281,
+   929,
+   531
+  ],
+  "autor": "Frédéric Andre",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/169951114"
+ },
+ "bel_ton": {
+  "plik": "ryby/bel_ton.jpg",
+  "wycinek": "ryby/bel_ton.png",
+  "oryginal": "photos/bel_ton.jpg",
+  "w": 1000,
+  "h": 536,
+  "bbox": [
+   89,
+   282,
+   803,
+   402
+  ],
+  "autor": "eduardmarques",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/140626833"
+ },
+ "bel_blysk": {
+  "plik": "ryby/bel_blysk.jpg",
+  "wycinek": "ryby/bel_blysk.png",
+  "oryginal": "photos/bel_blysk.jpg",
+  "w": 1024,
+  "h": 773,
+  "bbox": [
+   88,
+   198,
+   882,
+   409
+  ],
+  "autor": "Philippe Geniez",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/251061520"
+ },
+ "bel_mrok": {
+  "plik": "ryby/bel_mrok.jpg",
+  "wycinek": "ryby/bel_mrok.png",
+  "oryginal": "photos/bel_mrok.jpg",
+  "w": 1024,
+  "h": 597,
+  "bbox": [
+   165,
+   306,
+   739,
+   410
+  ],
+  "autor": "Bernat Espigulé",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/131212266"
  }
 }
