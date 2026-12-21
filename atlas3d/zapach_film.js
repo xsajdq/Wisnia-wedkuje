@@ -3,7 +3,7 @@
 // Ujęcia: jezioro z odc. 1–4 (wędkarz klęczy w łódce z przynętą w dłoniach) → rzeka z przepławką (badacz wlewa wodę z rąk, łososie zawracają)
 // → pod wodą: ile to „1 : 80 mld”, seryna, foka → zbliżenie głowy łososia (jamki nosowe) i tablica „Jak ryba wącha?” → czułość
 // → jezioro: karp i sum z wąsikami (smak) → karp, płoć, okoń (nikt nie sprawdził) → wędkarz płucze dłonie za burtą → zapowiedź.
-import { THREE, add, kam, postaw, wedkarz3d, okon3d, plotka3d, karp3d, leszcz3d, karas3d, lin3d, klen3d, ukleja3d, sum3d, losos3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro, swiatRzeka,
+import { POSTACIE, THREE, add, kam, postaw, wedkarz3d, okon3d, plotka3d, karp3d, leszcz3d, karas3d, lin3d, klen3d, ukleja3d, sum3d, losos3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro, swiatRzeka,
   rzekaX, pomost, LATO, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, NAKLADKA, camera, PRZYNETY } from './silnik.js';
 import { REKWIZYTY } from './rekwizyty.js';
 
@@ -33,6 +33,7 @@ const NAD = (p, h = .45) => [p[0], Math.max(p[1], TEREN(p[0], p[2]) + h), p[2]];
 // =====================================================================================================
 // JEZIORO (sc. 1, 7–10): ten sam świat co w odc. 1–4; łódka stoi na kotwicy (tam, gdzie skończył się odc. 4)
 // =====================================================================================================
+window.RYBY_SWIAT = true;   // ryby zwrócone tam, dokąd płyną; ruch ogona z prędkości (plywanie3d)
 const PM = [-20, 11.4], WODA5 = { wodaC: '#4cc3d2', wodaG: '#1f7fa6', wodaK: .07 };   // woda jaśniejsza i czystsza niż domyślna (większy kontrast ryb)
 function JEZIORO() { nowaScena({ ...LATO, ...WODA5, seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); pomost(PM[0], 21.5, PM[1]); }
 const LB = [-18.25, -7.6];                                     // łódka (dziób w stronę −z)
@@ -73,21 +74,21 @@ const torZapachu = (s, los) => {
 // łososie w przepławce i przed nią: płyną w górę (−z), zapach dociera → zawracają (zwrot łukiem) i spływają niżej, potem wracają
 // stan liczony krokiem 0,02 s od początku filmu (kierunek całkowany – nigdy nagły przeskok)
 const LOSOSIE = [   // [x0, z0, opóźnienie reakcji, prędkość ucieczki, głębokość]
-  [XL - .15, ZB(2) + .3, 0, 1.0, .35], [XL + .25, ZB(1) - .35, .3, 1.15, .4], [XL - .22, ZB(1) + .45, .55, 1.25, .45], [XL - .9, ZB0 + 1.6, .8, 1.1, .9], [XL - .2, ZB0 + 2.6, 1.0, 1.0, 1.1]];
+  [XL - .15, ZB(2) + .3, 0, 1.0, .35], [XL + .25, ZB(1) - .35, .3, 1.15, .4], [XL - .22, ZB(1) + .45, .55, 1.25, .45], [XL - .9, ZB0 + 1.6, .8, 1.1, .75], [XL - .2, ZB0 + 2.6, 1.0, 1.0, .7]];
 const TOR_L = [];
 function torLososi() {
   if (TOR_L.length) return;
   const dt = .02, tKon = S0[6] + 1;
   LOSOSIE.forEach(([x0, z0, op, vU, gl], k) => {
     const tr = T(2, 7.6) + op, tPowrot = T(3, 4) + 1.2 * k, out = [];
-    let x = x0, z = z0, th = -Math.PI / 2, v = 0;   // th: kierunek w płaszczyźnie xz (atan2(dz, dx)); −π/2 = w górę rzeki
+    let x = x0, z = z0, th = -Math.PI / 2, v = 0, om = 0; const kuX = (xk, zn) => Math.atan2(zn, Math.max(-.6, Math.min(.6, (xk - x) * .7)));   // th: kierunek w płaszczyźnie xz (atan2(dz, dx)); −π/2 = w górę rzeki
     for (let t = 0; t <= tKon; t += dt) {
       let cel, vc;
       if (t < tr) { cel = -Math.PI / 2 + .25 * Math.sin(t * .6 + k); vc = 0; }                   // stoi pod prąd w basenie, lekko faluje
-      else if (t < tPowrot) { const zc = ZB0 + 3.5 + 1.2 * k; cel = z < zc ? Math.PI / 2 + .3 * Math.sin(t * .8 + k) : -Math.PI / 2; vc = z < zc ? vU : .08; }   // ucieka w dół (+z)
-      else { const zc = ZB0 + 1.2 + .6 * k; cel = z > zc ? -Math.PI / 2 + .2 * Math.sin(t * .5 + k) : -Math.PI / 2; vc = z > zc ? .35 : .08; }                  // po kilku minutach wraca (skrót filmowy)
-      let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); th += Math.sign(d) * Math.min(Math.abs(d), 2.6 * dt);   // zwrot łukiem (ok. 150°/s)
-      v += (vc - v) * Math.min(1, 2.2 * dt); x += Math.cos(th) * v * dt * .25; z += Math.sin(th) * v * dt;
+      else if (t < tPowrot) { const zc = ZB0 + 3.5 + 1.2 * k; cel = z < zc ? kuX(z < ZB0 ? x0 : XL - .8 - .35 * k, 1) + .12 * Math.sin(t * .8 + k) : -Math.PI / 2; vc = z < zc ? vU : .08; }   // ucieka w dół (+z)
+      else { const zc = ZB0 + 1.2 + .6 * k; cel = z > zc ? kuX(XL - .5 - .3 * k, -1) + .1 * Math.sin(t * .5 + k) : -Math.PI / 2 + .1 * Math.sin(t * .5 + k); vc = z > zc ? .35 : .08; }                  // po kilku minutach wraca (skrót filmowy)
+      let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); om += (Math.max(-2.6, Math.min(2.6, 4 * d)) - om) * Math.min(1, 9 * dt); th += om * dt;   // zwrot łukiem (ok. 150°/s)
+      v += (vc - v) * Math.min(1, 2.2 * dt); x += Math.cos(th) * v * dt * (z < ZB0 ? .35 : 1); z += Math.sin(th) * v * dt;
       const wR = sm((z - ZB0 + .3) / 1.2); x = Math.max(XL - lerp(SZB / 2 - .25, 2.4, wR), Math.min(XL + lerp(SZB / 2 - .25, .3, wR), x));   // granice płynnie (bez skoku x na wejściu)
       out.push([x, z, th]); }
     TOR_L.push({ out, dt, gl }); });
@@ -102,9 +103,9 @@ const RYBA_5 = 4, RYBY_L = [];   // łosoś do zbliżenia głowy (sc. 5) – sto
 
 // ---------- hook (sc. 1): przynęta z zapachem rąk wpada do wody, ryba podpływa i gwałtownie zawraca ----------
 const RZUT = 1.95, WPAD = 2.45, G1 = [LB[0] + 1.75, -.78, LB[1] + .75];
-const tor1 = (() => { let O = null; return g => { if (!O) { O = []; const dt = .02, rx = .66, rz = -.75; let x = G1[0] + rx * 2.3, z = G1[2] + rz * 2.3, th = Math.atan2(-rz, -rx), v = 1.5;
+const tor1 = (() => { let O = null; return g => { if (!O) { O = []; const dt = .02, rx = .66, rz = -.75; let x = G1[0] + rx * 2.3, z = G1[2] + rz * 2.3, th = Math.atan2(-rz, -rx), v = 1.5, om = 0;
     for (let t = 0; t <= 9; t += dt) { if (t > 2.2) { const uc = t > 4.35, cel = uc ? Math.atan2(-.85, -.35) : Math.atan2(G1[2] - z, G1[0] - x), d0 = Math.hypot(G1[0] - x, G1[2] - z), vc = uc ? (t > 4.8 ? 1.4 : .8) : Math.min(1.5, Math.max(.05, (d0 - .62) * 1.6));
-          let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); if (uc && Math.abs(d) > 1.2) d = Math.abs(d); th += Math.sign(d) * Math.min(Math.abs(d), (uc ? 3.3 : 1.2) * dt); v += (vc - v) * Math.min(1, 5 * dt); x += Math.cos(th) * v * dt; z += Math.sin(th) * v * dt; }
+          let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); if (uc && Math.abs(d) > 1.2) d = Math.abs(d); om += (Math.max(-3.6, Math.min(3.6, 5 * d)) - om) * Math.min(1, 9 * dt); th += om * dt; v += (vc - v) * Math.min(1, 5 * dt); x += Math.cos(th) * v * dt; z += Math.sin(th) * v * dt; }
         O.push([x, z, th]); } }
   const i = Math.max(0, Math.min(O.length - 2, g / .02)), k = Math.floor(i), f = i - k; return [lerp(O[k][0], O[k + 1][0], f), lerp(O[k][1], O[k + 1][1], f), O[k][2]]; }; })();
 function hook() {
@@ -121,7 +122,14 @@ function hook() {
 
 // ---------- przepławka: betonowe baseny, przelewy z kaskadami, kładka dla badacza ----------
 function przeplawka() {
-  const g = new THREE.Group(), gw = new THREE.Group(), beton = toon('#b9b4a8'), ciemny = toon('#9b968a'), wodaM = new THREE.MeshBasicMaterial({ color: '#4fb3c9', transparent: true, opacity: .35, depthWrite: false, fog: false });
+  // faktura betonu: deski szalunkowe, pory, zacieki – lity materiał także pod wodą (gładka płaszczyzna w kolorze wody wyglądała jak szkło)
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512; const c = cv.getContext('2d'); let q = 17; const los = () => (q = (q * 48271) % 2147483647) / 2147483647;
+  for (let i = 0; i < 4; i++) { c.fillStyle = `hsl(42,6%,${84 + 8 * los()}%)`; c.fillRect(0, i * 128, 512, 128); c.fillStyle = 'rgba(40,36,34,.6)'; c.fillRect(0, i * 128, 512, 5); c.fillStyle = 'rgba(255,255,255,.4)'; c.fillRect(0, i * 128 + 5, 512, 3); }
+  for (let i = 0; i < 26; i++) { const x = los() * 512, w = 6 + los() * 26, h = 90 + los() * 260, y = los() * 512, l = c.createLinearGradient(0, y, 0, y + h); l.addColorStop(0, 'rgba(60,62,48,.3)'); l.addColorStop(1, 'rgba(60,62,48,0)'); c.fillStyle = l; c.fillRect(x, y, w, h); }
+  for (let i = 0; i < 240; i++) { c.fillStyle = `rgba(45,42,38,${.25 + .4 * los()})`; c.beginPath(); c.ellipse(los() * 512, los() * 512, 1.5 + los() * 5, 1.2 + los() * 3.5, los() * 3, 0, 7); c.fill(); }
+  const tb = new THREE.CanvasTexture(cv); tb.wrapS = tb.wrapT = THREE.RepeatWrapping; tb.colorSpace = THREE.SRGBColorSpace; tb.anisotropy = 8;
+  const lity = k => { const m = toon(k).clone(); m.map = tb; m.needsUpdate = true; return m; };
+  const g = new THREE.Group(), gw = new THREE.Group(), beton = lity('#c4beb0'), ciemny = lity('#a49e91'), wodaM = new THREE.MeshBasicMaterial({ color: '#4fb3c9', transparent: true, opacity: .35, depthWrite: false, fog: false });
   const box = (w, h, d, x, y, z, m = beton) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
   const sc = .14;   // grubość ścian
   for (let i = 0; i < NB; i++) {
@@ -129,9 +137,9 @@ function przeplawka() {
     box(SZB + 2 * sc, dno - yt, LBA, XL, (dno + yt) / 2, zc, ciemny);                                   // fundament do dna
     box(sc, top - yt, LBA, XL - SZB / 2 - sc / 2, (top + yt) / 2, zc); box(sc, top - yt, LBA, XL + SZB / 2 + sc / 2, (top + yt) / 2, zc);   // ściany boczne
     if (i < NB - 1) box(SZB, (yw + .3 - .06) - dno, sc, XL, (yw + .3 - .06 + dno) / 2, zc - LBA / 2);   // przelew do wyższego basenu (próg niżej niż jego woda)
-    const w = new THREE.Mesh(new THREE.PlaneGeometry(SZB, LBA), wodaM); w.rotation.x = -Math.PI / 2; w.position.set(XL, yw - .02, zc); w.layers.set(NOINK); w.renderOrder = 3; gw.add(w);
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(SZB, LBA), wodaM); w.rotation.x = -Math.PI / 2; w.position.set(XL, yw - .02, zc); w.layers.set(NOINK); w.renderOrder = 3.6; gw.add(w);
     if (i < NB - 1) { const k = new THREE.Mesh(new THREE.PlaneGeometry(SZB * .7, .42), new THREE.MeshBasicMaterial({ color: '#eaf8fb', transparent: true, opacity: .7, depthWrite: false, side: THREE.DoubleSide }));
-      k.position.set(XL, yw + .1, zc - LBA / 2 + .02); k.rotation.x = -.35; k.layers.set(NOINK); k.renderOrder = 4; gw.add(k); }   // kaskada (woda przelewa się w dół)
+      k.position.set(XL, yw + .1, zc - LBA / 2 + .02); k.rotation.x = -.35; k.layers.set(NOINK); k.renderOrder = 3.7; gw.add(k); }   // kaskada (woda przelewa się w dół)
   }
   // kładka dla badacza (od strony lądu), schodzi stopniami
   const zk0 = ZB(NB - 1) - LBA / 2, zk1 = ZB0;
@@ -139,7 +147,17 @@ function przeplawka() {
   // barierka
   for (let z = zk0 + .2; z < zk1; z += 1.1) box(.05, .9, .05, XL + SZB / 2 + sc + 1.15, 1.07, z, toon('#5a6270'));
   box(.05, .05, zk1 - zk0, XL + SZB / 2 + sc + 1.15, 1.5, (zk0 + zk1) / 2, toon('#5a6270'));
-  otoczka(g, .01); add(gw, 0, 0, 0);   // woda i kaskady bez obrysu (otoczka zrobiłaby z nich nieprzezroczyste płyty)
+  // pod taflą rzeki: ciemniejszy, mokry beton + pas glonów – osobne bryły, bez prześwitywania
+  const mokry = lity('#6b6d5e'), glony = lity('#4a5a30');
+  for (const b of [...g.children]) { const { width: w, height: h, depth: d } = b.geometry.parameters, y0 = b.position.y - h / 2, y1 = b.position.y + h / 2; if (y0 > -.1 || w < .06 || h < .06) continue;
+    if (y1 > .02) { b.geometry = new THREE.BoxGeometry(w, y1, d); const x = b.position.x, z = b.position.z; b.position.y = y1 / 2; box(w, -y0, d, x, y0 / 2, z, mokry); box(w + .02, .16, d + .02, x, -.1, z, glony); } else b.material = mokry; }
+  g.traverse(o => { if (!o.isMesh || !o.material.map) return; const P = o.geometry.attributes.position, N = o.geometry.attributes.normal, U = o.geometry.attributes.uv;   // faktura w skali świata (1 płytka = 1,6 m)
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i) + o.position.x, y = P.getY(i) + o.position.y, z = P.getZ(i) + o.position.z; if (Math.abs(N.getY(i)) > .5) U.setXY(i, x / 1.6, z / 1.6); else U.setXY(i, (Math.abs(N.getX(i)) > .5 ? z : x) / 1.6, y / 1.6); } });
+  otoczka(g, .016); const mat = new Set(); g.traverse(o => { if (o.isMesh) { o.layers.set(POSTACIE); mat.add(o.material); } }); mat.forEach(m => { m.transparent = true; m.opacity = 1; m.depthWrite = true; });
+  g.traverse(o => { if (o.isMesh) o.renderOrder = 3.5; });   // beton rysowany PO półprzezroczystej tafli (renderOrder 3) – nie bieleje ani nie prześwituje; zanurzoną część widzianą z góry barwi woda:
+  const zMokry = mokry.color.clone(), zGlony = glony.color.clone(), wodny = new THREE.Color('#2f8794');
+  const kol = () => { const w = .55 * sm(camera.position.y / .8); mokry.color.copy(zMokry).lerp(wodny, w); glony.color.copy(zGlony).lerp(wodny, w); }; kol(); anim.push(kol);
+  add(gw, 0, 0, 0);   // woda i kaskady bez obrysu (otoczka zrobiłaby z nich nieprzezroczyste płyty)
   return add(g, 0, 0, 0);
 }
 
@@ -178,8 +196,8 @@ function kluczeJezioro() {
     Qk(T(7, D[6]), [-.6, -1.1, 2.2], [.6, -1.7, -.2]),
     Qk(T(8, 2.4), [-1.7, -.8, 2.1], [-.5, -1.3, .1]),                       // 8: karp, płoć, okoń
     Qk(T(8, D[7] - .5), [-1.35, -.8, 1.9], [-.05, -1.15, .25]),                    //   do końca przy rybach; wynurzenie na początku sc. 9
-    L(T(9, .9), [2.3, .5, 2.9], [.6, -.1, .9]),                            // 9: płukanie dłoni za burtą – pół na pół
-    L(T(9, D[8]), [2.2, .46, 3.0], [.6, -.12, .9]),
+    L(T(9, .9), [2.7, .75, 3.45], [.7, .02, .74]),                            // 9: płukanie dłoni za burtą – pół na pół
+    L(T(9, D[8]), [2.6, .7, 3.5], [.7, .0, .74]),
     L(T(10, 1.6), [3.8, 1.2, .3], [0, .5, .9]),                              // 10: zapowiedź
     L(T(10, D[9]), [4.3, 1.35, 0], [0, .5, .9]),
   ];
@@ -225,7 +243,7 @@ function UJECIE(n) {
   const tw = PRZYNETY.twister({ dl: .16 }); lb.add(tw); tw.position.set(SIEDZ[0] + .02, .66, .42); tw.rotation.set(0, 0, .15);
   const dlonie = g => {
     const pl = plF(g);   // sc. 9: pochyla się nad burtą
-    st.schyl = 2.35 * pl; tw.visible = n === 10;
+    st.kleczy = pl; st.schyl = 1.25 * pl; st.zBioder = .72; st.glowaX = -.75 * pl; tw.visible = n === 10;
     const loc = (x, y, z) => zLodzi(g, [x, y, z]);
     if (n === 1 || n === 10) { const rz = n === 1 ? sm((g - 1.75) / .25) * (1 - .6 * sm((g - 2.2) / .5)) : 0; st.celL = loc(SIEDZ[0] + .1, .66, .4); st.celP = loc(SIEDZ[0] - .07, .64 + .1 * rz, .38 + .2 * rz); st.wL = st.wP = 1; st.chwytL = .6; st.chwytP = .75; }
     else if (n === 9) { // płukanie: dłonie w wodzie za burtą, ruch tam i z powrotem (3 razy); między płukaniami dłonie unoszą się nad wodę
@@ -242,8 +260,8 @@ function UJECIE(n) {
     const a = r[1] * 6.28; return [c.x + Math.cos(a) * (.06 + .22 * u), c.y + .02 + .35 * u * r[2] - .05, c.z + Math.sin(a) * (.06 + .22 * u), Math.sin(Math.PI * u) * (n === 1 ? 1 : .6)]; });
   // płukanie (sc. 9): każda kolejna smuga zapachu w wodzie słabsza (mniej cząstek) – kręgi na wodzie przy dłoniach
   if (n === 9) { PLUK.forEach((t0, j) => { const ile = [60, 32, 14][j];
-      chmura(ile, (g, i, r) => { const u = g - T_PLUK() - t0 - .1; if (u < 0 || u > 5) return null; const c = zLodzi(g, [SIEDZ[0], 0, .95]);
-        return [c.x + .2 + .5 * u * r[0], -.08 - .35 * u * r[1] - .02, c.z - .3 + .6 * r[2] + .1 * u, (1 - u / 5)]; }, { kolor: '#f0c63a', op: .7 }); }); }
+      chmura(ile, (g, i, r) => { const u = g - T_PLUK() - t0 - .1 - .7 * r[3]; if (u < 0 || u > 5) return null; const c = zLodzi(g, [SIEDZ[0] + (i % 2 ? .16 : -.16), 0, .72]);   // spływa z obu dłoni, rozchodzi się na boki i w dół
+        const a = 6.28 * r[0], q = (.05 + .16 * u) * Math.sqrt(Math.abs(r[2])); return [c.x + Math.cos(a) * q + .1 * u, -.05 - .16 * u * Math.abs(r[1]), c.z + Math.sin(a) * q * 1.3, Math.min(1, u * 5) * (1 - u / 5)]; }, { kolor: '#f0c63a', op: .7 }); }); }
 
   // ---------- ryby jeziora ----------
   const plyw = (r, fn, h = .2) => { r.userData.ruch = g => { const k = p => { const yb = TEREN(p[0], p[2]); return [p[0], Math.min(-.3, Math.max(yb + h, p[1])), p[2]]; };
@@ -388,7 +406,7 @@ const SC = {
         <div class="sred" data-od="7.8">${I('basen')}<span>1 kropla</span><b>≈ 1,6</b><small>basenu olimpijskiego</small></div></div>
       ${zr('FRB Canada Annual Report 1954 („1 part in 80,000,000,000”) · Drop (unit) · Olympic-size swimming pool (Wikipedia)')}`; },
   4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1">Co tak<br><span>płoszy łososia?</span></h1>
-      <div class="kafle2 trzy" style="top:1060px">
+      <div class="kafle2 trzy" style="top:1150px">
         <div class="zle" data-od="1.6">${I('dlon')}<span>Woda z rąk</span><b>silnie</b><small>w niej seryna z potu</small></div>
         <div class="sred" data-od="5.3">${I('kropla')}<span>Seryna</span><b>słabiej</b><small>sama też płoszy</small></div>
         <div class="zle" data-od="8.5">${I('foka')}<span>Foka</span><b>też płoszy</b><small>i lew morski</small></div></div>
@@ -410,7 +428,7 @@ const SC = {
         <div class="sred" data-od="7.7">${I('dlon')}<span>2. płukanie</span><b>słabiej</b><small>&nbsp;</small></div>
         <div class="ok" data-od="8.1">${I('dlon')}<span>3. płukanie</span><b>jeszcze słabiej</b><small>&nbsp;</small></div></div>
       ${zr('FRB Canada, Progress Reports 1955–56 (kolejne płukania tej samej dłoni)')}`; },
-  9: () => { UJECIE(9); return `<div class="lista" style="top:1060px">${R('dlon', 'Opłucz dłonie', 'kilka razy, zanim złapiesz przynętę', 2.9)}${R('kropla', 'W wodzie z łowiska', 'nie z butelki', 4.3)}${R('ok', 'Nie zaszkodzi', 'a może pomóc', 5.5)}</div>
+  9: () => { UJECIE(9); return `<div class="lista" style="top:1100px">${R('dlon', 'Opłucz dłonie', 'kilka razy, zanim złapiesz przynętę', 2.9)}${R('kropla', 'W wodzie z łowiska', 'nie z butelki', 4.3)}${R('ok', 'Nie zaszkodzi', 'a może pomóc', 5.5)}</div>
       ${zr('FRB Canada, Progress Reports 1955–56 · wniosek praktyczny – patrz scenariusz')}`; },
   10: () => { UJECIE(10); return `<h1 style="top:1000px" data-od="2.7">Zimą najcieplej<br><span>na dnie?</span></h1>
       <div class="opis" style="top:1290px;max-width:740px" data-od="5.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },

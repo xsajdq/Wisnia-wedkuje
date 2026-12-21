@@ -181,6 +181,18 @@ function przygasWoda(mt) { if (mt.userData.przygas) return; mt.userData.przygas 
     sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float uNad; uniform vec3 uWodaK; varying float vWy;\nvoid main() {')
       .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.rgb = mix(gl_FragColor.rgb, uWodaK, uNad * step(vWy, -.02) * clamp(.3 + max(0., -vWy) * .16, 0., .82));'); };
   mt.customProgramCacheKey = () => 'przygasWoda' + kluczW; }
+// pływanie w 3D (window.RYBY_SWIAT = true w filmie): ryba zwrócona DOKŁADNIE tam, dokąd płynie (nie bokiem do kamery), częstość i zamach ogona z prędkości
+// w długościach ciała, faza całkowana po czasie (zmiana prędkości nie przestawia ogona), tułów wygięty w stronę skrętu. Wszystko liczone z toru ruch(t) – bez historii klatek.
+function plywanie3d(u, t) {
+  const Lb = u.ryba.anat?.Lb ?? u.ryba.dl, R0 = u.ruch(0), dt = .1, F = u.ryba.fazy ??= [0];
+  const v = q => { const a = u.ruch(Math.max(0, q - .06)), b = u.ruch(q + .06); return Math.hypot(b.x - a.x, (b.y ?? 0) - (a.y ?? 0), (b.z ?? 0) - (a.z ?? 0)) / (Math.min(q, .06) + .06); };
+  const rytm = q => 5.2 + 7.5 * Math.min(1.7, v(q) / Lb);   // rad/s: w miejscu pod prąd ok. 0,8 Hz, 1 długość/s ok. 2 Hz
+  const i = Math.floor(Math.max(0, t) / dt); while (F.length <= i + 1) F.push(F[F.length - 1] + dt * rytm((F.length - .5) * dt));
+  const fz = F[i] + (F[i + 1] - F[i]) * (Math.max(0, t) / dt - i);
+  const kier = q => { const a = u.ruch(q); return a.patrzNa ? Math.atan2(a.patrzNa[1] - (a.z ?? 0), a.patrzNa[0] - a.x) : 0; };
+  const h = .14, d = kier(t + h) - kier(Math.max(0, t - h)), om = Math.atan2(Math.sin(d), Math.cos(d)) / (h + Math.min(t, h) || 1); void R0;
+  return { th: kier(t), st: { fz, amp: .5 + .5 * Math.min(1, v(t) / Lb / 1.2), skret: .5 * Math.tanh(om * .42) }, om };
+}
 function owin(grp, kier = 1) { grp.traverse(o => { if (o.isMesh && o.material && !o.userData.otoczka) przygasWoda(o.material); }); const b = new THREE.Group(); grp.rotation.y = kier < 0 ? Math.PI : 0; b.add(grp); b.userData.wnetrze = grp; b.userData.pion = true; return b; }
 const okon = (wys, o = {}) => { const g = stworzOkonia({ wys, mina: o.mina }); const b = owin(g, o.lewo ? -1 : 1), s = wys / 560;
   b.userData.ryba = { kier: o.lewo ? -1 : 1, wys, dl: wys * 1.75, anim: g.userData.okon.anim, st: o.st || {},
@@ -800,7 +812,8 @@ function promienie(n = 6, sila = .2) {   // promienie światła pod wodą
   const tex = new THREE.CanvasTexture(cv), lista = [];
   for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.6 + R() * .8, 7), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: sila, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     m.position.set(OBSZAR.x + (R() - .5) * 9, -3.4, OBSZAR.z + (R() - .3) * 8); m.rotation.z = -.25; m.layers.set(NOINK); m.renderOrder = 4; scene.add(m); lista.push([m, R() * 6]); }
-  anim.push(t => lista.forEach(([m, f]) => { m.material.opacity = sila * (.55 + .45 * Math.sin(t * .9 + f)); m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z); }));
+  anim.push(t => lista.forEach(([m, f]) => { m.material.opacity = sila * (.55 + .45 * Math.sin(t * .9 + f)) * sm((Math.hypot(camera.position.x - m.position.x, camera.position.z - m.position.z) - 4) / 2);   // tylko w tle: bliski promień przecinał rybę i wyglądała na przezroczystą
+    m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z); }));
 }
 function kregi(n = 5) {   // kręgi na tafli (widać je z góry i z poziomu tafli)
   const lista = [];
@@ -1128,25 +1141,26 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
         const [px, pz] = u.ryba.patrzNa, dx = px - m.position.x, dz = pz - m.position.z; tmpV.set(1, 0, 0).applyQuaternion(camera.quaternion); const aR = dx * tmpV.x + dz * tmpV.z;
         tmpV.set(0, 0, 1).applyQuaternion(camera.quaternion); const aC = dx * tmpV.x + dz * tmpV.z, g2 = 1.05, sk = Math.max(-g2, Math.min(g2, Math.atan2(-aC, Math.abs(aR) + 1e-3)));
         u.ryba.strona = aR >= 0 ? 1 : -1; u.ryba.ostTh = aR >= 0 ? sk : Math.PI - sk; }
+      const P3 = window.RYBY_SWIAT && u.ruch && u.ryba.patrzNa ? plywanie3d(u, t) : null; if (P3) { m.rotation.set(0, 0, 0); u.ryba.ostTh = -P3.th; }
       const thCel = u.ryba.ostTh ?? (u.ryba.kier < 0 ? Math.PI : 0);
       // obrót płynny: najwyżej ok. 200°/s (pełny zwrot ok. 0,9 s); przy przeskoku czasu (makieta, nowa scena) od razu na cel
       const dtK = u.ryba.tPrev === undefined ? 1 : t - u.ryba.tPrev; u.ryba.tPrev = t;
-      let th = u.ryba.thAkt ?? thCel; if (u.ryba.zamroz && u.ryba.thAkt !== undefined) th = u.ryba.thAkt; else if (dtK <= 0 || dtK > .2) th = thCel; else { let d = thCel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); th += Math.sign(d) * Math.min(Math.abs(d), 3.5 * dtK); }
+      let th = u.ryba.thAkt ?? thCel; if (u.ryba.zamroz && u.ryba.thAkt !== undefined) th = u.ryba.thAkt; else if (P3 || dtK <= 0 || dtK > .2) th = thCel; else { let d = thCel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); th += Math.sign(d) * Math.min(Math.abs(d), 3.5 * dtK); }
       u.ryba.thAkt = th;
       u.wnetrze.rotation.y = th;
       if (u.ryba.branieOd !== undefined) u.ryba.st.paszcza = t > u.ryba.branieOd - .62 && t < u.ryba.branieOd ? 1 : 0;   // paszcza otwiera się ok. 0,6 s przed połknięciem i zamyka się od razu
       if (u.ryba.esowanie) u.ryba.st.esowanie = u.ryba.esowanie(t);
       if (u.ryba.atakTs !== undefined) { const d = t - u.ryba.atakTs; u.ryba.st.paszcza = d > -.09 && d < .05 ? 1 : 0; u.ryba.st.paszczaCzas = .045; }   // atak: paszcza otwiera się w ok. 0,05 s tuż przed przynętą i zamyka na niej
-      u.ryba.anim(t, { tempo: 1 + Math.min(2.5, Math.abs(v) * 1.5), ...u.ryba.st });
+      u.ryba.anim(t, { tempo: 1 + Math.min(2.5, Math.abs(v) * 1.5), ...u.ryba.st, ...P3?.st });
       tmpC.copy(TINT).lerp(TINT_WODA, Math.min(.5, .15 + Math.max(0, -m.position.y) / 14));
       m.traverse(o => { if (o.isMesh && !o.userData.otoczka) tintuj(o.material, tmpC); });
       const zwrot = Math.abs(Math.atan2(Math.sin(thCel - th), Math.cos(thCel - th)));   // w trakcie zawracania przechyły walki słabną (inaczej ryba staje pionowo)
       const wal = (u.ryba.walka ? u.ryba.walka(t) : 0) * (1 - .5 * Math.min(1, zwrot / .8));   // walka w holu: gwałtowne potrząsanie łbem, przechyły, szybka praca ogona
       const pCel = Math.max(-.4, Math.min(.4, .8 * Math.atan2(vy, Math.max(Math.hypot(vR, vC), .3)))) * (1 - wal);   // pochylenie: nos w górę przy wznoszeniu, w dół przy opadaniu
       u.ryba.pochyl = dtK <= 0 || dtK > .2 ? pCel : (u.ryba.pochyl ?? pCel) + (pCel - (u.ryba.pochyl ?? pCel)) * Math.min(1, dtK * 5);
-      if (!u.ryba.spokoj) m.rotateZ(.035 * Math.sin(t * 1.3 + u.p0.x) + u.ryba.pochyl * Math.cos(th) + wal * (.22 * Math.sin(t * 13) + .1 * Math.sin(t * 7.7)));   // spokoj: ryba leży nieruchomo (np. na macie) – bez kołysania i pochylania
+      if (P3) u.wnetrze.rotation.z = u.ryba.pochyl; else if (!u.ryba.spokoj) m.rotateZ(.035 * Math.sin(t * 1.3 + u.p0.x) + u.ryba.pochyl * Math.cos(th) + wal * (.22 * Math.sin(t * 13) + .1 * Math.sin(t * 7.7)));   // spokoj: ryba leży nieruchomo (np. na macie) – bez kołysania i pochylania
       u.wnetrze.rotation.order = 'YXZ';   // przechył walki wokół osi ciała ryby (po zwrocie), a nie osi kamery – inaczej przy zawracaniu ryba stawała pionowo
-      if (wal) { u.wnetrze.rotation.x = .35 * Math.sin(t * 9.5); u.ryba.anim(t, { tempo: 3.2, ...u.ryba.st, kolce: 1.05 }); } else u.wnetrze.rotation.x = u.ryba.przechyl ?? 0;   // przechyl: ryba leżąca na boku (np. na macie)
+      if (wal) { u.wnetrze.rotation.x = .35 * Math.sin(t * 9.5); u.ryba.anim(t, { tempo: 3.2, ...u.ryba.st, kolce: 1.05 }); } else u.wnetrze.rotation.x = P3 ? .22 * Math.tanh(P3.om * .4) : u.ryba.przechyl ?? 0;   // przechyl: ryba leżąca na boku (np. na macie)
     }
     if (u.animuj) u.animuj(t);
     if (u.postac) { u.postac.anim(t, u.postac.st); m.traverse(o => { if (o.isMesh && !o.userData.otoczka) tintuj(o.material, TINT); }); }
