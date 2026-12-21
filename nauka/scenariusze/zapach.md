@@ -9,21 +9,29 @@ Film: `atlas3d/zapach_film.js` (do zbudowania po akceptacji tekstu). Lektor: `da
    Źródła: frb1956, frb1954
 3. (ile) I wystarczyło naprawdę niewiele. Badacze oszacowali, że ryby reagują już na jedną część na osiemdziesiąt miliardów części wody. To jak jedna kropla na ponad półtora basenu olimpijskiego.
    Źródła: frb1954, wiki_basen
-4. (seryna) Co tak płoszy łososia? W wodzie z rąk badacze znaleźli serynę, aminokwas z naszego potu. Sama seryna też płoszyła ryby, choć słabiej niż woda z rąk. A podobnie działała skóra foki i lwa morskiego, czyli drapieżników łososia.
+4. (seryna) Co tak płoszy łososia? W wodzie z rąk badacze znaleźli serynę, aminokwas z naszego potu. Sama seryna też płoszyła ryby, choć słabiej niż woda z rąk. A podobnie działała skóra foki i lwa morskiego, czyli drapieżników łososia. Tyle łosoś. A co z rybami z naszych wód?
    Źródła: frb1956, idler1956
-5. (nos) Ale jak ryba w ogóle wącha? Ma dwie jamki nosowe, po jednej z każdej strony pyska, a każda ma dwa otworki. Woda wpływa przednim i wypływa tylnym, a po drodze opływa rozetę z cienkich blaszek węchowych. Pcha ją ruch ryby i drobne rzęski. Ten nos nie łączy się z oddychaniem, więc ryba nim tylko wącha.
+5. (nos) Zacznijmy od tego, jak ryba wącha. Ma dwie jamki nosowe, po jednej z każdej strony pyska, a każda ma dwa otworki. Woda wpływa przednim i wypływa tylnym, a po drodze opływa rozetę z cienkich blaszek węchowych. Pcha ją ruch ryby i drobne rzęski. Ten nos nie łączy się z oddychaniem, więc ryba nim tylko wącha.
    Źródła: kermen2013, olivares2019
-6. (czulosc) I jest niezwykle czuły. Aminokwasy to dla ryb przede wszystkim zapach jedzenia. Na niektóre z nich nos ryby reaguje już wtedy, gdy jeden gram rozpuścisz w dziesięciu milionach litrów wody.
-   Źródła: olivares2019
+6. (czulosc) Taki nos ma i karaś, i okoń. Badacze sprawdzili, że u obu reaguje na alaninę, jeden z aminokwasów. A aminokwasy to dla ryb przede wszystkim zapach jedzenia. Nos niektórych ryb reaguje na nie już wtedy, gdy jeden gram rozpuścisz w dziesięciu milionach litrów wody.
+   Źródła: bilberg2011, kermen2013, olivares2019
 7. (smak) Do tego dochodzi smak. Ryby mają kubki smakowe nie tylko w pysku. Karp i sum noszą je na wąsikach i szukają nimi jedzenia w mętnej wodzie. A wiele dużych sumów czuje smak całym ciałem.
    Źródła: wiki_barbel, wiki_zmysly
-8. (polskie) No dobrze, a karp, płoć albo okoń? Czy uciekają przed zapachem rąk? Tego nikt dokładnie nie sprawdził. Ale jedno badacze zauważyli: każde kolejne płukanie tej samej dłoni płoszyło łososie słabiej.
+8. (sum) A sum poluje nawet w zupełnej ciemności. W doświadczeniu szedł dokładnie śladem małej rybki, która przepłynęła tamtędy nawet dziesięć sekund wcześniej. Tylko że tu smak pomaga mu niewiele. Najważniejsza jest linia boczna, którą czuje ruch wody.
+   Źródła: pohlmann2001, pohlmann2004
+9. (gust) Wróćmy do smaku, bo każdy gatunek ma swój gust. Młode leszcze zjadały ponad połowę granulek z alaniną, a tych bez dodatku mniej niż jedną dziesiątą. Karaś brał prawie wszystko, ale granulki z kwaskiem cytrynowym najczęściej wypluwał. A karp i lin? Im ten kwasek akurat smakuje.
+   Źródła: kasumyan2023
+10. (seryna_pl) No dobrze, a seryna, ta z naszych rąk? Leszcza, karasia i klenia jej smak nie zniechęcał. Granulki z seryną zjadały nie mniej chętnie niż zwykłe. Tylko że smak to nie zapach, a woda z rąk płoszyła łososie mocniej niż sama seryna.
+   Źródła: kasumyan2023, frb1956
+11. (drapieznik) Za to zapach drapieżnika niektóre nasze ryby potrafią rozpoznać. Gdy do wody trafiał zapach suma, płocie zbijały się w ciaśniejsze stado i częściej chowały w kryjówkach. Wzdręgi odwrotnie, korzystały z kryjówek rzadziej. A okonie? One nie zmieniły zachowania wcale.
+   Źródła: smejkal2018
+12. (polskie) To czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znaleźliśmy. Wiemy tylko, co zauważono u łososi: każde kolejne płukanie tej samej dłoni płoszyło je słabiej.
    Źródła: frb1956
-9. (rady) Co z tego wynika dla nas? Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. Nie zaszkodzi, a może pomóc.
+13. (rady) Co z tego wynika dla nas? Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. Nie zaszkodzi, a może pomóc.
    Źródła: frb1956 (wniosek – patrz niżej)
-10. (cta) Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
+14. (cta) Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
 
-Ok. 310 słów → szacunkowo ok. 100 s (krócej niż RN04). Pętla: hook „Twoje ręce pachną” ↔ CTA „zapach twoich rąk”. Zapowiedź: RN06 (zimą na dnie najcieplej, plan serii).
+Ok. 492 słów → szacunkowo ok. 3 min (179 s w podglądzie). Po uwadze użytkownika „w kontekście ryb polskich dużo powiedz” sceny 6–12 są o naszych gatunkach: karaś, okoń, karp, sum, leszcz, lin, kleń, płoć, wzdręga. Pętla: hook „Twoje ręce pachną” ↔ CTA „zapach twoich rąk”. Zapowiedź: RN06.
 
 ## Hook – ranking (hookscore, wersja EN)
 - 78,7 STRONG – „Stop touching your lure. This fish smells your hands at 1 in 80 billion.” – odrzucony: rada „nie dotykaj przynęty” nie wynika z badań (dotyczą łososi, nie naszych ryb i nie przynęt).
@@ -43,7 +51,7 @@ Ok. 310 słów → szacunkowo ok. 100 s (krócej niż RN04). Pętla: hook „Two
   - „When migrating salmon ascending a fish ladder were exposed to the active substance upstream movement was halted for at least five minutes and sometimes considerably longer… on some occasions the fish retreated to a lower level” → lektor sc. 2.
   - „A rinse of human hands has now been shown to contain a repellent for all five species of migrating salmon found in Pacific northwest” (coho, chinook, keta, nerka, gorbusza).
   - „samples of seal and sea-lion skin… In neither case was the extract significantly more active than a thorough rinse of the same area of intact skin” (czyli płukanie skóry foki i lwa morskiego było aktywne) + wstęp: „repellent… in the skin of salmon predators” → lektor sc. 4.
-  - „successive human hand rinses showed diminishing activity. The active repellent is therefore a secretory product possibly associated with sweat” → lektor sc. 8 i „aminokwas z potu” (sc. 4).
+  - „successive human hand rinses showed diminishing activity. The active repellent is therefore a secretory product possibly associated with sweat” → lektor sc. 12 i „aminokwas z potu” (sc. 4).
   - „Serine was identified as a major component of the active fractions… L-Serine definitely elicited a typical alarm reaction but the effects were neither so dramatic nor of so long a duration as the response obtained by a hand rinse. However, l-serine was active at extreme dilution” → sc. 4.
   - Test w potoku Sweltzer Creek: „A hand rinse immediately scattered the salmon back downstream and they returned in ca. 5–10 minutes.”
 - **idler1956** – Idler, Fagerlund, Mayoh 1956, J. Gen. Physiol. 39(6): 889–892 (streszczenie, Europe PMC PMC2147578): „l-Serine which is present in the washings of human skin has been shown to have repellent activity at extremely high dilution.”
@@ -53,17 +61,36 @@ Ok. 310 słów → szacunkowo ok. 100 s (krócej niż RN04). Pętla: hook „Two
 - **wiki_zmysly** – Sensory systems in fish, Wikipedia: „Many larger catfish have chemoreceptors across their entire bodies” („taste” anything they touch) → „wiele dużych sumów czuje smak całym ciałem” (catfish = sumokształtne).
 - **wiki_basen** – Olympic-size swimming pool (2 500 000 l przy głębokości 2 m) i Drop (unit) (0,05 ml), Wikipedia.
 
+### Polskie gatunki (sc. 6–11)
+- **bilberg2011** (streszczenie, Europe PMC): „effect of silver nanoparticles on olfaction in Crucian carp (Carassius carassius) and Eurasian perch (Perca fluviatilis). The electro-olfactogram (EOG) signal was recorded by stimulating the olfactory epithelium with pulses of the odorant L-alanine” → sc. 6 (nos karasia i okonia reaguje na alaninę).
+- **pohlmann2001**: sum europejski (*Silurus glanis*) w ciemności (tylko podczerwień, której nie widzi) szedł śladem gupika sprzed nawet 10 s i do 55 długości ciała ofiary; atakował po śladzie, nie na skróty → sc. 8.
+- **pohlmann2004** (streszczenie): „a functional lateral line is indispensable for following the wake of swimming prey”; sumy z wyłączonym smakiem zewnętrznym „still followed the wakes of their prey… albeit their attacks were delayed”; smak „seems to play a minor role in the localisation of moving prey” → „smak pomaga mu niewiele. Najważniejsza jest linia boczna”.
+- **kasumyan2023** (pełny tekst, ros.; granulki agarowe, % zjedzonych):
+  - leszcz (młode, śr. 7,5 cm, tab. 1): alanina 59,3% vs kontrola 8,6%; seryna 16,9% (nieistotne); kwas cytrynowy 19,3% vs 7,1% (przyciąga).
+  - karaś pospolity (śr. 10,8 cm, tab. 3): zwykłe granulki 76,9%, z kwasem cytrynowym 18,5% (więcej chwyceń: 3,0 vs 1,4, czyli bierze i wypluwa); seryna 67,7% vs 70,0% (nieistotne).
+  - kleń (śr. 6 cm, tab. 9): seryna 55,6% vs 26,3% (nieistotne, 18 prób).
+  - karp i lin: „Лимонная кислота стимулирует потребление гранул у линя, леща, карпа…” (omówienie; dane: Kasumyan i Morsi 1996, Kasumyan i Prokopova 2001) → „im ten kwasek akurat smakuje”.
+  - „gust” każdego gatunku: autorzy piszą, że reakcje smakowe karpiowatych są skrajnie różnorodne („крайне разнообразны”).
+- **smejkal2018** (pełny tekst): zapach suma (karmionego rybami) w wodzie: płoć – większe skupienie ławicy (2,1 → 2,4; p = 0,009) i częściej w kryjówkach (1,4 → 1,9; p = 0,03); wzdręga – rzadziej w kryjówkach (0,86 → 0,54; p = 0,015); okoń – „did not alter any behaviors” → sc. 11.
+
 ## Wnioski i uproszczenia
-- Rada w sc. 9 („opłucz dłonie kilka razy w wodzie z łowiska”) to nasz wniosek: nikt nie badał tego na polskich gatunkach ani na przynętach. Opiera się na obserwacji, że kolejne płukania tej samej dłoni miały coraz słabsze działanie (frb1956). Lektor mówi uczciwie: „Nie zaszkodzi, a może pomóc”.
+- Badania smaku robiono na małych, młodych rybach w akwarium, na granulkach z agaru, nie na przynętach. Smak (w pysku) to nie zapach – lektor mówi to wprost w sc. 10.
+- „Nie mniej chętnie niż zwykłe”: różnice dla seryny u leszcza, karasia i klenia były nieistotne statystycznie; na planszy podajemy surowe procenty i tę uwagę.
+- Procenty zaokrąglone do jedności (18,5% → 19%).
+- Sc. 11: „Wypływa” na planszy = rzadziej w kryjówce; reakcja z akwarium, okonie i płocie ok. 11 cm.
+- Rada w sc. 13 („opłucz dłonie kilka razy w wodzie z łowiska”) to nasz wniosek: nikt nie badał tego na polskich gatunkach ani na przynętach. Opiera się na obserwacji, że kolejne płukania tej samej dłoni miały coraz słabsze działanie (frb1956). Lektor mówi uczciwie: „Nie zaszkodzi, a może pomóc”.
 - „Ryby reagują już na 1 część na 80 mld” – raport podaje wartość szacunkową („appears to be approximately”) dla odpychacza ze skóry ssaków; nie wiadomo, czy w częściach objętościowych, czy masowych. Kropla i basen to tylko ilustracja.
 - „Aminokwas z naszego potu”: raport wiąże odpychacz z potem („possibly associated with sweat”), a serynę znaleziono w wodzie z płukania rąk (frb1956, idler1956).
 - „Dwie jamki nosowe… każda ma dwa otworki” – opis typowy dla ryb doskonałokostnych (teleostei); u niektórych gatunków budowa się różni (np. liczba i kształt blaszek).
 - „Karp i sum” – sum w znaczeniu sumokształtnych (catfish); w Polsce sum europejski też ma wąsiki.
 
 ## Celowo pominięte
+- Szczupak: w blogu o rybach „słabowęchowych” pisze się, że jego nos prawie nie reaguje na zapach pokarmu (Devitsyna i Malyukina 1977), ale źródła pierwotnego nie odczytano – pominięte. Dodatkowo Martin i in. 2010 (Oecologia): płoć na sam zapach szczupaka wybiera otwartą wodę – możliwy temat na później.
+- Węgorz: rekordowy próg węchu (Teichmann 1959) – oryginału nie udało się odczytać, liczby pominięte.
+- Pstrąg, brzana, boleń: nie znaleziono dostępnych badań o serynie lub zapachu rąk.
 - Krem z filtrem, tytoń, benzyna, DEET na przynęcie – tylko fora i twierdzenia producentów, brak recenzowanych badań.
 - Brett i MacKinnon 1954 (J. Fish. Res. Board Can. 11: 310–318) – pełnego tekstu nie udało się odczytać; szczegóły (łapy niedźwiedzia, inne ssaki) pominięte.
 - Seryna jako najczęstszy wolny aminokwas potu (Harker i Harding 2013) – źródła nie odczytano, w lektorze tylko „aminokwas z potu”.
 - Liczba kubków smakowych suma („175 tys.”) – liczby rozbieżne, dane o sumikach amerykańskich.
-- Reakcja karpia, płoci i okonia na zapach rąk – brak badań (mówimy to wprost w sc. 8).
+- Reakcja karpia, płoci i okonia na zapach rąk – brak badań (mówimy wprost w sc. 12: „takiego badania nie znaleźliśmy”).
 - Chemiczny alarm (Schreckstoff) – osobny odcinek (RN13).

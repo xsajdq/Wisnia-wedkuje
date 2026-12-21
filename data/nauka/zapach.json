@@ -10,7 +10,12 @@
   "kermen2013": "Kermen, Franco, Wyatt, Yaksi 2013, Front. Neural Circuits 7: 62 „Neural circuits mediating olfactory-driven behavior in fish”",
   "wiki_barbel": "Barbel (zoology), Wikipedia",
   "wiki_zmysly": "Sensory systems in fish, Wikipedia",
-  "wiki_basen": "Olympic-size swimming pool (2500 m³) i Drop (unit) (0,05 ml), Wikipedia"
+  "wiki_basen": "Olympic-size swimming pool (2500 m³) i Drop (unit) (0,05 ml), Wikipedia",
+  "kasumyan2023": "Kasumyan i Isaeva 2023, Voprosy Ikhtiologii 63(1): 81–109 (ang. J. Ichthyol.) „Taste preferences of cyprinid fishes. A comparative study” – leszcz (tab. 1), karaś pospolity (tab. 3), kleń (tab. 9), karp i lin (omówienie)",
+  "bilberg2011": "Bilberg, Døving, Beedholm, Baatrup 2011, Aquatic Toxicology 104: 145–152 „Silver nanoparticles disrupt olfaction in Crucian carp and Eurasian perch” (EOG na L-alaninę)",
+  "smejkal2018": "Šmejkal i in. 2018, Ecology and Evolution 8: 4544–4551 „Can species-specific prey responses to chemical cues explain prey susceptibility to predation?”",
+  "pohlmann2001": "Pohlmann, Grasso, Breithaupt 2001, PNAS 98: 7371–7374 „Tracking wakes: The nocturnal predatory strategy of piscivorous catfish”",
+  "pohlmann2004": "Pohlmann, Atema, Breithaupt 2004, J. Exp. Biol. 207: 2971–2978 „The importance of the lateral line in nocturnal predation of piscivorous catfish”"
  },
  "linki": {
   "frb1954": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/350454.pdf",
@@ -20,7 +25,12 @@
   "kermen2013": "https://www.frontiersin.org/articles/10.3389/fncir.2013.00062/full",
   "wiki_barbel": "https://en.wikipedia.org/wiki/Barbel_(zoology)",
   "wiki_zmysly": "https://en.wikipedia.org/wiki/Sensory_systems_in_fish",
-  "wiki_basen": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
+  "wiki_basen": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+  "kasumyan2023": "https://doi.org/10.31857/S0042875223010071",
+  "bilberg2011": "https://doi.org/10.1016/j.aquatox.2011.04.010",
+  "smejkal2018": "https://europepmc.org/article/PMC/PMC5938473",
+  "pohlmann2001": "https://doi.org/10.1073/pnas.121026298",
+  "pohlmann2004": "https://doi.org/10.1242/jeb.01129"
  },
  "sceny": [
   {
@@ -48,7 +58,7 @@
   },
   {
    "typ": "seryna",
-   "lektor": "Co tak płoszy łososia? W wodzie z rąk badacze znaleźli serynę, aminokwas z naszego potu. Sama seryna też płoszyła ryby, choć słabiej niż woda z rąk. A podobnie działała skóra foki i lwa morskiego, czyli drapieżników łososia.",
+   "lektor": "Co tak płoszy łososia? W wodzie z rąk badacze znaleźli serynę, aminokwas z naszego potu. Sama seryna też płoszyła ryby, choć słabiej niż woda z rąk. A podobnie działała skóra foki i lwa morskiego, czyli drapieżników łososia. Tyle łosoś. A co z rybami z naszych wód?",
    "zrodla": [
     "frb1956",
     "idler1956"
@@ -56,7 +66,7 @@
   },
   {
    "typ": "nos",
-   "lektor": "Ale jak ryba w ogóle wącha? Ma dwie jamki nosowe, po jednej z każdej strony pyska, a każda ma dwa otworki. Woda wpływa przednim i wypływa tylnym, a po drodze opływa rozetę z cienkich blaszek węchowych. Pcha ją ruch ryby i drobne rzęski. Ten nos nie łączy się z oddychaniem, więc ryba nim tylko wącha.",
+   "lektor": "Zacznijmy od tego, jak ryba wącha. Ma dwie jamki nosowe, po jednej z każdej strony pyska, a każda ma dwa otworki. Woda wpływa przednim i wypływa tylnym, a po drodze opływa rozetę z cienkich blaszek węchowych. Pcha ją ruch ryby i drobne rzęski. Ten nos nie łączy się z oddychaniem, więc ryba nim tylko wącha.",
    "zrodla": [
     "kermen2013",
     "olivares2019"
@@ -64,8 +74,10 @@
   },
   {
    "typ": "czulosc",
-   "lektor": "I jest niezwykle czuły. Aminokwasy to dla ryb przede wszystkim zapach jedzenia. Na niektóre z nich nos ryby reaguje już wtedy, gdy jeden gram rozpuścisz w dziesięciu milionach litrów wody.",
+   "lektor": "Taki nos ma i karaś, i okoń. Badacze sprawdzili, że u obu reaguje na alaninę, jeden z aminokwasów. A aminokwasy to dla ryb przede wszystkim zapach jedzenia. Nos niektórych ryb reaguje na nie już wtedy, gdy jeden gram rozpuścisz w dziesięciu milionach litrów wody.",
    "zrodla": [
+    "bilberg2011",
+    "kermen2013",
     "olivares2019"
    ]
   },
@@ -78,8 +90,38 @@
    ]
   },
   {
+   "typ": "sum",
+   "lektor": "A sum poluje nawet w zupełnej ciemności. W doświadczeniu szedł dokładnie śladem małej rybki, która przepłynęła tamtędy nawet dziesięć sekund wcześniej. Tylko że tu smak pomaga mu niewiele. Najważniejsza jest linia boczna, którą czuje ruch wody.",
+   "zrodla": [
+    "pohlmann2001",
+    "pohlmann2004"
+   ]
+  },
+  {
+   "typ": "gust",
+   "lektor": "Wróćmy do smaku, bo każdy gatunek ma swój gust. Młode leszcze zjadały ponad połowę granulek z alaniną, a tych bez dodatku mniej niż jedną dziesiątą. Karaś brał prawie wszystko, ale granulki z kwaskiem cytrynowym najczęściej wypluwał. A karp i lin? Im ten kwasek akurat smakuje.",
+   "zrodla": [
+    "kasumyan2023"
+   ]
+  },
+  {
+   "typ": "seryna_pl",
+   "lektor": "No dobrze, a seryna, ta z naszych rąk? Leszcza, karasia i klenia jej smak nie zniechęcał. Granulki z seryną zjadały nie mniej chętnie niż zwykłe. Tylko że smak to nie zapach, a woda z rąk płoszyła łososie mocniej niż sama seryna.",
+   "zrodla": [
+    "kasumyan2023",
+    "frb1956"
+   ]
+  },
+  {
+   "typ": "drapieznik",
+   "lektor": "Za to zapach drapieżnika niektóre nasze ryby potrafią rozpoznać. Gdy do wody trafiał zapach suma, płocie zbijały się w ciaśniejsze stado i częściej chowały w kryjówkach. Wzdręgi odwrotnie, korzystały z kryjówek rzadziej. A okonie? One nie zmieniły zachowania wcale.",
+   "zrodla": [
+    "smejkal2018"
+   ]
+  },
+  {
    "typ": "polskie",
-   "lektor": "No dobrze, a karp, płoć albo okoń? Czy uciekają przed zapachem rąk? Tego nikt dokładnie nie sprawdził. Ale jedno badacze zauważyli: każde kolejne płukanie tej samej dłoni płoszyło łososie słabiej.",
+   "lektor": "To czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znaleźliśmy. Wiemy tylko, co zauważono u łososi: każde kolejne płukanie tej samej dłoni płoszyło je słabiej.",
    "zrodla": [
     "frb1956"
    ]
