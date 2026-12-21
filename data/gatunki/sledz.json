@@ -1,0 +1,264 @@
+{
+ "nr": 4,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Śledź",
+ "lacina": "Clupea harengus",
+ "rodzaj": "m",
+ "tagi": [
+  "śledź bałtycki",
+  "sałaka",
+  "ryba ławicowa"
+ ],
+ "nastepny": "turbot",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Łowiłeś śledzie?",
+ "hook": {
+  "tekst": "Ta ryba",
+  "wyroznienie": "puszcza bąki!",
+  "zrodla": [
+   "royal",
+   "asd"
+  ],
+  "napisy_od": "przez",
+  "pokaz_zrodlo": true
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Grzbiet zielononiebieski, boki srebrne",
+   "px": [
+    330,
+    245
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "zielononiebieskim"
+  },
+  {
+   "tekst": "Ogon głęboko wcięty",
+   "px": [
+    880,
+    295
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "ogon"
+  },
+  {
+   "tekst": "Płetwa grzbietowa przed brzusznymi",
+   "px": [
+    565,
+    232
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "płetwa"
+  },
+  {
+   "tekst": "Linii bocznej nie widać",
+   "px": [
+    460,
+    320
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "linii"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "w Bałtyku",
+   "wartosc": "24",
+   "jednostka": "cm",
+   "opis": "do około tylu dorasta śledź bałtycki (Wikipedia)",
+   "zrodla": [
+    "wiki_sal"
+   ],
+   "przy": "bałtycki"
+  },
+  {
+   "etykieta": "w Atlantyku",
+   "wartosc": "30",
+   "jednostka": "cm",
+   "opis": "zwykła długość (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "atlantyku"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "100",
+   "jednostka": "tys.",
+   "opis": "nawet tyle jaj składa samica (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "samica"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Północny Atlantyk i Bałtyk, do 250 m",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Pływa w wielkich ławicach",
+    "przy": "pływa"
+   },
+   {
+    "ikona": "🐛",
+    "tekst": "Je plankton, skorupiaki i larwy ryb",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło nad żwirem i kamieniami, 7–10 m",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "wiki_sal"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Rozmowa bąkami",
+  "tekst": "Śledź wypuszcza gaz przy odbycie i wtedy słychać serię trzasków. Naukowcy przypuszczają, że tak porozumiewa się z ławicą.",
+  "zrodla": [
+   "royal"
+  ]
+ },
+ "rekord": "Śledź",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "1,1",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "45",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane z Atlantyku, nie z Polski. Oficjalnego rekordu Polski śledzia nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "kilogram",
+  "dlugosc": "czterdzieści",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "16 cm",
+  "okres": "brak",
+  "przy_uwaga": "sześć",
+  "dopisek": "Limit: 6 kg na dobę. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "sle_zywy"
+  },
+  "karta": {
+   "nazwa": "sle_jasny"
+  },
+  "rozpoznanie": {
+   "nazwa": "sle_jasny"
+  },
+  "rozmiary": {
+   "nazwa": "sle_czern"
+  },
+  "tlo": {
+   "nazwa": "sle_zywy"
+  },
+  "ciekawostka": {
+   "nazwa": "sle_zywy"
+  },
+  "rekord": {
+   "nazwa": "sle_duzy"
+  },
+  "cta": {
+   "nazwa": "sle_duzy"
+  }
+ },
+ "zrodla": {
+  "royal": "Wilson, Batty, Dill 2004, Proc. R. Soc. B",
+  "asd": "ASD Europe / Irish Times: szwedzka marynarka i śledzie",
+  "wiki_pl": "Wikipedia: Śledź oceaniczny",
+  "wiki_sal": "Wikipedia: Sałaka",
+  "fishbase": "FishBase: Clupea harengus",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba puszcza bąki! Przez te dźwięki szwedzka marynarka szukała w Bałtyku obcych okrętów podwodnych.",
+  "To śledź, a w Bałtyku śledź bałtycki, nazywany też sałaką.",
+  "Poznasz go po zielononiebieskim grzbiecie i srebrnych bokach. Ogon jest głęboko wcięty. Płetwa grzbietowa zaczyna się przed brzusznymi, a u podobnego szprota jest odwrotnie. Linii bocznej nie widać, a łuski łatwo wypadają.",
+  "Śledź bałtycki dorasta do około dwudziestu czterech centymetrów. W Atlantyku zwykle ma około trzydziestu. Samica składa nawet sto tysięcy jaj.",
+  "Żyje w północnym Atlantyku i w Bałtyku, do dwustu pięćdziesięciu metrów głębokości. Pływa w wielkich ławicach. Je plankton, drobne skorupiaki i larwy ryb. Tarło ma nad żwirem i kamieniami, zwykle na siedmiu do dziesięciu metrach.",
+  "Ciekawostka: śledź wypuszcza gaz przy odbycie i wtedy słychać serię trzasków. Naukowcy przypuszczają, że tak porozumiewa się z ławicą.",
+  "Największy opisany śledź ważył kilogram i sto gramów. Najdłuższy miał czterdzieści pięć centymetrów. To dane z Atlantyku, nie z Polski.",
+  "Według przepisów państwowych wymiar ochronny śledzia na morzu to szesnaście centymetrów, a okresu ochronnego nie ma. Na dobę możesz zatrzymać sześć kilogramów. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: turbot."
+ ],
+ "napisy_zamiany": [
+  [
+   "dwudziestu czterech centymetrów",
+   "24 cm"
+  ],
+  [
+   "około trzydziestu",
+   "około 30 cm"
+  ],
+  [
+   "sto tysięcy",
+   "100 tys."
+  ],
+  [
+   "dwustu pięćdziesięciu metrów",
+   "250 m"
+  ],
+  [
+   "siedmiu do dziesięciu metrach",
+   "7–10 m"
+  ],
+  [
+   "kilogram i sto gramów",
+   "1,1 kg"
+  ],
+  [
+   "czterdzieści pięć centymetrów",
+   "45 cm"
+  ],
+  [
+   "szesnaście centymetrów",
+   "16 cm"
+  ],
+  [
+   "sześć kilogramów",
+   "6 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

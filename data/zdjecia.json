@@ -3278,5 +3278,69 @@
   "autor": "Bernat Espigulé",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/131212266"
+ },
+ "sle_jasny": {
+  "plik": "ryby/sle_jasny.jpg",
+  "wycinek": "ryby/sle_jasny.png",
+  "oryginal": "photos/sle_jasny.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   151,
+   212,
+   941,
+   380
+  ],
+  "autor": "Jean-François Rousseau",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/159835930"
+ },
+ "sle_zywy": {
+  "plik": "ryby/sle_zywy.jpg",
+  "wycinek": "ryby/sle_zywy.png",
+  "oryginal": "photos/sle_zywy.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   199,
+   235,
+   821,
+   417
+  ],
+  "autor": "Peter (iNaturalist)",
+  "licencja": "prawo cytatu",
+  "zrodlo": "https://www.inaturalist.org/observations/51715545"
+ },
+ "sle_czern": {
+  "plik": "ryby/sle_czern.jpg",
+  "wycinek": "ryby/sle_czern.png",
+  "oryginal": "photos/sle_czern.jpg",
+  "w": 1024,
+  "h": 576,
+  "bbox": [
+   8,
+   154,
+   1005,
+   400
+  ],
+  "autor": "SERC Fisheries",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/209104292"
+ },
+ "sle_duzy": {
+  "plik": "ryby/sle_duzy.jpg",
+  "wycinek": "ryby/sle_duzy.png",
+  "oryginal": "photos/sle_duzy.jpg",
+  "w": 1024,
+  "h": 768,
+  "bbox": [
+   182,
+   208,
+   981,
+   634
+  ],
+  "autor": "jelle_wissink",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/409705681"
  }
 }
