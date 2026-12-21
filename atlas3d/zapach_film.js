@@ -457,8 +457,8 @@ function animNosa() {
 
 // ---------- ikony wody z rąk / seryna / foka (sc. 4) i kafle liczb ----------
 const SC = {
-  1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".3">Twoje ręce<br><span>pachną zagrożeniem</span></h1>
-      <div class="chip" style="top:1240px" data-od="3.6">${I('kropla')}1 : 80 000 000 000</div>`; },
+  1: () => { UJECIE(1); return `<h1 style="top:1090px" data-od=".3">Twoje ręce<br><span>pachną zagrożeniem</span></h1>
+      <div class="chip" style="top:1348px" data-od="3.6">${I('kropla')}1 : 80 000 000 000</div>`; },
   2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".2">To<br><span>łosoś</span></h1>
       <div class="chip" style="top:520px" data-od="1.0">Kanada · lata 50.</div>
       <div class="uwaga" style="top:1180px" data-od="3.2">woda, w której opłukano dłonie</div>

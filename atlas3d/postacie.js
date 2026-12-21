@@ -1306,12 +1306,22 @@ function rurka(p0, dl, r, wagi, NT = 18, NU = 26) {
   const r0 = r(0), NK = 6;
   for (let k = 0; k < NK; k++) { const f = k / NK, a = (1 - f) * Math.PI / 2; pierscien(-Math.sin(a) * r0, Math.cos(a) * r0 + .0001, 1); }   // kopułka u góry
   for (let i = 0; i <= NU; i++) { const d = dl * i / NU; pierscien(d, r(d), 1 - i / NU); }
-  const rzedy = NK + NU + 1;
+  for (const [k, z] of [[.8, .003], [.4, .004], [0, .004]]) pierscien(dl * (1 + z), r(dl) * k + .0001, 0);   // zamknięty koniec (nie widać wnętrza rękawa)
+  const rzedy = NK + NU + 4;
   for (let i = 0; i < rzedy - 1; i++) for (let j = 0; j < NT; j++) { const a = i * (NT + 1) + j, b = a + NT + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 const przejscie = (d, a, b) => sm((d - a) / (b - a));
+// powierzchnia z siatki punktów f(i/NU, j/NV) → [x, y, z]; zawin: kolumny domknięte (normalne bez szwu)
+function siatka(f, NU, NV, zawin = false, odwroc = false) {
+  const poz = [], uv = [], idx = []; for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) { poz.push(...f(i / NU, j / NV)); uv.push(j / NV, i / NU); }
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + NV + 1; if (odwroc) idx.push(a, a + 1, b, b, a + 1, b + 1); else idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  if (zawin) { const n = g.attributes.normal, v = new THREE.Vector3(), w = new THREE.Vector3(); for (let i = 0; i <= NU; i++) { const a = i * (NV + 1), b = a + NV; v.fromBufferAttribute(n, a).add(w.fromBufferAttribute(n, b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); } }
+  return g; }
+// rurka o zmiennej grubości wzdłuż krzywej (brwi, wąs, usta): r(f) = promień, sp = spłaszczenie w osi z
+function pasmo(krzywa, r, NU = 18, NV = 10, sp = 1) { return siatka((f, h) => { const c = krzywa.getPoint(f), t = krzywa.getTangent(f), n = new THREE.Vector3(-t.y, t.x, 0).normalize(), a = h * Math.PI * 2, R = r(f); return [c.x + n.x * Math.cos(a) * R, c.y + n.y * Math.cos(a) * R, c.z + Math.sin(a) * R * sp]; }, NU, NV, true, true); }
 function teksturaTulowia3(zima, H, y0, y1, badacz = false) {
   const W = 1024, Hc = 512, cv = document.createElement('canvas'); cv.width = W; cv.height = Hc; const g = cv.getContext('2d');
   const Y = y => (1 - (y - y0) / (y1 - y0)) * Hc, U = u => u * W;   // u: obwód (przód = .25), y: wysokość w ułamkach H
@@ -1339,6 +1349,10 @@ function teksturaTulowia3(zima, H, y0, y1, badacz = false) {
     for (const u of [.135, .29]) { g.fillStyle = '#968856'; g.fillRect(U(u), Y(.63), 70, Y(.565) - Y(.63)); g.strokeRect(U(u), Y(.63), 70, Y(.565) - Y(.63)); g.beginPath(); g.moveTo(U(u), Y(.615)); g.lineTo(U(u) + 70, Y(.615)); g.stroke(); }
     for (const u of [.16, .29]) { g.fillStyle = '#968856'; g.fillRect(U(u), Y(.71), 50, Y(.67) - Y(.71)); g.strokeRect(U(u), Y(.71), 50, Y(.67) - Y(.71)); }
     g.fillStyle = '#e8e2c8'; g.beginPath(); g.ellipse(U(.18) + 12, Y(.725), 14, 8, 0, 0, 7); g.fill(); g.stroke();   // naszywka-rybka na kamizelce
+    for (const [u, y, w] of [[.135, .63, 70], [.29, .63, 70], [.16, .71, 50], [.29, .71, 50]]) { const x = U(u), h = w * .3; g.fillStyle = 'rgba(50,40,20,.28)'; g.fillRect(x, Y(y) + h, w, 5); g.fillStyle = '#b3a36e'; g.strokeStyle = INK; g.lineWidth = 4;   // patki kieszeni z napą
+      g.beginPath(); g.moveTo(x - 3, Y(y)); g.lineTo(x + w + 3, Y(y)); g.lineTo(x + w + 3, Y(y) + h * .7); g.lineTo(x + w / 2, Y(y) + h * 1.15); g.lineTo(x - 3, Y(y) + h * .7); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#5d5436'; g.beginPath(); g.arc(x + w / 2, Y(y) + h * .55, 3.6, 0, 7); g.fill(); }
+    for (let y = .735; y > .54; y -= .032) { g.fillStyle = '#f0e6d0'; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(U(.25), Y(y), 5, 0, 7); g.fill(); g.stroke(); }   // guziki koszuli
+    g.fillStyle = 'rgba(50,10,10,.28)'; g.fillRect(U(.228), Y(.745), 9, Y(.53) - Y(.745)); g.fillRect(U(.272) - 9, Y(.745), 9, Y(.53) - Y(.745));   // cień kamizelki na koszuli
     // kołnierzyk koszuli (V z przodu)
     g.fillStyle = '#9e2b24'; g.beginPath(); g.moveTo(U(.19), Y(.785)); g.lineTo(U(.25), Y(.745)); g.lineTo(U(.31), Y(.785)); g.lineTo(U(.31), Y(.795)); g.lineTo(U(.19), Y(.795)); g.closePath(); g.fill(); g.stroke();
   }
@@ -1354,8 +1368,7 @@ function teksturaTulowia3(zima, H, y0, y1, badacz = false) {
   }
   // cieniowanie: boki i plecy ciemniejsze, światło z przodu-góry (styl tekstur ryb i świata)
   for (let x = 0; x < W; x += 4) { const u = x / W, d = Math.cos((u - .25) * Math.PI * 2); g.fillStyle = `rgba(40,20,50,${Math.max(0, -d) * .22 + (1 - Math.abs(d)) * .08})`; g.fillRect(x, 0, 4, Hc); }
-  g.fillStyle = lg(g, 0, Y(.5), 0, Hc, [[0, 'rgba(40,20,50,0)'], [1, 'rgba(40,20,50,.25)']]); g.fillRect(0, Y(.5), W, Hc - Y(.5));
-  // szyja (skóra) na górze tułowia
+    // szyja (skóra) na górze tułowia
   g.fillStyle = SKORA_C; g.fillRect(0, 0, W, Y(.8)); g.fillStyle = SKORA; g.fillRect(U(.15), 0, U(.2), Y(.8));
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
@@ -1382,7 +1395,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const YM = siedzi ? .3 : .4;
   const miednica = kosc(grupa, 0, YM), kregoslup = kosc(miednica, 0, .11), klatka = kosc(kregoslup, 0, .1);   // y: .47 → .58 → .68
   // ---- tułów z przekrojów: [y (ułamek H), pół-szerokość, pół-głębokość] ----
-  const SEK = [[.36, .09, .074], [.4, .108, .08], [.46, .112, .084], [.52, .11, .085], [.58, .122, .09], [.63, .133, .093], [.665, .136, .09], [.688, .122, .08],
+  const SEK = [[.338, .012, .02], [.342, .05, .045], [.352, .084, .066], [.37, .1, .075], [.4, .108, .08], [.46, .112, .084], [.52, .11, .085], [.58, .122, .09], [.63, .133, .093], [.665, .136, .09], [.688, .122, .08],
     [.705, .075, .058], [.72, .042, .042], [.77, .04, .04]];
   const y0 = SEK[0][0], y1 = SEK[SEK.length - 1][0], NT = 40, NU = 44;
   const P = profilRyby(SEK.map(([y, a, b]) => [(y - y0) / (y1 - y0), a, b, 0, 2.6]));
@@ -1406,73 +1419,131 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   for (const sx of [-1, 1]) {
     const biodro = kosc(miednica, sx * .058, -.02), kolano = kosc(biodro, 0, -.17), kostka = kosc(kolano, 0, -.165);
     const p0 = new THREE.Vector3(sx * .058 * H, (YM - .02) * H, 0), Ld = .335 * H;
-    const geo = rurka(p0, Ld, d => (.06 - .016 * (d / Ld)) * H * (d / Ld > .47 && d / Ld < .55 ? 1.04 : 1), d => { const w = przejscie(d / H, .145, .195); if (d / H < .26) return [0, 1, w]; return [1, 2, przejscie(d / H, .32, .34)]; });
+    const geo = rurka(p0, Ld, d => { const f = d / Ld, dz = (c, s) => Math.exp(-(((f - c) / s) ** 2));   /* udo – kolano – łydka, fałdy materiału nad kolanem, pod nim i nad butem */
+      return (.0605 - .0165 * sm(f / .55) + .004 * dz(.7, .12) + .0016 * dz(.5, .05) - .0012 * dz(.44, .02) - .0014 * dz(.56, .02) + .002 * dz(.8, .03) - .0085 * sm((f - .82) / .05)) * H; }, d => { const w = przejscie(d / H, .145, .195); if (d / H < .26) return [0, 1, w]; return [1, 2, przejscie(d / H, .32, .34)]; });
     const n = skora(geo, texN, [biodro, kolano, kostka], gr, grupa); wiazania.push(n);
     const but = new THREE.Group(); kostka.add(but);
-    but.add(odcinek3(V(0, -.012, -.03), V(0, -.016, .08), .046 * H, BUT, gr)); const pod = odcinek3(V(0, -.046, -.03), V(0, -.046, .085), .018 * H, '#6b5a44', gr * .6); pod.scale.x = 2.4; but.add(pod);   // gumowy rant podeszwy
+    { // but: cholewka z wywiniętym brzegiem, stopa z przekrojów (pięta, podbicie, nosek), podeszwa z obcasem, sznurowadła
+      const PS = profilRyby([[0, .012, .016, -.022, 2.4], [.05, .028, .03, -.012, 2.6], [.16, .034, .037, -.004, 2.6], [.34, .035, .036, -.006, 2.5], [.55, .038, .027, -.016, 2.5], [.75, .041, .0215, -.0215, 2.5], [.9, .036, .019, -.024, 2.4], [.97, .024, .013, -.028, 2.3], [1, .006, .004, -.031, 2.2]]);
+      const zS = f => -.046 + f * .143;
+      but.add(bryla3(siatka((f, h) => { const [w, g, yc, n] = PS(f), th = h * Math.PI * 2, c = Math.cos(th), q = Math.sin(th), e = 2 / n; return [Math.sign(c) * Math.abs(c) ** e * w * H + sx * .006 * H * f * f, (yc + Math.sign(q) * Math.abs(q) ** e * g) * H, zS(f) * H]; }, 34, 26, true, true), '#4a3a2c', gr));
+      const pod = (z0, z1, w0, w1, h, yy, kol) => { const sh = new THREE.Shape(), N = 28; for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, f = .5 - .5 * Math.cos(a), z = lerp(z0, z1, f), w = (lerp(w0, w1, sm(f)) + .004) * Math.sqrt(Math.max(0, Math.sin(a) ** 2)) ** .55, x = Math.sign(Math.sin(a)) * w + sx * .006 * ((z + .046) / .143) ** 2; i ? sh.lineTo(x * H, -z * H) : sh.moveTo(x * H, -z * H); }
+        const g = new THREE.ExtrudeGeometry(sh, { depth: h * H, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, yy * H, 0); return bryla3(g, kol, gr * .6); };
+      but.add(pod(-.051, .1, .034, .042, .009, -.043, '#c9b48a')); but.add(pod(-.05, .0, .034, .034, .007, -.0475, '#3a2c20')); but.add(pod(.03, .098, .036, .04, .0045, -.0475, '#3a2c20'));
+      const chol = siatka((f, h) => { const th = h * Math.PI * 2, R = .0425 + .006 * f + .0045 * Math.exp(-(((f - .93) / .07) ** 2)); return [Math.cos(th) * R * H, (-.012 + f * .062) * H, Math.sin(th) * R * 1.06 * H - .001 * H]; }, 14, 26, true); but.add(bryla3(chol, '#4a3a2c', gr));
+      const br = bryla3(new THREE.TorusGeometry(.0465 * H, .0055 * H, 8, 28), '#b99b6a', gr * .5); br.rotation.x = Math.PI / 2; br.position.y = .05 * H; but.add(br);
+      for (let i = 0; i < 4; i++) { const y = .034 - i * .0125, z = i < 2 ? .0475 : .049 + (i - 1.4) * .009; const sn = bryla3(pasmo(new THREE.QuadraticBezierCurve3(V(-.016, y + .003, z - .007), V(0, y - .001, z + .004), V(.016, y + .003, z - .007)), () => .0024 * H, 8, 6), '#e8dcc0', gr * .3); but.add(sn); } }
     nogi.push({ biodro, kolano, kostka, sx }); }
-  // ---- głowa: duża kula z zarostem, nos, oczy, brwi, usta, czapka (ten sam bohater) ----
-  const glowa = new THREE.Group(); glowa.position.set(0, .245 * H, 0); klatka.add(glowa); glowa.scale.setScalar(1.16); const RG = .118, GA = RG * .86, GB = RG * 1.1, GC = RG * .93;
-  const zweza = y => y < 0 ? 1 - .24 * Math.min(1, -y / GB) ** 1.6 : 1;   // głowa jak fasolka: zwęża się ku brodzie (jak w 2D)
+  // ---- głowa (v2): bryła z przekrojów (broda, żuchwa, policzki, łuk brwiowy, potylica), włosy, szyja, uszy z małżowiną, powieki, nos z nozdrzami ----
+  const glowa = new THREE.Group(); glowa.position.set(0, .262 * H, 0); klatka.add(glowa); glowa.scale.setScalar(1.1); const RG = .118, GA = RG * .86, GB = RG * 1.1, GC = RG * .93;
   const G = (m, x, y, z) => { m.position.set(x * H, y * H, z * H); glowa.add(m); return m; };
-  const naGlowie = (x, y, w = 0) => [x, y, GC * zweza(y) * Math.sqrt(Math.max(0, 1 - (x / (GA * zweza(y))) ** 2 - (y / GB) ** 2)) + w];
+  // przekroje głowy: [y, pół-szerokość, przód z, tył z, wykładnik]
+  const SG = [[-.129, .008, .066, .046, 2], [-.126, .03, .084, .02, 2.1], [-.117, .05, .094, -.008, 2.2], [-.1, .067, .099, -.045, 2.3], [-.075, .081, .1, -.078, 2.35], [-.045, .092, .1, -.096, 2.35], [-.01, .099, .1, -.106, 2.3],
+    [.02, .1015, .1, -.11, 2.3], [.038, .1015, .106, -.111, 2.3], [.06, .1, .104, -.109, 2.25], [.09, .087, .087, -.095, 2.2], [.115, .055, .052, -.062, 2.1], [.127, .006, .004, -.012, 2]];
+  const gy0 = SG[0][0], gy1 = SG[SG.length - 1][0], PG = profilRyby(SG.map(([y, a, f, t, n]) => [(y - gy0) / (gy1 - gy0), a, (f - t) / 2, (f + t) / 2, n]));
+  const gb = (x, y, cx, cy, sx, sy) => Math.exp(-(((Math.abs(x) - cx) / sx) ** 2) - (((y - cy) / sy) ** 2));
+  const rzezba = (x, y) => .007 * gb(x, y, .058, -.036, .026, .024) - .011 * gb(x, y, .041, .006, .024, .02) + .005 * gb(x, y, 0, -.106, .024, .016) - .003 * gb(x, y, 0, -.084, .03, .008) + .004 * gb(x, y, .04, .037, .03, .01) + .006 * gb(x, y, 0, .012, .013, .03);   // policzki, oczodoły, broda, łuki brwiowe, nasada nosa
+  const naGlowie = (x, y, w = 0) => { const [a, hz, zc, n] = PG((y - gy0) / (gy1 - gy0)); return [x, y, zc + hz * Math.max(0, 1 - (Math.abs(x) / a) ** n) ** (1 / n) + rzezba(x, y) + w]; };
+  const powG = (f, h, w = 0) => { const y = gy0 + (.5 - .5 * Math.cos(Math.PI * f)) * (gy1 - gy0), [a, hz, zc, n] = PG((y - gy0) / (gy1 - gy0)), th = h * Math.PI * 2, c = Math.cos(th), q = Math.sin(th), e = 2 / n, x = Math.sign(c) * Math.abs(c) ** e * (a + w);
+    return [x * H, y * H, (zc + Math.sign(q) * Math.abs(q) ** e * (hz + w) + (q > 0 ? rzezba(x, y) * Math.min(1, q * 2) : 0)) * H]; };
   const kula = (r, kolor, sx = 1, sy = 1, sz = 1, g2 = gr, opt) => { const m = bryla3(new THREE.SphereGeometry(r * H, 26, 18), kolor, g2, opt); m.scale.set(sx, sy, sz); return m; };
-  const cvG = document.createElement('canvas'); cvG.width = 512; cvG.height = 256; const gg = cvG.getContext('2d');
-  gg.fillStyle = SKORA; gg.fillRect(0, 0, 512, 256);
-  gg.fillStyle = 'rgba(160,80,60,.16)'; gg.beginPath(); gg.ellipse(220, 130, 40, 90, 0, 0, 7); gg.fill(); gg.beginPath(); gg.ellipse(36, 130, 40, 90, 0, 0, 7); gg.fill();
-  gg.fillStyle = BRODA; gg.beginPath(); gg.moveTo(0, 150); gg.bezierCurveTo(40, 165, 70, 190, 128, 196); gg.bezierCurveTo(186, 190, 216, 165, 256, 150); gg.lineTo(256, 256); gg.lineTo(0, 256); gg.closePath(); gg.fill();
-  let zz = 7; const los = () => (zz = (zz * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 260; i++) { gg.fillStyle = `rgba(60,50,45,${.25 + los() * .25})`; gg.beginPath(); gg.arc(los() * 256, 160 + los() * 92, 2, 0, 7); gg.fill(); }
-  gg.fillStyle = 'rgba(230,120,110,.25)'; gg.beginPath(); gg.ellipse(88, 138, 16, 10, 0, 0, 7); gg.fill(); gg.beginPath(); gg.ellipse(168, 138, 16, 10, 0, 0, 7); gg.fill();
-  gg.fillStyle = 'rgba(120,90,70,.3)'; gg.fillRect(256, 100, 256, 156);
-  const tG = new THREE.CanvasTexture(cvG); tG.colorSpace = THREE.SRGBColorSpace;
-  { const gs = new THREE.SphereGeometry(1, 36, 28), pp = gs.attributes.position; for (let i = 0; i < pp.count; i++) { const y = pp.getY(i) * GB, k = zweza(y); pp.setXYZ(i, pp.getX(i) * GA * k * H, y * H, pp.getZ(i) * GC * k * H); } gs.computeVertexNormals();
-    G(bryla3(gs, null, gr, { map: tG }), 0, 0, 0); }
-  for (const sx of [-1, 1]) G(kula(.03, SKORA_C, .55, 1.3, .8, gr * .6), sx * (GA - .002), -.006, -.012);   // uszy (duże jak w 2D)
-  const nos = G(kula(.026, SKORA_C, .78, 1.15, 1.35, gr * .6), ...naGlowie(0, -.022, -.002)); nos.rotation.x = -.35;   // duży, charakterystyczny nos
-  const was = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(-.03, -.007, -.008), V(0, .004, .008), V(.03, -.007, -.008)), 12, .0075 * H, 8), matPostaci(texKolor(BRODA))); was.layers.set(POSTACIE); G(was, ...naGlowie(0, -.052, -.004));   // wąs
+  const WLOSY = '#5d4a3a', cvG = document.createElement('canvas'); cvG.width = 2048; cvG.height = 1024; const gg = cvG.getContext('2d');   // u: obwód (przód .25), v: jak wiersze siatki
+  const vY = y => (1 - Math.acos(1 - 2 * (y - gy0) / (gy1 - gy0)) / Math.PI) * 1024, plama = (u, y, ru, ry, kol) => { gg.save(); gg.translate(u * 2048, vY(y)); gg.scale(ru, ry); const q = gg.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, kol); q.addColorStop(1, kol.replace(/[\d.]+\)$/, '0)')); gg.fillStyle = q; gg.beginPath(); gg.arc(0, 0, 1, 0, 7); gg.fill(); gg.restore(); };
+  gg.fillStyle = SKORA; gg.fillRect(0, 0, 2048, 1024);
+  for (const sx of [-1, 1]) { plama(.25 + sx * .1, -.034, 120, 100, 'rgba(226,104,88,.34)'); plama(.25 + sx * .068, .0, 130, 90, 'rgba(176,96,72,.22)'); plama(.25 + sx * .2, -.02, 210, 300, 'rgba(176,100,70,.2)'); }   // rumieńce, cień oczodołów, skronie
+  plama(.25, -.092, 150, 40, 'rgba(150,80,62,.25)');
+  { let zz = 7; const los = () => (zz = (zz * 16807) % 2147483647) / 2147483647;   // zarost: miękki brzeg (gradient) + tysiące krótkich włosków; od baków przez żuchwę, wokół ust, bez policzków
+    const zar = u => { const d = Math.abs(u - .25); return d < .035 ? -.047 : d < .09 ? lerp(-.047, -.07, sm((d - .035) / .055)) : lerp(-.07, .012, sm((d - .09) / .13)); };   // górna granica zarostu w zależności od kąta
+    for (let x = 0; x < 2048; x += 4) { const u = x / 2048, d = Math.abs(u - .25); if (d > .27) continue; const w = 1 - sm((d - .17) / .09), y1 = vY(zar(u)); const q = gg.createLinearGradient(0, y1 - 16, 0, y1 + 90); q.addColorStop(0, 'rgba(112,94,82,0)'); q.addColorStop(1, `rgba(112,94,82,${.62 * w})`); gg.fillStyle = q; gg.fillRect(x, y1 - 16, 4, 1040 - y1); }
+    for (let i = 0; i < 5200; i++) { const u = .25 + (los() - .5) * .5, y0z = vY(zar(u)) - 14, y = y0z + los() * (1010 - y0z), x = u * 2048; gg.strokeStyle = `rgba(66,50,42,${(.22 + los() * .4) * Math.min(1, (y - y0z + 6) / 60)})`; gg.lineWidth = 2.2; gg.beginPath(); gg.moveTo(x, y); gg.lineTo(x + (u - .25) * 26 + (los() - .5) * 4, y + 9 + los() * 6); gg.stroke(); } }
+  for (const sx of [-1, 1]) { gg.strokeStyle = 'rgba(150,84,62,.55)'; gg.lineWidth = 5; gg.lineCap = 'round'; for (const dy of [0, .008]) { gg.beginPath(); gg.moveTo((.25 + sx * .122) * 2048, vY(.008 - dy)); gg.lineTo((.25 + sx * .142) * 2048, vY(.012 - dy * 2.4)); gg.stroke(); } }   // kurze łapki
+  const tG = new THREE.CanvasTexture(cvG); tG.colorSpace = THREE.SRGBColorSpace; tG.anisotropy = 8;
+  G(bryla3(siatka((f, h) => powG(f, h), 72, 96, true), null, gr, { map: tG }), 0, 0, 0);
+  { // włosy: cienka bryła na potylicy, skroniach i bakach (wychodzą spod czapki), nierówny dolny brzeg; poza maską schowana pod skórą
+    const cvW = document.createElement('canvas'); cvW.width = 1024; cvW.height = 256; const w = cvW.getContext('2d'); w.fillStyle = WLOSY; w.fillRect(0, 0, 1024, 256); let zz = 11; const los = () => (zz = (zz * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 1500; i++) { const x = los() * 1024, y = los() * 256; w.strokeStyle = los() < .5 ? 'rgba(40,28,22,.45)' : 'rgba(142,116,92,.4)'; w.lineWidth = 2.5; w.beginPath(); w.moveTo(x, y); w.quadraticCurveTo(x + 5, y + 14, x + (los() - .5) * 14, y + 30); w.stroke(); }
+    const tW = new THREE.CanvasTexture(cvW); tW.colorSpace = THREE.SRGBColorSpace;
+    const dolW = u => { const d = Math.min(Math.abs(u - .75), 1 - Math.abs(u - .75)), zab = .0035 * Math.sin(u * 150) + .002 * Math.sin(u * 331); return (d < .16 ? -.068 + .012 * (d / .16) ** 2 : d < .225 ? lerp(-.056, .012, sm((d - .16) / .03)) : d < .29 ? lerp(.012, -.026, sm((d - .228) / .02)) : .5) + zab; };   // kark → nad uchem → bak przed uchem
+    G(bryla3(siatka((f, h) => { const y = gy0 + (.5 - .5 * Math.cos(Math.PI * f)) * (gy1 - gy0), d = Math.min(Math.abs(h - .75), 1 - Math.abs(h - .75)), m = sm((y - dolW(h)) / .007) * (1 - sm((d - .268) / .012)) * (1 - sm((y - .046) / .008)); return powG(f, h, lerp(-.009, .0065, m)); }, 96, 160, true), null, gr * .6, { map: tW }), 0, 0, 0); }
+  for (const sx of [-1, 1]) {   // ucho: małżowina, obrąbek i wgłębienie, odchylone od głowy
+    const u = G(new THREE.Group(), sx * (GA - .004), -.012, -.012); u.rotation.set(-.12, sx * -.42, sx * -.1);
+    u.add(bryla3(siatka((f, h) => { const a = h * Math.PI * 2, r = Math.sin(Math.PI * f), y = Math.sin(a), sz = .021 * (1 + .28 * y), wys = .031; return [sx * (-Math.cos(Math.PI * f) * .0085 + .004) * H, y * wys * r * H, Math.cos(a) * sz * r * H - .004 * H]; }, 14, 28, true, sx < 0), SKORA_C, gr * .7));
+    const pts = []; for (let i = 0; i <= 16; i++) { const a = -1.15 + i / 16 * 4.5; pts.push(new THREE.Vector3(sx * .0105 * H, Math.sin(a) * .025 * H, -(Math.cos(a) * -.0155 * (1 + .28 * Math.sin(a)) + .004) * H).setZ((-Math.cos(a + 1.2) * .0 + Math.cos(a) * -.0155 * (1 + .28 * Math.sin(a)) * -1 - .004) * H)); }
+    const obr = new THREE.Mesh(pasmo(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p.z, p.y, 0))), () => .0036 * H, 26, 8), matPostaci(texKolor(SKORA))); obr.layers.set(POSTACIE); obr.rotation.y = -Math.PI / 2; obr.position.x = sx * .0105 * H; u.add(obr);
+    const wg = new THREE.Mesh(new THREE.SphereGeometry(.0085 * H, 14, 10), matPostaci(texKolor('#a8623f'))); wg.layers.set(POSTACIE); wg.scale.set(.4, 1.25, .85); wg.position.set(sx * .0105 * H, -.001 * H, .001 * H); u.add(wg); }
+  { // nos: grzbiet wyrastający z czoła, okrągły czubek, skrzydełka i nozdrza – jedna bryła
+    const PN = profilRyby([[0, .004, .003, 0, 2], [.12, .0085, .008, .001, 2], [.45, .0125, .0125, .0055, 2], [.7, .0205, .017, .011, 2.1], [.86, .022, .0175, .0125, 2.1], [.96, .0145, .012, .011, 2], [1, .003, .003, .009, 2]]);
+    const nos = G(bryla3(siatka((f, h) => { const [w, g, zc] = PN(f), th = h * Math.PI * 2, x = Math.cos(th) * w * (1 + .16 * Math.exp(-(((f - .82) / .1) ** 2)) * Math.abs(Math.cos(th)) ** 3); return [x * H, (.026 - f * .066) * H, (zc + Math.sin(th) * g) * H]; }, 34, 30, true, true), SKORA_C, gr * .6), ...naGlowie(0, 0, -.004)); nos.position.y = 0;
+    for (const sx of [-1, 1]) { const nz = new THREE.Mesh(new THREE.SphereGeometry(.0042 * H, 10, 8), matPostaci(texKolor('#7a3f2c'))); nz.layers.set(POSTACIE); nz.scale.set(1.15, .55, .9); nz.position.set(sx * .0085 * H, -.0375 * H, .014 * H); nos.add(nz); } }
+  const naKrzywej = (P0, P1, P2, w = 0) => new THREE.CatmullRomCurve3([0, .17, .33, .5, .67, .83, 1].map(f => { const x = (1 - f) ** 2 * P0[0] + 2 * f * (1 - f) * P1[0] + f * f * P2[0], y = (1 - f) ** 2 * P0[1] + 2 * f * (1 - f) * P1[1] + f * f * P2[1]; return V(...naGlowie(x, y, w)); }));   // krzywa leżąca na powierzchni twarzy
+  const naTwarz = (geo, kol, tusz = 0) => { const m = bryla3(geo, kol, tusz, { tusz: !!tusz }); glowa.add(m); return m; };
+  for (const sx of [-1, 1]) naTwarz(pasmo(naKrzywej([sx * .001, -.05], [sx * .02, -.047], [sx * .039, -.066], .002), f => (.0078 * Math.sin(Math.PI * Math.min(1, .28 + f * .72)) ** .8 + .0008) * H, 18, 10, .75), '#6a5444', gr * .4);   // wąs: dwie połówki zwężone ku końcom
   const oczy = [], brwi = [];
   for (const sx of [-1, 1]) {
-    const o = G(new THREE.Group(), ...naGlowie(sx * .041, .008, -.009));
-    const bialko = bryla3(new THREE.SphereGeometry(.023 * H, 16, 12), '#fffdf4', gr * .45); bialko.scale.set(.95, 1.15, .8); o.add(bialko);
-    const zr = new THREE.Group(); zr.position.z = .015 * H; o.add(zr);
-    const tecz = bryla3(new THREE.SphereGeometry(.0125 * H, 12, 10), '#4a6a3a', 0, { tusz: false }); tecz.scale.z = .5; zr.add(tecz);
-    const zren = bryla3(new THREE.SphereGeometry(.0068 * H, 10, 8), '#120c10', 0, { tusz: false }); zren.position.z = .004 * H; zr.add(zren);
-    const bl = new THREE.Mesh(new THREE.SphereGeometry(.004 * H, 6, 5), new THREE.MeshBasicMaterial({ color: '#ffffff' })); bl.position.set(-.004 * H, .006 * H, .024 * H); bl.layers.set(POSTACIE); o.add(bl); oczy.push({ o, zr });
-    const luk = new THREE.QuadraticBezierCurve3(V(-.03, -.004, 0), V(0, .012, .006), V(.03, -.002, 0));
-    const b = G(new THREE.Mesh(new THREE.TubeGeometry(luk, 10, .013 * H, 6), matPostaci(texKolor('#5d5048'))), ...naGlowie(sx * .041, .04, -.002)); b.layers.set(POSTACIE); brwi.push(b); }
-  const usta = {}, ustaMat = matPostaci(texKolor('#3a1a20')), pU = naGlowie(0, -.07, -.004);
-  const lukU = (g0, g1) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(-.026, 0, -.004), V(0, g1, .004), V(.026, g0, -.004)), 10, .0042 * H, 6), ustaMat); m.layers.set(POSTACIE); return G(m, ...pU); };
-  usta.spokojny = lukU(0, -.004); usta.skupiony = lukU(.002, .006); usta.usmiech = lukU(.01, -.024); usta.mrug = usta.spokojny;
-  usta.zdziwiony = G(kula(.017, '#5a1e28', .85, 1.1, .5, gr * .5), ...naGlowie(0, -.074, -.01));
+    const o = G(new THREE.Group(), ...naGlowie(sx * .0405, .006, -.0085)); o.rotation.y = sx * .16; const RO = .0215 * H;
+    const bialko = bryla3(new THREE.SphereGeometry(RO, 24, 18), '#fffdf4', gr * .4); o.add(bialko);
+    const zr = new THREE.Group(); o.add(zr);   // tęczówka i źrenica to czasze leżące na gałce – oko obraca się, nic nie wystaje
+    const czasza = (r, kat, kol) => { const m = bryla3(new THREE.SphereGeometry(r, 24, 8, 0, Math.PI * 2, 0, kat), kol, 0, { tusz: false }); m.rotation.x = Math.PI / 2; zr.add(m); return m; };
+    czasza(RO * 1.008, .64, '#2c4424'); czasza(RO * 1.016, .55, '#5c8a48'); czasza(RO * 1.024, .31, '#120c10');
+    const bl = new THREE.Mesh(new THREE.SphereGeometry(.0034 * H, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff' })); bl.position.set(-.0055 * H, .0075 * H, RO * .93); bl.scale.z = .35; bl.layers.set(POSTACIE); o.add(bl);
+    const pow = bryla3(new THREE.SphereGeometry(RO * 1.075, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), '#e6b088', gr * .42); o.add(pow);   // górna powieka: obraca się przy mruganiu
+    { const rz = new THREE.Mesh(new THREE.TorusGeometry(RO * 1.06, .0022 * H, 6, 24, Math.PI), matPostaci(texKolor('#2a1a18'))); rz.rotation.x = Math.PI / 2; rz.layers.set(POSTACIE); pow.add(rz); }   // rzęsy: ciemny brzeg powieki (zamknięte oko = wyraźna kreska)
+    const powD = bryla3(new THREE.SphereGeometry(RO * 1.06, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), '#e6b088', gr * .3); powD.rotation.x = .5; o.add(powD);
+    o.scale.set(1.02, 1.12, .82); oczy.push({ o, zr, pow });
+    const b = G(new THREE.Group(), 0, 0, 0), [bx, by, bz] = naGlowie(sx * .041, .036, .002); b.position.set(bx * H, by * H, bz * H); b.userData.y0 = by;
+    const kr = naKrzywej([sx * .015, .034], [sx * .044, .0485], [sx * .07, .0245], .003), mb = bryla3(pasmo(new THREE.CatmullRomCurve3(kr.points.map(p => p.clone().sub(b.position))), f => (.0032 + .0056 * Math.sin(Math.PI * Math.min(1, .25 + f * .75)) ** .7) * H * (1 - .35 * f), 20, 10, .7), WLOSY, gr * .4); b.add(mb); brwi.push(b); }
+  const usta = {}, KU = '#5a2a28', kUst = (dy0, dy1) => pasmo(naKrzywej([-.027, -.0745 + dy0], [0, -.0745 + dy1], [.027, -.0745 + dy0], .0006), f => (.0012 + .0024 * Math.sin(Math.PI * f)) * H, 20, 8, .8);
+  const grU = (...m) => { const g = new THREE.Group(); glowa.add(g); m.forEach(x => g.add(x)); return g; }, cialoU = (geo, kol) => { const m = bryla3(geo, kol, 0, { tusz: false }); return m; };
+  const warga = (dy, w) => cialoU(pasmo(naKrzywej([-w, dy + .002], [0, dy - .003], [w, dy + .002], -.0006), f => (.0008 + .0036 * Math.sin(Math.PI * f)) * H, 18, 8, .8), '#cf8468');
+  usta.spokojny = grU(cialoU(kUst(.001, -.003), KU), warga(-.082, .017)); usta.skupiony = grU(cialoU(kUst(-.001, .005), KU), warga(-.0795, .014)); usta.mrug = usta.spokojny;
+  { // uśmiech: otwarte usta (sierp) z górnymi zębami, kąciki w górę
+    const sierp = (g0, g1, x0, w) => siatka((f, h) => { const x = lerp(-x0, x0, h), k = 1 - (x / .031) ** 2, yg = -.0665 - .0065 * k, yd = -.0665 - .024 * k, y = lerp(lerp(yg, yd, g0), lerp(yg, yd, g1), f); return naGlowie(x, y, w).map(q => q * H); }, 8, 26);
+    usta.usmiech = grU(cialoU(sierp(0, 1, .031, .0012), '#4a1a20'), cialoU(sierp(.05, .42, .026, .0022), '#fffaf0'), cialoU(sierp(.74, 1, .018, .0018), '#d8685e'),
+      cialoU(pasmo(naKrzywej([-.033, -.0655], [0, -.081], [.033, -.0655], .001), f => (.0014 + .001 * Math.sin(Math.PI * f)) * H, 20, 8), KU), cialoU(pasmo(naKrzywej([-.032, -.066], [0, -.1145], [.032, -.066], .001), f => (.0012 + .0012 * Math.sin(Math.PI * f)) * H, 20, 8), KU)); }
+  { const z = grU(cialoU(new THREE.SphereGeometry(.0135 * H, 18, 14), '#5a1e28')), [ux, uy, uz] = naGlowie(0, -.082, -.004); z.children[0].scale.set(.85, 1.1, .5); z.children[0].position.set(ux * H, uy * H, uz * H); usta.zdziwiony = z; }
+  { // szyja (na klatce, głowa obraca się nad nią) i prawdziwy kołnierzyk z wywinięciem
+    const sz = bryla3(siatka((f, h) => { const th = h * Math.PI * 2, R = lerp(.05, .043, sm(f * 1.6)); return [Math.cos(th) * R * H, (.075 + f * .105) * H, (Math.sin(th) * R * .98 - .006) * H]; }, 10, 28, true), SKORA_C, gr * .8); klatka.add(sz);
+    if (!zima) { const KK = badacz ? '#c4bb98' : '#a92f27', luka = .1, PK = [[.052, .078], [.0535, .1], [.056, .112], [.062, .109], [.07, .092], [.077, .078]];
+      const kol = siatka((f, h) => { const th = Math.PI / 2 + luka + h * (Math.PI * 2 - 2 * luka), i = Math.min(PK.length - 1.001, f * (PK.length - 1)), k = Math.floor(i), q = i - k, R = lerp(PK[k][0], PK[k + 1][0], q), y = lerp(PK[k][1], PK[k + 1][1], q), pr = Math.exp(-(((Math.min(h, 1 - h) - .045) / .055) ** 2)) * sm((f - .5) / .5);   /* rogi kołnierzyka dłuższe z przodu */
+        const nis = .012 * Math.exp(-((Math.min(h, 1 - h) / .09) ** 2)); return [Math.cos(th) * (R + .004 * pr) * H, (y - .022 * pr - nis) * H, (Math.sin(th) * (R + .008 * pr) - .004) * H]; }, 18, 56);
+      const mk = bryla3(kol, KK, gr * .6); mk.material.side = THREE.DoubleSide; klatka.add(mk); } }
   if (czapka === 'mikolaj') {   // czapka Mikołaja: czerwona czasza, stożek opadający do tyłu i w bok (dwa człony), biały futrzany otok i pompon
-    const c = G(bryla3(new THREE.SphereGeometry((RG + .006) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#c8262b', gr), 0, .05, 0); c.scale.set(GA / RG + .04, 1, GC / RG + .05);
-    const ot = G(bryla3(new THREE.TorusGeometry((RG + .006) * H, .024 * H, 10, 30), '#f6f2ea', gr), 0, .052, 0); ot.rotation.x = Math.PI / 2; ot.scale.set(GA / RG + .05, GC / RG + .06, 1);
-    const s1 = G(bryla3(new THREE.CylinderGeometry(.045 * H, .085 * H, .12 * H, 20), '#c8262b', gr), 0, .2, -.012); s1.rotation.x = -.35;   /* dolny człon stożka */
-    const s2 = G(bryla3(new THREE.CylinderGeometry(.012 * H, .045 * H, .11 * H, 16), '#c8262b', gr), .035, .265, -.07); s2.rotation.set(-1.1, 0, -.75);   /* czubek opada do tyłu i w bok */
-    G(kula(.03, '#f6f2ea'), .085, .245, -.115);
+    const c = G(bryla3(new THREE.SphereGeometry((RG + .006) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#c8262b', gr), 0, .062, 0); c.scale.set(GA / RG + .04, 1, GC / RG + .05);
+    const ot = G(bryla3(new THREE.TorusGeometry((RG + .006) * H, .024 * H, 10, 30), '#f6f2ea', gr), 0, .064, 0); ot.rotation.x = Math.PI / 2; ot.scale.set(GA / RG + .05, GC / RG + .06, 1);
+    const s1 = G(bryla3(new THREE.CylinderGeometry(.045 * H, .085 * H, .12 * H, 20), '#c8262b', gr), 0, .212, -.012); s1.rotation.x = -.35;   /* dolny człon stożka */
+    const s2 = G(bryla3(new THREE.CylinderGeometry(.012 * H, .045 * H, .11 * H, 16), '#c8262b', gr), .035, .277, -.07); s2.rotation.set(-1.1, 0, -.75);   /* czubek opada do tyłu i w bok */
+    G(kula(.03, '#f6f2ea'), .085, .257, -.115);
     { const sz = bryla3(new THREE.TorusGeometry(.06 * H, .026 * H, 10, 24), zima ? '#f4efe2' : '#c8262b', gr); sz.rotation.x = Math.PI / 2; sz.position.y = .105 * H; if (zima) klatka.add(sz); } }
-  else if (zima) { const c = G(bryla3(new THREE.SphereGeometry((RG + .006) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#c63a28', gr), 0, .05, 0); c.scale.set(GA / RG + .04, 1, GC / RG + .05);
-    const ot = G(bryla3(new THREE.TorusGeometry((RG + .004) * H, .02 * H, 8, 28), '#f4efe2', gr), 0, .055, 0); ot.rotation.x = Math.PI / 2; ot.scale.set(GA / RG + .04, GC / RG + .05, 1);
-    G(kula(.04, '#f4efe2'), 0, .19, 0);
+  else if (zima) { const c = G(bryla3(new THREE.SphereGeometry((RG + .006) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#c63a28', gr), 0, .062, 0); c.scale.set(GA / RG + .04, 1, GC / RG + .05);
+    const ot = G(bryla3(new THREE.TorusGeometry((RG + .004) * H, .02 * H, 8, 28), '#f4efe2', gr), 0, .067, 0); ot.rotation.x = Math.PI / 2; ot.scale.set(GA / RG + .04, GC / RG + .05, 1);
+    G(kula(.04, '#f4efe2'), 0, .202, 0);
     const sz = bryla3(new THREE.TorusGeometry(.06 * H, .026 * H, 10, 24), '#f4efe2', gr); sz.rotation.x = Math.PI / 2; sz.position.y = .105 * H; klatka.add(sz); }
-  else { const c = G(bryla3(new THREE.SphereGeometry((RG + .008) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), badacz ? '#6c6a62' : '#3d6b35', gr), 0, .05, -.004); c.scale.set(GA / RG + .04, .7, GC / RG + .05);
-    const daszek = G(bryla3(new THREE.CylinderGeometry(.09 * H, .09 * H, .013 * H, 28, 1, false, -Math.PI / 2, Math.PI), badacz ? '#5a5850' : '#335a2c', gr), 0, .058, .085); daszek.scale.set(1.05, 1, 1.45); daszek.rotation.x = .06;
-    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 40; const g = cv.getContext('2d'); g.fillStyle = '#f4efe2'; g.beginPath(); g.ellipse(32, 20, 30, 18, 0, 0, 7); g.fill();
-    g.fillStyle = '#e2902a'; g.beginPath(); g.ellipse(28, 20, 16, 8, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(42, 20); g.lineTo(54, 12); g.lineTo(54, 28); g.fill();
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
-    G(kula(.012, '#335a2c', 1, .6, 1, gr * .5), 0, .05 + .084, -.004);   // guzik na czubku
-    { const mu = new THREE.Group(); mu.position.set(.085 * H, .075 * H, .03 * H); mu.rotation.set(0, .9, -.5); glowa.add(mu);   // mucha wędkarska wpięta w czapkę
-      const tul = bryla3(new THREE.CylinderGeometry(.006 * H, .004 * H, .03 * H, 8), '#d0452a', gr * .3); tul.rotation.z = Math.PI / 2; mu.add(tul);
-      for (const [k, kat] of [['#e8b83a', .5], ['#4a7ab8', -.4], ['#f4efe2', .1]]) { const pi = bryla3(new THREE.ConeGeometry(.007 * H, .03 * H, 6), k, gr * .3); pi.position.set(-.018 * H, 0, 0); pi.rotation.z = Math.PI / 2 + kat; mu.add(pi); }
-      const hak = new THREE.Mesh(new THREE.TorusGeometry(.006 * H, .0012 * H, 5, 10, Math.PI), matPostaci(texKolor('#9aa2a8'))); hak.position.set(.016 * H, -.004 * H, 0); hak.layers.set(POSTACIE); mu.add(hak); }
-    const nasz = G(new THREE.Mesh(new THREE.PlaneGeometry(.058 * H, .036 * H), matPostaci(t, { transparent: true, alphaTest: .3 })), 0, .095, .098); nasz.layers.set(POSTACIE); nasz.rotation.x = -.55; }
+  else { // czapka z daszkiem: czasza z 6 klinów z przeszyciami i naszywką-rybką (na teksturze), wygięty daszek, guzik, zapinka z tyłu
+    const KC = badacz ? ['#6c6a62', '#55534b'] : ['#3d6b35', '#2f5628'], cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const g = cv.getContext('2d');
+    g.fillStyle = KC[0]; g.fillRect(0, 0, 1024, 256); g.fillStyle = KC[1]; g.fillRect(0, 214, 1024, 42);
+    for (let i = 0; i < 6; i++) { const x = (i + .5) / 6 * 1024 + 1024 * (.25 - .25); g.strokeStyle = 'rgba(20,24,14,.55)'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 214); g.stroke(); g.strokeStyle = 'rgba(235,240,215,.35)'; g.lineWidth = 2.5; g.setLineDash([7, 6]); for (const d of [-9, 9]) { g.beginPath(); g.moveTo(x + d, 0); g.lineTo(x + d, 214); g.stroke(); }
+      g.setLineDash([]); const xo = x + 85; g.fillStyle = 'rgba(20,24,14,.8)'; if (Math.abs(xo / 1024 - .25) > .06) { g.beginPath(); g.ellipse(xo, 92, 8, 8, 0, 0, 7); g.fill(); } }   // kliny, przeszycia, oczka wentylacyjne
+    g.strokeStyle = 'rgba(235,240,215,.4)'; g.lineWidth = 2.5; g.setLineDash([7, 6]); for (const y of [221, 249]) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); } g.setLineDash([]);
+    if (!badacz) { g.fillStyle = '#f4efe2'; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.ellipse(256, 142, 62, 50, 0, 0, 7); g.fill(); g.stroke();   // naszywka z rybką
+      g.fillStyle = '#e2902a'; g.lineWidth = 4; g.beginPath(); g.moveTo(208, 144); g.quadraticCurveTo(238, 108, 276, 140); g.lineTo(304, 120); g.quadraticCurveTo(296, 144, 304, 168); g.lineTo(276, 148); g.quadraticCurveTo(238, 180, 208, 144); g.closePath(); g.fill(); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(226, 138, 4.5, 0, 7); g.fill(); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const yC = .049, AC = GA + .0085, ZP = .1155, ZT = .119, bok = (th, r) => { const e = 2 / 2.3, c = Math.sign(Math.cos(th)) * Math.abs(Math.cos(th)) ** e, q = Math.sign(Math.sin(th)) * Math.abs(Math.sin(th)) ** e; return [-c * AC * r, q * (q > 0 ? ZP : ZT) * r]; };
+    G(bryla3(siatka((f, h) => { const s1 = Math.sin(f * Math.PI / 2), r = Math.max(.0005, (1 - s1 ** 2.5) ** .5), th = h * Math.PI * 2, [x, z] = bok(th, r); return [x * H, (yC + .09 * s1 - .014 * (1 - s1) * Math.max(0, -Math.sin(th))) * H, (z - .004 * s1) * H]; }, 24, 60, true, true), null, gr, { map: t }), 0, 0, 0);
+    G(kula(.0085, KC[1], 1, .55, 1, gr * .5), 0, yC + .091, -.004);
+    const KAT = 1.22, dasz = (wd, dy) => (f, h) => { const a = (h - .5) * 2 * KAT, [x0, z0] = bok(Math.PI / 2 + a, .97), ku = Math.cos(a / KAT * Math.PI / 2) ** .55, dl = .088 * ku, x = x0 * (1 + .04 * f), z = z0 + dl * f; return [x * H, (yC + .011 - .9 * x * x - (2.2 * x * x + .006 * f) * f * ku + dy) * H, z * H]; };
+    const NF = 12, gorn = dasz(0, .0035), doln = dasz(0, -.0035), zamk = (f, h) => f < .5 ? gorn(f * 2, h) : doln(2 - f * 2, h);
+    const dk = G(bryla3(siatka(zamk, NF * 2, 40), KC[1], gr * .9), 0, 0, 0); dk.material.side = THREE.DoubleSide;
+    if (!badacz) { const mu = new THREE.Group(); mu.position.set(.094 * H, .088 * H, .068 * H); mu.rotation.set(0, .9, -.5); glowa.add(mu);   // mucha wędkarska wpięta w czapkę
+      const tul = bryla3(new THREE.CylinderGeometry(.005 * H, .0035 * H, .026 * H, 8), '#d0452a', gr * .3); tul.rotation.z = Math.PI / 2; mu.add(tul);
+      for (const [k, kat] of [['#e8b83a', .5], ['#4a7ab8', -.4], ['#f4efe2', .1]]) { const pi = bryla3(new THREE.ConeGeometry(.006 * H, .026 * H, 6), k, gr * .3); pi.position.set(-.016 * H, 0, 0); pi.rotation.z = Math.PI / 2 + kat; mu.add(pi); }
+      const hak = new THREE.Mesh(new THREE.TorusGeometry(.006 * H, .0012 * H, 5, 10, Math.PI), matPostaci(texKolor('#9aa2a8'))); hak.position.set(.016 * H, -.004 * H, 0); hak.layers.set(POSTACIE); mu.add(hak); } }
   // ---- ręce: bark → łokieć → nadgarstek jedną rurką (rękaw z kratą, mankiet), rękawica z kciukiem na nadgarstku ----
   const texR = badacz ? teksturaKonczyny('#d8d0b2', null, false, '#c4bb98') : teksturaKonczyny(zima ? '#c63a28' : '#b8352c', null, !zima, zima ? '#f4efe2' : '#9e2b24');
   const reka = sx => {
     const bark = kosc(klatka, sx * .145, .055), lokiec = kosc(bark, 0, -.125), nadg = kosc(lokiec, 0, -.115);
     const p0 = new THREE.Vector3(sx * .145 * H, (YM + .21 + .055) * H, 0), Lr = .24 * H;
-    const geo = rurka(p0, Lr, d => (.04 - .011 * (d / Lr)) * H, d => d / H < .18 ? [0, 1, przejscie(d / H, .1, .15)] : [1, 2, przejscie(d / H, .225, .24)]);
+    const geo = rurka(p0, Lr, d => { const f = d / Lr, dz = (c, q) => Math.exp(-(((f - c) / q) ** 2));   /* bark, biceps, fałdy w łokciu, mankiet */
+      return (.0375 + .0025 * dz(.18, .14) - .0085 * f + .0014 * dz(.47, .025) - .0012 * dz(.52, .02) + .0014 * dz(.57, .025) + .0022 * sm((f - .895) / .02)) * H; }, d => d / H < .18 ? [0, 1, przejscie(d / H, .1, .15)] : [1, 2, przejscie(d / H, .225, .24)]);
     wiazania.push(skora(geo, texR, [bark, lokiec, nadg], gr, grupa));
     const dl = new THREE.Group(); dl.position.y = -.03 * H; nadg.add(dl);
     { const nad = bryla3(new THREE.CapsuleGeometry(.0165 * H, .004 * H, 4, 12), REKAWICA, gr * .6); nad.position.y = 0; nad.scale.z = .65; nadg.add(nad); }   /* nadgarstek: osobna część od mankietu do krawędzi śródręcza */
@@ -1508,6 +1579,9 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   reel.add(odcinek3(V(0, 0, .01), V(0, 0, .045), .006 * H, '#3b3f48', gr * .4));
   const korp = bryla3(new THREE.CylinderGeometry(.021 * H, .021 * H, .03 * H, 16), '#5a6068', gr * .6); korp.position.set(0, 0, .065 * H); reel.add(korp);
   const szp = bryla3(new THREE.CylinderGeometry(.016 * H, .016 * H, .024 * H, 14), '#7bc043', gr * .5); szp.position.set(0, .027 * H, .065 * H); reel.add(szp);
+  { const krag = (r, h, y, kol) => { const m = bryla3(new THREE.CylinderGeometry(r * H, r * H, h * H, 20), kol, gr * .4); m.position.set(0, y * H, .065 * H); reel.add(m); };   // szpula: ranty, nawinięta żyłka, pokrętło hamulca, kabłąk
+    krag(.0195, .004, .018, '#c9ced3'); krag(.0185, .004, .04, '#c9ced3'); krag(.0095, .007, .046, '#3b3f48');
+    const kab = bryla3(new THREE.TorusGeometry(.0225 * H, .0014 * H, 6, 22, Math.PI), '#d8dde2', gr * .25); kab.position.set(0, .024 * H, .065 * H); kab.rotation.x = .75; reel.add(kab); }
   // korbka kołowrotka (po stronie lewej ręki – strona ustalana niżej): ramię obraca się wokół osi poprzecznej do wędki, gałka na końcu
   const korbaOs = new THREE.Group(); korbaOs.position.set(0, 0, .065 * H); reel.add(korbaOs);
   const korbaRam = new THREE.Group(); korbaOs.add(korbaRam);
@@ -1714,9 +1788,9 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     // kciuk wzdłuż przedmiotu – lewa dłoń (np. sztyca podbieraka); prawa ustawiona wcześniej, przed korbką – tu tylko ponownie po ułożeniu dłoni
     L.kw += ((st.wzdluzL ? 1 : 0) - L.kw) * k; L.kciukW(L.kw); wzdluz(L, st.wzdluzL, false); wzdluz(Pr, st.wzdluzP, false);
     segs.forEach((s, i) => { if (i) s.rotation.x = S.ugiecie * (.06 + i * .045) + drz * .5 * (i / NSEG); });
-    const mina = st.mina || 'spokojny', f = ((t + faza) % 2.9) / 2.9, mrug = f > .955 || mina === 'mrug';
-    oczy.forEach(({ o, zr }) => { o.scale.set(1, mrug ? .12 : mina === 'zdziwiony' ? 1.22 : mina === 'skupiony' ? .75 : 1, 1); zr.position.x = .006 * H * Math.sin(t * .35 + faza); });
-    brwi.forEach((b, i) => { const s = i ? 1 : -1; b.position.y = (.04 + (mina === 'zdziwiony' ? .014 : mina === 'skupiony' ? -.008 : 0)) * H; b.rotation.z = s * (mina === 'skupiony' ? -.25 : mina === 'zdziwiony' ? .12 : 0); });
+    const mina = st.mina || 'spokojny', f = ((t + faza) % 2.9) / 2.9, mrug = mina === 'mrug' ? 1 : f > .93 ? Math.sin(Math.PI * (f - .93) / .07) ** 1.5 : 0;   // mrugnięcie ok. 0,2 s, powieka schodzi i wraca płynnie
+    oczy.forEach(({ o, zr, pow }) => { pow.rotation.x = lerp(mina === 'zdziwiony' ? -.95 : mina === 'skupiony' ? -.22 : mina === 'usmiech' ? -.4 : -.52, .62, mrug); zr.rotation.set(.04, .26 * Math.sin(t * .35 + faza) - o.rotation.y * .8, 0); });
+    brwi.forEach((b, i) => { const s = i ? 1 : -1; b.position.y = (b.userData.y0 + (mina === 'zdziwiony' ? .01 : mina === 'skupiony' ? -.005 : mina === 'usmiech' ? .003 : 0)) * H; b.rotation.z = s * (mina === 'skupiony' ? .2 : mina === 'zdziwiony' ? -.06 : 0); });
     for (const m of Object.values(usta)) m.visible = false; (usta[mina] || usta.spokojny).visible = true;
   };
   anim(0, {}); ustawKorbe();
