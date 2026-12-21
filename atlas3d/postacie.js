@@ -1435,7 +1435,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       for (let i = 0; i < 4; i++) { const y = .034 - i * .0125, z = i < 2 ? .0475 : .049 + (i - 1.4) * .009; const sn = bryla3(pasmo(new THREE.QuadraticBezierCurve3(V(-.016, y + .003, z - .007), V(0, y - .001, z + .004), V(.016, y + .003, z - .007)), () => .0024 * H, 8, 6), '#e8dcc0', gr * .3); but.add(sn); } }
     nogi.push({ biodro, kolano, kostka, sx }); }
   // ---- głowa (v2): bryła z przekrojów (broda, żuchwa, policzki, łuk brwiowy, potylica), włosy, szyja, uszy z małżowiną, powieki, nos z nozdrzami ----
-  const glowa = new THREE.Group(); glowa.position.set(0, .262 * H, 0); klatka.add(glowa); glowa.scale.setScalar(1.1); const RG = .118, GA = RG * .86, GB = RG * 1.1, GC = RG * .93;
+  const glowa = new THREE.Group(); glowa.position.set(0, .246 * H, 0); klatka.add(glowa); glowa.scale.setScalar(.97); const RG = .118, GA = RG * .86, GB = RG * 1.1, GC = RG * .93;
   const G = (m, x, y, z) => { m.position.set(x * H, y * H, z * H); glowa.add(m); return m; };
   // przekroje głowy: [y, pół-szerokość, przód z, tył z, wykładnik]
   const SG = [[-.129, .008, .066, .046, 2], [-.126, .03, .084, .02, 2.1], [-.117, .05, .094, -.008, 2.2], [-.1, .067, .099, -.045, 2.3], [-.075, .081, .1, -.078, 2.35], [-.045, .092, .1, -.096, 2.35], [-.01, .099, .1, -.106, 2.3],

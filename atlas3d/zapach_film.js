@@ -457,7 +457,7 @@ function animNosa() {
 
 // ---------- ikony wody z rąk / seryna / foka (sc. 4) i kafle liczb ----------
 const SC = {
-  1: () => { UJECIE(1); return `<h1 style="top:1090px" data-od=".3">Twoje ręce<br><span>pachną zagrożeniem</span></h1>
+  1: () => { UJECIE(1); return `<h1 style="top:1060px" data-od=".3">Twoje ręce<br><span>pachną zagrożeniem</span></h1>
       <div class="chip" style="top:1348px" data-od="3.6">${I('kropla')}1 : 80 000 000 000</div>`; },
   2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".2">To<br><span>łosoś</span></h1>
       <div class="chip" style="top:520px" data-od="1.0">Kanada · lata 50.</div>
@@ -469,7 +469,7 @@ const SC = {
         <div class="sred" data-od="7.8">${I('basen')}<span>1 kropla</span><b>≈ 1,6</b><small>basenu olimpijskiego</small></div></div>
       ${zr('FRB Canada Annual Report 1954 („1 part in 80,000,000,000”) · Drop (unit) · Olympic-size swimming pool (Wikipedia)')}`; },
   4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1">Co tak<br><span>płoszy łososia?</span></h1>
-      <div class="kafle2 trzy" style="top:1150px">
+      <div class="kafle2 trzy" style="top:1120px">
         <div class="zle" data-od="1.6">${I('dlon')}<span>Woda z rąk</span><b>silnie</b><small>w niej seryna z potu</small></div>
         <div class="sred" data-od="5.3">${I('kropla')}<span>Seryna</span><b>słabiej</b><small>sama też płoszy</small></div>
         <div class="zle" data-od="8.5">${I('foka')}<span>Foka</span><b>też płoszy</b><small>i lew morski</small></div></div>
