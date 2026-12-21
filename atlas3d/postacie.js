@@ -1582,13 +1582,14 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const uchwyt = new THREE.Object3D(); uchwyt.position.set(0, -.042 * H, .02 * H); dl.add(uchwyt);
     const kp = new THREE.Object3D(); kp.position.set(sx * .019 * H, -.03 * H, .02 * H); dl.add(kp);   // szczelina między kciukiem a palcem wskazującym (tu przechodzą szczypce)   // środek zaciśniętej pięści (tu przechodzi rękojeść)
     const kc = kap(.0085, .022, REKAWICA, gr * .5), kc2 = kap(.0078, .012, REKAWICA, gr * .5); dl.add(kc2); dl.add(kc);   // kciuk: nasada i koniec
-    // kciuk: w = 0 – zgięty od wewnątrz dłoni; w = 1 – wyprostowany wzdłuż trzymanego przedmiotu (wędka, sztyca), w stronę jego szczytu
-    const kciukW = w => { const Y = new THREE.Vector3(0, 1, 0), baza = new THREE.Vector3(sx * .015 * H, .005 * H, .007 * H);
-      const kd = new THREE.Vector3(sx * .5, -.75, .43).lerp(new THREE.Vector3(sx * .95, -.32, .42), w).normalize(); kc.quaternion.setFromUnitVectors(Y, kd); kc.position.copy(baza).addScaledVector(kd, .0195 * H);
-      const k2d = new THREE.Vector3(sx * .08, -.62, .78).lerp(new THREE.Vector3(sx * .95, -.12, .3), w).normalize(), koniec = baza.clone().addScaledVector(kd, .034 * H); kc2.quaternion.setFromUnitVectors(Y, k2d); kc2.position.copy(koniec).addScaledVector(k2d, .0098 * H); };
+    // kciuk: w = 0 – zgięty od wewnątrz dłoni; w = 1 – wyprostowany wzdłuż trzymanego przedmiotu (wędka, sztyca), w stronę jego szczytu; g = 1 – uniesiony i zgięty nad gałką korbki
+    const kciukW = (w, g = 0) => { const Y = new THREE.Vector3(0, 1, 0), baza = new THREE.Vector3(sx * .015 * H, .005 * H, .007 * H);
+      const kd = new THREE.Vector3(sx * .5, -.75, .43).lerp(new THREE.Vector3(sx * .95, -.32, .42), w).lerp(new THREE.Vector3(sx * .74, -.3, .6), g).normalize(); kc.quaternion.setFromUnitVectors(Y, kd); kc.position.copy(baza).addScaledVector(kd, .0195 * H);
+      const k2d = new THREE.Vector3(sx * .08, -.62, .78).lerp(new THREE.Vector3(sx * .95, -.12, .3), w).lerp(new THREE.Vector3(sx * .1, -.72, .69), g).normalize(), koniec = baza.clone().addScaledVector(kd, .034 * H); kc2.quaternion.setFromUnitVectors(Y, k2d); kc2.position.copy(koniec).addScaledVector(k2d, .0098 * H); };
     kciukW(0);   /* nasada kciuka przy nadgarstku, koniec lekko zagięty w stronę palców */
     return { bark, lokiec, nadg, dl, palce, uchwyt, kp, cs: .35, kc, kcX: kc.position.x, kcRz: kc.rotation.z, kciuk: Math.atan2(kc.position.x, kc.position.z), kciukW, kw: 0, sx }; };
   const PIESC = new THREE.Vector3(0, -.018 * H, .0195 * H);   // środek zaciśniętej dłoni (oś korka wędki, gałka korbki)
+  const KCIUK_W_GORE = Math.PI / 6, PIESCK = new THREE.Vector3(.008 * H, -.018 * H, .0195 * H);   // chwyt gałki korbki: bliżej kciuka i palca wskazującego
   const L = reka(1), Pr = reka(-1);
   if (!zima) { const pas = bryla3(new THREE.CylinderGeometry(.0205 * H, .0205 * H, .011 * H, 20), '#4a3a2c', gr * .5); pas.scale.z = .82; pas.position.y = -.0055 * H; L.nadg.add(pas); const tar = bryla3(new THREE.CylinderGeometry(.0115 * H, .0115 * H, .006 * H, 20), '#d8dde2', gr * .4), szk = bryla3(new THREE.CylinderGeometry(.0088 * H, .0088 * H, .0064 * H, 18), '#f7f4e8', 0, { tusz: false }); for (const m of [tar, szk]) { m.rotation.x = Math.PI / 2; m.position.set(0, -.0055 * H, .0185 * H); L.nadg.add(m); } }   // zegarek
    // postać stoi przodem do kamery: jej PRAWA ręka jest po stronie −x (wędka w prawej, lewa kręci korbką)
@@ -1597,31 +1598,47 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const wedka = new THREE.Group(); wedka.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(d, dolS), d, dolS)); wedka.position.y = -.03 * H; Pr.nadg.add(wedka);
   // korek ø ok. 2,2 cm (palce go obejmują), ciemna stopka, przelotka uchwytu i pierścień przy blanku
   wedka.add(odcinek3(V(0, -.1), V(0, .07), .0112 * H, '#c9a46a', gr * .6));
-  for (const [y0r, y1r, R0, kol] of [[-.108, -.094, .0128, '#33363d'], [.004, .009, .0122, '#33363d'], [.066, .074, .0098, '#33363d']]) { const m = bryla3(new THREE.CylinderGeometry(R0 * H, R0 * H, (y1r - y0r) * H, 18), kol, gr * .5); m.position.y = (y0r + y1r) / 2 * H; wedka.add(m); }
+  for (const [y0r, y1r, R0, kol] of [[-.1155, -.097, .0128, '#33363d'], [.066, .074, .0098, '#33363d']]) { const m = bryla3(new THREE.CylinderGeometry(R0 * H, R0 * H, (y1r - y0r) * H, 18), kol, gr * .5); m.position.y = (y0r + y1r) / 2 * H; wedka.add(m); }
   const reel = new THREE.Group(); reel.position.y = .02 * H; wedka.add(reel);
-  reel.add(odcinek3(V(0, 0, .01), V(0, 0, .045), .006 * H, '#3b3f48', gr * .4));
-  const korp = bryla3(new THREE.CylinderGeometry(.021 * H, .021 * H, .03 * H, 16), '#5a6068', gr * .6); korp.position.set(0, 0, .065 * H); reel.add(korp);
-  const szp = bryla3(new THREE.CylinderGeometry(.016 * H, .016 * H, .024 * H, 14), '#7bc043', gr * .5); szp.position.set(0, .027 * H, .065 * H); reel.add(szp);
-  { const krag = (r, h, y, kol) => { const m = bryla3(new THREE.CylinderGeometry(r * H, r * H, h * H, 20), kol, gr * .4); m.position.set(0, y * H, .065 * H); reel.add(m); };   // szpula: ranty, nawinięta żyłka, pokrętło hamulca, kabłąk
-    krag(.0195, .004, .018, '#c9ced3'); krag(.0185, .004, .04, '#c9ced3'); krag(.0095, .007, .046, '#3b3f48');
-    const kab = bryla3(new THREE.TorusGeometry(.0225 * H, .0014 * H, 6, 22, Math.PI), '#d8dde2', gr * .25); kab.position.set(0, .024 * H, .065 * H); kab.rotation.x = .75; reel.add(kab); }
-  // korbka kołowrotka (po stronie lewej ręki – strona ustalana niżej): ramię obraca się wokół osi poprzecznej do wędki, gałka na końcu
-  const korbaOs = new THREE.Group(); korbaOs.position.set(0, 0, .065 * H); reel.add(korbaOs);
-  const korbaRam = new THREE.Group(); korbaOs.add(korbaRam);
-  const RK = .028 * H;   // promień korbki
-  korbaRam.add(odcinek3(V(0, 0, 0), V(0, 0, RK / H), .0035 * H, '#3b3f48', gr * .3));
-  const galka = bryla3(new THREE.CylinderGeometry(.0068 * H, .0068 * H, .058 * H, 14), '#33363d', gr * .3); galka.rotation.z = Math.PI / 2; galka.position.set(0, 0, RK); korbaRam.add(galka);
+  // KOŁOWROTEK SPINNINGOWY wg proporcji prawdziwego (wielkość 2500–3000; 1 H ≈ 1,9 m): oś szpuli ok. 9 cm pod wędką, korpus 5 cm, rotor ø 5,5 cm, szpula ø 4,8 cm, korbka 5 cm.
+  // Układ: +y = ku szczytówce, +z = od wędki w dół, ±x = strona korbki.
+  const ZK = .046, CIEM = '#2f343c', SZARY = '#59626c', SREB = '#d3d9de';
+  const tocz = (pr, kol, g2 = gr * .35, n = 28) => bryla3(new THREE.LatheGeometry(pr.map(([rr, y]) => new THREE.Vector2(rr * H, y * H)), n), kol, g2);   // bryła toczona wokół osi y: [promień, y]
+  const elipsa = (sr, kol, g2) => bryla3(siatka((f, h) => { const [w, g, cy, cz] = sr(f), th = h * Math.PI * 2; return [Math.cos(th) * w * H, (cy + Math.sin(th) * g) * H, cz * H]; }, 14, 18, true, true), kol, g2);   // przekroje w płaszczyźnie xy wzdłuż z
+  { const st = bryla3(new THREE.CapsuleGeometry(.0042 * H, .03 * H, 6, 14), CIEM, gr * .3); st.scale.set(1, 1, .55); st.position.set(0, 0, .0125 * H); reel.add(st);   // stopka na korku, dociśnięta dwoma pierścieniami
+    for (const y of [-.017, .017]) { const m = bryla3(new THREE.CylinderGeometry(.0132 * H, .0132 * H, .005 * H, 20), CIEM, gr * .35); m.position.y = y * H; reel.add(m); } }
+  reel.add(elipsa(f => { const e = sm(f); return [lerp(.0034, .0052, e), lerp(.0062, .0085, Math.abs(2 * f - 1) ** 2), lerp(0, -.009, e), lerp(.0125, .038, f)]; }, SZARY, gr * .4));   // nóżka: smukła, lekko odchylona do tyłu
+  const korp = bryla3(new THREE.SphereGeometry(.014 * H, 24, 18), SZARY, gr * .5); korp.scale.set(.82, 1.18, 1.02); korp.position.set(0, -.0135 * H, ZK * H); reel.add(korp);   // korpus z przekładnią
+  { const t = tocz([[0, -.0315], [.0045, -.031], [.0062, -.028], [.0066, -.022]], CIEM); t.position.z = ZK * H; reel.add(t); }   // tylna zaślepka
+  const rotor = new THREE.Group(); rotor.position.z = ZK * H; reel.add(rotor);   // rotor z kabłąkiem obraca się przy kręceniu
+  rotor.add(tocz([[.008, -.0035], [.0128, -.001], [.0142, .004], [.0145, .0105], [.0132, .0112]], CIEM, gr * .4));
+  for (const sx of [-1, 1]) { const ram = bryla3(new THREE.CapsuleGeometry(.0026 * H, .0165 * H, 5, 10), CIEM, gr * .3); ram.scale.z = 1.7; ram.position.set(sx * .0155 * H, .0135 * H, 0); rotor.add(ram);
+    const zaw = bryla3(new THREE.SphereGeometry(.0031 * H, 12, 10), SREB, gr * .25); zaw.position.set(sx * .0165 * H, .0225 * H, 0); rotor.add(zaw); }
+  { const kab = bryla3(new THREE.TorusGeometry(.0165 * H, .0012 * H, 8, 36, Math.PI), SREB, gr * .22); kab.scale.y = 1.12; kab.position.y = .0235 * H; kab.rotation.x = .5; rotor.add(kab); }   // kabłąk ZAMKNIĘTY: drut przechodzi PRZED rantem szpuli od ramienia do ramienia (otwarty byłby odchylony na bok i odsłaniał szpulę)
+  const rolka = new THREE.Object3D(); { const rl = bryla3(new THREE.CylinderGeometry(.0036 * H, .0036 * H, .0042 * H, 16), '#f0c24a', gr * .25); rl.rotation.x = .5; rl.position.set(.0165 * H, .0248 * H, .0012 * H); rotor.add(rl); rolka.position.set(.0168 * H, .0252 * H, .004 * H); rotor.add(rolka); }   // rolka kabłąka: tędy żyłka schodzi ze szpuli
+  { const sp = tocz([[.0126, .0095], [.0129, .0165], [.0116, .0178], [.0104, .0182], [.0104, .0185]], SREB), zy = tocz([[.0104, .0182], [.0112, .021], [.0112, .0262], [.0106, .0288]], '#7bc043', gr * .2), kr = tocz([[.0106, .0286], [.0126, .0294], [.0126, .0306], [.0088, .0318], [.0086, .0318]], SREB, gr * .3), ham = tocz([[.0088, .0314], [.0088, .0336], [.0076, .0348], [0, .035]], CIEM, gr * .3);
+    for (const m of [sp, zy, kr, ham]) { m.position.z = ZK * H; reel.add(m); } }   // szpula: spódnica, żyłka, rant, pokrętło hamulca
+  // korbka (po stronie lewej ręki – strona ustalana niżej): krótka oś z korpusu, ramię w płaszczyźnie obok, gałka na końcu wystaje na zewnątrz
+  const OSK = .024, RK = .0285 * H, GX = .022;   // płaszczyzna ramienia (od środka korpusu), promień korbki, środek pięści na gałce (od ramienia)
+  const korbaOs = new THREE.Group(); korbaOs.position.set(0, -.0125 * H, ZK * H); reel.add(korbaOs);
+  const strKorby = new THREE.Group(); korbaOs.add(strKorby);   // odbijana, gdy lewa ręka jest po drugiej stronie
+  { const tul = tocz([[.0078, .008], [.0062, .0135], [.0046, .016], [.0046, .024]], CIEM, gr * .35, 20); tul.rotation.z = -Math.PI / 2; strKorby.add(tul); }
+  const korbaRam = new THREE.Group(); strKorby.add(korbaRam);
+  { const pia = bryla3(new THREE.CylinderGeometry(.0052 * H, .0052 * H, .0055 * H, 18), SREB, gr * .3); pia.rotation.z = Math.PI / 2; pia.position.x = OSK * H; korbaRam.add(pia);
+    const N = 16, ram = bryla3(siatka((f, h) => { const th = h * Math.PI * 2, w = lerp(.0042, .0032, f); return [(OSK + .004 * sm(f) + Math.cos(th) * .0021) * H, Math.sin(th) * w * H, f * RK]; }, N, 14, true, true), SREB, gr * .3); korbaRam.add(ram); }   // płaskie ramię, lekko odgięte na zewnątrz
+  const galka = new THREE.Object3D(); galka.position.set((OSK + GX) * H, 0, RK); korbaRam.add(galka);   // środek pięści
+  { const g1 = tocz([[.0026, .0255], [.0026, .032], [.0056, .0335], [.0082, .0385], [.0088, .044], [.008, .0495], [.005, .0535], [0, .0545]], CIEM, gr * .3, 20); g1.rotation.z = -Math.PI / 2; g1.position.z = RK; korbaRam.add(g1); }   // gałka: owalna, ok. 4 cm – chwytają ją kciuk i dwa pierwsze palce
   const NSEG = 6, LR = dlWedki, segs = []; let rodzic = new THREE.Bone(); rodzic.position.y = .07 * H; wedka.add(rodzic); segs.push(rodzic);
   for (let i = 1; i <= NSEG; i++) { const b = new THREE.Bone(); b.position.y = LR / NSEG * H; rodzic.add(b); segs.push(b); rodzic = b; }
   // geometria blanku w układzie grupy wędki (oś +y), wagi: liniowo między sąsiednimi kośćmi
   const gB = (() => { const NTb = 8, NUb = 60, poz = [], si = [], sw = [], idx = [];
-    for (let i = 0; i <= NUb; i++) { const f = i / NUb, y = .07 * H + f * LR * H, r = (.0068 - .0042 * f) * H, s = f * NSEG, k = Math.min(NSEG - 1, Math.floor(s)), w = s - k;
+    for (let i = 0; i <= NUb; i++) { const f = i / NUb, y = .07 * H + f * LR * H, r = (.0054 - .0034 * f) * H, s = f * NSEG, k = Math.min(NSEG - 1, Math.floor(s)), w = s - k;
       for (let j = 0; j <= NTb; j++) { const th = j / NTb * Math.PI * 2; poz.push(Math.cos(th) * r, y, Math.sin(th) * r); si.push(k, k + 1, 0, 0); sw.push(1 - w, w, 0, 0); } }
     for (let i = 0; i < NUb; i++) for (let j = 0; j < NTb; j++) { const a = i * (NTb + 1) + j, b = a + NTb + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(poz.map(() => 0).slice(0, poz.length / 3 * 2), 2));
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
   wiazania.push(skora(gB, texKolor('#3b3f48'), segs, gr * .45, wedka));
-  for (let i = 2; i < NSEG; i++) { const pr = bryla3(new THREE.TorusGeometry((.012 - i * .0011) * H, .0022 * H, 6, 14), '#c9ced3', gr * .3); pr.position.set(0, -.02 * H, (.016 - i * .001) * H); segs[i].add(pr); }
+  const przelotki = []; for (let i = 2; i < NSEG; i++) { const pr = bryla3(new THREE.TorusGeometry((.012 - i * .0011) * H, .0022 * H, 6, 14), '#c9ced3', gr * .3); pr.position.set(0, -.02 * H, (.016 - i * .001) * H); segs[i].add(pr); przelotki.push(pr); }
   // przelotka szczytowa: kółko nasadzone na sam czubek blanku, w jego osi (żyłka wychodzi ze szczytówki)
   { const ps = bryla3(new THREE.TorusGeometry(.0042 * H, .0016 * H, 6, 14), '#c9ced3', gr * .3); ps.rotation.x = Math.PI / 2; ps.position.set(0, .002 * H, 0); segs[NSEG].add(ps); }
   // KIWOK (wędka podlodowa): cienka sprężynka przedłużająca szczytówkę, pod ciężarem przynęty ugina się w dół ok. 30–45° (Decathlon),
@@ -1634,23 +1651,20 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const kul = bryla3(new THREE.SphereGeometry(.0055 * H, 10, 8), '#ff5a1f', gr * .2); kul.position.y = LK / NK; koniec.add(kul);   // świecąca końcówka (widać ją na tle śniegu)
     const k2 = new THREE.Object3D(); k2.position.y = LK / NK; koniec.add(k2); koniec = k2; }
   const czubekObj = new THREE.Object3D(); koniec.add(czubekObj);
+  const zylkaW = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * (przelotki.length + 2)), 3)), new THREE.LineBasicMaterial({ color: '#e9efe6' })); zylkaW.frustumCulled = false; zylkaW.layers.set(POSTACIE); wedka.add(zylkaW);
+  const ulozZylke = () => { wedka.updateMatrixWorld(true); const at = zylkaW.geometry.attributes.position; [rolka, ...przelotki, czubekObj].forEach((o, i) => { const q = wedka.worldToLocal(o.getWorldPosition(new THREE.Vector3())); at.setXYZ(i, q.x, q.y, q.z); }); at.needsUpdate = true; };
   // cień kontaktowy
   const cien = new THREE.Mesh(new THREE.CircleGeometry(.2 * H, 24), new THREE.MeshBasicMaterial({ color: '#1e1428', transparent: true, opacity: .4, depthWrite: false }));
   cien.material.userData.jasnosc = .15; cien.rotation.x = -Math.PI / 2; cien.scale.set(1, siedzi ? 1.4 : .7, 1); cien.position.set(0, .004 * H, siedzi ? .1 * H : .02 * H); cien.layers.set(POSTACIE); grupa.add(cien);
   grupa.updateMatrixWorld(true); wiazania.forEach(w => w.wiaz());
-  let stronaKorby = -1; const KD = .03, KB = .042, GX = .03;   // GX: gałka wystaje na zewnątrz ramienia – dłoń krąży OBOK osi korbki, nigdy przez nią
-     // oś korbki: niżej (KD·H) i dalej od korpusu (KB·H) – dłoń na gałce nie ociera o wędkę ani prawą dłoń
-  const laczn = new THREE.Group(); korbaOs.add(laczn); laczn.add(odcinek3(V(0, 0, 0), V(.078, .03, 0), .004 * H, '#3b3f48', gr * .3));   // oś korbki do korpusu kołowrotka (korpus w +x układu korbki)
+  let stronaKorby = 1;
   const ustawKorbe = () => {};
   // korbka ustawiana co klatkę w układzie wędkarza: 7 cm na lewo od korpusu kołowrotka, oś obrotu pozioma (lewo–prawo), jak w kołowrotku spinningowym
   const qTmp = new THREE.Quaternion(), vTmp = new THREE.Vector3();
   const polozKorbe = () => { grupa.updateMatrixWorld(true);
     { const dol = new THREE.Vector3(0, -1, 0).transformDirection(wedka.matrixWorld.clone().invert()); reel.rotation.y = Math.atan2(dol.x, dol.z); reel.updateMatrixWorld(true); }   // kołowrotek wisi pod wędką (obrót wokół osi wędki)
-    const c = korp.getWorldPosition(new THREE.Vector3()), gq = grupa.getWorldQuaternion(new THREE.Quaternion());
-    const strona = Math.sign(grupa.worldToLocal(L.bark.getWorldPosition(new THREE.Vector3())).x - grupa.worldToLocal(c.clone()).x) || 1;   // korbka od strony lewej ręki
-    laczn.rotation.y = strona > 0 ? Math.PI : 0; stronaKorby = strona; galka.position.x = strona * GX * H;   // oś korbki skierowana do korpusu kołowrotka
-    vTmp.set(strona * (.036 + KB) * H, -KD * H, 0).applyQuaternion(gq).multiplyScalar(grupa.getWorldScale(new THREE.Vector3()).x); c.add(vTmp);
-    korbaOs.position.copy(reel.worldToLocal(c)); korbaOs.quaternion.copy(reel.getWorldQuaternion(qTmp).invert().multiply(gq)); korbaOs.updateMatrixWorld(true); };
+    stronaKorby = korp.worldToLocal(L.bark.getWorldPosition(new THREE.Vector3())).x >= 0 ? 1 : -1;   // korbka od strony lewej ręki; oś prostopadła do wędki, jak w prawdziwym kołowrotku
+    strKorby.scale.x = stronaKorby; korbaOs.updateMatrixWorld(true); };
   grupa.traverse(o => { if (o.isMesh) o.renderOrder = kb; });
   // ---- pozy i płynne mieszanie ----
   const POZY = {
@@ -1750,7 +1764,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     if (st.chod) { const k = st.krok ?? 0; const am = .42 * st.chod, wp = st.bezWedki ? 1 : .35; L.bark.rotation.x += am * Math.sin(k); Pr.bark.rotation.x -= am * wp * Math.sin(k); L.lokiec.rotation.x -= st.chod * (.18 - .22 * Math.sin(k)); if (st.bezWedki) Pr.lokiec.rotation.x -= st.chod * (.18 + .22 * Math.sin(k)); }   // ręce w rytmie kroków (przeciwnie do nóg); cele IK nadpisują
     // kręcenie kołowrotkiem (st.korba): korbka obraca się (ok. 1,1 obr./s), lewa dłoń trzyma gałkę – ręka liczona z IK dwóch kości, płynnie wchodzi i schodzi (waga kw)
     kwR += ((st.korba ? 1 : 0) - kwR) * k; kw = sm(kwR); const wK = 2 * Math.PI * (st.obrotyKorby ?? 1.1);   // korbka kręci się tylko, gdy wędkarz kręci (waga kw), inaczej stoi
-    katKorby = dt <= 0 || dt > .5 ? wK * t * kw : katKorby + wK * dt * kw; korbaRam.rotation.x = katKorby;   // kierunek jak przy zwijaniu: górą do przodu (od wędkarza)
+    katKorby = dt <= 0 || dt > .5 ? wK * t * kw : katKorby + wK * dt * kw; korbaRam.rotation.x = katKorby; rotor.rotation.y = katKorby * 2;   // kierunek jak przy zwijaniu: górą do przodu (od wędkarza)
     bezKolizji(Pr, -1);
     // KRĘCENIE: wędka ustawiona w układzie wędkarza (chwyt prawą dłonią po prawej od środka, szczytówka w górę i w prawo), prawa ręka dochodzi do chwytu
     // przez IK, lewa do gałki; łokcie lustrzanie – ręce symetryczne „jak do modlitwy”, bez krzyżowania
@@ -1769,7 +1783,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const d = d0 === true ? new THREE.Vector3(0, 1, 0).applyQuaternion(wedka.getWorldQuaternion(new THREE.Quaternion())) : d0.clone(), qn = R.nadg.getWorldQuaternion(new THREE.Quaternion());
       const x = d.normalize().multiplyScalar(R.sx), y = Math.abs(x.y) < .8 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 1, 0).applyQuaternion(qn); y.addScaledVector(x, -y.dot(x)).normalize();   /* palce w dół, wokół przedmiotu */
       const z = new THREE.Vector3().crossVectors(x, y), qc = qn.clone().invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)));
-      R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qc, R.kw)); if (d0 === true) R.dl.position.set(0, -.03 * H, 0).applyQuaternion(R.dl.quaternion).lerp(new THREE.Vector3(0, -.03 * H, 0), .15); R.dl.updateMatrixWorld(true);   /* dłoń obraca się wokół nadgarstka – nigdy nie odrywa się od ręki */
+      R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qc, R.kw)); if (d0 === true) R.dl.position.set(0, -.016 * H, 0).applyQuaternion(R.dl.quaternion).add(new THREE.Vector3(0, -.014 * H, 0)); R.dl.updateMatrixWorld(true);   /* dłoń obraca się wokół nadgarstka – nigdy nie odrywa się od ręki */
       if (rusz && d0 === true && wedka.parent === R.nadg) { const u1 = R.dl.localToWorld(PIESC.clone()), o = wedka.getWorldPosition(new THREE.Vector3()), v = u1.clone().sub(o);
         const pw = o.add(v.addScaledVector(d, -v.dot(d)).multiplyScalar(R.kw)); wedka.position.copy(R.nadg.worldToLocal(pw)); grupa.updateMatrixWorld(true); } };
     if (!(st.wzdluzP === true)) Pr.dl.position.lerp(new THREE.Vector3(0, -.03 * H, 0), k);
@@ -1784,10 +1798,11 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
         const pole = biegL.clone().sub(dir.clone().multiplyScalar(biegL.dot(dir))).normalize(), E = Sb.clone().addScaledVector(dir, a1 * Math.cos(alfa)).addScaledVector(pole, a1 * Math.sin(alfa));   // łokieć lustrzanie do prawego
         L.bark.quaternion.copy(q0b.clone().slerp(new THREE.Quaternion().setFromUnitVectors(dolV, E.sub(Sb).normalize().applyQuaternion(odw(L.bark))), w)); L.bark.updateMatrixWorld(true);
         const El = L.lokiec.getWorldPosition(new THREE.Vector3()); L.lokiec.quaternion.copy(q0l.clone().slerp(new THREE.Quaternion().setFromUnitVectors(dolV, T.clone().sub(El).normalize().applyQuaternion(odw(L.lokiec))), w)); L.nadg.rotation.x = lerp(-.1, .25, w); L.nadg.updateMatrixWorld(true);
-        if (wolnaL) { const qn = L.nadg.getWorldQuaternion(new THREE.Quaternion()), x = new THREE.Vector3(-stronaKorby * L.sx, 0, 0).applyQuaternion(grupa.getWorldQuaternion(new THREE.Quaternion())), y = new THREE.Vector3(0, 1, 0).applyQuaternion(qn); y.addScaledVector(x, -y.dot(x)).normalize();   // pięść ustawiona wzdłuż gałki, kciukiem do kołowrotka, obrót wokół nadgarstka
-          qL.setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)))), w); L.dl.quaternion.copy(qL); L.dl.position.set(0, -.03 * H, 0).applyQuaternion(qL); L.dl.updateMatrixWorld(true); } };
+        if (wolnaL) { const qn = L.nadg.getWorldQuaternion(new THREE.Quaternion()), x = new THREE.Vector3(-stronaKorby * L.sx, 0, 0).applyQuaternion(reel.getWorldQuaternion(new THREE.Quaternion())), y = new THREE.Vector3(0, 1, 0).applyQuaternion(qn); y.addScaledVector(x, -y.dot(x)).normalize();   // pięść wzdłuż gałki, kciukiem do kołowrotka, obrót wokół nadgarstka
+          { const g = new THREE.Vector3(0, 1, 0), wz = new THREE.Vector3().crossVectors(y, x); x.applyAxisAngle(y, Math.max(-1, Math.min(1, wz.dot(g) * 6)) * KCIUK_W_GORE); }   // dłoń przekręcona o 30°: kciuk wyżej niż mały palec
+          qL.setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3().crossVectors(x, y)))), w); L.dl.quaternion.copy(qL); L.dl.position.set(0, -.016 * H, 0).applyQuaternion(qL).add(new THREE.Vector3(0, -.014 * H, 0)); L.dl.updateMatrixWorld(true); } };
       const wolnaL = !st.ulozL && !st.wzdluzL && !st.kciukL && !st.podRyba, qL = new THREE.Quaternion(); L.dl.position.set(0, -.03 * H, 0);
-      const T = cel.clone(); for (let i = 0; i < 3; i++) { doGalki(T, 1); T.add(cel).sub(L.dl.localToWorld(PIESC.clone())); }   // w gałkę trafia środek pięści, nie nadgarstek
+      const T = cel.clone(); for (let i = 0; i < 3; i++) { doGalki(T, 1); T.add(cel).sub(L.dl.localToWorld(PIESCK.clone())); }   // w gałkę trafia środek pięści, nie nadgarstek
       doGalki(T, kw); }
     else { L.dl.position.set(0, -.03 * H, 0); bezKolizji(L, 1); }
     // dłonie do punktów w świecie (st.celL / st.celP, wagi st.wL / st.wP mieszane płynnie): np. obie dłonie pod rybą, prawa ze szczypcami
@@ -1836,8 +1851,8 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     for (const [R, c] of [[L, st.chwytL ?? (kw > .5 ? .9 : .35)], [Pr, st.chwytP ?? (st.bezWedki ? .35 : .95)]]) { R.cs += (c - R.cs) * k;   // chwyt: 0 luźno … 1 pięść
       R.palce.forEach(([k1, k2], i) => { const o = R === Pr && st.wzdluzP === true ? R.kw * R.cs : 0; k1.rotation.x = lerp(-(.25 + 1.15 * R.cs) - .04 * i * R.cs, -1.02, o); k2.rotation.x = lerp(-(.35 + 1.35 * R.cs), -1.3, o); }); }   // na korku palce owijają uchwyt (o), bez niego zwykła pięść
     // kciuk wzdłuż przedmiotu – lewa dłoń (np. sztyca podbieraka); prawa ustawiona wcześniej, przed korbką – tu tylko ponownie po ułożeniu dłoni
-    L.kw += ((st.wzdluzL ? 1 : 0) - L.kw) * k; L.kciukW(L.kw); wzdluz(L, st.wzdluzL, false); wzdluz(Pr, st.wzdluzP, false);
-    segs.forEach((s, i) => { if (i) s.rotation.x = S.ugiecie * (.06 + i * .045) + drz * .5 * (i / NSEG); });
+    L.kw += ((st.wzdluzL ? 1 : 0) - L.kw) * k; L.kg = (L.kg || 0) + ((!st.wzdluzL && !st.ulozL && !st.kciukL && !st.podRyba ? kw : 0) - (L.kg || 0)) * k; /* przy korbce kciuk leży na górze gałki, nie zwisa */ L.kciukW(L.kw, L.kg); wzdluz(L, st.wzdluzL, false); wzdluz(Pr, st.wzdluzP, false);
+    segs.forEach((s, i) => { if (i) s.rotation.x = S.ugiecie * (.06 + i * .045) + drz * .5 * (i / NSEG); }); ulozZylke();
     const mina = st.mina || 'spokojny', f = ((t + faza) % 2.9) / 2.9, mrug = mina === 'mrug' ? 1 : f > .93 ? Math.sin(Math.PI * (f - .93) / .07) ** 1.5 : 0;   // mrugnięcie ok. 0,2 s, powieka schodzi i wraca płynnie
     oczy.forEach(({ o, zr, pow }) => { pow.rotation.x = lerp(mina === 'zdziwiony' ? -.95 : mina === 'skupiony' ? -.22 : mina === 'usmiech' ? -.4 : -.52, .62, mrug); zr.rotation.set(.04, .26 * Math.sin(t * .35 + faza) - o.rotation.y * .8, 0); });
     brwi.forEach((b, i) => { const s = i ? 1 : -1; b.position.y = (b.userData.y0 + (mina === 'zdziwiony' ? .01 : mina === 'skupiony' ? -.005 : mina === 'usmiech' ? .003 : 0)) * H; b.rotation.z = s * (mina === 'skupiony' ? .2 : mina === 'zdziwiony' ? -.06 : 0); });
