@@ -2830,5 +2830,117 @@
   "autor": "Koaw Nature (iNaturalist)",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/138306505"
+ },
+ "losos_106": {
+  "plik": "ryby/losos_106.jpg",
+  "wycinek": "ryby/losos_106.png",
+  "oryginal": "../../../../tmp/claude-0/-home-user-Wisnia-wedkuje/5445bdb3-1c7d-518a-950e-5f0f222a102f/scratchpad/losos_org/106.jpg",
+  "w": 1280,
+  "h": 540,
+  "bbox": [
+   88,
+   39,
+   1149,
+   429
+  ],
+  "autor": "",
+  "licencja": "domena publiczna",
+  "zrodlo": "Wikimedia Commons"
+ },
+ "losos_107": {
+  "plik": "ryby/losos_107.jpg",
+  "wycinek": "ryby/losos_107.png",
+  "oryginal": "../../../../tmp/claude-0/-home-user-Wisnia-wedkuje/5445bdb3-1c7d-518a-950e-5f0f222a102f/scratchpad/losos_org/107.jpg",
+  "w": 1280,
+  "h": 540,
+  "bbox": [
+   20,
+   69,
+   1182,
+   494
+  ],
+  "autor": "",
+  "licencja": "domena publiczna",
+  "zrodlo": "Wikimedia Commons"
+ },
+ "losos_108": {
+  "plik": "ryby/losos_108.jpg",
+  "wycinek": "ryby/losos_108.png",
+  "oryginal": "../../../../tmp/claude-0/-home-user-Wisnia-wedkuje/5445bdb3-1c7d-518a-950e-5f0f222a102f/scratchpad/losos_org/108.jpg",
+  "w": 1280,
+  "h": 639,
+  "bbox": [
+   93,
+   70,
+   1258,
+   491
+  ],
+  "autor": "",
+  "licencja": "domena publiczna",
+  "zrodlo": "Wikimedia Commons"
+ },
+ "losos_110": {
+  "plik": "ryby/losos_110.jpg",
+  "wycinek": "ryby/losos_110.png",
+  "oryginal": "../../../../tmp/claude-0/-home-user-Wisnia-wedkuje/5445bdb3-1c7d-518a-950e-5f0f222a102f/scratchpad/losos_org/110.jpg",
+  "w": 1280,
+  "h": 465,
+  "bbox": [
+   1,
+   1,
+   1280,
+   411
+  ],
+  "autor": "",
+  "licencja": "domena publiczna",
+  "zrodlo": "Wikimedia Commons"
+ },
+ "losos_113": {
+  "plik": "ryby/losos_113.jpg",
+  "wycinek": "ryby/losos_113.png",
+  "oryginal": "../../../../tmp/claude-0/-home-user-Wisnia-wedkuje/5445bdb3-1c7d-518a-950e-5f0f222a102f/scratchpad/losos_org/113.jpg",
+  "w": 1280,
+  "h": 960,
+  "bbox": [
+   44,
+   264,
+   1224,
+   615
+  ],
+  "autor": "",
+  "licencja": "domena publiczna",
+  "zrodlo": "Wikimedia Commons"
+ },
+ "losos_115": {
+  "plik": "ryby/losos_115.jpg",
+  "wycinek": "ryby/losos_115.png",
+  "oryginal": "../../../../tmp/claude-0/-home-user-Wisnia-wedkuje/5445bdb3-1c7d-518a-950e-5f0f222a102f/scratchpad/losos_org/115.jpg",
+  "w": 1280,
+  "h": 819,
+  "bbox": [
+   138,
+   262,
+   1115,
+   572
+  ],
+  "autor": "",
+  "licencja": "domena publiczna",
+  "zrodlo": "Wikimedia Commons"
+ },
+ "losos_116": {
+  "plik": "ryby/losos_116.jpg",
+  "wycinek": "ryby/losos_116.png",
+  "oryginal": "../../../../tmp/claude-0/-home-user-Wisnia-wedkuje/5445bdb3-1c7d-518a-950e-5f0f222a102f/scratchpad/losos_org/116.jpg",
+  "w": 1280,
+  "h": 645,
+  "bbox": [
+   88,
+   96,
+   1203,
+   491
+  ],
+  "autor": "",
+  "licencja": "domena publiczna",
+  "zrodlo": "Wikimedia Commons"
  }
 }

@@ -205,11 +205,11 @@ const ryba3d = (gat, wys, o = {}) => { const g = stworzRybe3D(gat, { wys }); con
     pysk: () => { b.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3(A.pysk[0], A.pysk[1], 0)); } }; return b; };
 const gat3d = gat => (wys, o) => ryba3d(gat, wys, o);
 const leszcz3d = gat3d('leszcz'), karp3d = gat3d('karp'), lin3d = gat3d('lin'), karas3d = gat3d('karas'), klen3d = gat3d('klen'),
-  wzdrega3d = gat3d('wzdrega'), bolen3d = gat3d('bolen'), brzana3d = gat3d('brzana'), pstrag3d = gat3d('pstrag'), sum3d = gat3d('sum');
+  wzdrega3d = gat3d('wzdrega'), bolen3d = gat3d('bolen'), brzana3d = gat3d('brzana'), pstrag3d = gat3d('pstrag'), sum3d = gat3d('sum'), losos3d = gat3d('losos');
 const wedkarz = (wys, o = {}) => { const g = stworzWedkarza({ wys, zima: o.zima, siedzi: o.siedzi }); const b = owin(g, 1);
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // wędkarz 3D (bryła) – to samo API co wedkarz()
-const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi, dlWedki: o.dlWedki, kiwok: o.kiwok, czapka: o.czapka }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
+const wedkarz3d = (wys, o = {}) => { const g = stworzWedkarza3D({ wys, zima: o.zima, siedzi: o.siedzi, dlWedki: o.dlWedki, kiwok: o.kiwok, czapka: o.czapka, badacz: o.badacz }); const b = owin(g, 1); if (o.kierunek !== undefined) { b.userData.kierunek = o.kierunek; b.userData.pion = false; }   // o.kierunek: stały obrót (rad), przodem w stronę wody
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, glowa: g.userData.wedkarz.glowa, miednica: g.userData.wedkarz.miednica, klatka: g.userData.wedkarz.klatka, lewa: g.userData.wedkarz.lewa, wedkaUchwyt: g.userData.wedkarz.wedkaUchwyt, prawa: g.userData.wedkarz.prawa, st: o.st || {} }; return b; };
 // dowolny asset 2D (sprzęt, przynęta na planszy) jako element sceny zwrócony do kamery, z własną animacją części
 const element = (g, st = {}) => { const b = owin(g, 1); b.userData.animuj = t => (g.userData.sprzet || g.userData.przyneta)?.anim(t, st); return b; };
@@ -1327,7 +1327,7 @@ export function uruchom(cfg) {
 }
 
 export { bezRoslin };
-export { przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, wedkarz, wedkarz3d,
+export { przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, losos3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };

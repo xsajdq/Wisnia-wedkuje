@@ -1312,12 +1312,16 @@ function rurka(p0, dl, r, wagi, NT = 18, NU = 26) {
   g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 const przejscie = (d, a, b) => sm((d - a) / (b - a));
-function teksturaTulowia3(zima, H, y0, y1) {
+function teksturaTulowia3(zima, H, y0, y1, badacz = false) {
   const W = 1024, Hc = 512, cv = document.createElement('canvas'); cv.width = W; cv.height = Hc; const g = cv.getContext('2d');
   const Y = y => (1 - (y - y0) / (y1 - y0)) * Hc, U = u => u * W;   // u: obwód (przód = .25), y: wysokość w ułamkach H
   const krata = (x0, x1, ya, yb, k1, k2) => { g.fillStyle = k1; g.fillRect(x0, ya, x1 - x0, yb - ya); g.strokeStyle = k2; g.lineWidth = 7;
     for (let x = x0; x < x1; x += 30) { g.beginPath(); g.moveTo(x, ya); g.lineTo(x, yb); g.stroke(); } for (let y = ya; y < yb; y += 30) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); } };
-  if (zima) {
+  if (badacz) {   // badacz (RN05, lata 50.): jasna koszula khaki z dwiema kieszeniami na piersi, bez kamizelki
+    g.fillStyle = '#d8d0b2'; g.fillRect(0, 0, W, Hc);
+    g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(U(.25), Y(.53)); g.lineTo(U(.25), Y(.78)); g.stroke();
+    for (const u of [.17, .29]) { g.fillStyle = '#c4bb98'; g.fillRect(U(u), Y(.72), 52, Y(.66) - Y(.72)); g.strokeRect(U(u), Y(.72), 52, Y(.66) - Y(.72)); }
+  } else if (zima) {
     g.fillStyle = '#c63a28'; g.fillRect(0, 0, W, Hc);
     for (let y = .6; y < .76; y += .028) { g.strokeStyle = 'rgba(80,10,10,.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, Y(y)); g.lineTo(W, Y(y)); g.stroke(); }
     g.fillStyle = '#d8dde0'; g.fillRect(0, Y(.66), W, 12);
@@ -1339,10 +1343,10 @@ function teksturaTulowia3(zima, H, y0, y1) {
     g.fillStyle = '#9e2b24'; g.beginPath(); g.moveTo(U(.19), Y(.785)); g.lineTo(U(.25), Y(.745)); g.lineTo(U(.31), Y(.785)); g.lineTo(U(.31), Y(.795)); g.lineTo(U(.19), Y(.795)); g.closePath(); g.fill(); g.stroke();
   }
   // wodery od pasa w dół + pas (klamra z przodu)
-  g.fillStyle = '#5f6b3c'; g.fillRect(0, Y(.53), W, Hc - Y(.53));
+  g.fillStyle = badacz ? '#4a4d55' : '#5f6b3c'; g.fillRect(0, Y(.53), W, Hc - Y(.53));
   g.fillStyle = '#3a2e22'; g.fillRect(0, Y(.535), W, Y(.515) - Y(.535)); g.fillStyle = '#c9b06a'; g.fillRect(U(.25) - 16, Y(.538), 32, Y(.512) - Y(.538));
   g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(U(.25) - 16, Y(.538), 32, Y(.512) - Y(.538));
-  if (!zima) {   // naszywka z owczej skóry z muchami (lewa pierś) i szczypce w dolnej kieszeni
+  if (!zima && !badacz) {   // naszywka z owczej skóry z muchami (lewa pierś) i szczypce w dolnej kieszeni
     g.fillStyle = '#efe6cf'; g.beginPath(); g.roundRect(U(.165), Y(.745), 64, Y(.715) - Y(.745), 8); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
     for (const [dx, k] of [[14, '#d0452a'], [32, '#e8b83a'], [50, '#4a7ab8']]) { g.fillStyle = k; g.beginPath(); g.ellipse(U(.165) + dx, Y(.73), 5, 9, .5, 0, 7); g.fill(); g.strokeStyle = '#333'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(U(.165) + dx, Y(.73) + 8); g.lineTo(U(.165) + dx + 4, Y(.73) + 14); g.stroke(); }
     g.fillStyle = '#9aa2a8'; g.fillRect(U(.3) + 30, Y(.645), 8, 26); g.fillRect(U(.3) + 42, Y(.645), 8, 26); g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(U(.3) + 30, Y(.645), 8, 26); g.strokeRect(U(.3) + 42, Y(.645), 8, 26);
@@ -1365,7 +1369,8 @@ function teksturaKonczyny(kol, kolCiemny, krata, mankiet) {
   if (mankiet) { g.fillStyle = mankiet; g.fillRect(0, 232, 128, 24); g.fillStyle = INK; g.fillRect(0, 230, 128, 3); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWedki = .62, kiwok = false, czapka = null } = {}) {   // czapka: 'mikolaj' – czapka Mikołaja zamiast czapki z daszkiem / z pomponem   // kiwok: sygnalizator brań na szczytówce wędki podlodowej   // dlWedki: długość blanku (× wzrost); podlodowa ok. .3
+export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWedki = .62, kiwok = false, czapka = null, badacz = false } = {}) {   // badacz: postać naukowca (RN05) – jasna koszula, ciemne spodnie, szara czapka
+    // czapka: 'mikolaj' – czapka Mikołaja zamiast czapki z daszkiem / z pomponem   // kiwok: sygnalizator brań na szczytówce wędki podlodowej   // dlWedki: długość blanku (× wzrost); podlodowa ok. .3
   // Proporcje kreskówki (ułamki wzrostu H): głowa ok. 23% (środek .865, r .118), barki .75, talia .59, biodra/krocze .46,
   // kolana .26, kostki .055; ramiona szerokości ok. 2,6 głowy; dłonie sięgają połowy uda.
   // Tułów = jedna powierzchnia z przekrojów (biodra → talia → klatka → barki → szyja), kończyny i wędka = ciągłe rurki na kościach.
@@ -1394,10 +1399,10 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   { const c = pz.length / 3; pz.push(0, (siedzi ? y0 - .1 : y0) * H - .01 * H, 0); uvT.push(.5, 0); siT.push(0, 0, 0, 0); swT.push(1, 0, 0, 0); for (let j = 0; j < NT; j++) idT.push(j + 1, j, c); }
   const gT = new THREE.BufferGeometry(); gT.setAttribute('position', new THREE.Float32BufferAttribute(pz, 3)); gT.setAttribute('uv', new THREE.Float32BufferAttribute(uvT, 2));
   gT.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(siT, 4)); gT.setAttribute('skinWeight', new THREE.Float32BufferAttribute(swT, 4)); gT.setIndex(idT); gT.computeVertexNormals();
-  const texT = teksturaTulowia3(zima, H, y0 + .07, y1 + .07); texT.offset.x = -.0; // przód tekstury = u .25 = kierunek +z (th = π/2)
+  const texT = teksturaTulowia3(zima, H, y0 + .07, y1 + .07, badacz); texT.offset.x = -.0; // przód tekstury = u .25 = kierunek +z (th = π/2)
   const tulow = skora(gT, texT, [miednica, kregoslup, klatka], gr, grupa);
   // ---- nogi: biodro → kolano → kostka, ciągłe rurki (wodery), buty na kostkach ----
-  const texN = teksturaKonczyny('#5f6b3c', '#4c5730', false, null), nogi = [], wiazania = [tulow];
+  const texN = badacz ? teksturaKonczyny('#4a4d55', '#3a3c44', false, null) : teksturaKonczyny('#5f6b3c', '#4c5730', false, null), nogi = [], wiazania = [tulow];
   for (const sx of [-1, 1]) {
     const biodro = kosc(miednica, sx * .058, -.02), kolano = kosc(biodro, 0, -.17), kostka = kosc(kolano, 0, -.165);
     const p0 = new THREE.Vector3(sx * .058 * H, (YM - .02) * H, 0), Ld = .335 * H;
@@ -1451,8 +1456,8 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const ot = G(bryla3(new THREE.TorusGeometry((RG + .004) * H, .02 * H, 8, 28), '#f4efe2', gr), 0, .055, 0); ot.rotation.x = Math.PI / 2; ot.scale.set(GA / RG + .04, GC / RG + .05, 1);
     G(kula(.04, '#f4efe2'), 0, .19, 0);
     const sz = bryla3(new THREE.TorusGeometry(.06 * H, .026 * H, 10, 24), '#f4efe2', gr); sz.rotation.x = Math.PI / 2; sz.position.y = .105 * H; klatka.add(sz); }
-  else { const c = G(bryla3(new THREE.SphereGeometry((RG + .008) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), '#3d6b35', gr), 0, .05, -.004); c.scale.set(GA / RG + .04, .7, GC / RG + .05);
-    const daszek = G(bryla3(new THREE.CylinderGeometry(.09 * H, .09 * H, .013 * H, 28, 1, false, -Math.PI / 2, Math.PI), '#335a2c', gr), 0, .058, .085); daszek.scale.set(1.05, 1, 1.45); daszek.rotation.x = .06;
+  else { const c = G(bryla3(new THREE.SphereGeometry((RG + .008) * H, 28, 14, 0, Math.PI * 2, 0, Math.PI * .5), badacz ? '#6c6a62' : '#3d6b35', gr), 0, .05, -.004); c.scale.set(GA / RG + .04, .7, GC / RG + .05);
+    const daszek = G(bryla3(new THREE.CylinderGeometry(.09 * H, .09 * H, .013 * H, 28, 1, false, -Math.PI / 2, Math.PI), badacz ? '#5a5850' : '#335a2c', gr), 0, .058, .085); daszek.scale.set(1.05, 1, 1.45); daszek.rotation.x = .06;
     const cv = document.createElement('canvas'); cv.width = 64; cv.height = 40; const g = cv.getContext('2d'); g.fillStyle = '#f4efe2'; g.beginPath(); g.ellipse(32, 20, 30, 18, 0, 0, 7); g.fill();
     g.fillStyle = '#e2902a'; g.beginPath(); g.ellipse(28, 20, 16, 8, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(42, 20); g.lineTo(54, 12); g.lineTo(54, 28); g.fill();
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
@@ -1463,7 +1468,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const hak = new THREE.Mesh(new THREE.TorusGeometry(.006 * H, .0012 * H, 5, 10, Math.PI), matPostaci(texKolor('#9aa2a8'))); hak.position.set(.016 * H, -.004 * H, 0); hak.layers.set(POSTACIE); mu.add(hak); }
     const nasz = G(new THREE.Mesh(new THREE.PlaneGeometry(.058 * H, .036 * H), matPostaci(t, { transparent: true, alphaTest: .3 })), 0, .095, .098); nasz.layers.set(POSTACIE); nasz.rotation.x = -.55; }
   // ---- ręce: bark → łokieć → nadgarstek jedną rurką (rękaw z kratą, mankiet), rękawica z kciukiem na nadgarstku ----
-  const texR = teksturaKonczyny(zima ? '#c63a28' : '#b8352c', null, !zima, zima ? '#f4efe2' : '#9e2b24');
+  const texR = badacz ? teksturaKonczyny('#d8d0b2', null, false, '#c4bb98') : teksturaKonczyny(zima ? '#c63a28' : '#b8352c', null, !zima, zima ? '#f4efe2' : '#9e2b24');
   const reka = sx => {
     const bark = kosc(klatka, sx * .145, .055), lokiec = kosc(bark, 0, -.125), nadg = kosc(lokiec, 0, -.115);
     const p0 = new THREE.Vector3(sx * .145 * H, (YM + .21 + .055) * H, 0), Lr = .24 * H;
@@ -1817,6 +1822,13 @@ Object.assign(GATUNKI_KARP, {
     pysk: 'koncowy', pyskDl: .17, szer: .46, luska: 4.6, luskiN: 120, luskiT: 55, luskaA: .35, grzbiet: '#5a3a26', bok: '#bb8448', brzuch: '#e4cb78', polysk: 'rgba(255,230,170,.2)',
     teczowka: '#d8b060', pletwy: ['#a87430', '#c89044'], czerwone: ['#b88440', '#d4a052'], kolPiers: ['#c89450', '#a87a3a'], kolOgon: ['#a86c24', '#c48c3c', '#7a5422'], linia: .5, glowa: .765,
     grzbietowa: [.46, .59, .13], odbytowa: [.14, .24, .1], brzuszne: .5, piersiowa: .76, oko: [.914, .36, .019], ogon: 'pstrag', ogonWys: .32, ogonDl: .2, tluszczowa: .107, wzor: 'pstrag' },
+  // łosoś coho (Oncorhynchus kisutch) w barwach godowych (RN05): ciemnozielony grzbiet i głowa, czerwone boki, drobne czarne plamki na grzbiecie
+  // i górnym płacie ogona (Wikipedia „Coho salmon”). Obrys i płetwy: średnia z 7 prostych widoków z boku (assets/ryby/losos_1xx.png).
+  losos: { glowaP: 1.9, cetkiG: 10, kolGrzb: ['#3e4a3a', '#58604a'], kolTluszcz: '#4a5240', pletwyZ: { G: [[0.4533,0.1517],[0.4483,0.1578],[0.4429,0.1638],[0.4371,0.1696],[0.4317,0.1755],[0.4267,0.1817],[0.4209,0.1875],[0.4151,0.1933],[0.4093,0.1991],[0.4034,0.2049],[0.3972,0.2095],[0.3905,0.2133],[0.3837,0.2167],[0.3755,0.2167],[0.3676,0.2159],[0.3613,0.2113],[0.3567,0.205],[0.352,0.1987],[0.3474,0.1924],[0.3428,0.1861],[0.3382,0.1798],[0.3324,0.174],[0.3277,0.1677],[0.3231,0.1614],[0.3185,0.1551],[0.3138,0.1488],[0.3117,0.1415],[0.3117,0.1333]], O: [[0.2033,-0.1083],[0.2015,-0.1168],[0.195,-0.1233],[0.1878,-0.1283],[0.1805,-0.1328],[0.1735,-0.1382],[0.1664,-0.1433],[0.1592,-0.1483],[0.152,-0.153],[0.1445,-0.1572],[0.137,-0.1614],[0.1292,-0.165],[0.1214,-0.1683],[0.1122,-0.1683],[0.1036,-0.1667],[0.0994,-0.1594],[0.0964,-0.1514],[0.0933,-0.1434],[0.09,-0.1356],[0.0863,-0.1279],[0.0821,-0.1204],[0.0783,-0.1128],[0.0749,-0.1049],[0.07,-0.0978],[0.0666,-0.0899],[0.0624,-0.0824],[0.06,-0.0742],[0.06,-0.065]], B: [[0.4033,-0.1417],[0.4011,-0.1472],[0.3977,-0.1523],[0.3931,-0.1567],[0.3881,-0.1602],[0.3835,-0.1648],[0.3785,-0.1682],[0.3735,-0.1717],[0.3684,-0.175],[0.3633,-0.1783],[0.3583,-0.1817],[0.3532,-0.1851],[0.3481,-0.1883],[0.3426,-0.1907],[0.3371,-0.1929],[0.3308,-0.1933],[0.325,-0.1917],[0.32,-0.1883],[0.3167,-0.1832],[0.3155,-0.1772],[0.3167,-0.1716],[0.3177,-0.1656],[0.32,-0.1601],[0.3233,-0.155],[0.3267,-0.1499],[0.33,-0.1449],[0.3317,-0.1391],[0.3333,-0.1333]], T: [[-0.0067,0.0517],[-0.0313,0.0567],[-0.0538,0.0667],[-0.0755,0.0788],[-0.0968,0.0917],[-0.1186,0.1036],[-0.1404,0.1154],[-0.1637,0.1237],[-0.1891,0.1267],[-0.195,0.1039],[-0.1895,0.0795],[-0.1817,0.0561],[-0.175,0.0322],[-0.17,0.0075],[-0.17,-0.0178],[-0.1743,-0.0427],[-0.18,-0.067],[-0.1867,-0.0909],[-0.195,-0.1142],[-0.184,-0.1343],[-0.159,-0.1383],[-0.1364,-0.1283],[-0.1147,-0.1164],[-0.0934,-0.1033],[-0.0726,-0.0892],[-0.0517,-0.0751],[-0.0304,-0.0621],[-0.0067,-0.055]] },
+    obrysZ: 'losos_106+losos_107+losos_108+losos_110+losos_113+losos_115+losos_116', obrys: [[0.051,0.065,0.08,0.092,0.103,0.113,0.124,0.134,0.142,0.145,0.145,0.143,0.14,0.136,0.129,0.119,0.107,0.093,0.076,0.063,0.044,0.028,0.005], [-0.051,-0.056,-0.07,-0.085,-0.101,-0.113,-0.123,-0.129,-0.134,-0.137,-0.137,-0.136,-0.133,-0.128,-0.122,-0.114,-0.102,-0.09,-0.075,-0.062,-0.043,-0.025,-0.005]],
+    pysk: 'koncowy', pyskDl: .2, szer: .46, luska: 4.6, luskiN: 120, luskiT: 55, luskaA: .25, grzbiet: '#2f3d34', bok: '#9e2638', brzuch: '#8a7a7a', polysk: 'rgba(255,200,200,.18)',
+    teczowka: '#c9b27a', pletwy: ['#4a4a3c', '#6a5a4a'], czerwone: ['#7a3a34', '#5a3a30'], kolPiers: ['#8a5a4a', '#6a4a3c'], kolOgon: ['#3c4434', '#5a4e40', '#2c3a2c'], linia: .5, glowa: .765,
+    grzbietowa: [.46, .59, .13], odbytowa: [.14, .24, .1], brzuszne: .5, piersiowa: .76, oko: [.914, .36, .019], ogon: 'pstrag', ogonWys: .32, ogonDl: .2, tluszczowa: .107, wzor: 'losos' },
   sum: { dlWys: 3.4, szer: .5, glowaSzer: .75, pletwyZ: { T: [[-0.0067,0.0533],[-0.0184,0.0517],[-0.0302,0.05],[-0.042,0.0483],[-0.0544,0.0483],[-0.0662,0.0467],[-0.078,0.0483],[-0.0898,0.0467],[-0.1015,0.045],[-0.1126,0.0417],[-0.1226,0.0357],[-0.1283,0.0256],[-0.1317,0.0146],[-0.135,0.0035],[-0.1367,-0.0083],[-0.1333,-0.0194],[-0.1283,-0.0298],[-0.1182,-0.0351],[-0.1065,-0.0365],[-0.0957,-0.0324],[-0.0842,-0.03],[-0.0725,-0.0317],[-0.061,-0.034],[-0.0503,-0.0383],[-0.0394,-0.0422],[-0.0292,-0.0475],[-0.0184,-0.0516],[-0.0067,-0.0533]] },
     obrysZ: '064+106+117+132+sum_kamienie+sum_trawa+sum_trawa_ciemny+sum_zwir+sum_przyneta', obrys: [[0.049,0.059,0.067,0.076,0.085,0.093,0.101,0.107,0.112,0.115,0.118,0.119,0.119,0.118,0.115,0.11,0.102,0.087,0.076,0.067,0.052,0.034,0.007], [-0.049,-0.059,-0.063,-0.066,-0.068,-0.068,-0.065,-0.061,-0.056,-0.053,-0.053,-0.057,-0.063,-0.07,-0.075,-0.076,-0.069,-0.061,-0.056,-0.049,-0.037,-0.024,-0.007]],
     pysk: 'szeroki', luska: 0, grzbiet: '#26281f', bok: '#56563f', brzuch: '#d6d1bb', polysk: 'rgba(255,255,255,0)', teczowka: '#b8a870',
@@ -1850,6 +1862,10 @@ function teksturaKarp(c, gat) {
     for (let i = 0; i < 14; i++) { const x = X(.14 + los() * (gl - .16)), y = Y(.4 + los() * .2), r = 5 + los() * 3;
       g.fillStyle = 'rgba(240,226,200,.85)'; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); g.fillStyle = '#b8402a'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
     for (let i = 0; i < 22; i++) { const x = X(gl + .02 + los() * .09), y = Y(.18 + los() * .4), r = 6 + los() * 5; g.fillStyle = 'rgba(48,30,24,.85)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }
+  if (c.wzor === 'losos') {   // ciemny grzbiet z drobnymi czarnymi plamkami, czerwony pas na boku, jaśniejszy brzuch
+    g.fillStyle = lg(g, 0, 0, 0, Y(1), [[0, 'rgba(32,46,38,.95)'], [.3, 'rgba(48,60,48,.7)'], [.42, 'rgba(184,48,58,0)'], [.72, 'rgba(184,48,58,0)'], [.86, 'rgba(120,60,60,.35)'], [1, 'rgba(90,60,60,.5)']]); g.fillRect(0, 0, X(gl + .01), H);
+    for (let i = 0; i < 160; i++) { const x = X(.04 + los() * (gl - .02)), y = Y(.04 + Math.pow(los(), 1.6) * .3), r = 3 + los() * 4; g.fillStyle = 'rgba(20,24,20,.85)'; g.beginPath(); g.ellipse(x, y, r, r * .8, 0, 0, 7); g.fill(); }
+    for (let k = 0; k < 2; k++) { g.fillStyle = lg(g, 0, 0, 0, Y(1), [[0, 'rgba(26,40,34,.97)'], [.4, 'rgba(38,54,44,.92)'], [.66, 'rgba(90,92,80,.8)'], [1, 'rgba(150,146,134,.7)']]); g.fillRect(X(gl + .005) - (k ? 0 : 30), 0, W, H); } }   // głowa: ciemnozielona u góry, jaśniejsza ku gardłu (bez ostrej granicy)
   if (c.linia != null && c.wzor !== 'sum') { g.setLineDash([12, 9]); g.strokeStyle = 'rgba(30,40,45,.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(X(.02), Y(.5)); g.bezierCurveTo(X(.3), Y(.5 + (c.linia - .5) * 1.4 + .08), X(.6), Y(.5 + (c.linia - .5) * 1.4 + .08), X(gl - .01), Y(.42)); g.stroke(); g.setLineDash([]); }
   if (c.wzor === 'sum') { g.strokeStyle = 'rgba(200,200,170,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(X(.02), Y(.5)); g.bezierCurveTo(X(.3), Y(.48), X(.6), Y(.46), X(gl), Y(.42)); g.stroke(); }
   // głowa: bez łusek, ciemniejsza u góry, pokrywa skrzelowa, przedpokrywa, rumieniec, nozdrze, pysk
@@ -2032,5 +2048,5 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);
 export const stworzUkleje3D = o => stworzKarpiowata3D('ukleja', o);
 // kolejne gatunki: stworzRybe3D('leszcz' | 'karp' | 'lin' | 'karas' | 'klen' | 'wzdrega' | 'bolen' | 'brzana' | 'pstrag' | 'sum', { wys })
-export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum'];
+export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos'];
 export const stworzRybe3D = (gat, o) => stworzKarpiowata3D(gat, o);

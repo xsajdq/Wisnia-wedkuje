@@ -22,7 +22,7 @@
 import * as THREE from 'three';
 import { stworzRybe3D } from './postacie.js';
 const NAZWY = { leszcz: ['Leszcz', 'Abramis brama'], karp: ['Karp', 'Cyprinus carpio'], lin: ['Lin', 'Tinca tinca'], karas: ['Karaś pospolity', 'Carassius carassius'], klen: ['Kleń', 'Squalius cephalus'],
-  wzdrega: ['Wzdręga', 'Scardinius erythrophthalmus'], bolen: ['Boleń', 'Leuciscus aspius'], brzana: ['Brzana', 'Barbus barbus'], pstrag: ['Pstrąg potokowy', 'Salmo trutta'], sum: ['Sum', 'Silurus glanis'], ploc: ['Płoć', 'Rutilus rutilus'], ukleja: ['Ukleja', 'Alburnus alburnus'] };
+  wzdrega: ['Wzdręga', 'Scardinius erythrophthalmus'], bolen: ['Boleń', 'Leuciscus aspius'], brzana: ['Brzana', 'Barbus barbus'], pstrag: ['Pstrąg potokowy', 'Salmo trutta'], sum: ['Sum', 'Silurus glanis'], ploc: ['Płoć', 'Rutilus rutilus'], ukleja: ['Ukleja', 'Alburnus alburnus'], losos: ['Łosoś coho', 'Oncorhynchus kisutch'] };
 const gat = new URLSearchParams(location.search).get('gat') || 'leszcz';
 document.getElementById('h').innerHTML = `${NAZWY[gat][0]} <small>${NAZWY[gat][1]}</small>`;
 const W = 1920, H = 1080, r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; r.autoClear = false; r.setClearColor(0x000000, 0); r.setScissorTest(true); document.body.prepend(r.domElement);
