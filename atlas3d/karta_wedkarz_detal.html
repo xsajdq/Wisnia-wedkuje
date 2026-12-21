@@ -11,16 +11,20 @@ import * as THREE from 'three';
 const v = new URLSearchParams(location.search).get('v') || '2'; let z = 5; Math.random = () => (z = z * 16807 % 2147483647) / 2147483647;
 const { stworzWedkarza3D } = await import(v === '1' ? './wzory/wedkarz_v1/postacie_v1.js' : './postacie.js');
 const W = 1920, H = 1080, r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; document.body.prepend(r.domElement);
-const S = 1.9, opt = v === 'badacz' ? { badacz: true } : v === 'zima' ? { zima: true } : v === 'mikolaj' ? { zima: true, czapka: 'mikolaj' } : {};
+const S = 1.9, opt = v.endsWith('badacz') ? { badacz: true } : v.endsWith('zima') ? { zima: true } : v === 'mikolaj' ? { zima: true, czapka: 'mikolaj' } : {};
 const kad = []; let html = '';
 const kadr = (x, y, w, h, podpis, st, cel, odl, kat, gora = 0) => { const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#dcecff', '#a08a68', 1.15)); const sun = new THREE.DirectionalLight('#fff3e0', 2.8); sun.position.set(1.2, 3.4, 4); sc.add(sun);
   const g = stworzWedkarza3D({ wys: S, ...opt }); sc.add(g); const cam = new THREE.PerspectiveCamera(20, w / h, .05, 60); cam.layers.enableAll();
   html += `<div class="t" style="left:${x + 10}px;top:${y + 10}px">${podpis}</div>`; kad.push({ sc, g, cam, st, cel, odl, kat, gora, x, y, w, h }); };
 const GL = u => u.glowa.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .02, .02));
+const RECE = new URLSearchParams(location.search).get('rece');
+const PD = u => u.prawa.dl.getWorldPosition(new THREE.Vector3()), LD = u => u.lewa.dl.getWorldPosition(new THREE.Vector3());
+if (RECE) for (let i = 0; i < 5; i++) { kadr(i * 384, 0, 384, 540, 'prawa ' + i, { korba: true, wzdluzP: true }, PD, 1.0, -1.2 + i * .75, i === 4 ? .6 : .1); kadr(i * 384, 540, 384, 540, 'lewa ' + i, i < 3 ? { korba: true, wzdluzP: true } : { bezWedki: true }, LD, 1.0, -1.2 + i * .75, .1); }
+else {
 kadr(0, 0, 384, 560, 'przód', {}, GL, 2.3, 0); kadr(384, 0, 384, 560, '3/4', {}, GL, 2.3, .7); kadr(768, 0, 384, 560, 'bok', {}, GL, 2.3, 1.57); kadr(1152, 0, 384, 560, 'tył', {}, GL, 2.3, 2.7); kadr(1536, 0, 384, 560, 'uśmiech', { mina: 'usmiech' }, GL, 2.0, -.5, .12);
-const CI = () => new THREE.Vector3(0, .9, 0);
+var CI = () => new THREE.Vector3(0, .9, 0);
 kadr(0, 560, 340, 520, 'sylwetka', { bezWedki: true }, CI, 6.3, 0); kadr(340, 560, 300, 520, '3/4', { bezWedki: true }, CI, 6.3, .7); kadr(640, 560, 300, 520, 'bok', { bezWedki: true }, CI, 6.3, 1.57);
-kadr(940, 560, 360, 520, 'dłoń i kołowrotek', { korba: true, wzdluzP: true }, u => u.prawa.dl.getWorldPosition(new THREE.Vector3()), 1.7, .15); kadr(1300, 560, 310, 520, 'kręci', { korba: true, wzdluzP: true, mina: 'skupiony' }, () => new THREE.Vector3(0, 1.25, 0), 4.4, .35); kadr(1610, 560, 310, 520, 'buty', { bezWedki: true }, () => new THREE.Vector3(0, .17, .05), 1.9, .6, .3);
+kadr(940, 560, 360, 520, 'dłoń i kołowrotek', { korba: true, wzdluzP: true }, u => u.prawa.dl.getWorldPosition(new THREE.Vector3()), 1.7, .15); kadr(1300, 560, 310, 520, 'kręci', { korba: true, wzdluzP: true, mina: 'skupiony' }, () => new THREE.Vector3(0, 1.25, 0), 4.4, .35); kadr(1610, 560, 310, 520, 'buty', { bezWedki: true }, () => new THREE.Vector3(0, .17, .05), 1.9, .6, .3); }
 document.getElementById('ui').innerHTML = html;
 window.klatka = t => { r.setScissorTest(true); for (const k of kad) { const u = k.g.userData.wedkarz; for (let i = 0; i < 12; i++) u.anim(t - 6 + i * .5, k.st); u.anim(t, k.st); k.g.updateMatrixWorld(true); const c = k.cel(u);
   k.cam.position.set(c.x + Math.sin(k.kat) * k.odl, c.y + k.gora * k.odl, c.z + Math.cos(k.kat) * k.odl); k.cam.lookAt(c); r.setViewport(k.x, H - k.y - k.h, k.w, k.h); r.setScissor(k.x, H - k.y - k.h, k.w, k.h); r.render(k.sc, k.cam); } };
