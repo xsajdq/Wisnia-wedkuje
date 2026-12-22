@@ -1,0 +1,1096 @@
+{
+ "words": [
+  {
+   "text": "Ta",
+   "type": "word",
+   "start": 0.144,
+   "end": 0.16
+  },
+  {
+   "text": "ryba",
+   "type": "word",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "text": "ma",
+   "type": "word",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "text": "na",
+   "type": "word",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "text": "brzuchu",
+   "type": "word",
+   "start": 0.72,
+   "end": 1.0
+  },
+  {
+   "text": "przyssawkę!",
+   "type": "word",
+   "start": 1.04,
+   "end": 1.84
+  },
+  {
+   "text": "Trzyma",
+   "type": "word",
+   "start": 2.16,
+   "end": 2.4
+  },
+  {
+   "text": "się",
+   "type": "word",
+   "start": 2.48,
+   "end": 2.613
+  },
+  {
+   "text": "nią",
+   "type": "word",
+   "start": 2.667,
+   "end": 2.72
+  },
+  {
+   "text": "kamieni,",
+   "type": "word",
+   "start": 2.8,
+   "end": 3.253
+  },
+  {
+   "text": "żeby",
+   "type": "word",
+   "start": 3.307,
+   "end": 3.4
+  },
+  {
+   "text": "nie",
+   "type": "word",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "text": "porwały",
+   "type": "word",
+   "start": 3.6,
+   "end": 3.92
+  },
+  {
+   "text": "jej",
+   "type": "word",
+   "start": 4.04,
+   "end": 4.16
+  },
+  {
+   "text": "fale.",
+   "type": "word",
+   "start": 4.2,
+   "end": 4.56
+  },
+  {
+   "text": "To",
+   "type": "word",
+   "start": 5.008,
+   "end": 5.04
+  },
+  {
+   "text": "tasza,",
+   "type": "word",
+   "start": 5.16,
+   "end": 5.6
+  },
+  {
+   "text": "nazywana",
+   "type": "word",
+   "start": 5.68,
+   "end": 6.0
+  },
+  {
+   "text": "też",
+   "type": "word",
+   "start": 6.08,
+   "end": 6.24
+  },
+  {
+   "text": "zającem",
+   "type": "word",
+   "start": 6.4,
+   "end": 6.88
+  },
+  {
+   "text": "morskim.",
+   "type": "word",
+   "start": 6.96,
+   "end": 7.76
+  },
+  {
+   "text": "Żyje",
+   "type": "word",
+   "start": 7.8,
+   "end": 7.92
+  },
+  {
+   "text": "również",
+   "type": "word",
+   "start": 8.0,
+   "end": 8.24
+  },
+  {
+   "text": "w",
+   "type": "word",
+   "start": 8.28,
+   "end": 8.32
+  },
+  {
+   "text": "Bałtyku.",
+   "type": "word",
+   "start": 8.4,
+   "end": 9.2
+  },
+  {
+   "text": "Poznasz",
+   "type": "word",
+   "start": 9.24,
+   "end": 9.6
+  },
+  {
+   "text": "ją",
+   "type": "word",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "text": "po",
+   "type": "word",
+   "start": 9.8,
+   "end": 9.84
+  },
+  {
+   "text": "wysokim",
+   "type": "word",
+   "start": 9.88,
+   "end": 10.24
+  },
+  {
+   "text": "garbie",
+   "type": "word",
+   "start": 10.32,
+   "end": 10.64
+  },
+  {
+   "text": "na",
+   "type": "word",
+   "start": 10.68,
+   "end": 10.72
+  },
+  {
+   "text": "grzbiecie.",
+   "type": "word",
+   "start": 10.76,
+   "end": 11.52
+  },
+  {
+   "text": "Skórę",
+   "type": "word",
+   "start": 11.6,
+   "end": 11.84
+  },
+  {
+   "text": "ma",
+   "type": "word",
+   "start": 11.92,
+   "end": 12.0
+  },
+  {
+   "text": "grubą",
+   "type": "word",
+   "start": 12.08,
+   "end": 12.48
+  },
+  {
+   "text": "i",
+   "type": "word",
+   "start": 12.52,
+   "end": 12.56
+  },
+  {
+   "text": "bez",
+   "type": "word",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "łusek.",
+   "type": "word",
+   "start": 12.8,
+   "end": 13.52
+  },
+  {
+   "text": "Na",
+   "type": "word",
+   "start": 13.56,
+   "end": 13.6
+  },
+  {
+   "text": "bokach",
+   "type": "word",
+   "start": 13.68,
+   "end": 14.08
+  },
+  {
+   "text": "ciągną",
+   "type": "word",
+   "start": 14.16,
+   "end": 14.4
+  },
+  {
+   "text": "się",
+   "type": "word",
+   "start": 14.48,
+   "end": 14.6
+  },
+  {
+   "text": "rzędy",
+   "type": "word",
+   "start": 14.64,
+   "end": 14.96
+  },
+  {
+   "text": "dużych",
+   "type": "word",
+   "start": 15.04,
+   "end": 15.28
+  },
+  {
+   "text": "guzów.",
+   "type": "word",
+   "start": 15.36,
+   "end": 16.16
+  },
+  {
+   "text": "Przyssawkę",
+   "type": "word",
+   "start": 16.2,
+   "end": 16.8
+  },
+  {
+   "text": "tworzą",
+   "type": "word",
+   "start": 16.92,
+   "end": 17.12
+  },
+  {
+   "text": "zrośnięte",
+   "type": "word",
+   "start": 17.2,
+   "end": 17.68
+  },
+  {
+   "text": "płetwy",
+   "type": "word",
+   "start": 17.76,
+   "end": 18.08
+  },
+  {
+   "text": "brzuszne.",
+   "type": "word",
+   "start": 18.12,
+   "end": 18.96
+  },
+  {
+   "text": "W",
+   "type": "word",
+   "start": 19.0,
+   "end": 19.04
+  },
+  {
+   "text": "Bałtyku",
+   "type": "word",
+   "start": 19.12,
+   "end": 19.52
+  },
+  {
+   "text": "dorasta",
+   "type": "word",
+   "start": 19.6,
+   "end": 19.92
+  },
+  {
+   "text": "najwyżej",
+   "type": "word",
+   "start": 19.96,
+   "end": 20.32
+  },
+  {
+   "text": "do",
+   "type": "word",
+   "start": 20.36,
+   "end": 20.4
+  },
+  {
+   "text": "trzydziestu",
+   "type": "word",
+   "start": 20.48,
+   "end": 20.88
+  },
+  {
+   "text": "centymetrów.",
+   "type": "word",
+   "start": 20.96,
+   "end": 21.84
+  },
+  {
+   "text": "W",
+   "type": "word",
+   "start": 21.88,
+   "end": 21.92
+  },
+  {
+   "text": "Atlantyku",
+   "type": "word",
+   "start": 22.0,
+   "end": 22.56
+  },
+  {
+   "text": "samice",
+   "type": "word",
+   "start": 22.64,
+   "end": 22.96
+  },
+  {
+   "text": "mają",
+   "type": "word",
+   "start": 23.0,
+   "end": 23.2
+  },
+  {
+   "text": "zwykle",
+   "type": "word",
+   "start": 23.24,
+   "end": 23.52
+  },
+  {
+   "text": "do",
+   "type": "word",
+   "start": 23.56,
+   "end": 23.6
+  },
+  {
+   "text": "pięćdziesięciu.",
+   "type": "word",
+   "start": 23.68,
+   "end": 24.72
+  },
+  {
+   "text": "Jedna",
+   "type": "word",
+   "start": 24.76,
+   "end": 24.96
+  },
+  {
+   "text": "samica",
+   "type": "word",
+   "start": 25.04,
+   "end": 25.44
+  },
+  {
+   "text": "składa",
+   "type": "word",
+   "start": 25.52,
+   "end": 25.76
+  },
+  {
+   "text": "nawet",
+   "type": "word",
+   "start": 25.8,
+   "end": 26.08
+  },
+  {
+   "text": "dwieście",
+   "type": "word",
+   "start": 26.16,
+   "end": 26.48
+  },
+  {
+   "text": "dwadzieścia",
+   "type": "word",
+   "start": 26.56,
+   "end": 27.04
+  },
+  {
+   "text": "tysięcy",
+   "type": "word",
+   "start": 27.12,
+   "end": 27.52
+  },
+  {
+   "text": "jaj.",
+   "type": "word",
+   "start": 27.6,
+   "end": 28.32
+  },
+  {
+   "text": "Żyje",
+   "type": "word",
+   "start": 28.4,
+   "end": 28.56
+  },
+  {
+   "text": "w",
+   "type": "word",
+   "start": 28.6,
+   "end": 28.64
+  },
+  {
+   "text": "północnym",
+   "type": "word",
+   "start": 28.72,
+   "end": 29.12
+  },
+  {
+   "text": "Atlantyku,",
+   "type": "word",
+   "start": 29.2,
+   "end": 29.84
+  },
+  {
+   "text": "w",
+   "type": "word",
+   "start": 29.88,
+   "end": 29.92
+  },
+  {
+   "text": "Morzu",
+   "type": "word",
+   "start": 30.0,
+   "end": 30.16
+  },
+  {
+   "text": "Barentsa",
+   "type": "word",
+   "start": 30.24,
+   "end": 30.72
+  },
+  {
+   "text": "i",
+   "type": "word",
+   "start": 30.8,
+   "end": 30.84
+  },
+  {
+   "text": "w",
+   "type": "word",
+   "start": 30.88,
+   "end": 30.92
+  },
+  {
+   "text": "Bałtyku.",
+   "type": "word",
+   "start": 30.96,
+   "end": 31.84
+  },
+  {
+   "text": "Zimą",
+   "type": "word",
+   "start": 31.88,
+   "end": 32.16
+  },
+  {
+   "text": "schodzi",
+   "type": "word",
+   "start": 32.24,
+   "end": 32.48
+  },
+  {
+   "text": "głębiej,",
+   "type": "word",
+   "start": 32.56,
+   "end": 33.12
+  },
+  {
+   "text": "nawet",
+   "type": "word",
+   "start": 33.173,
+   "end": 33.36
+  },
+  {
+   "text": "na",
+   "type": "word",
+   "start": 33.4,
+   "end": 33.44
+  },
+  {
+   "text": "czterysta",
+   "type": "word",
+   "start": 33.52,
+   "end": 33.88
+  },
+  {
+   "text": "metrów.",
+   "type": "word",
+   "start": 33.92,
+   "end": 34.72
+  },
+  {
+   "text": "Je",
+   "type": "word",
+   "start": 34.8,
+   "end": 34.88
+  },
+  {
+   "text": "skorupiaki,",
+   "type": "word",
+   "start": 34.92,
+   "end": 35.68
+  },
+  {
+   "text": "meduzy",
+   "type": "word",
+   "start": 35.8,
+   "end": 36.16
+  },
+  {
+   "text": "i",
+   "type": "word",
+   "start": 36.24,
+   "end": 36.28
+  },
+  {
+   "text": "małe",
+   "type": "word",
+   "start": 36.32,
+   "end": 36.56
+  },
+  {
+   "text": "ryby.",
+   "type": "word",
+   "start": 36.64,
+   "end": 37.28
+  },
+  {
+   "text": "Tarło",
+   "type": "word",
+   "start": 37.36,
+   "end": 37.6
+  },
+  {
+   "text": "ma",
+   "type": "word",
+   "start": 37.64,
+   "end": 37.68
+  },
+  {
+   "text": "wczesną",
+   "type": "word",
+   "start": 37.76,
+   "end": 38.08
+  },
+  {
+   "text": "wiosną,",
+   "type": "word",
+   "start": 38.16,
+   "end": 38.64
+  },
+  {
+   "text": "płytko",
+   "type": "word",
+   "start": 38.68,
+   "end": 39.0
+  },
+  {
+   "text": "nad",
+   "type": "word",
+   "start": 39.04,
+   "end": 39.12
+  },
+  {
+   "text": "kamieniami.",
+   "type": "word",
+   "start": 39.2,
+   "end": 40.08
+  },
+  {
+   "text": "Samiec",
+   "type": "word",
+   "start": 40.16,
+   "end": 40.48
+  },
+  {
+   "text": "robi",
+   "type": "word",
+   "start": 40.52,
+   "end": 40.64
+  },
+  {
+   "text": "się",
+   "type": "word",
+   "start": 40.68,
+   "end": 40.76
+  },
+  {
+   "text": "wtedy",
+   "type": "word",
+   "start": 40.8,
+   "end": 41.04
+  },
+  {
+   "text": "pomarańczowy.",
+   "type": "word",
+   "start": 41.093,
+   "end": 42.08
+  },
+  {
+   "text": "Ciekawostka:",
+   "type": "word",
+   "start": 42.12,
+   "end": 43.12
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 43.2,
+   "end": 43.28
+  },
+  {
+   "text": "samiec",
+   "type": "word",
+   "start": 43.4,
+   "end": 43.68
+  },
+  {
+   "text": "pilnuje",
+   "type": "word",
+   "start": 43.72,
+   "end": 44.08
+  },
+  {
+   "text": "ikry,",
+   "type": "word",
+   "start": 44.2,
+   "end": 44.48
+  },
+  {
+   "text": "przyssany",
+   "type": "word",
+   "start": 44.52,
+   "end": 44.96
+  },
+  {
+   "text": "do",
+   "type": "word",
+   "start": 45.04,
+   "end": 45.12
+  },
+  {
+   "text": "kamienia.",
+   "type": "word",
+   "start": 45.173,
+   "end": 45.84
+  },
+  {
+   "text": "Około",
+   "type": "word",
+   "start": 45.92,
+   "end": 46.16
+  },
+  {
+   "text": "miesiąca",
+   "type": "word",
+   "start": 46.2,
+   "end": 46.72
+  },
+  {
+   "text": "wachluje",
+   "type": "word",
+   "start": 46.76,
+   "end": 47.12
+  },
+  {
+   "text": "ją",
+   "type": "word",
+   "start": 47.2,
+   "end": 47.28
+  },
+  {
+   "text": "płetwami",
+   "type": "word",
+   "start": 47.32,
+   "end": 47.84
+  },
+  {
+   "text": "i",
+   "type": "word",
+   "start": 47.92,
+   "end": 47.973
+  },
+  {
+   "text": "w",
+   "type": "word",
+   "start": 48.027,
+   "end": 48.08
+  },
+  {
+   "text": "tym",
+   "type": "word",
+   "start": 48.12,
+   "end": 48.2
+  },
+  {
+   "text": "czasie",
+   "type": "word",
+   "start": 48.24,
+   "end": 48.48
+  },
+  {
+   "text": "nie",
+   "type": "word",
+   "start": 48.56,
+   "end": 48.72
+  },
+  {
+   "text": "je.",
+   "type": "word",
+   "start": 48.8,
+   "end": 49.36
+  },
+  {
+   "text": "Największa",
+   "type": "word",
+   "start": 49.4,
+   "end": 49.84
+  },
+  {
+   "text": "opisana",
+   "type": "word",
+   "start": 49.92,
+   "end": 50.24
+  },
+  {
+   "text": "tasza",
+   "type": "word",
+   "start": 50.32,
+   "end": 50.64
+  },
+  {
+   "text": "ważyła",
+   "type": "word",
+   "start": 50.72,
+   "end": 51.04
+  },
+  {
+   "text": "dziewięć",
+   "type": "word",
+   "start": 51.2,
+   "end": 51.44
+  },
+  {
+   "text": "i",
+   "type": "word",
+   "start": 51.52,
+   "end": 51.6
+  },
+  {
+   "text": "pół",
+   "type": "word",
+   "start": 51.68,
+   "end": 51.76
+  },
+  {
+   "text": "kilograma.",
+   "type": "word",
+   "start": 51.84,
+   "end": 52.64
+  },
+  {
+   "text": "Najdłuższa",
+   "type": "word",
+   "start": 52.693,
+   "end": 53.28
+  },
+  {
+   "text": "miała",
+   "type": "word",
+   "start": 53.36,
+   "end": 53.52
+  },
+  {
+   "text": "sześćdziesiąt",
+   "type": "word",
+   "start": 53.6,
+   "end": 54.04
+  },
+  {
+   "text": "jeden",
+   "type": "word",
+   "start": 54.08,
+   "end": 54.24
+  },
+  {
+   "text": "centymetrów.",
+   "type": "word",
+   "start": 54.32,
+   "end": 55.36
+  },
+  {
+   "text": "To",
+   "type": "word",
+   "start": 55.4,
+   "end": 55.44
+  },
+  {
+   "text": "dane",
+   "type": "word",
+   "start": 55.48,
+   "end": 55.6
+  },
+  {
+   "text": "z",
+   "type": "word",
+   "start": 55.68,
+   "end": 55.72
+  },
+  {
+   "text": "oceanu,",
+   "type": "word",
+   "start": 55.76,
+   "end": 56.32
+  },
+  {
+   "text": "nie",
+   "type": "word",
+   "start": 56.4,
+   "end": 56.48
+  },
+  {
+   "text": "z",
+   "type": "word",
+   "start": 56.52,
+   "end": 56.56
+  },
+  {
+   "text": "Polski.",
+   "type": "word",
+   "start": 56.6,
+   "end": 57.36
+  },
+  {
+   "text": "Według",
+   "type": "word",
+   "start": 57.44,
+   "end": 57.6
+  },
+  {
+   "text": "przepisów",
+   "type": "word",
+   "start": 57.64,
+   "end": 58.08
+  },
+  {
+   "text": "państwowych",
+   "type": "word",
+   "start": 58.12,
+   "end": 58.72
+  },
+  {
+   "text": "tasza",
+   "type": "word",
+   "start": 58.8,
+   "end": 59.12
+  },
+  {
+   "text": "nie",
+   "type": "word",
+   "start": 59.16,
+   "end": 59.2
+  },
+  {
+   "text": "ma",
+   "type": "word",
+   "start": 59.28,
+   "end": 59.36
+  },
+  {
+   "text": "na",
+   "type": "word",
+   "start": 59.4,
+   "end": 59.44
+  },
+  {
+   "text": "morzu",
+   "type": "word",
+   "start": 59.52,
+   "end": 59.76
+  },
+  {
+   "text": "ani",
+   "type": "word",
+   "start": 59.84,
+   "end": 60.0
+  },
+  {
+   "text": "wymiaru,",
+   "type": "word",
+   "start": 60.04,
+   "end": 60.56
+  },
+  {
+   "text": "ani",
+   "type": "word",
+   "start": 60.64,
+   "end": 60.72
+  },
+  {
+   "text": "okresu",
+   "type": "word",
+   "start": 60.8,
+   "end": 61.12
+  },
+  {
+   "text": "ochronnego.",
+   "type": "word",
+   "start": 61.2,
+   "end": 62.16
+  },
+  {
+   "text": "Dobowy",
+   "type": "word",
+   "start": 62.2,
+   "end": 62.48
+  },
+  {
+   "text": "limit",
+   "type": "word",
+   "start": 62.56,
+   "end": 62.88
+  },
+  {
+   "text": "to",
+   "type": "word",
+   "start": 62.96,
+   "end": 63.04
+  },
+  {
+   "text": "siedem",
+   "type": "word",
+   "start": 63.08,
+   "end": 63.28
+  },
+  {
+   "text": "kilogramów,",
+   "type": "word",
+   "start": 63.36,
+   "end": 64.0
+  },
+  {
+   "text": "razem",
+   "type": "word",
+   "start": 64.08,
+   "end": 64.24
+  },
+  {
+   "text": "z",
+   "type": "word",
+   "start": 64.28,
+   "end": 64.32
+  },
+  {
+   "text": "innymi",
+   "type": "word",
+   "start": 64.4,
+   "end": 64.64
+  },
+  {
+   "text": "rybami.",
+   "type": "word",
+   "start": 64.72,
+   "end": 65.44
+  },
+  {
+   "text": "Zawsze",
+   "type": "word",
+   "start": 65.52,
+   "end": 65.84
+  },
+  {
+   "text": "sprawdź",
+   "type": "word",
+   "start": 65.96,
+   "end": 66.24
+  },
+  {
+   "text": "swoje",
+   "type": "word",
+   "start": 66.28,
+   "end": 66.48
+  },
+  {
+   "text": "zezwolenie.",
+   "type": "word",
+   "start": 66.56,
+   "end": 67.6
+  },
+  {
+   "text": "Zapisz",
+   "type": "word",
+   "start": 67.64,
+   "end": 67.96
+  },
+  {
+   "text": "serię",
+   "type": "word",
+   "start": 68.0,
+   "end": 68.4
+  },
+  {
+   "text": "i",
+   "type": "word",
+   "start": 68.44,
+   "end": 68.48
+  },
+  {
+   "text": "obserwuj",
+   "type": "word",
+   "start": 68.56,
+   "end": 69.04
+  },
+  {
+   "text": "Wiśnia",
+   "type": "word",
+   "start": 69.2,
+   "end": 69.44
+  },
+  {
+   "text": "Wędkuje.",
+   "type": "word",
+   "start": 69.52,
+   "end": 70.48
+  },
+  {
+   "text": "Następny",
+   "type": "word",
+   "start": 70.52,
+   "end": 70.96
+  },
+  {
+   "text": "gatunek:",
+   "type": "word",
+   "start": 71.04,
+   "end": 71.84
+  },
+  {
+   "text": "kur",
+   "type": "word",
+   "start": 71.96,
+   "end": 72.08
+  },
+  {
+   "text": "diabeł.",
+   "type": "word",
+   "start": 72.16,
+   "end": 72.88
+  }
+ ]
+}
