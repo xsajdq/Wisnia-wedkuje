@@ -46,6 +46,15 @@ export const TEK = {
     g.fillStyle = sz(236); g.fillRect(0, 0, n, n);
     for (let i = 0; i < 17; i++) { const y = (i + .5) * n / 17, a = 2 + r() * 4, f = r() * 6.28; g.strokeStyle = sz(i % 4 === 0 ? 176 : i % 4 === 2 ? 254 : 206); g.lineWidth = 2 + r() * 3; g.beginPath(); for (let x = 0; x <= n; x += 8) g.lineTo(x, y + a * Math.sin(x / n * 6.2832 + f)); g.stroke(); }
     for (let i = 0; i < 1; i++) w(r() * n, r() * n, 26, () => { for (const [R, v] of [[9, 212], [6, 232], [3, 176]]) { g.fillStyle = sz(v); g.beginPath(); g.ellipse(0, 0, R * 1.5, R * .8, 0, 0, 7); g.fill(); } }); }, 33)),
+  skala: () => raz('skala', () => kafel(256, [2, 1], (g, r, n, w) => {   // kamień: plamy tonu, drobne pory, kilka jasnych żyłek i rys
+    g.fillStyle = sz(232); g.fillRect(0, 0, n, n); plamy(g, r, n, w, 16, 178, 255, 46);
+    for (let i = 0; i < 70; i++) { const R = 1.5 + r() * 2.5; g.fillStyle = sz(i % 3 ? 168 : 255); g.beginPath(); g.ellipse(r() * n, r() * n, R * 1.3, R, r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 9; i++) { const L = 40 + r() * 60, k = r() * 3; w(r() * n, r() * n, 105, () => { g.rotate(k); g.strokeStyle = sz(i % 3 ? 150 : 255); g.lineWidth = 2 + r() * 2; g.beginPath(); g.moveTo(-L / 2, 0); g.bezierCurveTo(-L / 5, -9, L / 6, 10, L / 2, -3); g.stroke(); }); } }, 51)),
+  zdzblo: () => raz('zdzblo', () => kafel(128, [1, 1], (g, r, n) => {   // liść trzciny i pałki (v wzdłuż liścia): jasny nerw środkowy, delikatne żyłki, ciemniejszy brzeg
+    g.fillStyle = sz(232); g.fillRect(0, 0, n, n); for (let x = 8; x < n; x += 13) { g.fillStyle = sz(204); g.fillRect(x, 0, 4, n); }
+    g.fillStyle = sz(165); g.fillRect(0, 0, 9, n); g.fillRect(n - 9, 0, 9, n); g.fillStyle = sz(255); g.fillRect(n / 2 - 7, 0, 14, n); }, 61)),
+  kolba: () => raz('kolba', () => kafel(128, [3, 2], (g, r, n, w) => {   // aksamitna kolba pałki: gęste drobne włoski
+    g.fillStyle = sz(222); g.fillRect(0, 0, n, n); for (let i = 0; i < 170; i++) { const L = 7 + r() * 7; w(r() * n, r() * n, 16, () => { g.strokeStyle = sz(i % 2 ? 165 : 255); g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, 0); g.lineTo((r() - .5) * 3, L); g.stroke(); }); } }, 71)),
   poszycie: () => raz('poszycie', () => kafel(256, [1, 1], (g, r, n, w) => {   // malowana burta: łączenia klepek i delikatne ślady pędzla
     g.fillStyle = sz(246); g.fillRect(0, 0, n, n);
     for (let i = 0; i < 40; i++) { const L = 40 + r() * 90; w(r() * n, r() * n, 130, () => { g.strokeStyle = sz(i % 2 ? 234 : 255); g.lineWidth = 2 + r() * 3; g.beginPath(); g.moveTo(-L / 2, 0); g.lineTo(L / 2, 0); g.stroke(); }); }

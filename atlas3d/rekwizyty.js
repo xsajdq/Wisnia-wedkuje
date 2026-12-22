@@ -48,8 +48,14 @@ export function kamien({ r = .5, kolor = '#8b877c', mech = .6, wydl = 1.25, plas
     if (ny > .55 && R() < mech) c.lerp(mchu, .55 + R() * .3);
     for (let k = 0; k < 3; k++) kol.push(c.r, c.g, c.b);
   }
+  // wygląd: gładka bryła (wspólne normalne sąsiednich ścianek), odcień i mech z szumu – miękkie plamy zamiast trójkątnych łat; pętla wyżej zostaje, żeby kolejność losowania R() się nie zmieniła
+  const wsp = new Map(), kl = i => [pos.getX(i), pos.getY(i), pos.getZ(i)].map(v => Math.round(v / r * 1e3)).join();
+  for (let i = 0; i < pos.count; i++) { const k = kl(i), v = wsp.get(k) || V(0, 0, 0); wsp.set(k, v.add(V(nrm.getX(i), nrm.getY(i), nrm.getZ(i)))); }
+  wsp.forEach(v => v.normalize());
+  for (let i = 0; i < pos.count; i++) { const n = wsp.get(kl(i)), x = pos.getX(i) / r, y = pos.getY(i) / r, z = pos.getZ(i) / r, c = baza.clone().lerp(ciemny, Math.max(0, Math.min(1, .55 - y))).offsetHSL(0, 0, .05 * szum3(x * 2 + f, y * 2, z * 2)); nrm.setXYZ(i, n.x, n.y, n.z);
+    const w = (n.y - .82) * 2.6 + 1.1 * szum3(x * 1.9 - f, y, z * 1.9 + f) + (mech - .6); if (w > 0) c.lerp(mchu, Math.min(.75, w * 1.5)); kol.splice(i * 3, 3, c.r, c.g, c.b); }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(kol, 3));
-  const m = new THREE.Mesh(geo, toon('#ffffff', { vertexColors: true })); m.rotation.y = R() * 6;
+  const m = new THREE.Mesh(geo, toon('#ffffff', { vertexColors: true, map: TEK.skala() })); m.rotation.y = R() * 6;
   const g = new THREE.Group(); g.add(m);
   g.userData = { kolysz: [], kolizja: [{ x: 0, z: 0, r: r * wydl * 1.05, top: r * plaski * 1.2 + r * .15 }] };
   return g;
@@ -180,9 +186,10 @@ export function grzybien({ n = 8, rozrzut = 1.6, glebia = 1.5, kwiaty = 2 } = {}
 const tekLiscGrazela = () => tekstura(512, 512, (g, w) => {
   const c = 256, gr = g.createRadialGradient(c, c, 20, c, c, 256); gr.addColorStop(0, '#6aa040'); gr.addColorStop(.8, '#4e8a30'); gr.addColorStop(1, '#3b6d24');
   g.fillStyle = gr; g.fillRect(0, 0, w, w);
-  g.strokeStyle = 'rgba(30,70,15,.5)'; g.lineWidth = 5; g.beginPath(); g.moveTo(c, c); g.lineTo(w, c); g.stroke();      // główny nerw wzdłuż długiej osi
-  g.lineWidth = 2.5; for (let i = 1; i < 14; i++) { const x = c + i * 17; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x - 20, c); g.quadraticCurveTo(x, c + s * 90, x + 10, c + s * 200); g.stroke(); } }   // nerwy pierzaste
-  for (let i = 0; i < 10; i++) { const a = Math.PI * (.55 + i * .09); g.beginPath(); g.moveTo(c, c); g.quadraticCurveTo(c + Math.cos(a) * 120, c + Math.sin(a) * 120, c + Math.cos(a) * 240, c + Math.sin(a) * 240); g.stroke(); }
+  g.strokeStyle = 'rgba(30,70,15,.5)'; g.lineWidth = 5; g.beginPath(); g.lineWidth = 7; g.moveTo(c, c); g.lineTo(14, c); g.stroke();      // główny nerw od ogonka do szczytu liścia (wcięcie jest po stronie +x)
+  g.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = c - 6 - i * 24; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x, c); g.quadraticCurveTo(x - 26, c + s * 95, x - 78, c + s * 225); g.stroke(); } }   // nerwy pierzaste, łukiem ku szczytowi
+  for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const a = s * (.42 + i * .3); g.beginPath(); g.moveTo(c, c); g.quadraticCurveTo(c + Math.cos(a + s * .25) * 120, c + Math.sin(a + s * .25) * 120, c + Math.cos(a) * 250, c + Math.sin(a) * 250); g.stroke(); }   // klapy przy wcięciu
+  g.strokeStyle = 'rgba(190,225,130,.4)'; g.lineWidth = 3; g.beginPath(); g.moveTo(c, c + 6); g.lineTo(14, c + 6); g.stroke();
   g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.ellipse(c + 60, c - 70, 120, 45, -.3, 0, 7); g.fill();
 }, [1, 1]);
 // grążel żółty (Nuphar lutea): duże owalne liście z głęboką zatoką, kulisty żółty kwiat 10–15 cm nad wodą, falujące liście podwodne przy dnie
@@ -255,6 +262,7 @@ function tekLiscZima() { if (_tekZima) return _tekZima;
   g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(40 + Math.random() * 200, 30 + Math.random() * 100, 3 + Math.random() * 9, 2 + Math.random() * 6, Math.random() * 3, 0, 7); g.fill(); }   // dziury
   g.restore();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (_tekZima = t); }
+const rdestM = l => l.userData.odc || (l.userData.odc = ['#a9bfae', '#d8e4cf', '#ffffff', '#fff6b8'].map(k => { const m = l.clone(); m.userData = {}; m.color.set(k); return m; }));
 export function rdestnica({ n = 7, h = 1.6, rozrzut = .5, zima = false } = {}) {   // zima: obumarłe resztki – brunatne łodygi i liście
   const g = new THREE.Group(), zielona = toon(zima ? '#6e5c34' : '#5a9a30'), lisc = zima ? toon('#ffffff', { map: tekLiscZima(), side: THREE.DoubleSide, alphaTest: .4 }) : toon('#ffffff', { map: tekLiscRdestu(), side: THREE.DoubleSide, transparent: true, opacity: .92 }), kolysz = [];
   const geoL = new THREE.PlaneGeometry(.26, .16, 8, 4), p = geoL.attributes.position;
@@ -264,8 +272,9 @@ export function rdestnica({ n = 7, h = 1.6, rozrzut = .5, zima = false } = {}) {
   for (let i = 0; i < n; i++) { const pl = new THREE.Group(), x = (R() - .5) * rozrzut * 2, z = (R() - .5) * rozrzut, hh = h * (.7 + R() * .4), f = R() * 6, pts = [];
     const pk = zima ? .35 + R() * .5 : 0;   /* zimą łodyga pochylona, wierzchołek opada */
     for (let j = 0; j <= 8; j++) { const u = j / 8; pts.push(V(Math.sin(u * 3 + f) * .1 * u + pk * u * u * hh * .7, u * hh * (1 - pk * .45 * u), Math.cos(u * 2.5 + f) * .07 * u)); }
-    const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, zima ? .007 : .011, zielona));
-    for (let j = 1; j < (zima ? 9 : 20); j++) { const u = j / (zima ? 9 : 20), q = krz.getPoint(u), l = new THREE.Mesh(geoL, lisc); l.position.copy(q);
+    const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, zima ? .007 : .011, zielona));   /* ku górze liście jaśniejsze, na dole ciemne */
+    const odc = zima ? [lisc] : rdestM(lisc);
+    for (let j = 1; j < (zima ? 9 : 20); j++) { const u = j / (zima ? 9 : 20), q = krz.getPoint(u), l = new THREE.Mesh(geoL, odc[Math.min(odc.length - 1, Math.floor(u * odc.length + (j % 2) * .35))]); l.position.copy(q);
       if (zima) { l.rotation.set((R() - .5) * .6, j * 2.4, -(.7 + R() * .6)); l.scale.set(.45 + .25 * R(), .5 + .3 * R(), 1); }   /* zimą: mniej liści, mniejsze, zwisające w dół */
       else { l.rotation.set((R() - .5) * .4, j * 2.4, (j % 2 ? 1 : -1) * (.35 + R() * .25)); l.scale.setScalar(.75 + .45 * Math.sin(u * 3)); } pl.add(l); }
     pl.position.set(x, 0, z); g.add(pl); kolysz.push(pl); }
@@ -284,13 +293,13 @@ function lisRogatka() { if (_lisRog) return _lisRog;
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return (_lisRog = out); }
 export function rogatek({ n = 4, h = 1.2, rozrzut = .4, zima = false } = {}) {   // zima: rogatek zimuje zielony, ale ciemniejszy, oliwkowy i przyprószony mułem
   const g = new THREE.Group(), zielona = toon(zima ? '#3f4f24' : '#2f6a26'), kolysz = [], KOL = zima ? ['#3f4f24', '#4f5c2c', '#5a6233'] : ['#2f6a26', '#3f7d2c', '#356f29'];
-  const mats = KOL.map(k => toon(k)), lis = lisRogatka();
+  const mats = KOL.map(k => toon(k)), czubek = zima ? mats : ['#5f9e38', '#79b545'].map(k => toon(k)), dol = zima ? mats : ['#234f22', '#2a5c25'].map(k => toon(k)), lis = lisRogatka();
   for (let i = 0; i < n; i++) { const pl = new THREE.Group(), hh = h * (.7 + R() * .5), f = R() * 6, pts = [];
     for (let j = 0; j <= 6; j++) { const u = j / 6; pts.push(V(Math.sin(u * 2.5 + f) * .12 * u, u * hh, Math.cos(u * 2 + f) * .08 * u)); }
     const krz = new THREE.CatmullRomCurve3(pts); pl.add(lodyga(pts, .006, zielona));
     // okółki co ok. 2–3 cm, przy wierzchołku gęstsze i krótsze („lisi ogon”); listki rozwidlone, skierowane skośnie w górę
     const NO = Math.round(hh / .03);
-    for (let j = 1; j < NO; j++) { const u = Math.pow(j / NO, .85), q = krz.getPoint(u), dl = (.6 + .5 * Math.sin(Math.min(1, u * 1.15) * Math.PI)) * (u > .85 ? .7 : 1), mat = mats[(j + i) % mats.length];
+    for (let j = 1; j < NO; j++) { const u = Math.pow(j / NO, .85), q = krz.getPoint(u), dl = (.6 + .5 * Math.sin(Math.min(1, u * 1.15) * Math.PI)) * (u > .85 ? .7 : 1), pal = u > .8 ? czubek : u < .28 ? dol : mats, mat = pal[(j + i) % pal.length];
       for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2 + j * .7, m = new THREE.Mesh(lis, mat); m.position.copy(q); m.scale.setScalar(dl);
         m.rotation.set(0, a, .35 + .35 * u + (R() - .5) * .25); pl.add(m); } }
     pl.position.set((R() - .5) * rozrzut * 2, 0, (R() - .5) * rozrzut); g.add(pl); kolysz.push(pl); }
@@ -305,7 +314,7 @@ function wstega(dl, szer, mat, wyg = .3, skret = .8) {
 }
 // pałka wodna: kępa taśmowatych liści i łodygi z brązową kolbą (z cienkim szczytem)
 export function palka({ n = 8, h = 2, rozrzut = .5 } = {}) {
-  const g = new THREE.Group(), lisc = toon('#6f9e3c', { side: THREE.DoubleSide }), lisc2 = toon('#8bb24e', { side: THREE.DoubleSide }), zielona = toon('#7f9c48'), braz = toon('#5a3a22'), kolysz = [];
+  const g = new THREE.Group(), lisc = toon('#7aab43', { map: TEK.zdzblo(), side: THREE.DoubleSide }), lisc2 = toon('#97be56', { map: TEK.zdzblo(), side: THREE.DoubleSide }), zielona = toon('#88a64e', { map: TEK.zdzblo() }), braz = toon('#75492a', { map: TEK.kolba() }), kolysz = [];
   // liście: długie, sztywne, szerokie taśmy – wyprostowane, tylko szczyt lekko przewieszony
   for (let i = 0; i < n * 2; i++) { const w = liscLukowy(h * (.75 + R() * .45), .1, i % 2 ? lisc : lisc2, .04 + R() * .18, .25 + R() * .55, 14); w.position.set((R() - .5) * rozrzut * 2, 0, (R() - .5) * rozrzut); w.rotation.y = R() * 6; g.add(w); kolysz.push(w); }
   for (let k = 0; k < Math.ceil(n / 3); k++) { const kl = new THREE.Group(), hh = h * (.85 + R() * .3); kl.add(walec(V(0, 0, 0), V(0, hh, 0), .02, .014, zielona));
@@ -318,21 +327,22 @@ export function palka({ n = 8, h = 2, rozrzut = .5 } = {}) {
 function liscLukowy(dl, szer, mat, kat0 = .5, luk = 1.4, n = 12) {
   const pts = [], P = V(0, 0, 0); let th = kat0;
   for (let i = 0; i <= n; i++) { pts.push(P.clone()); const u = i / n; th = kat0 + luk * u * u; P.x += Math.sin(th) * dl / n; P.y += Math.cos(th) * dl / n; }
-  const poz = [], idx = [];
+  const poz = [], idx = [], uvs = [];
   pts.forEach((q, i) => { const u = i / n, a = kat0 + luk * u * u, w = szer * (i === n ? 0 : Math.min(1, .55 + u * 2) * (1 - u * .92)) / 2, nx = Math.cos(a), ny = -Math.sin(a);
-    poz.push(q.x - nx * w * .3, q.y - ny * w * .3, -w, q.x + nx * w * .3, q.y + ny * w * .3, w); if (i) { const b = (i - 1) * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); } });
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    poz.push(q.x - nx * w * .3, q.y - ny * w * .3, -w, q.x + nx * w * .3, q.y + ny * w * .3, w); uvs.push(0, u * 3, 1, u * 3); if (i) { const b = (i - 1) * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); } });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); geo.setIndex(idx); geo.computeVertexNormals();
   return new THREE.Mesh(geo, mat);
 }
 // trzcina pospolita (Phragmites australis): sztywne źdźbła (2–3 m), liście szerokie (2–4 cm), długie, łukowato odstające na całej wysokości,
 // na szczycie wiecha – gęsta, pierzasta, fioletowobrązowa, przewieszona na jedną stronę (tę samą w całej kępie – wiatr)
 export function trzcina({ n = 16, h = 2.6, rozrzut = .8, zima = false } = {}) {   // liście szersze i jaśniejsze – z daleka kępa nie zlewa się w czarne kreski
   // zima: trzcina zaschnięta (słomkowa, liście poskręcane i jaśniejsze, wiechy wypłowiałe, szarobeżowe)
-  const g = new THREE.Group(), zielona = toon(zima ? '#cdb47c' : '#a6c45e'), lisc = toon(zima ? '#c9ad72' : '#86b444', { side: THREE.DoubleSide }), lisc2 = toon(zima ? '#dcc690' : '#a3c95a', { side: THREE.DoubleSide }), sucha = toon(zima ? '#b29660' : '#c2b073', { side: THREE.DoubleSide }),
+  const g = new THREE.Group(), zielona = toon(zima ? '#cdb47c' : '#a6c45e'), kolanko = toon(zima ? '#9a7f4c' : '#6f8a3a'), lisc = toon(zima ? '#d6ba7e' : '#92c24b', { map: TEK.zdzblo(), side: THREE.DoubleSide }), lisc2 = toon(zima ? '#e8d39c' : '#b0d763', { map: TEK.zdzblo(), side: THREE.DoubleSide }), sucha = toon(zima ? '#bfa36a' : '#cfbd7d', { map: TEK.zdzblo(), side: THREE.DoubleSide }),
     wiecha = toon(zima ? '#9d8a78' : '#7d5a6a'), wiecha2 = toon(zima ? '#bfae9a' : '#a8848a'), wiecha3 = toon(zima ? '#d8cbb6' : '#c4a98a'), kolysz = [], wiatr = R() * 6;
   for (let i = 0; i < n; i++) { const pl = new THREE.Group(), hh = h * (.75 + R() * .4); pl.add(walec(V(0, 0, 0), V(0, hh, 0), .026, .014, zielona));
     for (let j = 0; j < 9; j++) { const u = .12 + j * .085, m = j < 2 ? sucha : j % 2 ? lisc : lisc2, w = liscLukowy(.55 + R() * .25 - u * .15, .11, m, .45 + R() * .35, 1.1 + R() * .7);
-      w.position.y = hh * u; w.rotation.y = j * 2.4 + R() * .6; pl.add(w); }                         // liście naprzemianległe, dookoła źdźbła
+      w.position.y = hh * u; w.rotation.y = j * 2.4 + R() * .6; pl.add(w); const rk = .027 - .012 * u, ko = new THREE.Mesh(new THREE.CylinderGeometry(rk, rk, .022, 6), kolanko); ko.position.y = hh * u; pl.add(ko); }   // kolanko źdźbła przy nasadzie liścia
+                              // liście naprzemianległe, dookoła źdźbła
     const os = new THREE.CatmullRomCurve3([V(0, hh, 0), V(.04, hh + .14, 0), V(.13, hh + .24, 0), V(.24, hh + .27, 0)]), wi = new THREE.Group();   // oś wiechy przewieszona
     wi.add(new THREE.Mesh(new THREE.TubeGeometry(os, 8, .006, 4), zielona));
     for (let j = 0; j < 40; j++) { const t = .08 + .92 * j / 39, q = os.getPoint(t), d = os.getTangent(t), b = new THREE.Mesh(new THREE.SphereGeometry(.032, 6, 4), [wiecha, wiecha2, wiecha3][j % 3]);

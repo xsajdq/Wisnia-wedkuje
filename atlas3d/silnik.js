@@ -403,8 +403,8 @@ function rdestPlat(x, z, n = 12, r = 2.5) { return wstaw(REKWIZYTY.rdest({ n, ro
 function konar(x, z, dl = 5, kat = .4) { const g = wstaw(REKWIZYTY.kloda({ dl, r: .22 + dl * .02 }), x, z, { rot: kat }); g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); return g; }   // zatopiona kłoda
 // zatopione drzewo: pień od brzegu w głąb wody, konary i gałązki (część wystaje nad wodę); pień blokuje ryby
 function zatopioneDrzewo(x0, z0, kat = 0, dl = 7) {
-  const g = new THREE.Group(), kora = toon('#5a3d2a'), ciemna = toon('#46301f'), V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const galaz = (p, q, r0, r1, m = kora) => { const d = q.clone().sub(p), L = d.length(); const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, L, 7), m); c.position.copy(p).add(q).multiplyScalar(.5); c.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); g.add(c); return c; };
+  const g = new THREE.Group(), kora = toon('#6e4c35', { map: TEK.kora() }), ciemna = toon('#563c28', { map: TEK.kora() }), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const galaz = (p, q, r0, r1, m = kora) => { const d = q.clone().sub(p), L = d.length(); const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, L, r0 > .2 ? 12 : 7), m); { const uv = c.geometry.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * (r0 > .2 ? 3 : 1), uv.getY(k) * L * .7); } c.position.copy(p).add(q).multiplyScalar(.5); c.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); g.add(c); return c; };
   const x1 = x0 + Math.cos(kat) * dl, z1 = z0 + Math.sin(kat) * dl;
   const a = V(x0, TEREN(x0, z0) + .3, z0), b = V(x1, TEREN(x1, z1) + .35, z1);
   galaz(a, b, .34, .15);
@@ -431,10 +431,16 @@ function bezRoslin(x0, x1, z0, z1) { const v = new THREE.Vector3(); scene.update
 function pomost(x, z0, z1, { tuszSwiata = false } = {}) {   // tuszSwiata: zwykły tusz świata (ujęcia nad wodą z bliska, gdzie otoczka desek zlewa się w czerń)   // pomost od brzegu (z0) w głąb jeziora (z1), deski na 0,6 m
   const g = new THREE.Group(), dl = Math.abs(z1 - z0), kier = Math.sign(z1 - z0), n = Math.round(dl / .35);
   for (let i = 0; i < n; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(1.6, .1, .3), toon(i % 3 ? '#b8814b' : '#a87340', { map: TEK.drewno() })); { const uv = d.geometry.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) + i * .37, uv.getY(k) * .5 + i * .23); }   /* każda deska: inny kawałek słojów */ d.position.set(0, .6, z0 + kier * i * .35); g.add(d); }
+  // konstrukcja: dwie podłużnice pod deskami, poprzeczka przy każdej parze pali, po dwa gwoździe na końcach desek
+  { const bel = toon('#7f5535', { map: TEK.drewno() }), sr = z0 + kier * (dl / 2 - .17), dlB = n * .35 - .1;
+    for (const s of [-.6, .6]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.1, .13, dlB), bel); b.position.set(s, .485, sr); const uv = b.geometry.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, k < 8 ? uv.getX(k) * dlB * .5 : uv.getY(k) * dlB * .5, k < 8 ? uv.getY(k) * .3 : uv.getX(k) * .3); g.add(b); }
+    for (let i = 0; i <= dl; i += 2.4) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.72, .12, .08), bel); p.position.set(0, .4, z0 + kier * i + kier * .11); g.add(p); }
+    const gw = new THREE.InstancedMesh(new THREE.CylinderGeometry(.014, .014, .008, 7), new THREE.MeshBasicMaterial({ color: '#3a2a20' }), n * 4), M = new THREE.Matrix4(); let k = 0;
+    for (let i = 0; i < n; i++) for (const sx of [-.6, .6]) for (const sz of [-.07, .07]) gw.setMatrixAt(k++, M.makeTranslation(sx, .6525, z0 + kier * i * .35 + sz)); gw.userData.otoczka = true; gw.userData.bezZanurzenia = true; g.add(gw); }
   const pal = toon('#83573a', { map: TEK.kora() }), palMokry = toon('#73502f', { map: TEK.kora() });
   // pale: lite drewno z konturem nad i pod wodą (nie mogą wyglądać na przezroczyste); pod wodą ciemniejsze, mokre, przy tafli pas glonów
   for (let i = 0; i <= dl; i += 2.4) for (const s of [-.75, .75]) { const zz = z0 + kier * i, yb = TEREN(x + s, zz);
-    const gora = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .72, 7), pal); gora.position.set(s, .34, zz); g.add(gora);
+    const gora = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .64, 9), pal); gora.position.set(s, .3, zz); g.add(gora);
     if (yb < -.02) { const h = -yb, pod = new THREE.Mesh(new THREE.CylinderGeometry(.085, .095, h, 7), palMokry); pod.position.set(s, yb + h / 2 - .02, zz); g.add(pod);
       const glony = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .35, 7), toon('#3f5a2a')); glony.position.set(s, -.2, zz); g.add(glony); } }   // pale pełne (z konturem), pas glonów pod taflą
   if (!tuszSwiata) { otoczka(g, .012); g.traverse(o => { if (o.isMesh) o.layers.set(POSTACIE); }); }
