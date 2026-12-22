@@ -12,7 +12,7 @@ import { REKWIZYTY } from './rekwizyty.js';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- czasy scen (s) – do makiety ok. 3 słowa/s; po lektorze dopasowane do plan.json ----------
-const D = [7.5833, 12.9583, 33.0, 24.875, 9.5833, 20.4583, 13.7083, 5.875, 10.9167, 8.4583];   /* dopasowane do lektora (narzedzia/lektor_sluch.py → audio/sluch/plan.json) */
+const D = [7.5833, 12.9583, 33.0, 24.9167, 9.5833, 22.375, 13.7083, 5.875, 10.9167, 8.25];   /* dopasowane do lektora (narzedzia/lektor_sluch.py → audio/sluch/plan.json) */
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
 const T = (n, t) => S0[n - 1] + t;
 
@@ -106,8 +106,8 @@ function klucze() {
     [T(5, 1.5), ...ze(SZCZ, T(5, 1.5), [.4, .42, 1.8], [0, -.25, 0])],    // 5: przelot do roślin – szczupak (i okoń w tle)
     [T(5, D[4] - .5), ...ze(SZCZ, T(5, D[4] - .5), [.3, .45, 1.7], [0, -.25, 0])],
     [T(6, 1.5), ...QQ([.1, .02, -1.05], [-.2, -.05, 0]), [-20.6, -.75, 5.7]],                    // 6: okoń z boku – linia boczna
-    [T(6, 4.4), ...QQ([.05, .03, -1.0], [-.22, -.05, 0])],
-    [T(6, 6.4), [px + 7.4, .06, pz - 6.6], [px + .5, .2, pz + 1.0]],                    //   pale pomostu i łódka – pół na pół, drgania schodzą do wody, a z przodu okoń
+    [T(6, 5.0), ...QQ([.05, .03, -1.0], [-.22, -.05, 0])],
+    [T(6, 7.0), [px + 7.4, .06, pz - 6.6], [px + .5, .2, pz + 1.0]],                    //   pale pomostu i łódka – pół na pół, drgania schodzą do wody, a z przodu okoń
     [T(6, D[5] - 8.5), [px + 7.6, .06, pz - 6.4], [px + .8, .2, pz + 1.6]],
     [T(6, D[5] - 1.4), [px + 7.5, .06, pz - 6.2], [px + .9, .2, pz + 1.8]],
     [T(7, 1.0), ...lodz(T(7, 1.0), [7.4, .06, .9], [0, .12, .35])],                       // 7: łódka z silnikiem i wędkarzem odpływa – pół na pół
@@ -216,8 +216,8 @@ function UJECIE(n) {
     plyw(postaw(okon3d(.2), ...Q()), g => { const s = .66 - .16 * g + .25 * Math.sin(.45 * g), o = 2.25; return [s0[0] + d[0] * o + r[0] * s, -.33 + .015 * Math.sin(1.1 * g), s0[1] + d[1] * o + r[1] * s]; }, .3); }
   // sc. 6 („ryba ma czym je poczuć”): przed obiektywem pod taflą okoń, a za nim dwie płocie – płyną spokojnie, przy drganiach nic nie udają (nikt tego nie zmierzył)
   if (n === 6) { const c = [px + 7.55, pz - 6.4], d = [-.63, .77], r = [-.77, -.63], w = (o, s, y) => [c[0] + d[0] * o + r[0] * s, y, c[1] + d[1] * o + r[1] * s];
-    plyw(postaw(okon3d(.21), ...Q()), g => w(3.6, 1.1 - .1 * (g - T(6, 6.4)) + .15 * Math.sin(.4 * g), -.3 + .012 * Math.sin(g)), .3);
-    for (const [o, s, y, v, f] of [[4.3, -1.3, -.4, .12, 0], [4.6, -1.75, -.33, .13, 1.3]]) plyw(postaw(plotka3d(.11), ...Q()), g => w(o, s + v * (g - T(6, 6.4)) + .1 * Math.sin(.6 * g + f), y + .01 * Math.sin(1.2 * g + f)), .3); }
+    plyw(postaw(okon3d(.21), ...Q()), g => w(3.6, 1.1 - .1 * (g - T(6, 7.0)) + .15 * Math.sin(.4 * g), -.3 + .012 * Math.sin(g)), .3);
+    for (const [o, s, y, v, f] of [[4.3, -1.3, -.4, .12, 0], [4.6, -1.75, -.33, .13, 1.3]]) plyw(postaw(plotka3d(.11), ...Q()), g => w(o, s + v * (g - T(6, 7.0)) + .1 * Math.sin(.6 * g + f), y + .01 * Math.sin(1.2 * g + f)), .3); }
   // pod pomostem (sc. 1–3, 6, 9–10): ławica ukleji pod taflą, wzdręgi przy roślinach, kleń
   if (n !== 7 && n !== 8) {   // tło pod pomostem – poza trasą łódki (sc. 7–8 mają własne ryby na trasie)
   for (let i = 0; i < 6; i++) plyw(postaw(ukleja3d(.075), ...Q()), elipsa([q[0] + 1.4 + .25 * Math.sin(i * 2.1), -.34 - .05 * (i % 3), q[2] - 2.6 + .2 * Math.cos(i * 1.7)], 1.3, .55, .16, i * .09, .02), .3);
@@ -269,8 +269,8 @@ function UJECIE(n) {
 
   // drgania (sc. 6): tupnięcie na pomoście → kręgi wokół pali; pudełko upuszczone w łódce → kręgi wokół burty
   if (n === 6) { const zb = (() => { let z = pz + 1; while (z < 21 && TEREN(px + 2.6, z) < -.12) z += .05; return z - .3; })();   // brzeg przy pomoście: kroki i gałąź
-    falaDrgan(px + 2.6, -.03, zb, T(6, 6.1), { rMax: 2.4 }); falaDrgan(px + 3.4, -.03, zb, T(6, 7.1), { rMax: 2.4 });
-    for (const [x, z] of PAL) falaDrgan(x, -.03, z, T(6, 8.5)); falaDrgan(LB0[0], -.1, LB0[1] - .6, T(6, 9.7), { rMax: 2.2 }); }
+    falaDrgan(px + 2.6, -.03, zb, T(6, 6.8), { rMax: 2.4 }); falaDrgan(px + 3.4, -.03, zb, T(6, 7.7), { rMax: 2.4 });
+    for (const [x, z] of PAL) falaDrgan(x, -.03, z, T(6, 9.1)); falaDrgan(LB0[0], -.1, LB0[1] - .6, T(6, 10.4), { rMax: 2.2 }); }
   if (n >= 9) { const [bx, bz] = LODZ(T(9, 0)); wazka(bx - 1.6, 1.5, bz - 2.6); }
   return {};
 }
@@ -395,14 +395,14 @@ const SC = {
         <div class="ok" data-od="6.0"><span>Karp</span><small>najlepiej słyszy</small><b>500–1000 Hz</b><small>bardzo czuły · słyszy do kilku tysięcy Hz</small></div>
         <div class="zle" data-od="6.5"><span>Okoń</span><small>najlepiej słyszy</small><b>100–300 Hz</b><small>tylko niskie tony · dużo mniej czuły</small></div></div>
       ${zr('Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542 (Uniwersytet Wiedeński)')}`; },
-  6: () => { UJECIE(6); return `<div class="chip" style="top:250px" data-od="2.0">ruch wody · drgania · poniżej 100 Hz</div>
+  6: () => { UJECIE(6); return `<div class="chip" style="top:250px" data-od="2.6">ruch wody · drgania · poniżej 100 Hz</div>
       <div class="kafle2 cztery" style="top:1195px">
-        <div data-od="6.1"><img src="/atlas3d/ikony/stopa.svg"><i><span>kroki</span><small>na brzegu</small></i></div>
-        <div data-od="7.1"><img src="/atlas3d/ikony/galaz.svg"><i><span>gałąź</span><small>trzask pod butem</small></i></div>
-        <div data-od="8.5"><img src="/atlas3d/ikony/pomost.svg"><i><span>tupnięcie</span><small>na pomoście</small></i></div>
-        <div data-od="9.7"><img src="/atlas3d/ikony/pudelko.svg"><i><span>pudełko</span><small>w łódce</small></i></div></div>
-      <div class="uwaga" style="top:340px" data-od="12.8">drgania idą przez ziemię, pale i burtę prosto do wody</div>
-      <div class="uwaga" style="top:470px;font-size:30px;border-left-color:#9aa3ad" data-od="16.4">nikt dokładnie nie zmierzył, jak bardzo płoszą ryby</div>${zr('Lateral line · Fish anatomy (Wikipedia) · Hawkins, Hazelwood, Popper, Macey 2021, JASA 149: 2782')}`; },
+        <div data-od="6.8"><img src="/atlas3d/ikony/stopa.svg"><i><span>kroki</span><small>na brzegu</small></i></div>
+        <div data-od="7.7"><img src="/atlas3d/ikony/galaz.svg"><i><span>gałąź</span><small>trzask pod butem</small></i></div>
+        <div data-od="9.1"><img src="/atlas3d/ikony/pomost.svg"><i><span>tupnięcie</span><small>na pomoście</small></i></div>
+        <div data-od="10.4"><img src="/atlas3d/ikony/pudelko.svg"><i><span>pudełko</span><small>w łódce</small></i></div></div>
+      <div class="uwaga" style="top:340px" data-od="13.8" data-do="17.3">drgania idą przez ziemię, pale i burtę prosto do wody</div>
+      <div class="uwaga" style="top:340px;border-left-color:#9aa3ad" data-od="17.6">nie znalazłem badania, jak bardzo płoszą ryby</div>${zr('Lateral line · Fish anatomy (Wikipedia) · Hawkins, Hazelwood, Popper, Macey 2021, JASA 149: 2782')}`; },
   7: () => { UJECIE(7); return `<div class="chip" data-od="1.9">DANIA · NADAJNIKI NA RYBACH</div>
       <div class="kafle2 trzy" style="top:1130px">
         <div class="zle" data-od="6.5"><span>Płoć</span><b>szybciej</b><small>zaraz po starcie silnika</small></div>

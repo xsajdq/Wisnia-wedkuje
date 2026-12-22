@@ -14,7 +14,7 @@ Lektor: `data/nauka/sluch.json`.
    Źródła: dosits, wiki_pecherz, wiki_weber, wiki_ostario, amoser
 5. (drapiezniki) A drapieżniki? Okoń i szczupak takiego wzmacniacza nie mają. W badaniach z Wiednia okoń był dużo mniej czuły niż karp i najlepiej słyszał niskie tony, od stu do trzystu herców.
    Źródła: amoser, wiki_ostario
-6. (linia) Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A kroki na brzegu, trzask gałęzi pod butem, tupnięcie na pomoście czy pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Te drgania idą przez ziemię, pale i burtę prosto do wody. Nikt dokładnie nie zmierzył, jak bardzo płoszą ryby, ale ryba ma czym je poczuć.
+6. (linia) Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A kroki na brzegu, trzask gałęzi pod butem, tupnięcie na pomoście czy pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Te drgania idą przez ziemię, pale i burtę prosto do wody. Nie znalazłem badania, które by zmierzyło, jak bardzo płoszą ryby, ale ryba ma czym je poczuć.
    Źródła: wiki_linia, wiki_anatomia, substrat
 7. (badanie) A łódka z silnikiem? To akurat sprawdzili naukowcy z Danii. Założyli rybom w jeziorze nadajniki i pływali taką łódką. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były bardziej ruchliwe tylko przez pierwszą godzinę. A szczupaki? Bez zmian.
    Źródła: jacobsen
@@ -22,7 +22,7 @@ Lektor: `data/nauka/sluch.json`.
    Źródła: jacobsen
 9. (rady) Co z tego wynika dla nas? Rozmawiać możesz spokojnie. Ale po brzegu i po pomoście stąpaj cicho. W łódce nie rzucaj sprzętem. A silnik wyłącz z daleka i ostatni kawałek podpłyń wiosłem.
    Źródła: jacobsen, wiki_linia
-10. (cta) Wiesz już, że szeptać nie musisz. A czy ryby czują zapach twoich rąk na przynęcie? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
+10. (cta) Wiesz już, że szeptać nie musisz. A czy ryby czują zapach twoich rąk na przynęcie? Sprawdzę w następnym odcinku. Obserwuj, żeby go nie przegapić.
    Źródła: –
 
 434 słów → ok. 140–150 s po przyspieszeniu ×1,1 (10 scen; tablice w scenach 3 i 4 wydłużone na prośbę użytkownika, żeby widz zrozumiał schemat). Pętla: hook „Przestań szeptać” ↔ CTA „szeptać nie musisz”.
@@ -62,7 +62,7 @@ Lektor: `data/nauka/sluch.json`.
 - **substrat** – Hawkins, Hazelwood, Popper, Macey 2021, JASA 149: 2782, „Substrate vibrations and their potential effects upon fishes and invertebrates”: drgania podłoża przenoszą się do wody, ryby mają czym je wyczuć (linia boczna, ucho), ale danych o reakcjach jest mało.
 
 ## Wnioski i uproszczenia
-- „Kroki na brzegu, trzask gałęzi, tupnięcie na pomoście, pudełko w łódce” (scena 6, prośba użytkownika): nie znalazłem recenzowanego badania, które mierzyłoby, jak kroki wędkarza płoszą ryby – są tylko blogi wędkarskie. Dlatego lektor mówi uczciwie „Nikt dokładnie nie zmierzył, jak bardzo płoszą ryby, ale ryba ma czym je poczuć” (fizyka drogi drgań + linia boczna + przegląd „substrat”).
+- „Kroki na brzegu, trzask gałęzi, tupnięcie na pomoście, pudełko w łódce” (scena 6, prośba użytkownika): nie znalazłem recenzowanego badania, które mierzyłoby, jak kroki wędkarza płoszą ryby – są tylko blogi wędkarskie. Dlatego lektor mówi uczciwie „Nie znalazłem badania, które by zmierzyło, jak bardzo płoszą ryby, ale ryba ma czym je poczuć” (fizyka drogi drgań + linia boczna + przegląd „substrat”).
 - „Drgają pale i burta, a one stoją w wodzie" – wniosek fizyczny (drgające ciało stałe w kontakcie z wodą promieniuje dźwięk wprost do wody): źródło drgań w kontakcie z wodą nie traci energii na granicy powietrze–woda. Żadne badanie nie mierzyło wprost kroków na pomoście ani upuszczonego pudełka (przegląd: „Substrate vibrations and their potential effects upon fishes and invertebrates”, JASA 2021 – mało danych), dlatego w lektorze nie ma liczb ani słowa „płoszy” przy krokach.
 - Rady (stąpaj cicho, nie rzucaj sprzętem, ostatni kawałek wiosłem) – praktyczny wniosek z Jacobsen 2014 i linii bocznej, nie wynik osobnego badania.
 
