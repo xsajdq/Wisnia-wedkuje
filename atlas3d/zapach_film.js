@@ -204,7 +204,7 @@ function wiadro() {
   for (const [y, q] of [[ucho, .007], [ucho - .07, .004], [ucho - .19, .004]]) { const o = new THREE.Mesh(new THREE.TorusGeometry(lerp(r, R, (y - ucho + h) / h) + q + .001, q, 8, 32), c); o.rotation.x = Math.PI / 2; o.position.y = y; kub.add(o); }   // zawinięta krawędź i przetłoczenia
   for (const z of [-1, 1]) { const u = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .014, 14), c); u.rotation.x = Math.PI / 2; u.position.set(0, 0, z * (R + .004)); kub.add(u); }   // uszy
   const pal = new THREE.Mesh(new THREE.TorusGeometry(R + .012, .006, 8, 28, Math.PI), c); pal.rotation.y = Math.PI / 2; g.add(pal);
-  const rek = new THREE.Mesh(new THREE.CylinderGeometry(.013, .013, .09, 14), toon('#8a5a34')); rek.rotation.x = Math.PI / 2; rek.position.y = R + .012; g.add(rek);   // drewniany uchwyt
+  const rek = new THREE.Mesh(new THREE.CylinderGeometry(.017, .017, .118, 16), toon('#8a5a34')); rek.rotation.x = Math.PI / 2; rek.position.y = R + .012; g.add(rek);   // drewniany uchwyt
   otoczka(g, .006);
   const N = 28, ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(new Float32Array((N * 2 + 6) * 3), 3)); const idx = []; for (let i = 1; i < N * 2 + 5; i++) idx.push(0, i, i + 1); ge.setIndex(idx);
   const woda = new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ color: '#a9dbe0', side: THREE.DoubleSide })); woda.frustumCulled = false; g.add(woda);
@@ -423,12 +423,12 @@ function UJECIE_RZEKA(n) {
   const b = postaw(wedkarz3d(1.9, { kierunek: -Math.PI / 2, st, badacz: true }), ...BAD); b.userData.kierunek = -Math.PI / 2;
   // prawa dłoń trzyma pałąk za drewniany uchwyt, lewa podpiera dno i unosi je – kubeł przechyla się wokół uszu, pałąk zostaje w dłoni
   const wi = wiadro(), sg = struga(); add(wi, 0, 0, 0); add(sg, 0, 0, 0); const KAT = g => 1.95 * sm((g - T_WLEW()) / 1.15) * (1 - sm((g - T_WLEW() - 2.3) / 1)), LEJE = [T_WLEW() + .45, T_WLEW() + 1.75];
-  const SRW = g => { const p = KAT(g) / 1.95; return V3(BAD[0] - .47 - .1 * p, BAD[1] + .93 + .1 * p, BAD[2]); };
+  const SRW = g => { const p = KAT(g) / 1.95; return V3(BAD[0] - .37 - .19 * p, BAD[1] + .9 + .09 * p, BAD[2] - .05); };
   const ustawB = g => { const k = KAT(g), p = k / 1.95, c = SRW(g), C = Math.cos(k), S = Math.sin(k);
     wi.position.copy(c); wi.userData.ustaw(k, g < LEJE[1] ? -.02 : -.5); const wg = wi.userData.warga(k);
     sg.userData.ustaw(V3(c.x + wg[0], c.y + wg[1], c.z), ZWODA_WLEW(), .45, sm((g - LEJE[1]) / .45), Math.min(1, Math.max(0, (g - LEJE[0]) / .42)), .03);
-    st.celP = V3(c.x, c.y + wi.userData.uchwyt, c.z); st.wzdluzP = V3(0, 0, 1); st.kciukZgiety = true; st.wP = 1; st.chwytP = .95;
-    const dx = .05, dy = WIA.ucho - WIA.h - .03; st.celL = V3(c.x + dx * C - dy * S, c.y + dx * S + dy * C, c.z + .02); st.wL = 1; st.ulozL = 'zew'; st.chwytL = .12; st.schyl = .22 * p; st.glowaX = .18 + .12 * p; };
+    st.celP = st.uchwytP = V3(c.x, c.y + wi.userData.uchwyt, c.z); st.wzdluzP = V3(0, 0, 1); st.kciukZgiety = true; st.wP = 1; st.chwytP = .95;
+    const dx = .05, dy = WIA.ucho - WIA.h - .062; st.celL = V3(c.x + dx * C - dy * S, c.y + dx * S + dy * C, c.z + .02); st.wL = 1; st.ulozL = 'zew'; st.chwytL = .12; st.schyl = .06 + .5 * p; st.zBioder = .75; st.glowaX = .16 - .1 * p; };
   ustawB.dwa = true; anim.push(ustawB);
   // strumień i chmura zapachu: wlew → baseny w dół → rzeka
   chmura(260, (g, i, r) => { const t0 = T_WLEW() + .87 + r[3] * 1.3, s = (g - t0) * V_ZAP; if (s < 0) { // jeszcze w strumieniu z wiadra

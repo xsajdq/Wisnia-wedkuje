@@ -1,0 +1,155 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 6,
+ "tytul": "Dlaczego zimą na dnie jeziora jest najcieplej?",
+ "zrodla": {
+  "yang2021": "Yang, Wells, McMeans i in. 2021, Geophysical Research Letters 48 „A New Thermal Categorization of Ice‐Covered Lakes” (19 jezior)",
+  "shi2026": "Shi, Wells, Ridgway i in. 2026, PNAS 123(47): e2600502123 „Sub-ice thermal gradients strongly influence winter depth use of an iconic cold-water fish” (11 jezior; Simcoe)",
+  "massawippi2024": "„Transitional circulation patterns from full ice cover to ice-off in a seasonally ice-covered lake”, Aquatic Sciences 2024 (jezioro Massawippi, Kanada)",
+  "wiki_woda": "Properties of water, Wikipedia (gęstość: 0,99984283 g/ml przy 0 °C; 0,99997495 g/ml przy 3,98 °C)",
+  "wiki_strat": "Lake stratification, Wikipedia",
+  "clarke1999": "Clarke i Johnston 1999, Journal of Animal Ecology 68: 893–905 „Scaling of metabolic rate with body mass and temperature in teleost fish” (69 gatunków)",
+  "karas2023": "„Three steps down: Metabolic depression in winter-acclimatized crucian carp (Carassius carassius L.)”, Comp. Biochem. Physiol. A 2023, 111537",
+  "bajer2011": "Bajer, Chizinski, Sorensen 2011, Fisheries Management and Ecology 18: 497–505 „Using the Judas technique to locate and remove wintertime aggregations of invasive common carp”",
+  "escoffier2023": "Escoffier i in. 2023, Limnology and Oceanography „Near‐bed stratification controls bottom hypoxia in ice‐covered alpine lakes” (14 jezior)",
+  "macintyre2018": "MacIntyre i in. 2018, Limnology and Oceanography Letters „Sediment respiration drives circulation and production of CO2 in ice‐covered Alaskan arctic lakes”",
+  "bertilsson2013": "Bertilsson i in. 2013, Limnology and Oceanography 58(6): 1998 „The under‐ice microbiome of seasonally frozen lakes”",
+  "tlen": "Engineering ToolBox: Oxygen – Solubility in Fresh and Sea Water vs. Temperature (0 °C: 14,6 mg/l; 25 °C: 8,3 mg/l)",
+  "nakayama2018": "Nakayama i in. 2018, Ecology of Freshwater Fish „Fine‐scale movement ecology of a freshwater top predator, Eurasian perch (Perca fluviatilis), in response to the abiotic environment over the course of a year” (Kleiner Döllnsee, 16 okoni)",
+  "lod": "Grubość lodu min. 10 cm: patrz film o bezpieczeństwie na lodzie (atlas3d/scenariusze/lod_bezpieczenstwo_research.md)"
+ },
+ "linki": {
+  "yang2021": "https://doi.org/10.1029/2020GL091374",
+  "shi2026": "https://europepmc.org/article/PMC/PMC13798059",
+  "massawippi2024": "https://doi.org/10.1007/s00027-024-01044-3",
+  "wiki_woda": "https://en.wikipedia.org/wiki/Properties_of_water",
+  "wiki_strat": "https://en.wikipedia.org/wiki/Lake_stratification",
+  "clarke1999": "https://doi.org/10.1046/j.1365-2656.1999.00337.x",
+  "karas2023": "https://doi.org/10.1016/j.cbpa.2023.111537",
+  "bajer2011": "https://doi.org/10.1111/j.1365-2400.2011.00805.x",
+  "escoffier2023": "https://doi.org/10.1002/lno.12341",
+  "macintyre2018": "https://doi.org/10.1002/lol2.10083",
+  "bertilsson2013": "https://doi.org/10.4319/lo.2013.58.6.1998",
+  "tlen": "https://www.engineeringtoolbox.com/oxygen-solubility-water-d_841.html",
+  "nakayama2018": "https://doi.org/10.1111/eff.12393"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nad lodem minus dwadzieścia. A ta ryba pływa w wodzie cieplejszej o prawie dwadzieścia cztery stopnie.",
+   "zrodla": [
+    "wiki_woda",
+    "yang2021"
+   ],
+   "nazwa": "Hook: minus dwadzieścia nad lodem"
+  },
+  {
+   "typ": "okon",
+   "lektor": "To okoń. Tuż pod lodem woda ma około zera. Ale im głębiej, tym cieplej, a przy samym dnie głębszego jeziora bywa blisko czterech stopni. Czyli odwrotnie niż latem. Skąd to się bierze?",
+   "zrodla": [
+    "yang2021",
+    "shi2026",
+    "massawippi2024"
+   ],
+   "nazwa": "Okoń i termometr pod lodem"
+  },
+  {
+   "typ": "gestosc",
+   "lektor": "Bo woda ma dziwny zwyczaj. Gdy stygnie, robi się coraz cięższa, ale tylko do czterech stopni. Potem, im zimniejsza, tym lżejsza. Litr wody w czterech stopniach waży o trzynaście setnych grama więcej niż w zerze. Niby nic, a wystarczy, żeby ułożyć całe jezioro.",
+   "zrodla": [
+    "wiki_woda"
+   ],
+   "nazwa": "Woda najcięższa w 4 °C"
+  },
+  {
+   "typ": "jesien",
+   "lektor": "Popatrz na jesień. Woda przy powierzchni stygnie, robi się cięższa i opada, a wiatr miesza ją aż do dna. Trwa to, dopóki całe jezioro nie ostygnie do czterech stopni. Od tej chwili zimniejsza woda jest już lżejsza, więc zostaje na górze. I tam zamarza.",
+   "zrodla": [
+    "wiki_woda",
+    "wiki_strat",
+    "shi2026"
+   ],
+   "nazwa": "Jesień: jezioro się miesza"
+  },
+  {
+   "typ": "lod",
+   "lektor": "A lód działa jak pokrywa. Odcina wodę od wiatru, więc wiatr już jej nie miesza. Do tego dno oddaje ciepło, które zebrało przez lato. Dlatego ta cieplejsza woda leży na dole przez całą zimę.",
+   "zrodla": [
+    "shi2026",
+    "massawippi2024"
+   ],
+   "nazwa": "Lód jak pokrywa"
+  },
+  {
+   "typ": "jeziora",
+   "lektor": "Tylko że nie w każdym jeziorze. W małym i głębokim przy dnie są prawie cztery stopnie. A w dużym i płytkim wiatr przed zamarznięciem potrafi wystudzić całą wodę prawie do zera. W kanadyjskim jeziorze Simcoe zmierzono pod lodem około jednego stopnia, i to od góry do samego dna.",
+   "zrodla": [
+    "yang2021",
+    "shi2026"
+   ],
+   "nazwa": "Głębokie i płytkie jezioro"
+  },
+  {
+   "typ": "cieplo",
+   "lektor": "No dobrze, a co to zmienia dla ryby? Bardzo dużo, bo to woda ustala tempo jej organizmu. Ryba tropikalna w trzydziestu stopniach potrzebuje w spoczynku około sześć razy więcej tlenu niż ryba polarna w zerze. A nasz karaś zimą zwalnia jeszcze bardziej. Nawet w tej samej temperaturze zużywał o czterdzieści pięć procent mniej tlenu niż latem.",
+   "zrodla": [
+    "clarke1999",
+    "shi2026",
+    "karas2023"
+   ],
+   "nazwa": "Po co rybie ciepło"
+  },
+  {
+   "typ": "karp",
+   "lektor": "To pewnie karpie leżą zimą na dnie, tam, gdzie najcieplej? Właśnie nie. W trzech jeziorach w Stanach badacze śledzili je nadajnikami. Karpie zbijały się w gęste stada około półtora metra pod lodem i rzadko schodziły do cieplejszej wody, choć sięgała ona dziesięciu metrów.",
+   "zrodla": [
+    "bajer2011"
+   ],
+   "nazwa": "Karpie pod samym lodem"
+  },
+  {
+   "typ": "stado",
+   "lektor": "Dlaczego? Badacze sprawdzili temperaturę i tlen, ale żadne z nich tego nie wyjaśniło. Podejrzewają, że to po prostu zachowanie stadne. Te stada trzymały się blisko brzegu i często zmieniały miejsce.",
+   "zrodla": [
+    "bajer2011"
+   ],
+   "nazwa": "Dlaczego nie na dnie"
+  },
+  {
+   "typ": "tlen",
+   "lektor": "Za to przy dnie czai się inny problem. Zimna woda mieści dużo tlenu, w zerze ponad czternaście miligramów w litrze, a w dwudziestu pięciu stopniach tylko osiem. Tylko że pod lodem dopływ z powietrza jest odcięty, a muł na dnie cały czas zużywa tlen. Dlatego przez większą część zimy ubywa go przy dnie, czasem prawie do końca.",
+   "zrodla": [
+    "tlen",
+    "bertilsson2013",
+    "escoffier2023",
+    "macintyre2018"
+   ],
+   "nazwa": "Tlen ucieka przy dnie"
+  },
+  {
+   "typ": "okon2",
+   "lektor": "A okoń z początku filmu? W niemieckim jeziorze szesnaście dużych okoni śledzono przez cały rok. Im cieplejsza woda i im więcej światła, tym więcej pływały. A w dzień pokonywały dłuższą drogę niż w nocy.",
+   "zrodla": [
+    "nakayama2018"
+   ],
+   "nazwa": "Okoń zimą"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego wynika dla nas? Nie trzymaj się uparcie najgłębszego dna. Sprawdź też wodę wyżej, nawet półtora metra pod lodem. Wierć w kilku miejscach, bo stada się przenoszą. Na okonia idź w dzień. I najpierw zmierz lód: minimum dziesięć centymetrów.",
+   "zrodla": [
+    "bajer2011",
+    "nakayama2018",
+    "escoffier2023",
+    "lod"
+   ],
+   "nazwa": "Co z tego wynika pod lodem"
+  },
+  {
+   "typ": "cta",
+   "lektor": "Wiesz już, czemu zimą najcieplej jest na dnie, i czemu bywa tam duszno. A co, jeśli tlen skończy się całkiem? Jedna z naszych ryb przeżyje nawet to, a pomaga jej alkohol. Opowiem w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
