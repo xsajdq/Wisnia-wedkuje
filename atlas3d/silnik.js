@@ -32,6 +32,8 @@ let R = rnd(7);
 // powtarzalność (decyzja użytkownika: podgląd = render, poprawka jednej sceny = ta sama scena): Math.random z ziarnem,
 // ustawianym od nowa na początku każdej budowy sceny – fazy ruchu ryb, wędkarza i przynęt oraz faktury wychodzą zawsze tak samo
 const LOS = { s: 1 }; Math.random = () => (LOS.s = (LOS.s * 16807) % 2147483647) / 2147483647;
+// losuj(): osobny generator scen i postaci. Math.random zużywa też Three.js (uuid), a ile razy – zależy od pamięci tekstur, więc faza postaci wychodziła inna przy 1. i 2. budowie sceny
+const LOS2 = { s: 1 }; window.losuj = () => (LOS2.s = (LOS2.s * 48271) % 2147483647) / 2147483647;
 export const losuj = () => R();
 const C = h => new THREE.Color(h);
 const grad = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
@@ -1040,7 +1042,7 @@ function zanurzone() { scene.updateMatrixWorld(true); const b = new THREE.Box3()
     b.setFromObject(m); if (b.max.y > -.01) return;
     m.material = m.material.clone(); m.material.transparent = true; m.renderOrder = 4; przygasWoda(m.material); }); }
 window.zbuduj = n => {
-  LOS.s = (n * 7919 + 1) % 2147483647;   // ziarno sceny
+  LOS.s = (n * 7919 + 1) % 2147483647; LOS2.s = (n * 104729 + 7) % 2147483647;   // ziarno sceny
   numer = n; karty.length = 0; etykiety.length = 0; dzwieki = []; anim = []; tafle = []; kolysz = []; ROZMYCIE = [];
   TINT = C('#ffffff'); TINT_WODA = C('#bfe6ea'); SUFIT = 0;
   REAL = !!CFG.ruchRzeczywisty; GOFF = 0; CIAGLA = !!(CFG.ciagla && CFG.ciagla(n));

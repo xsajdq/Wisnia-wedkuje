@@ -322,7 +322,7 @@ export function stworzOkonia({ wys = 2, mina = 'spokojny' } = {}) {
   });
   paszcza.userData.ustaw('zamknieta');
   const grupa = zloz([ogon, grzb1, grzb2, odbyt, brzuch, cialo, piers, zr, brew, paszcza], kb, { glowa: { x: 790, D: 40 } });
-  const faza = Math.random() * 6;
+  const faza = (globalThis.losuj ?? Math.random)() * 6;
   // animacja: fala ciała, praca ogona (obrót + skrót perspektywiczny), niezależne płetwy, oko się rozgląda
   const anim = (t, st = {}) => {
     const tempo = st.tempo ?? 1, w = 7.5 * tempo, ph = faza;
@@ -533,7 +533,7 @@ export function stworzSzczupaka({ wys = .6, mina = 'spokojny' } = {}) {
       if (i % 2 === 0 && i >= 2 && i < 8) { const zp = new THREE.Mesh(zab2, bialy), [, wP, ycP] = przekroj(u); zp.scale.setScalar(.8); zp.position.set(xs - .006 * Lb, yG - .001 * Lb, sg * wP * Lb * .55); zp.quaternion.copy(zgG.quaternion); zp.layers.set(POSTACIE); grupa.add(zp); zp.userData.zabG = 1; } } }
   let pasz = 0, tPasz;
   grupa.traverse(o => { if (o.isMesh) { o.renderOrder = kb; } });
-  const faza = Math.random() * 6;
+  const faza = (globalThis.losuj ?? Math.random)() * 6;
   // ruch: fala boczna (w osi z) narastająca ku ogonowi – przód ciała sztywny (szczupak); płetwy i ogon podążają za falą
   const anim = (t, st = {}) => {
     const w = 6.5 * (st.tempo ?? 1), ph = faza, A = Lb * .045;
@@ -766,7 +766,7 @@ export function stworzWedkarza({ wys = 2.4, zima = false, siedzi = false } = {})
   const cien = czesc(s, ...O, [120, 935, 480, 1000], [300, 968], g => { g.beginPath(); g.ellipse(300, 968, 170, 22, 0, 0, 7); wypelnij(g, 'rgba(30,20,40,.5)'); }, { kolejnosc: -1 });
   cien.material.alphaTest = .1; cien.material.depthWrite = false;
   const grupa = zloz([cien, tylnaReka, nogi, tulow, glowa, reka], kb, { T: 42, D: 70, plaskie: [cien], bryla: 'wszystko' });   // człowiek z przodu: płytsza bryła niż ryba
-  const faza = Math.random() * 6;
+  const faza = (globalThis.losuj ?? Math.random)() * 6;
   const anim = (t, st = {}) => {
     const odd = 1 + .012 * Math.sin(t * 2.2 + faza);
     tulow.scale.y = odd; glowa.position.y = glowa.userData.pozycja0.y + (odd - 1) * 260 * s;
@@ -879,7 +879,7 @@ function stworzKarpiowata(gat, { wys = .5 } = {}) {
   const piers = fin(px + 6, py - c.H * .06, px, py + c.H * .1, 1, 1.4, c.H * .55, c.H * .24, 9, gat === 'ukleja' ? ['#c9d2d6', '#e8edef'] : ['#e0784a', '#f2b48a'], 5, .15, -.8);
   const ex = X(.905), ey = 210 - c.H * (c.pysk === 'gorny' ? .06 : .1), er = c.H * (gat === 'ukleja' ? .062 : .065);
   const zr = czesc(s, ...O, [ex - 30, ey - 30, ex + 30, ey + 30], [ex, ey], g => { g.beginPath(); g.arc(ex + 2, ey, er, 0, 7); wypelnij(g, '#0d0910'); g.beginPath(); g.arc(ex - er * .3, ey - er * .35, er * .3, 0, 7); wypelnij(g, 'rgba(255,255,255,.9)'); }, { kolejnosc: 6 });
-  const grupa = zloz([ogon, grzb, odbyt, brzuch, cialo, piers, zr], kb, { T: c.H * .2, glowa: { x: ex - er * 3, D: er * 1.5 } }), faza = Math.random() * 6;
+  const grupa = zloz([ogon, grzb, odbyt, brzuch, cialo, piers, zr], kb, { T: c.H * .2, glowa: { x: ex - er * 3, D: er * 1.5 } }), faza = (globalThis.losuj ?? Math.random)() * 6;
   const anim = (t, st = {}) => {
     const w = 9 * (st.tempo ?? 1), ph = faza, geo = cialo.geometry.attributes.position, b0 = cialo.userData.geo0, L = 740 * s;
     const fala = x => { const u = Math.min(1, Math.max(0, (x + 370 * s) / L)); return wys * .018 * Math.pow(1 - u, 2) * Math.sin(w * t + ph - (1 - u) * 2.4); };
@@ -1049,7 +1049,7 @@ export function stworzOkonia3D({ wys = .6, mina = 'spokojny' } = {}) {
   gardlo.layers.set(POSTACIE); gardlo.visible = false; grupa.add(gardlo);
   let pasz = 0, tPasz;
   grupa.traverse(o => { if (o.isMesh) o.renderOrder = kb; });
-  const faza = Math.random() * 6;
+  const faza = (globalThis.losuj ?? Math.random)() * 6;
   const anim = (t, st = {}) => {
     const w = 7.5 * (st.tempo ?? 1), ph = faza, A = Lb * .04;
     const fala = u => A * Math.pow(Math.max(0, 1 - u / .7), 2) * Math.sin(w * t + ph - (1 - u) * 2.6);
@@ -1222,7 +1222,7 @@ export function stworzSandacza3D({ wys = .5, mina = 'spokojny' } = {}) {
   const kiel = new THREE.ConeGeometry(.0032 * Lb, .011 * Lb, 6);
   for (const sg of [1, -1]) { const u = .965, [h, w, yc] = przekroj(u), m = new THREE.Mesh(kiel, bialy); m.position.set(x0 + u * Lb, (yc - h * .35) * Lb + .0045 * Lb, sg * w * Lb * .8); m.layers.set(POSTACIE); grupa.add(m); }
   grupa.traverse(o => { if (o.isMesh) o.renderOrder = kb; });
-  const faza = Math.random() * 6;
+  const faza = (globalThis.losuj ?? Math.random)() * 6;
   const anim = (t, st = {}) => {
     const w = 6.8 * (st.tempo ?? 1), ph = faza, A = Lb * .035;
     const fala = u => A * Math.pow(Math.max(0, 1 - u / .7), 2) * Math.sin(w * t + ph - (1 - u) * 2.6);
@@ -1725,7 +1725,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
     const Y = d.applyAxisAngle(X, -al).negate(), Qu = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y))), QX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), be);
     nn.biodro.quaternion.slerp(qM.clone().invert().multiply(Qu), w); nn.kolano.quaternion.slerp(QX, w); nn.kostka.quaternion.slerp(Qu.clone().multiply(QX).invert().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(th, yaw, 0, 'YXZ'))), w); };
   let Lkr = .62 / 1.9, pKr = null;   // długość kroku mierzona z przebytej drogi i fazy st.krok (stopy nie ślizgają się przy żadnym tempie); można podać st.dlKroku (m)
-  const stan = { ...POZY.spokoj, kleczy: 0 }; let tPop = null, kw = 0, kwR = 0, wLr = 0, wPr = 0, katKorby = 0, wLs = 0, wPs = 0, celLo = null, celPo = null; const faza = Math.random() * 6;
+  const stan = { ...POZY.spokoj, kleczy: 0 }; let tPop = null, kw = 0, kwR = 0, wLr = 0, wPr = 0, katKorby = 0, wLs = 0, wPs = 0, celLo = null, celPo = null; const faza = (globalThis.losuj ?? Math.random)() * 6;
   const sk = o => o.getWorldScale(new THREE.Vector3()).y;   // skala świata (długości kości w metrach sceny)
   const anim = (t, st = {}) => {
     if (kiwokSegs.length) { const kat = (st.kiwok ?? .65) + (st.kiwokDrz ?? 0) * Math.sin(t * 31) * .5; kiwokSegs.forEach((sg, i) => { sg.rotation.x = i ? kat / (kiwokSegs.length - 1) : 0; }); }   /* ugięcie kiwoka w stronę spodu wędki (+z) */
@@ -2179,7 +2179,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
       m.position.set((uc - A[0]) * Lb, (vc - A[1]) * Lb + (A[1] - (ycA - hA)) * Lb * 0, 0); piw.rotation.x = strona * .25; piw.add(m); grupa.add(piw); return piw; })
     : parzysta(c.brzuszne, .9 * Math.PI, 120, 80, [c.czerwone[0], c.czerwone[1]], .7);
   grupa.traverse(o => { if (o.isMesh) o.renderOrder = kb; });
-  const faza = Math.random() * 6, uZ = x => (x - x0) / Lb;
+  const faza = (globalThis.losuj ?? Math.random)() * 6, uZ = x => (x - x0) / Lb;
   const anim = (t, st = {}) => {
     const w = 9 * (st.tempo ?? 1) / Math.sqrt(c.fala ?? 1), ph = faza, A = Lb * .04 * (c.fala ?? 1);
     const FZ = st.fz ?? w * t, A3 = Lb * (st.amp ?? 0) * (c.fala ?? 1), B3 = Lb * (st.skret ?? 0);   // FZ: faza całkowana z prędkości (plywanie3d)

@@ -78,7 +78,7 @@ export function stworzTwister({ dl = .12, kolor = '#c8e03c', glowka = '#e2452a' 
     g.beginPath(); g.moveTo(250, 112); g.bezierCurveTo(160, 120, 92, 90, 96, 40); obrys(g, 3, 'rgba(255,255,255,.45)'); g.restore(); sierp(); obrys(g, 7);
   }, { kolejnosc: 0 });
   const cialo = czesc(s, ...O, [240, 0, 580, 170], OCZKO, g => { gumaCialo(g, 255, 480, 74, kolor, 9); glowkaJig(g, glowka); grotHaka(g); }, { kolejnosc: 1 });
-  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = Math.random() * 6;
+  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const w = 16 * (st.predkosc ?? 1);
     cialo.rotation.z = .035 * Math.sin(w * .5 * t + f);                       // główka kołysze się na oczku
@@ -99,7 +99,7 @@ export function stworzRipper({ dl = .12, kolor = '#f2f0e6', glowka = '#3b3f48', 
     g.save(); g.beginPath(); g.rect(255, 40, 225, 52); g.clip(); gumaCialo(g, 255, 480, 92, grzbiet, 10, true); g.restore();
     glowkaJig(g, glowka); grotHaka(g);
   }, { kolejnosc: 1 });
-  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = Math.random() * 6;
+  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const w = 18 * (st.predkosc ?? 1), c = Math.cos(w * t + f);
     cialo.rotation.z = .04 * Math.sin(w * .5 * t + f);
@@ -122,7 +122,7 @@ export function stworzTante({ dl = .1, kolor = '#6b5a2e', glowka = '#3b3f48' } =
     blik(g, 380, 96, 70, 5, .4); g.restore(); gladko(g, pts); obrys(g, 7);
     glowkaJig(g, glowka); grotHaka(g);
   }, { kolejnosc: 1 });
-  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = Math.random() * 6;
+  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const w = 22 * (st.predkosc ?? 1);
     cialo.rotation.z = .03 * Math.sin(w * .4 * t + f);                       // korpus lekko się kołysze
@@ -143,7 +143,7 @@ export function stworzWahadlowke({ dl = .1, wzor = ['#e2452a', '#f4efe2'] } = {}
       g.fillStyle = 'rgba(60,30,80,.2)'; g.fillRect(80, 130, 420, 60); g.restore(); ksztalt(g); obrys(g, 8); kolko(g, 478, 110); } });
   lyzka.userData.ustaw('przod');
   const kotw = czesc(s, ...O, [-20, 40, 125, 180], OGON, g => { kolko(g, 100, 110, 11); kotwiczka(g, 86, 110, 44, Math.PI / 2); }, { kolejnosc: 0 });
-  const grupa = zloz([kotw, lyzka], kb); podepnij(lyzka, kotw); const f = Math.random() * 6;
+  const grupa = zloz([kotw, lyzka], kb); podepnij(lyzka, kotw); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, KOLKO), anim: (t, st = {}) => {
     const w = 9 * (st.predkosc ?? 1), fi = 1.05 * Math.sin(w * t + f), c = Math.cos(fi);      // przechył blachy do ±60°
     lyzka.scale.y = c; lyzka.userData.ustaw(c > .97 ? 'blysk' : 'przod');
@@ -181,7 +181,7 @@ export function stworzObrotowke({ dl = .1, paletka = ['#e9c85a', '#3b3f48'] } = 
   // smuga wirującej paletki (rozmycie ruchu): trzy półprzezroczyste kopie opóźnione w fazie
   const smugi = [.42, .26, .14].map((op, i) => { const m = new THREE.Mesh(blacha.geometry, blacha.material.clone()); m.material.transparent = true; m.material.opacity = op; m.material.depthWrite = false;
     m.position.copy(blacha.position); m.layers.set(4); m.renderOrder = blacha.renderOrder - 1 - i; m.userData.faza = -(i + 1) * .45; return m; });
-  const grupa = zloz([kotw, korpus, blacha], kb); podepnij(korpus, kotw); podepnij(korpus, blacha); for (const m of smugi) { m.position.copy(blacha.position); korpus.add(m); } const f = Math.random() * 6;
+  const grupa = zloz([kotw, korpus, blacha], kb); podepnij(korpus, kotw); podepnij(korpus, blacha); for (const m of smugi) { m.position.copy(blacha.position); korpus.add(m); } const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const w = 46 * (st.predkosc ?? 1), c = Math.cos(w * t + f);   // ok. 7 obrotów/s – szybko wiruje
     korpus.rotation.z = .02 * Math.sin(w * .1 * t + f);
@@ -218,7 +218,7 @@ export function stworzWoblera({ dl = .11, malowanie = 'plotka' } = {}) {
   }, { kolejnosc: 2 });
   const kotw1 = czesc(s, ...O, [425, 180, 535, 290], [480, 192], g => kotwiczka(g, 480, 192, 44), { kolejnosc: 1 });
   const kotw2 = czesc(s, ...O, [225, 180, 335, 290], [280, 192], g => kotwiczka(g, 280, 192, 44), { kolejnosc: 1 });
-  const grupa = zloz([kotw1, kotw2, bryla], kb); podepnij(bryla, kotw1); podepnij(bryla, kotw2); const f = Math.random() * 6;
+  const grupa = zloz([kotw1, kotw2, bryla], kb); podepnij(bryla, kotw1); podepnij(bryla, kotw2); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const w = 14 * (st.predkosc ?? 1), a = .045 * Math.sin(w * t + f + 1.2);
     const bok = .42 * Math.sin(w * t + f), skrot = Math.cos(bok);             // wychylenie na boki (do i od widza): skrót długości
@@ -251,7 +251,7 @@ export function stworzJerka({ dl = .12, malowanie = 'okon' } = {}) {
   }, { kolejnosc: 2 });
   const kotw1 = czesc(s, ...O, [385, 205, 495, 315], [440, 216], g => kotwiczka(g, 440, 216, 44), { kolejnosc: 1 });
   const kotw2 = czesc(s, ...O, [175, 205, 285, 315], [230, 216], g => kotwiczka(g, 230, 216, 44), { kolejnosc: 1 });
-  const grupa = zloz([kotw1, kotw2, bryla], kb, { T: 30 }); podepnij(bryla, kotw1); podepnij(bryla, kotw2); const f = Math.random() * 6;   // T: płaski korpus (jerk ma boki jak deska)
+  const grupa = zloz([kotw1, kotw2, bryla], kb, { T: 30 }); podepnij(bryla, kotw1); podepnij(bryla, kotw2); const f = (globalThis.losuj ?? Math.random)() * 6;   // T: płaski korpus (jerk ma boki jak deska)
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const z = Math.min(1, Math.max(0, st.zawis ?? 0)), bok = (st.bok ?? .25 * Math.sin(t * 3 + f)) * (1 - z);
     const kiw = z * .06 * Math.sin(t * 2.4 + f);                                     // w pauzie: delikatne kiwanie, przynęta zawieszona w toni
@@ -272,7 +272,7 @@ export function stworzJaskolke({ dl = .13, kolor = '#e9ece6', glowka = '#3b3f48'
     g.save(); g.beginPath(); g.rect(255, 40, 225, 50); g.clip(); gumaCialo(g, 255, 480, 84, grzbiet, 9, true); g.restore();
     glowkaJig(g, glowka); grotHaka(g);
   }, { kolejnosc: 1 });
-  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = Math.random() * 6;
+  const grupa = zloz([ogon, cialo], kb); podepnij(cialo, ogon); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const w = 22 * (st.predkosc ?? 1);
     cialo.rotation.z = .03 * Math.sin(w * .4 * t + f);
@@ -294,7 +294,7 @@ export function stworzPoppera({ dl = .1, kolor = '#f4efe2', grzbiet = '#2f6b2a',
   }, { kolejnosc: 2 });
   const kotw = czesc(s, ...O, [275, 175, 385, 285], [330, 186], g => kotwiczka(g, 330, 186, 44), { kolejnosc: 1 });
   const chwost = czesc(s, ...O, [20, 70, 130, 150], [115, 110], g => { for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(115, 110); g.quadraticCurveTo(70, 100 + i * 2, 30, 82 + i * 7); obrys(g, 5, i % 2 ? '#e2452a' : '#ffffff'); } }, { kolejnosc: 0 });
-  const grupa = zloz([chwost, kotw, bryla], kb); podepnij(bryla, kotw); podepnij(bryla, chwost); const f = Math.random() * 6;
+  const grupa = zloz([chwost, kotw, bryla], kb); podepnij(bryla, kotw); podepnij(bryla, chwost); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const z = st.zryw ?? 0;   // 0..1 – szarpnięcie: czoło nurkuje, ogon się unosi
     bryla.rotation.z = -.22 * z + .03 * Math.sin(t * 2 + f); chwost.rotation.z = .2 * Math.sin(t * 9 + f);
@@ -315,7 +315,7 @@ export function stworzZabe({ dl = .09, kolor = '#4f9a3a', brzuch = '#f2e6a0' } =
     const hak = () => { g.beginPath(); g.moveTo(330, 72); g.quadraticCurveTo(300, 40, 260, 58); }; hak(); obrys(g, 8); hak(); obrys(g, 4, '#b8c0c8');   // haki przylegają do grzbietu (bezzaczepowo)
     g.beginPath(); g.arc(556, 110, 9, 0, 7); obrys(g, 5); obrys(g, 2.5, '#b8c0c8');
   }, { kolejnosc: 1 });
-  const grupa = zloz([nogi, cialo], kb); podepnij(cialo, nogi); const f = Math.random() * 6;
+  const grupa = zloz([nogi, cialo], kb); podepnij(cialo, nogi); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: nosZ(s, O, OCZKO), anim: (t, st = {}) => {
     const w = 10 * (st.predkosc ?? 1); cialo.rotation.z = .05 * Math.sin(w * .5 * t + f); nogi.scale.y = .8 + .2 * Math.sin(w * t + f); nogi.rotation.z = .08 * Math.sin(w * t + f); } };   // nogi „kopią”
   return grupa;
@@ -375,7 +375,7 @@ export function stworzMormyszke({ dl = .025, kolor = '#d9a43a', ochotka = 0 } = 
     g.beginPath(); g.arc(WY[0] - 3, WY[1] - 2, 9, 0, 7); wypelnij(g, '#e2452a'); obrys(g, 4); blik(g, WY[0] - 6, WY[1] - 5, 3, 2, .9);   // koralik na wyjściu haka
   }, { kolejnosc: 1, res: 3 });
   const larwy = ochotka ? ochotki(s, O, kolanko, ochotka, kb) : [];
-  const grupa = zloz([...larwy, c], kb), f = Math.random() * 6; larwy.forEach(l => podepnij(c, l));
+  const grupa = zloz([...larwy, c], kb), f = (globalThis.losuj ?? Math.random)() * 6; larwy.forEach(l => podepnij(c, l));
   grupa.userData.przyneta = { dl, nos: new THREE.Vector3((OCZ[0] - O[0]) * s, (O[1] - OCZ[1]) * s, 0), anim: (t, st = {}) => {
     c.rotation.z = .2 * Math.sin(t * 9 + f) * Math.max(0, Math.sin(t * 2));                                                 // drga na żyłce (kołysze się wokół otworu)
     larwy.forEach(l => { l.rotation.z = -c.rotation.z * .7 + .18 * Math.sin(t * 3.1 + l.userData.faza); }); } };            // ochotki zwisają z kolanka i wiją się
@@ -396,7 +396,7 @@ export function stworzZestawSplawikowy({ dl = .12, ochotka = 3, kolor = '#ff5a2a
   }, { kolejnosc: 1, res: 3 });
   const hak = czesc(s, ...O, [40, 440, 160, 560], HK, g => { hakMaly(g, 100, 466, 48, 1, 6); }, { kolejnosc: 1, res: 3 });
   const larwy = ochotka ? ochotki(s, O, [108, 530], ochotka, kb) : [];   // ochotka na kolanku haczyka
-  const grupa = zloz([...larwy, c, hak], kb); larwy.forEach(l => podepnij(hak, l)); podepnij(c, hak); const f = Math.random() * 6;
+  const grupa = zloz([...larwy, c, hak], kb); larwy.forEach(l => podepnij(hak, l)); podepnij(c, hak); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: new THREE.Vector3(0, (O[1] - OCZ[1]) * s, 0), anim: t => {
     hak.rotation.z = .1 * Math.sin(t * 2.2 + f); larwy.forEach(l => { l.rotation.z = -hak.rotation.z * .7 + .2 * Math.sin(t * 3.1 + l.userData.faza); }); } };
   return grupa;
@@ -417,7 +417,7 @@ export function stworzDiabelka({ dl = .03, kolor = '#2b2b30', koraliki = ['#e245
     blik(g, 112, 74, 5, 22, .7);
     g.beginPath(); g.arc(...OCZ, 9, 0, 7); obrys(g, 5); obrys(g, 2.5, STAL);
   }, { kolejnosc: 0, res: 3 });
-  const grupa = zloz([c], kb), f = Math.random() * 6;
+  const grupa = zloz([c], kb), f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: new THREE.Vector3(0, (O[1] - OCZ[1]) * s, 0), anim: t => { c.rotation.z = .12 * Math.sin(t * 12 + f) * Math.max(0, Math.sin(t * 2)); } };   // drobne drgania
   return grupa;
 }
@@ -444,7 +444,7 @@ export function stworzPoziomke({ dl = .05, grzbiet = '#3f7a3a', bok = '#c9d86a',
     g.beginPath(); g.moveTo(300, 82); g.quadraticCurveTo(292, 104, 302, 124); obrys(g, 3, 'rgba(36,23,38,.6)');                                   // pokrywa skrzelowa
     g.beginPath(); g.moveTo(228, 66); g.lineTo(228, 58); obrys(g, 5); g.beginPath(); g.arc(...OCZ, 8, 0, 7); obrys(g, 5); obrys(g, 2.5, STAL);        // oczko na grzbiecie
   }, { kolejnosc: 1, res: 2.5 });
-  const grupa = zloz([kotw, c], kb); podepnij(c, kotw); const f = Math.random() * 6;
+  const grupa = zloz([kotw, c], kb); podepnij(c, kotw); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: new THREE.Vector3((OCZ[0] - O[0]) * s, (O[1] - OCZ[1]) * s, 0), anim: (t, st = {}) => {
     const p = st.podbicie ?? Math.max(0, Math.sin(t * 1.6 + f));   // podbicie: wychył przodem do przodu i w górę, powrót łukiem
     c.rotation.z = .5 * p * Math.sin(t * 5 + f) * .6 + .05 * Math.sin(t * 2 + f);
@@ -463,7 +463,7 @@ export function stworzBlaszkePodlodowa({ dl = .045, metal = 'srebro', kropla = '
   const lyz = odmiany(czesc(s, ...O, [50, 0, 150, 290], OCZ, () => {}, { kolejnosc: 1, res: 3 }), { przod: przod(false), blysk: przod(true) }); lyz.userData.ustaw('przod');
   const kol = czesc(s, ...O, [50, 0, 150, 60], OCZ, g => { kolko(g, 100, 30, 12); }, { kolejnosc: 2, res: 3 });
   const kotw = czesc(s, ...O, [40, 250, 160, 380], [100, 262], g => { kolko(g, 100, 266, 9); kotwiczka(g, 100, 274, 34, 0); }, { kolejnosc: 0, res: 3 });
-  const grupa = zloz([kotw, lyz, kol], kb); podepnij(lyz, kotw); const f = Math.random() * 6;
+  const grupa = zloz([kotw, lyz, kol], kb); podepnij(lyz, kotw); const f = (globalThis.losuj ?? Math.random)() * 6;
   grupa.userData.przyneta = { dl, nos: new THREE.Vector3(0, (O[1] - OCZ[1]) * s, 0), anim: (t, st = {}) => {
     const opad = st.opad ?? Math.max(0, Math.sin(t * 1.3 + f)), fi = opad * .9 * Math.sin(t * 14 + f), cc = Math.cos(fi);   // trzepotanie przy opadzie (przechył i błysk)
     lyz.scale.x = cc; lyz.userData.ustaw(cc > .985 && opad > .3 ? 'blysk' : 'przod'); lyz.rotation.z = .1 * opad * Math.sin(t * 7 + f);

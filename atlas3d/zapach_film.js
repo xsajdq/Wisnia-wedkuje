@@ -197,7 +197,7 @@ function wiadro() {
 function chmura(N, poz, { kolor = '#f3cf3f', r = .016, op = .6, nakladka = false } = {}) {
   const mat = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, opacity: op, depthWrite: false, fog: false });
   const m = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 7, 5), mat, N); m.layers.set(nakladka ? NAKLADKA : NOINK); m.frustumCulled = false; m.renderOrder = nakladka ? 40 : 6; add(m, 0, 0, 0);
-  const los = Array.from({ length: N }, (_, i) => [Math.random(), Math.random(), Math.random(), Math.random()]), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = V3(1, 1, 1), P = V3();
+  const los = Array.from({ length: N }, (_, i) => [window.losuj(), window.losuj(), window.losuj(), window.losuj()]), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = V3(1, 1, 1), P = V3();
   anim.push(g => { for (let i = 0; i < N; i++) { const p = poz(g, i, los[i]); if (!p) { M.makeScale(0, 0, 0); } else { P.set(p[0], p[1], p[2]); S.setScalar(p[3] ?? 1); M.compose(P, Q, S); } m.setMatrixAt(i, M); } m.instanceMatrix.needsUpdate = true; });
   return m;
 }
@@ -332,7 +332,7 @@ function RYBY_JEZIORA(n, plyw) {
   // 6: karaś i okoń – nos reaguje na alaninę (zapach jedzenia płynie ku nim)
   const kar6 = gosc(() => karas3d(.24), T(6, 1.0), T(7, 2.6), { q: Q1, x: -.42, y: .42, z: .1, dryf: .02 });
   const oko6 = gosc(() => okon3d(.2), T(6, 1.8), T(7, .8), { q: Q1, x: .42, y: .84, z: -.15, kier: -1, f: 2, dryf: .02 });
-  if (n === 6) { podpis(kar6, 'karaś', -60, 170, 1.3, 6.2); podpis(oko6, 'okoń', 20, -150, 2.3, 6.2);
+  if (n === 6) { podpis(kar6, 'karaś', -60, 170, 1.3, 6.2); podpis(oko6, 'okoń', -30, -150, 2.3, 6.2);
     chmura(160, (g, i, r) => { const t = g - T(6, 3.2) - 8.5 * r[3]; if (t < 0 || t > 6) return null; const kr = i % 2 ? 1 : -1, R = i % 2 ? kar6 : oko6, P = R.userData.ryba.pysk(), d = 1.1 * (1 - t / 6); return [P.x + kr * d + .02 * Math.sin(3 * t + i), P.y + (r[1] - .5) * .5 * d + .02 * Math.sin(2 * t), P.z + (r[2] - .5) * .4 * d, Math.min(1, 2 * t) * Math.min(1, (6 - t) * 2)]; }, { kolor: '#ffe14a', r: .014, op: .95 }); }
   // 7–8: karp przy dnie; sum czeka, a potem rusza śladem ukleji
   const krp7 = gosc(() => karp3d(.23), T(7, 4.0), T(7, 9.2), { q: Q1, x: -.2, y: .72, z: -.1, dryf: .02 });
