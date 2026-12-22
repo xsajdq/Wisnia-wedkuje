@@ -1,0 +1,135 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 7,
+ "tytul": "Która ryba przeżyje zimę bez tlenu?",
+ "zrodla": {
+  "fagernes2017": "Fagernes i in. 2017, Scientific Reports 7: 7884 „Extreme anoxia tolerance in crucian carp and goldfish through neofunctionalization of duplicated genes creating a new ethanol-producing pyruvate decarboxylase pathway”",
+  "holopainen1986": "„Anaerobic wintering of crucian carp (Carassius carassius L.) – II. Metabolic products”, Comp. Biochem. Physiol. A 1986 (do 140 dni bez tlenu; etanol we krwi maks. ok. 0,1%)",
+  "nilsson2001": "Nilsson 2001, News in Physiological Sciences 16: 217 „Surviving anoxia with the brain turned on”",
+  "glikogen2016": "„Glycogen dynamics of crucian carp (Carassius carassius) in prolonged anoxia”, J. Comp. Physiol. B 2016",
+  "jesien2016": "„Lowering Temperature is the Trigger for Glycogen Build-Up and Winter Fasting in Crucian Carp (Carassius carassius)”, Zoological Science 2016",
+  "serce2017": "„Effects of prolonged anoxia on electrical activity of the heart in crucian carp (Carassius carassius)”, J. Exp. Biol. 2017",
+  "karas2023": "„Three steps down: Metabolic depression in winter-acclimatized crucian carp”, Comp. Biochem. Physiol. A 2024, 111537 (preprint: rs-2072526)",
+  "wzrok2022": "„Goldfish and crucian carp are natural models of anoxia tolerance in the retina”, Comp. Biochem. Physiol. A 2022, 111244",
+  "skrzela2005": "Sollid i in. 2005, J. Exp. Biol. „Temperature alters the respiratory surface area of crucian carp Carassius carassius and goldfish Carassius auratus” (powierzchnia skrzeli ok. 7,5 × większa)",
+  "norwegia2021": "„Predator community and resource use jointly modulate the inducible defense response in body height of crucian carp”, Ecology and Evolution 2021 (12 jezior w Norwegii)",
+  "kk": "Kodeks karny, art. 115 § 16: stan nietrzeźwości = powyżej 0,5 promila alkoholu we krwi"
+ },
+ "linki": {
+  "fagernes2017": "https://doi.org/10.1038/s41598-017-07385-4",
+  "holopainen1986": "https://doi.org/10.1016/0300-9629(86)90568-2",
+  "nilsson2001": "https://doi.org/10.1152/physiologyonline.2001.16.5.217",
+  "glikogen2016": "https://doi.org/10.1007/s00360-016-1007-z",
+  "jesien2016": "https://doi.org/10.2108/zs150072",
+  "serce2017": "https://doi.org/10.1242/jeb.145177",
+  "karas2023": "https://doi.org/10.1016/j.cbpa.2023.111537",
+  "wzrok2022": "https://doi.org/10.1016/j.cbpa.2022.111244",
+  "skrzela2005": "https://doi.org/10.1242/jeb.01505",
+  "norwegia2021": "https://doi.org/10.1002/ece3.7176"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Zero tlenu pod lodem. A ta ryba wytrzyma tak sto czterdzieści dni. Dzięki alkoholowi, który robi sama.",
+   "zrodla": [
+    "holopainen1986",
+    "fagernes2017"
+   ],
+   "nazwa": "Hook: pod lodem nie ma tlenu"
+  },
+  {
+   "typ": "karas",
+   "lektor": "To karaś pospolity. Karp, jego bliski krewny, bez tlenu ginie w ciągu kilku godzin. A karaś w laboratorium wytrzymał ponad cztery miesiące. Jak on to robi?",
+   "zrodla": [
+    "fagernes2017",
+    "holopainen1986"
+   ],
+   "nazwa": "Karaś i karp bez tlenu"
+  },
+  {
+   "typ": "kwas",
+   "lektor": "Zacznijmy od tego, co zabija innych. Bez tlenu ryba robi energię z samego cukru, a po nim zostaje kwas mlekowy. Kwasu przybywa, aż ciało przestaje sobie z nim radzić. Karpia wykańcza prawdopodobnie właśnie to.",
+   "zrodla": [
+    "fagernes2017"
+   ],
+   "nazwa": "Co zabija inne ryby"
+  },
+  {
+   "typ": "etanol",
+   "lektor": "A karaś znalazł na to sposób. W mięśniach przerabia kwas mlekowy na alkohol, dokładnie taki jak w piwie. Pomaga mu enzym podobny do tego z drożdży piwnych. Alkohol ucieka przez skrzela do wody, więc kwas się nie zbiera.",
+   "zrodla": [
+    "fagernes2017"
+   ],
+   "nazwa": "Kwas zamieniony w alkohol"
+  },
+  {
+   "typ": "promile",
+   "lektor": "To czy karaś jest wtedy pijany? We krwi zmierzono mu najwyżej około jednego promila. Kierowca z takim wynikiem byłby nietrzeźwy. A karaś dalej się rusza. Czy szumi mu w głowie? Takiego badania nie znalazłem.",
+   "zrodla": [
+    "holopainen1986",
+    "nilsson2001",
+    "kk"
+   ],
+   "nazwa": "Ile promili ma karaś"
+  },
+  {
+   "typ": "geny",
+   "lektor": "Tylko skąd u ryby sztuczka drożdży? Około ośmiu milionów lat temu wspólnemu przodkowi karasia i karpia podwoiły się geny. Jedna kopia robiła swoje, a druga z czasem nauczyła się czegoś nowego. Karp też ma te zapasowe kopie, ale prawie ich nie używa.",
+   "zrodla": [
+    "fagernes2017"
+   ],
+   "nazwa": "Zapasowe geny"
+  },
+  {
+   "typ": "zapas",
+   "lektor": "Taka zimowa gorzelnia potrzebuje jednak paliwa. Dlatego gdy jesienią woda stygnie, karaś odkłada zapas cukru, przede wszystkim w wątrobie i mięśniach. Kiedy tlen znika, w pierwszym tygodniu uruchamia prawie osiemdziesiąt procent zapasu z wątroby. To wystarcza na ponad sześć tygodni.",
+   "zrodla": [
+    "jesien2016",
+    "glikogen2016"
+   ],
+   "nazwa": "Zapas cukru na zimę"
+  },
+  {
+   "typ": "oszczedza",
+   "lektor": "A żeby starczyło na dłużej, karaś oszczędza, na czym się da. Serce zwalnia mu z dziesięciu uderzeń na minutę do czterech. Zużycie energii spada o siedemdziesiąt osiem procent. Przygasza nawet wzrok. Mimo to nie zapada w śpiączkę, jak niektóre żółwie.",
+   "zrodla": [
+    "serce2017",
+    "karas2023",
+    "wzrok2022",
+    "nilsson2001"
+   ],
+   "nazwa": "Karaś oszczędza energię"
+  },
+  {
+   "typ": "skrzela",
+   "lektor": "Zresztą zanim tlen skończy się całkiem, karaś walczy o każdą resztkę. W dobrze natlenionej, chłodnej wodzie jego skrzela są prawie gładkie. Gdy tlenu brakuje, odsłaniają się na nich blaszki, a powierzchnia skrzeli rośnie około siedem i pół raza.",
+   "zrodla": [
+    "skrzela2005"
+   ],
+   "nazwa": "Skrzela, które rosną"
+  },
+  {
+   "typ": "staw",
+   "lektor": "I po co mu to wszystko? Po takiej zimie w płytkim stawie często zostaje tylko on. Bez drapieżników karasi jest mnóstwo, ale są drobne i smukłe. A tam, gdzie pływa szczupak, jest ich mniej, za to są większe i wyższe. Wysoką rybę szczupakowi trudniej połknąć.",
+   "zrodla": [
+    "norwegia2021"
+   ],
+   "nazwa": "Mały staw i jezioro ze szczupakiem"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego wynika dla nas? W małym stawie bez szczupaka licz raczej na dużo drobnych karasi. Na duże szukaj wody, w której żyje też szczupak. A zimą daj karasiowi spokój, bo wtedy pości. Wróć do niego, kiedy woda się ogrzeje.",
+   "zrodla": [
+    "norwegia2021",
+    "jesien2016"
+   ],
+   "nazwa": "Co z tego wynika nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "Karaś zimą zwalnia prawie do zera. Ale mamy też rybę, która robi odwrotnie i ożywia się właśnie wtedy, gdy woda lodowacieje. Jaka to ryba? Pokażę w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}

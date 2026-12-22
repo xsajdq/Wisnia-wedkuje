@@ -926,7 +926,9 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
   const N = 25, pkt = Array.from({ length: N }, () => new THREE.Vector3()), krzywa = new THREE.CatmullRomCurve3(pkt);
   const zm = new THREE.MeshBasicMaterial({ color: '#2a2a2a', toneMapped: false }), l = new THREE.Mesh(new THREE.BufferGeometry(), zm); l.layers.set(POSTACIE); l.renderOrder = 95; scene.add(l);
   let sp = null;
-  if (splawik) { sp = new THREE.Group(); const a = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8), toon('#e2452a')); const b = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .22), toon('#ffffff')); b.position.y = .12; sp.add(a, b); scene.add(sp); }
+  if (splawik) { sp = new THREE.Group(); const a = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8), toon('#e2452a')); const b = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .22), toon('#ffffff')); b.position.y = .12; sp.add(a, b);
+    if (opc.smukly) { a.geometry = new THREE.LatheGeometry([[.001, -.085], [.008, -.075], [.022, -.03], [.027, 0], [.02, .03], [.007, .055], [.001, .058]].map(q => new THREE.Vector2(...q)), 16); a.position.y = -.01; b.geometry = new THREE.CylinderGeometry(.005, .005, .1); b.position.y = .09; const c = new THREE.Mesh(new THREE.CylinderGeometry(.0065, .0065, .035), toon('#ffd400')); c.position.y = .14; sp.add(c); otoczka(sp, .004); }   /* smukły spławik w prawdziwych proporcjach (ok. 15 cm z antenką) */
+    scene.add(sp); }
   else if (przyneta) { sp = PRZYNETY[przyneta.typ]({ dl: przyneta.dl ?? .45, ...przyneta }); scene.add(sp); }
   else { sp = new THREE.Mesh(new THREE.SphereGeometry(.045, 10, 8), toon('#d9a43a')); scene.add(sp); }
   if (przyneta?.branie) przyneta.branie.ryba.userData.ryba.branieOd = przyneta.branie.od;   // atak: ryba otwiera paszczę (ustawiane przed animacją ryby, w tej samej klatce)
@@ -983,7 +985,8 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
 
 // detrytus na dnie: opadłe liście (brunatne, różne odcienie), patyki i gałązki, ciemne plamy mułu – naturalne dno jeziora zimą
 function detrytus(x0, z0, r = 3, n = 120, patyki = true) {   // patyki=false: tylko liście i muł (przy kamerze patyki wyglądały jak czarne kreski)
-  const lg = new THREE.PlaneGeometry(.07, .045).rotateX(-Math.PI / 2), lm = new THREE.InstancedMesh(lg, toon('#ffffff', { side: THREE.DoubleSide }), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), kol = new THREE.Color();
+  const ls = new THREE.Shape(); ls.moveTo(-.04, 0); ls.quadraticCurveTo(-.01, .034, .04, 0); ls.quadraticCurveTo(-.01, -.034, -.04, 0);
+  const lg = (window.LISCIE_KSZTALT ? new THREE.ShapeGeometry(ls, 6) : new THREE.PlaneGeometry(.07, .045)).rotateX(-Math.PI / 2), lm = new THREE.InstancedMesh(lg, toon('#ffffff', { side: THREE.DoubleSide }), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), kol = new THREE.Color();
   const K = ['#6b5532', '#7c6038', '#594a2c', '#86703f', '#4c4127'];
   for (let i = 0; i < n; i++) { const a = R() * 6.28, d = Math.sqrt(R()) * r, x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, y = TEREN(x, z) + .006, s = .7 + R() * .9;
     Q.setFromEuler(E.set((R() - .5) * .5, R() * 6.28, (R() - .5) * .5)); lm.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), Q, new THREE.Vector3(s, 1, s * (.6 + R() * .5)))); lm.setColorAt(i, kol.set(K[i % K.length]).offsetHSL(0, 0, (R() - .5) * .08)); }
