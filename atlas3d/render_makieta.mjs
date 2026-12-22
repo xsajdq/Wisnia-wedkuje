@@ -52,7 +52,10 @@ if (ANIM) {
   const { spawn } = await import('node:child_process');
   const plik = FILM ? path.join(OUT, 'film_obraz.mp4') : path.join(OUT, 'podglad_animacji.mp4');
   const WZNOW = argi.includes('--wznow'), POPRAW = argi.includes('--popraw') ? argi[argi.indexOf('--popraw') + 1].split(',').map(Number) : [];
-  const SC = path.join(OUT, 'sceny' + (TEST ? '_test' : '') + (POZ ? '_poziom' : '') + `_${Math.round(1080 * SKALA)}p${FPS}`); fs.mkdirSync(SC, { recursive: true });
+  const SC = path.join(OUT, 'sceny' + (TEST ? '_test' : '') + (POZ ? '_poziom' : '') + `_${Math.round(1080 * SKALA)}p${FPS}`); 
+  // render od zera: sceny z poprzedniego renderu odkładamy na bok, żeby nic starego nie trafiło do filmu (błąd RN04: sceny parzyste ze starego renderu)
+  if (!WZNOW && !argi.includes('--czesc') && !lista && fs.existsSync(SC)) { const st = SC + '_poprzednie'; fs.rmSync(st, { recursive: true, force: true }); fs.renameSync(SC, st); }
+  fs.mkdirSync(SC, { recursive: true });
   const t0 = Date.now(), zdarzenia = [], tla = [], segmenty = [], bledy = [], podWodaSc = []; let start = 0, ostatnia = null, klatek = 0;
   // --watki K: K przeglądarek renderuje sceny równolegle (scena n → przeglądarka n mod K); proces główny czeka na pozostałe i skleja film.
   // --czesc i/K (wewnętrzne): proces pomocniczy renderuje tylko swoje sceny i kończy (bez sklejania). Na 4 rdzeniach CPU (llvmpipe) --watki 2 daje ok. 1,3–1,5× (pomiar 12.2026).
@@ -62,11 +65,11 @@ if (ANIM) {
   const dzieci = [];
   if (WATKI > 1 && !CZ) for (let i = 1; i < WATKI; i++) {
     const a = process.argv.slice(1).filter((x, k, t) => x !== '--watki' && t[k - 1] !== '--watki');
-    const d = spawn(process.execPath, [...a, '--czesc', `${i}/${WATKI}`, ...(a.includes('--wznow') ? [] : ['--wznow'])], { stdio: 'inherit' });
+    const d = spawn(process.execPath, [...a, '--czesc', `${i}/${WATKI}`], { stdio: 'inherit' });
     dzieci.push(new Promise(r => d.on('close', r)));
   }
   // ostatnia klatka sceny n (do przejścia falą): z pliku, a gdy scenę liczy inna przeglądarka – jedna klatka narysowana tutaj
-  const ostKlatka = async n => { const f = path.join(SC, `s${String(n).padStart(2, '0')}_ost.png`); if (fs.existsSync(f)) return fs.readFileSync(f);
+  const ostKlatka = async n => { const f = path.join(SC, `s${String(n).padStart(2, '0')}_ost.png`); if (fs.existsSync(f) && (!POPRAW.includes(n) || fs.statSync(f).mtimeMs > t0)) return fs.readFileSync(f);   // klatka sprzed poprawki się nie liczy
     const dl = await page.evaluate(n => window.zbuduj(n), n), N = Math.round(dl * FPS); await page.evaluate(t => window.klatka(t), (N - 1) / FPS); return zrzut('png'); };
   // przebieg renderu; przy --watki najpierw każda przeglądarka liczy swoje sceny, potem proces główny przechodzi wszystkie (gotowe pomija) i zbiera dźwięk
   const RAZY = WATKI > 1 && !CZ ? 2 : 1;
@@ -143,8 +146,8 @@ if (ANIM) {
       fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-28:TP=-8:LRA=11[tlo]`);
       fil.push(`[${k}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,apad[lek]`);
       fil.push(`[tlo]apad,atrim=0:${start.toFixed(3)}[tloP]`);   // podkład zawsze na pełną długość filmu (inaczej koniec filmu był bez dźwięku)
-      fil.push(`[tloP][lek]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89,aresample=48000[a]`); }
-    else fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9,aresample=48000[a]`);
+      fil.push(`[tloP][lek]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=disabled,aresample=48000[a]`); }
+    else fil.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${start.toFixed(3)}${stlum},loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.9:level=disabled,aresample=48000[a]`);
     const wynik = path.join(ROOT, 'wideo', TEST ? `${nazwa}_test.mp4` : POZ ? `${nazwa}_youtube_${Math.round(1080 * SKALA)}p${FPS}.mp4` : SKALA !== 1 ? `${nazwa}_${Math.round(1080 * SKALA)}p${FPS}.mp4` : LEKTOR ? `${nazwa}.mp4` : `${nazwa}_bez_lektora.mp4`);
     const plikFil = path.join(OUT, 'filtr_audio.txt'); fs.writeFileSync(plikFil, fil.join(';\n'));   // filtr z pliku (długi filtr nie mieści się w poleceniu na Windowsie)
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', plik, ...we, ...(FF7 ? ['-/filter_complex', plikFil] : ['-filter_complex_script', plikFil]), '-map', '0:v:0', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', start.toFixed(3), '-movflags', '+faststart', wynik]);
