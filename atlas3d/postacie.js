@@ -1809,6 +1809,70 @@ for (const [gat, d] of Object.entries(RYBY_V2)) {
   if (d.T) Z.T = krzywaCR(d.T); if (d.P) { Z.P = piersiowaV2(c, { u: c.glowa - .008, ...d.P }); c.wachlarz = true; }
   delete c.G1; delete c.G; delete c.O; delete c.B; delete c.T; if (d.P) delete c.P;
 }
+// =====================================================================================================
+// STYL RYSUNKOWY (decyzja użytkownika 12.2026: „zachowaj styl taki jak był poprzednio, tylko popraw”): gładkie, żywe kolory w trzech tonach, cienkie równe łuski,
+// czysta głowa (pokrywa, przedpokrywa, nozdrze, pysk), duże oko. Kształty i płetwy ze zdjęć zostają. Bez cętek „brudu”, kości głowy i cieniowania każdej łuski.
+// Wersja realistyczna: atlas3d/wzory/ryby_v2_realizm/.
+// =====================================================================================================
+function teksturaRysunkowa(c, przekroj, gat) {
+  if (texRyb.has(gat)) return texRyb.get(gat);
+  const { W, H, K, cv, g, los, PQ, kreska, X, Y } = piszRybe(c, przekroj), gl = c.glowa, sG = s => gl + s * (1 - gl), wz = c.wzor;
+  g.fillStyle = lg(g, 0, 0, 0, H, c.barwy); g.fillRect(0, 0, W, H);
+  if (c.luskiN && c.luskaA !== 0) { const dx = X(gl) / c.luskiN, kA = Math.min(1.5, c.luskaR ?? 1), NR = c.luskiT, yR = r => { const t = Math.max(0, Math.min(1, r / NR)); return (.2 * t + .8 * Math.acos(1 - 2 * t) / Math.PI) * H; };
+    for (let r = 0; r < NR * .93; r++) { const y = yR(r + .5), dy = yR(r + 1) - yR(r), v = y / H, a = Math.min(.62, (.3 + .24 * Math.max(0, 1 - v / .6)) * kA) * Math.min(1, (1 - v) / .25);
+      for (let x = (r % 2) * dx / 2; x < X(sG(.2)); x += dx) { const luk = (o, k) => { g.beginPath(); g.moveTo(x + o - dx * .05, y - dy * .5 * k); g.quadraticCurveTo(x + o - dx * .62, y - dy * .46 * k, x + o - dx * .7, y); g.quadraticCurveTo(x + o - dx * .62, y + dy * .46 * k, x + o - dx * .05, y + dy * .5 * k); g.stroke(); };
+        g.strokeStyle = `rgba(20,28,28,${a})`; g.lineWidth = Math.max(2 * K, Math.min(5 * K, dx * .06)); luk(0, 1); if (dx > 30 * K) { g.strokeStyle = `rgba(255,255,255,${a * .55})`; g.lineWidth = 3.4 * K; luk(dx * .09, .86); } } } }
+  g.fillStyle = lg(g, 0, Y(.3), 0, Y(.62), [[0, 'rgba(255,255,255,0)'], [.5, c.polysk || 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, Y(.3), W, Y(.32));   // gładki połysk boku
+  const pas = (u0, u1, w, dl, a) => { const L = [], P = [], n = 14; for (let i = 0; i <= n; i++) { const t = i / n, sz = w * Math.pow(1 - t * .97, .6) * (1 + .1 * Math.sin(t * 7 + u0 * 40)), u = u0 + (u1 - u0) * t; L.push([X(u - sz), Y(t * dl)]); P.unshift([X(u + sz), Y(t * dl)]); }
+    g.fillStyle = lg(g, 0, 0, 0, Y(dl), [[0, `rgba(${c.kolPas},${a})`], [.55, `rgba(${c.kolPas},${a * .8})`], [1, `rgba(${c.kolPas},0)`]]); g.beginPath(); g.moveTo(...L[0]); for (const q of [...L, ...P]) g.lineTo(...q); g.closePath(); g.fill(); };
+  if (wz === 'okon') { pas(.655, .645, .022, .62, .9); pas(.535, .52, .023, .7, .92); pas(.415, .41, .022, .66, .92); pas(.3, .3, .02, .68, .9); pas(.19, .195, .018, .6, .88); pas(.09, .095, .015, .52, .8); pas(.475, .47, .009, .3, .6); }   // pręgi: czyste, zwężone, różnej długości, jedna krótka pośrednia
+  if (wz === 'sandacz') { g.filter = `blur(${5 * K}px)`; for (let i = 0; i < 9; i++) pas(.075 + i * .072, .07 + i * .072 + .006 * Math.sin(i * 2.1), .013 + .004 * Math.sin(i * 2.3), .52 + .07 * Math.sin(i * 1.7), .55); g.filter = 'none'; }
+  if (wz === 'szczupak') for (let r = 0, v = .13; v < .62; v += .068, r++) for (let u = .02 + (r % 2) * .02; u < gl - .015; u += .04) { const m = (v < .2 ? .7 : 1) * (.85 + .3 * los()) * (.75 + .25 * Math.min(1, u / .3)), a = 34 * K * m, b = 15 * K * m;   // jasne, owalne plamki w rzędach
+    g.fillStyle = `rgba(238,230,150,${.92 - .35 * Math.max(0, v - .42) / .2})`; g.beginPath(); g.ellipse(X(u + (los() - .5) * .008), Y(v + (los() - .5) * .012), a, b, (los() - .5) * .3, 0, 7); g.fill(); }
+  if (c.liniaQ !== null && wz !== 'szczupak') { g.setLineDash([20 * K, 15 * K]); g.strokeStyle = 'rgba(30,40,45,.45)'; g.lineWidth = 5 * K; const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(PQ(.012 + t * (gl - .03), .03 + (c.liniaQ ?? -.14) * Math.sin(Math.PI * t) + (c.liniaG ?? .3) * Math.pow(t, 3.2))); } kreska(pts); g.stroke(); g.setLineDash([]); }
+  const kO = (c.kolOgon || [c.barwy[3][1]])[0]; g.fillStyle = lg(g, 0, 0, X(.12), 0, [0, .35, .6, 1].map((t, i) => [t, `rgba(${kolRGB(kO).join(',')},${[.68, .6, .22, 0][i]})`])); g.fillRect(0, 0, X(.12), H);   // trzon przechodzi w barwę ogona
+  // głowa: bez łusek, delikatnie cieplejsza; jedna wyraźna linia pokrywy i jedna lekka przedpokrywy
+  const OP = [[.13, .86], [.045, .55], [.0, .15], [.005, -.25], [.06, -.62], [.17, -.92]].map(([s, q]) => PQ(sG(s), q));
+  g.save(); kreska(OP); g.lineTo(OP[5][0] + 20 * K, H); g.lineTo(W, H); g.lineTo(W, 0); g.lineTo(OP[0][0], 0); g.closePath(); g.clip(); g.fillStyle = lg(g, 0, 0, 0, H, c.barwy.map(([v, k]) => [v, mieszKol(k, c.glowaTon || c.barwy[Math.min(3, c.barwy.length - 1)][1], .16)])); g.fillRect(0, 0, W, H);
+  g.fillStyle = lg(g, 0, Y(.3), 0, Y(.66), [[0, 'rgba(255,255,255,0)'], [.5, 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, Y(.3), W, Y(.36));
+  if (wz === 'szczupak') for (const [s, q, d] of [[.1, .1, 30], [.17, -.18, 34], [.27, .22, 28], [.3, -.12, 30], [.4, .05, 24]]) { g.fillStyle = 'rgba(238,230,150,.7)'; g.beginPath(); g.ellipse(...PQ(sG(s), q), d * K, 8 * K, -.1, 0, 7); g.fill(); }
+  g.restore(); g.lineCap = 'round'; const lin = (P, kol, w) => { kreska(P.map(([s, q]) => PQ(sG(s), q))); g.strokeStyle = kol; g.lineWidth = w * K; g.stroke(); };
+  kreska(OP); g.strokeStyle = INK; g.lineWidth = 11 * K; g.stroke();
+  lin(wz === 'szczupak' ? [[.24, .1], [.21, -.15], [.23, -.42], [.3, -.62]] : [[.4, .12], [.36, -.14], [.38, -.42], [.47, -.64]], 'rgba(36,23,38,.42)', 7);
+  { const [uo, th] = c.oko, un = uo + (1 - uo) * .5; if (!c.nozdrza) { g.fillStyle = INK; g.beginPath(); g.ellipse(...PQ(un, Math.cos(th * Math.PI) + .14), 8 * K, 10 * K, 0, 0, 7); g.fill(); } }
+  const pd = (c.pyskDl ?? .05) * 1.1, M = c.paszcza ? Array.from({ length: 6 }, (_, i) => [X(1 - (1 - c.paszcza.uK) * i / 5), Y(c.paszcza.v)])
+    : c.pysk === 'gorny' ? [[1, .3], [1 - pd * .4, .06], [1 - pd * .8, -.05], [1 - pd * 1.1, -.08]].map(q => PQ(...q)) : c.pysk === 'dolny' ? [[.995, -.45], [.982, -.55], [.968, -.6], [1 - pd * 1.1, -.6]].map(q => PQ(...q)) : [[1, -.16], [1 - pd * .4, -.24], [1 - pd * .75, -.27], [1 - pd, -.24]].map(q => PQ(...q));   // pysk: jedna kreska, kącik lekko w górę
+  kreska(M); g.strokeStyle = INK; g.lineWidth = 15 * K; g.stroke(); g.lineCap = 'butt';
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; texRyb.set(gat, tex); return tex;
+}
+const V3 = { rys: true, okoPl: .5, okoWgl: 0, zrenica: .5, tusz: .0072, jasno: .84 }, ton3 = (g, b, j) => [[0, g], [.16, g], [.4, b], [.7, b], [1, j]];
+const RYBY_V3 = {   // żywe kolory z dawnych modeli; oko o ok. 1/5 większe niż w naturze
+  leszcz: { barwy: ton3('#45443a', '#cbb88c', '#efe7d8'), oko: [.925, .4, .0285], teczowka: '#fff0c8', luskaR: 1, kolGrzb: ['#8a8880', '#5a5a5c'], czerwone: ['#96938c', '#5e5e60'], kolPiers: ['#b8a090', '#80706a'], kolOgon: ['#96938c', '#5c5c60'] },
+  karp: { barwy: ton3('#4c4a22', '#cc9a3c', '#f2dda4'), oko: [.91, .41, .0275], teczowka: '#ffd23e', luskaR: 1.3, kolGrzb: ['#80683a', '#5c4a2c'], czerwone: ['#e08a4a', '#b8622e'], kolPiers: ['#d09a58', '#a8743c'], kolOgon: ['#a0803e', '#c07a3c', '#c8642e'] },
+  lin: { barwy: ton3('#333c1c', '#868c34', '#d2c070'), oko: [.915, .41, .023], teczowka: '#ff4a34', luskaR: .8, kolGrzb: ['#5a6830', '#38441f'], czerwone: ['#5a6830', '#38441f'], kolPiers: ['#64702f', '#3e4a22'], kolOgon: ['#5e6c30', '#38441f'] },
+  karas: { barwy: ton3('#54441c', '#dfae48', '#f7e2a6'), oko: [.918, .41, .0305], teczowka: '#ffe08a', luskaR: 1.2, kolGrzb: ['#a87638', '#7a5026'], czerwone: ['#d08044', '#9c5a2c'], kolPiers: ['#e89a50', '#c07034'], kolOgon: ['#a87a38', '#80542a'] },
+  klen: { barwy: ton3('#36423c', '#bcb89e', '#f0ede2'), oko: [.908, .4, .0265], teczowka: '#ffd84a', luskaR: 1.5, kolGrzb: ['#5e6660', '#3c4442'], czerwone: ['#ff8a4a', '#ec5a2c'], kolPiers: ['#ffb878', '#ee9450'], kolOgon: ['#66706a', '#3a4242'] },
+  wzdrega: { barwy: ton3('#46522c', '#d4be68', '#f3ead0'), oko: [.922, .41, .0325], teczowka: '#ffa82e', luskaR: 1.2, kolGrzb: ['#c04a34', '#d83a28'], czerwone: ['#ff5a38', '#f0301e'], kolPiers: ['#ff9468', '#f0603c'], kolOgon: ['#c87048', '#ee4028', '#ee4028'] },
+  bolen: { barwy: ton3('#40545f', '#c6d2d8', '#f7f9f9'), oko: [.913, .38, .0235], teczowka: '#fbf0c4', luskaR: .9, kolGrzb: ['#8494a0', '#56666f'], czerwone: ['#e0b4a8', '#b8908a'], kolPiers: ['#ecc8bc', '#c8a49c'], kolOgon: ['#8898a2', '#56666f'] },
+  brzana: { barwy: ton3('#4e4e2e', '#c8b06a', '#f1e8d0'), oko: [.872, .34, .024], teczowka: '#ffe08a', luskaR: 1, kolGrzb: ['#8f8048', '#64562f'], czerwone: ['#f09048', '#d0642e'], kolPiers: ['#f0b068', '#cc8440'], kolOgon: ['#9a8848', '#b87a40', '#c8623a'] },
+  ploc: { barwy: ton3('#35525e', '#d3e0e6', '#fafbfa'), oko: [.913, .43, .0325], teczowka: '#f8452e', luskaR: 1, kolGrzb: ['#87918e', '#6e6a66'], czerwone: ['#ff8a4c', '#ee4c28'], kolPiers: ['#ffc494', '#f49460'], kolOgon: ['#8fa0a2', '#c07a66', '#dc6a48'], polysk: 'rgba(255,255,255,.35)' },
+  ukleja: { barwy: ton3('#4a7e70', '#e2edf0', '#fdfefe'), oko: [.925, .42, .0335], teczowka: '#eef4f4', luskaR: .7, pasSrebrny: undefined, kolGrzb: ['#c6d4d2', '#a0b2b2'], czerwone: ['#e8eeec', '#c0ceD0'.toLowerCase()], kolPiers: ['#f2f4ee', '#d0dada'], kolOgon: ['#c0d2cc', '#98acac'], polysk: 'rgba(255,255,255,.5)' },
+  okon: { barwy: [[0, '#34501a'], [.16, '#58782a'], [.34, '#98a63e'], [.5, '#d2c45e'], [.64, '#ebdd98'], [.8, '#f7efcc'], [1, '#fdf9ec']], kolPas: '24,32,12', grub: 1.12, oko: [.893, .42, .032], teczowka: '#ffb02a', luskaR: .8, polysk: 'rgba(255,250,200,.18)', kolGrzb: ['#8a9646', '#b4b468'], czerwone: ['#ff8c3c', '#f04a22'], kolPiers: ['#ffd078', '#f4ac4c'], kolOgon: ['#a8a048', '#e08c3a', '#f0622c'], liniaG: .12 },
+  szczupak: { barwy: [[0, '#2f4a1e'], [.14, '#466826'], [.32, '#6c8c34'], [.48, '#9aa84c'], [.6, '#cfca80'], [.72, '#efe8c0'], [1, '#fcf9ee']], obrys: 'szcz', glowa: .725, oko: [.862, .31, .0205], teczowka: '#ffc82e', luskaR: .45, polysk: 'rgba(255,255,220,.12)', cetkiPl: 9, paszcza: { uZ: .848, uK: .872, v: .59, kat: -.55, zeby: true, ciemny: 'vec3(.2, .05, .07)' },
+    kolGrzb: ['#93903e', '#c08a3c'], czerwone: ['#eab050', '#d88a38'], kolPiers: ['#f6c060', '#e09a40'], kolOgon: ['#8f9240', '#b48c3c', '#c4783a'],
+    G: [[.29, 0], [.262, .045], [.225, .088], [.185, .112], [.15, .108], [.128, .075], [.12, .035], [.13, 0]], O: [[.262, 0], [.238, .04], [.205, .076], [.168, .096], [.138, .09], [.12, .058], [.114, .025], [.125, 0]], B: [[.475, 0], [.452, .032], [.415, .056], [.382, .054], [.378, .03], [.4, .01], [.43, 0]],
+    P: { L: .1, kat: .5, sz: 1.3, q: -.72 }, T: [[-.0067, .03], [-.055, .062], [-.115, .104], [-.17, .132], [-.198, .128], [-.182, .08], [-.145, .032], [-.128, 0], [-.145, -.032], [-.182, -.08], [-.198, -.128], [-.17, -.132], [-.115, -.104], [-.055, -.062], [-.0067, -.03]] },
+  sandacz: { v2: true, wachlarz: true, barwy: [[0, '#3f5a4a'], [.16, '#5f7c66'], [.36, '#a8b8a0'], [.52, '#dde2d0'], [.7, '#f4f4ea'], [1, '#fdfdf8']], kolPas: '38,56,44', oko: [.9, .37, .0275], teczowka: '#f2f0d8', luskiN: 88, luskiT: 30, luskaR: .55, liniaQ: .2, liniaG: .12, pysk: 'koncowy', pyskDl: .1, polysk: 'rgba(255,255,255,.25)', nasadaOg: undefined, kolGrzb: ['#a8b6a4', '#d2dac8'], pletwy: ['#c4cdbc', '#a8b4a0'], kolOgon: ['#a8b6a2', '#c8d0bc', '#b4c0aa'], czerwone: ['#fff0cc', '#ecdcae'], kolPiers: ['#ffeec4', '#eed8a4'] },
+};
+for (const [gat, d] of Object.entries(RYBY_V3)) {
+  const c = GATUNKI_KARP[gat] = { ...GATUNKI_KARP[gat], ...V3, ...d }, Z = c.pletwyZ = { ...c.pletwyZ }, z = RYBY_V2[gat] || {};
+  if (gat === 'szczupak') { const S = i => { const u = OBRYS_UZ[i], P = SZCZ_PRZEKROJE; let k = 1; while (k < P.length - 1 && u > P[k][0]) k++; const t = (u - P[k - 1][0]) / (P[k][0] - P[k - 1][0]), q = j => P[k - 1][j] + (P[k][j] - P[k - 1][j]) * t; return [q(3) + q(1), q(3) - q(1)]; };   // smukły, rysunkowy szczupak z „kaczym” pyskiem: połowa dawnego kształtu, połowa ze zdjęć
+    c.obrys = [0, 1].map(j => z.obrys[j].map((x, i) => i >= 21 ? S(i)[j] * (i === 22 ? 1.35 : 1.15) : .4 * x + .6 * S(i)[j])); }
+  c.barwy = c.barwy.map(([v, k]) => [v, mieszKol(k, '#3a3426', v < .3 ? .06 : v < .85 ? .17 : .06)]);   // środek między płaskim rysunkiem a zdjęciem: trochę głębsze boki
+  if (c.grub) c.obrys = c.obrys.map(A => A.map((x, i) => x * (i < 4 || i > 19 ? 1 + (c.grub - 1) * .4 : c.grub)));
+  if (c.grub || d.G) { for (const t of ['G1', 'G', 'O']) { const P = d[t] || z[t]; if (P) Z[t] = nadCialem(c, t[0], P); } const B = d.B || z.B; if (B) Z.B = nadCialem(c, 'O', B); Z.P = piersiowaV2(c, { u: c.glowa - .008, ...(d.P || z.P) }); }
+  if (d.T) Z.T = krzywaCR(d.T); for (const t of ['G', 'O', 'B', 'T', 'P']) delete c[t];
+}
 const KSZTALT_OGONA = {   // punkty brzegu płetwy ogonowej na płótnie 220 × 300 (nasada przy x = 214)
   widlasty: [[214, 120], [150, 80], [40, 8], [16, 18], [70, 110], [110, 150], [70, 190], [16, 282], [40, 292], [150, 220], [214, 180]],
   wciety: [[214, 120], [150, 74], [44, 20], [16, 34], [52, 120], [70, 150], [52, 180], [16, 266], [44, 280], [150, 226], [214, 180]],
@@ -1833,7 +1897,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
   for (const [i, kier] of [[0, -1], [NU, 1]]) { const u = i / NU, [, , yc] = przekroj(u), cc = poz.length / 3; poz.push(x0 + u * Lb + kier * .004 * Lb, yc * Lb, 0); uv.push(u, .5);
     for (let j = 0; j < NT; j++) { const a = i * (NT + 1) + j; if (kier > 0) idx.push(a, a + 1, cc); else idx.push(a + 1, a, cc); } }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-  const cialo = new THREE.Mesh(geo, matPostaci(c.wzor === 'sandacz' ? teksturaSandacza(c, przekroj) : c.barwy ? teksturaRybyV2(c, przekroj, gat) : teksturaKarp(c, gat))); cialo.layers.set(POSTACIE); grupa.add(cialo);
+  const cialo = new THREE.Mesh(geo, matPostaci(c.rys ? teksturaRysunkowa(c, przekroj, gat) : c.wzor === 'sandacz' ? teksturaSandacza(c, przekroj) : c.barwy ? teksturaRybyV2(c, przekroj, gat) : teksturaKarp(c, gat))); cialo.layers.set(POSTACIE); grupa.add(cialo);
   const b0 = geo.attributes.position.array.slice();
   const om = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide, toneMapped: false }), grO = Lb * (c.tusz ?? .008);
   const xT0 = x0, xT1 = x0 + .03 * Lb;
@@ -1851,13 +1915,13 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
     plama(M, .0135, .0075, c.kolNozdrza ?? '#33463c', .0012); plama(w(.0055), .0042, .0042, '#120c10', .002); plama(w(-.0055), .0042, .0042, '#120c10', .002); nozdrza.push(M.toArray()); }
   for (const strona of [1, -1]) { const o = new THREE.Group(); o.position.copy(naPow(uO, strona > 0 ? thO : 2 * Math.PI - thO, -(c.okoWgl ?? .01) * rOf / .034));
     const cvI = document.createElement('canvas'); cvI.width = cvI.height = 128; const gi = cvI.getContext('2d'); gi.fillStyle = lg(gi, 0, 0, 0, 128, [[0, '#ffffff'], [.35, c.teczowka], [1, c.teczowka]]); gi.fillRect(0, 0, 128, 128);
-    if (c.wzor === 'sandacz') { gi.fillStyle = lg(gi, 0, 24, 0, 100, [[0, '#6d6442'], [.3, '#a89d6c'], [.6, '#d6d0ae'], [1, '#b7b08c']]); gi.fillRect(0, 0, 128, 128); }
-    if (c.v2) { gi.fillStyle = lg(gi, 0, 24, 0, 104, [[0, mieszKol(c.teczowka, '#2a2018', .55)], [.3, mieszKol(c.teczowka, '#2a2018', .12)], [.6, mieszKol(c.teczowka, '#fff6da', .3)], [1, c.teczowka]]); gi.fillRect(0, 0, 128, 128); }
+    if (c.wzor === 'sandacz' && !c.rys) { gi.fillStyle = lg(gi, 0, 24, 0, 100, [[0, '#6d6442'], [.3, '#a89d6c'], [.6, '#d6d0ae'], [1, '#b7b08c']]); gi.fillRect(0, 0, 128, 128); }
+    if (c.rys) { gi.fillStyle = lg(gi, 0, 20, 0, 108, [[0, mieszKol(c.teczowka, '#7a4a20', .3)], [.45, c.teczowka], [1, mieszKol(c.teczowka, '#ffffff', .45)]]); gi.fillRect(0, 0, 128, 128); } else if (c.v2) { gi.fillStyle = lg(gi, 0, 24, 0, 104, [[0, mieszKol(c.teczowka, '#2a2018', .55)], [.3, mieszKol(c.teczowka, '#2a2018', .12)], [.6, mieszKol(c.teczowka, '#fff6da', .3)], [1, c.teczowka]]); gi.fillRect(0, 0, 128, 128); }
     if (c.plamkaOka) { gi.fillStyle = '#d0281e'; gi.fillRect(0, 0, 128, 16); }
     const ti = new THREE.CanvasTexture(cvI); ti.colorSpace = THREE.SRGBColorSpace; o.add(new THREE.Mesh(new THREE.SphereGeometry(rO, 20, 14), matPostaci(ti)));
     const obw = new THREE.Mesh(new THREE.TorusGeometry(rO * .98, rO * .13, 8, 28), matPostaci(null, { emissive: '#241726' })); obw.material.color.set('#241726'); obw.material.userData.jasnosc = .15; o.add(obw);
     const zr = new THREE.Mesh(new THREE.SphereGeometry(rO * (c.zrenica ?? .5), 14, 10), matPostaci(null, { emissive: '#0d0910' })); zr.material.color.set('#0d0910'); zr.material.userData.jasnosc = .06; zr.position.z = rO * .62; o.add(zr);
-    const bl = new THREE.Mesh(new THREE.SphereGeometry(rO * .15, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff' })); bl.position.set(-rO * .2 * strona, rO * .25, rO * 1.0); o.add(bl);
+    const bl = new THREE.Mesh(new THREE.SphereGeometry(rO * (c.rys ? .2 : .15), 10, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' })); bl.position.set(-rO * .2 * strona, rO * .25, rO * 1.0); o.add(bl);
     if (c.okoPl) {   // oko płaskie, ułożone wzdłuż powierzchni głowy (źrenica w środku tęczówki), nie kula wystająca z boku
       const w = (du, dt) => naPow(uO + du, (strona > 0 ? 1 : -1) * (thO + dt)), N = new THREE.Vector3().crossVectors(w(.01, 0).sub(w(-.01, 0)), w(0, .08).sub(w(0, -.08))).normalize(); if (N.z * strona < 0) N.negate();
       o.scale.z = c.okoPl; o.lookAt(o.position.clone().add(N)); } else o.lookAt(o.position.clone().add(new THREE.Vector3(.15, .05, strona))); o.traverse(m => m.layers.set(POSTACIE)); grupa.add(o); o.userData.z0 = o.position.z; przyGlowie.push(o); oczy.push({ zr, z0: zr.position.clone(), strona }); }
@@ -1990,8 +2054,8 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
     const ow = om.onBeforeCompile, kl = om.customProgramCacheKey; om.onBeforeCompile = (sh, r) => { ow(sh, r); sh.uniforms.uPasz = uP; vs(sh); sh.fragmentShader = 'uniform float uPasz;\nvarying float vUsta;\nvarying float vU;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (uPasz > .03 && vUsta > .985) discard;'); }; om.customProgramCacheKey = () => kl() + 'paszcza';
     const zebyD = new THREE.Group(), zebyG = new THREE.Group();
     if (zeby) { const bialy = new THREE.MeshLambertMaterial({ color: '#fffaf0', emissive: '#cfc8b8' }); bialy.userData.jasnosc = 1; bialy.customProgramCacheKey = () => 'zebySzczupaka'; zebyD.position.copy(zaw); zebyG.position.copy(zaw);
-      const zab = new THREE.ConeGeometry(.0038 * Lb, .016 * Lb, 6), zab2 = new THREE.ConeGeometry(.003 * Lb, .0095 * Lb, 5), KLY = [1, 1.5, 1.1, 1.75, 1.2, 1.6, 1.05, 1.4, .95];
-      for (let i = 0; i < 9; i++) for (const sg of [1, -1]) { const u = .903 + i * .0104, pD = naPow(u, (v + .02) * Math.PI), pG = naPow(u, (v - .02) * Math.PI);
+      const zab = new THREE.ConeGeometry(.003 * Lb, .0085 * Lb, 6), zab2 = new THREE.ConeGeometry(.003 * Lb, .007 * Lb, 5), KLY = [1, 1.5, 1.1, 1.75, 1.2, 1.6, 1.05, 1.4, .95];
+      for (let i = 0; i < 9; i++) for (const sg of [1, -1]) { const u = uK + .012 + i * (1 - uK - .024) / 8.4, pD = naPow(u, (v + .02) * Math.PI), pG = naPow(u, (v - .02) * Math.PI);
         const a = new THREE.Mesh(zab, bialy); a.scale.set(1, KLY[i], 1); a.position.set(pD.x - zaw.x, pD.y - zaw.y + .004 * Lb * KLY[i], sg * pD.z * .96); a.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-.5, .82, -sg * .28).normalize()); zebyD.add(a);
         const b = new THREE.Mesh(zab2, bialy); b.position.set(pG.x - zaw.x, pG.y - zaw.y - .003 * Lb, sg * pG.z * .96); b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-.5, -.82, -sg * .28).normalize()); zebyG.add(b); }
       for (const q of [zebyD, zebyG]) { q.traverse(o => o.layers.set(POSTACIE)); grupa.add(q); } }
