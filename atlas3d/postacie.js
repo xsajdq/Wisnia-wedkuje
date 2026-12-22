@@ -1031,7 +1031,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   // Tułów = jedna powierzchnia z przekrojów (biodra → talia → klatka → barki → szyja), kończyny i wędka = ciągłe rurki na kościach.
   const H = wys, gr = H * .0062, V = (x, y, z = 0) => new THREE.Vector3(x * H, y * H, z * H);
   const grupa = new THREE.Group(), kb = 100 + (licznikPostaci++ % 40) * 12;
-  const REKAWICA = zima ? '#2b2b2b' : '#efb68c', BUT = '#2b2a28';   // latem gołe dłonie (kolor skóry), zimą rękawice
+  const REKAWICA = zima ? '#66778c' : '#efb68c', BUT = '#2b2a28';   // latem gołe dłonie (kolor skóry), zimą rękawice
   const kosc = (rodzic, x, y, z = 0) => { const b = new THREE.Bone(); b.position.set(x * H, y * H, z * H); rodzic.add(b); return b; };
   // ---- szkielet ----
   const YM = siedzi ? .3 : .4;
