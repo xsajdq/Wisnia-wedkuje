@@ -1,128 +1,138 @@
 {
- "seria": "RYBIA NAUKA",
- "nr": 4,
- "tytul": "Czy ryby słyszą, jak rozmawiasz na brzegu?",
- "zrodla": {
-  "wiki_akustyka": "Underwater acoustics, Wikipedia (stosunek impedancji woda/powietrze ok. 3600; powierzchnia prawie doskonałym reflektorem)",
-  "wiki_anatomia": "Fish anatomy, Wikipedia (ucho wewnętrzne, brak ucha zewnętrznego i środkowego; linia boczna)",
-  "wiki_zmysly": "Sensory systems in fish, Wikipedia (słuch przez otolity; połączenie pęcherza z uchem u karpia)",
-  "wiki_otolit": "Otolith, Wikipedia",
-  "wiki_weber": "Weberian apparatus, Wikipedia (Ostariophysi; wzmacniacz dźwięku)",
-  "wiki_ostario": "Ostariophysi, Wikipedia (karpiokształtne, sumokształtne…)",
-  "wiki_linia": "Lateral line, Wikipedia (ruch wody i drgania, poniżej 100 Hz, pole bliskie)",
-  "amoser": "Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542",
-  "jacobsen": "Jacobsen, Baktoft, Jepsen, Aarestrup, Berg, Skov 2014, J. Fish Biol. 84(6): 1768–1780",
-  "wiki_dzwiek": "Speed of sound, Wikipedia (woda słodka 1481 m/s, powietrze 343 m/s przy 20 °C; „slightly more than 4.3 times as fast”)",
-  "wiki_gestosc": "Density of air (1,2041 kg/m³ przy 20 °C) i Water (data page) (0,9982 g/cm³ przy 20 °C), Wikipedia",
-  "godin": "Godin 2006, Phys. Rev. Lett. 97: 164301 (arXiv physics/0609019) – przepuszczalność granicy woda–powietrze",
-  "dosits": "DOSITS (Univ. of Rhode Island), How do fish hear? – ciało ryby o gęstości wody, otolity gęstsze, pęcherz pławny zmienia objętość",
-  "wiki_pecherz": "Swim bladder, Wikipedia (komora rezonansowa; 4 kosteczki Webera przenoszą drgania)",
-  "wiki_rzeski": "Hair cell, Wikipedia (komórki rzęsate – receptory słuchu i równowagi)",
-  "substrat": "Hawkins, Popper i in. 2021, JASA 149: 2782 „Substrate vibrations and their potential effects upon fishes and invertebrates”"
- },
- "linki": {
-  "wiki_akustyka": "https://en.wikipedia.org/wiki/Underwater_acoustics",
-  "wiki_anatomia": "https://en.wikipedia.org/wiki/Fish_anatomy",
-  "wiki_zmysly": "https://en.wikipedia.org/wiki/Sensory_systems_in_fish",
-  "wiki_otolit": "https://en.wikipedia.org/wiki/Otolith",
-  "wiki_weber": "https://en.wikipedia.org/wiki/Weberian_apparatus",
-  "wiki_ostario": "https://en.wikipedia.org/wiki/Ostariophysi",
-  "wiki_linia": "https://en.wikipedia.org/wiki/Lateral_line",
-  "amoser": "https://homepage.univie.ac.at/friedrich.ladich/Amoser%20&%20Ladich%202005.pdf",
-  "jacobsen": "https://orbit.dtu.dk/en/publications/effect-of-boat-noise-and-angling-on-lake-fish-behaviour/",
-  "wiki_dzwiek": "https://en.wikipedia.org/wiki/Speed_of_sound",
-  "wiki_gestosc": "https://en.wikipedia.org/wiki/Water_(data_page)",
-  "godin": "https://arxiv.org/abs/physics/0609019",
-  "dosits": "https://dosits.org/animals/sound-reception/how-do-fish-hear/",
-  "wiki_pecherz": "https://en.wikipedia.org/wiki/Swim_bladder",
-  "wiki_rzeski": "https://en.wikipedia.org/wiki/Hair_cell",
-  "substrat": "https://tethys.pnnl.gov/publications/substrate-vibrations-their-potential-effects-upon-fishes-invertebrates"
- },
- "sceny": [
-  {
-   "typ": "hook",
-   "lektor": "Przestań szeptać na brzegu. Przez taflę do ryby przechodzi najwyżej jedna tysięczna twojego głosu. Płoszy ją coś zupełnie innego.",
-   "zrodla": [
-    "wiki_akustyka",
-    "wiki_dzwiek",
-    "wiki_gestosc",
-    "godin"
-   ]
+  "seria": "RYBIA NAUKA",
+  "nr": 4,
+  "tytul": "Czy ryby słyszą, jak rozmawiasz na brzegu?",
+  "zrodla": {
+    "wiki_akustyka": "Underwater acoustics, Wikipedia (stosunek impedancji woda/powietrze ok. 3600; powierzchnia prawie doskonałym reflektorem)",
+    "wiki_anatomia": "Fish anatomy, Wikipedia (ucho wewnętrzne, brak ucha zewnętrznego i środkowego; linia boczna)",
+    "wiki_zmysly": "Sensory systems in fish, Wikipedia (słuch przez otolity; połączenie pęcherza z uchem u karpia)",
+    "wiki_otolit": "Otolith, Wikipedia",
+    "wiki_weber": "Weberian apparatus, Wikipedia (Ostariophysi; wzmacniacz dźwięku)",
+    "wiki_ostario": "Ostariophysi, Wikipedia (karpiokształtne, sumokształtne…)",
+    "wiki_linia": "Lateral line, Wikipedia (ruch wody i drgania, poniżej 100 Hz, pole bliskie)",
+    "amoser": "Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542",
+    "jacobsen": "Jacobsen, Baktoft, Jepsen, Aarestrup, Berg, Skov 2014, J. Fish Biol. 84(6): 1768–1780",
+    "wiki_dzwiek": "Speed of sound, Wikipedia (woda słodka 1481 m/s, powietrze 343 m/s przy 20 °C; „slightly more than 4.3 times as fast”)",
+    "wiki_gestosc": "Density of air (1,2041 kg/m³ przy 20 °C) i Water (data page) (0,9982 g/cm³ przy 20 °C), Wikipedia",
+    "godin": "Godin 2006, Phys. Rev. Lett. 97: 164301 (arXiv physics/0609019) – przepuszczalność granicy woda–powietrze",
+    "dosits": "DOSITS (Univ. of Rhode Island), How do fish hear? – ciało ryby o gęstości wody, otolity gęstsze, pęcherz pławny zmienia objętość",
+    "wiki_pecherz": "Swim bladder, Wikipedia (komora rezonansowa; 4 kosteczki Webera przenoszą drgania)",
+    "wiki_rzeski": "Hair cell, Wikipedia (komórki rzęsate – receptory słuchu i równowagi)",
+    "substrat": "Hawkins, Popper i in. 2021, JASA 149: 2782 „Substrate vibrations and their potential effects upon fishes and invertebrates”"
   },
-  {
-   "typ": "tafla",
-   "lektor": "Bo dla dźwięku tafla wody to lustro. Woda jest ponad osiemset razy gęstsza od powietrza, a dźwięk biegnie w niej ponad cztery razy szybciej. Razem to ponad trzy tysiące razy większy opór akustyczny, więc prawie cały dźwięk się odbija.",
-   "zrodla": [
-    "wiki_akustyka",
-    "wiki_dzwiek",
-    "wiki_gestosc",
-    "godin"
-   ]
+  "linki": {
+    "wiki_akustyka": "https://en.wikipedia.org/wiki/Underwater_acoustics",
+    "wiki_anatomia": "https://en.wikipedia.org/wiki/Fish_anatomy",
+    "wiki_zmysly": "https://en.wikipedia.org/wiki/Sensory_systems_in_fish",
+    "wiki_otolit": "https://en.wikipedia.org/wiki/Otolith",
+    "wiki_weber": "https://en.wikipedia.org/wiki/Weberian_apparatus",
+    "wiki_ostario": "https://en.wikipedia.org/wiki/Ostariophysi",
+    "wiki_linia": "https://en.wikipedia.org/wiki/Lateral_line",
+    "amoser": "https://homepage.univie.ac.at/friedrich.ladich/Amoser%20&%20Ladich%202005.pdf",
+    "jacobsen": "https://orbit.dtu.dk/en/publications/effect-of-boat-noise-and-angling-on-lake-fish-behaviour/",
+    "wiki_dzwiek": "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "wiki_gestosc": "https://en.wikipedia.org/wiki/Water_(data_page)",
+    "godin": "https://arxiv.org/abs/physics/0609019",
+    "dosits": "https://dosits.org/animals/sound-reception/how-do-fish-hear/",
+    "wiki_pecherz": "https://en.wikipedia.org/wiki/Swim_bladder",
+    "wiki_rzeski": "https://en.wikipedia.org/wiki/Hair_cell",
+    "substrat": "https://tethys.pnnl.gov/publications/substrate-vibrations-their-potential-effects-upon-fishes-invertebrates"
   },
-  {
-   "typ": "ucho",
-   "lektor": "A to, co przejdzie, ryba słyszy po swojemu. Nie ma ucha zewnętrznego ani środkowego, tylko wewnętrzne, schowane w czaszce. Ciało ryby ma prawie taką gęstość jak woda, więc dźwięk przechodzi przez nie na wylot. Jak więc go usłyszeć? W uchu leżą kamyczki, otolity, dużo gęstsze od reszty ciała. Gdy fala kołysze rybą, cięższy kamyczek przez bezwładność się spóźnia. Pod nim stoją czułe komórki z rzęskami. Kamyczek przesuwa się względem nich, rzęski się wyginają, a komórki zamieniają ten ruch w sygnał dla mózgu. A ciekawostka: na otolitach przybywa słojów jak w drzewie i po nich naukowcy liczą wiek ryby.",
-   "zrodla": [
-    "wiki_anatomia",
-    "dosits",
-    "wiki_otolit",
-    "wiki_rzeski"
-   ]
-  },
-  {
-   "typ": "weber",
-   "lektor": "Tylko że nie każda ryba słyszy tak samo. Karp i płoć mają w brzuchu pęcherz pławny, czyli worek z gazem. A gaz łatwo się ściska. Gdy przychodzi fala dźwięku, pęcherz kurczy się i rozszerza, trochę jak membrana głośnika. Z uchem łączą go cztery drobne kosteczki, które powstały z pierwszych kręgów. To aparat Webera. Kosteczki przenoszą drgania pęcherza prosto do ucha. Działa to jak wzmacniacz, więc karp słyszy bardzo ciche dźwięki, aż do kilku tysięcy herców.",
-   "zrodla": [
-    "dosits",
-    "wiki_pecherz",
-    "wiki_weber",
-    "wiki_ostario",
-    "amoser"
-   ]
-  },
-  {
-   "typ": "drapiezniki",
-   "lektor": "A drapieżniki? Okoń i szczupak takiego wzmacniacza nie mają. W badaniach z Wiednia okoń był dużo mniej czuły niż karp i najlepiej słyszał niskie tony, od stu do trzystu herców.",
-   "zrodla": [
-    "amoser",
-    "wiki_ostario"
-   ]
-  },
-  {
-   "typ": "linia",
-   "lektor": "Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A kroki na brzegu, trzask gałęzi pod butem, tupnięcie na pomoście czy pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Te drgania idą przez ziemię, pale i burtę prosto do wody. Nikt dokładnie nie zmierzył, jak bardzo płoszą ryby, ale ryba ma czym je poczuć.",
-   "zrodla": [
-    "wiki_linia",
-    "wiki_anatomia",
-    "substrat"
-   ]
-  },
-  {
-   "typ": "badanie",
-   "lektor": "A łódka z silnikiem? To akurat sprawdzili naukowcy z Danii. Założyli rybom w jeziorze nadajniki i pływali taką łódką. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były bardziej ruchliwe tylko przez pierwszą godzinę. A szczupaki? Bez zmian.",
-   "zrodla": [
-    "jacobsen"
-   ]
-  },
-  {
-   "typ": "wedkowanie",
-   "lektor": "Co ciekawe, rzucanie przynętą między przejazdami nic już nie dodało. Ryby płoszyła łódka, a nie sam wędkarz.",
-   "zrodla": [
-    "jacobsen"
-   ]
-  },
-  {
-   "typ": "rady",
-   "lektor": "Co z tego wynika dla nas? Rozmawiać możesz spokojnie. Ale po brzegu i po pomoście stąpaj cicho. W łódce nie rzucaj sprzętem. A silnik wyłącz z daleka i ostatni kawałek podpłyń wiosłem.",
-   "zrodla": [
-    "jacobsen",
-    "wiki_linia"
-   ]
-  },
-  {
-   "typ": "cta",
-   "lektor": "Wiesz już, że szeptać nie musisz. A czy ryby czują zapach twoich rąk na przynęcie? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
-   "zrodla": []
-  }
- ]
+  "sceny": [
+    {
+      "typ": "hook",
+      "lektor": "Przestań szeptać na brzegu. Przez taflę do ryby przechodzi najwyżej jedna tysięczna twojego głosu. Płoszy ją coś zupełnie innego.",
+      "zrodla": [
+        "wiki_akustyka",
+        "wiki_dzwiek",
+        "wiki_gestosc",
+        "godin"
+      ],
+      "nazwa": "Przestań szeptać"
+    },
+    {
+      "typ": "tafla",
+      "lektor": "Bo dla dźwięku tafla wody to lustro. Woda jest ponad osiemset razy gęstsza od powietrza, a dźwięk biegnie w niej ponad cztery razy szybciej. Razem to ponad trzy tysiące razy większy opór akustyczny, więc prawie cały dźwięk się odbija.",
+      "zrodla": [
+        "wiki_akustyka",
+        "wiki_dzwiek",
+        "wiki_gestosc",
+        "godin"
+      ],
+      "nazwa": "Tafla to lustro"
+    },
+    {
+      "typ": "ucho",
+      "lektor": "A to, co przejdzie, ryba słyszy po swojemu. Nie ma ucha zewnętrznego ani środkowego, tylko wewnętrzne, schowane w czaszce. Ciało ryby ma prawie taką gęstość jak woda, więc dźwięk przechodzi przez nie na wylot. Jak więc go usłyszeć? W uchu leżą kamyczki, otolity, dużo gęstsze od reszty ciała. Gdy fala kołysze rybą, cięższy kamyczek przez bezwładność się spóźnia. Pod nim stoją czułe komórki z rzęskami. Kamyczek przesuwa się względem nich, rzęski się wyginają, a komórki zamieniają ten ruch w sygnał dla mózgu. A ciekawostka: na otolitach przybywa słojów jak w drzewie i po nich naukowcy liczą wiek ryby.",
+      "zrodla": [
+        "wiki_anatomia",
+        "dosits",
+        "wiki_otolit",
+        "wiki_rzeski"
+      ],
+      "nazwa": "Jak ryba słyszy"
+    },
+    {
+      "typ": "weber",
+      "lektor": "Tylko że nie każda ryba słyszy tak samo. Karp i płoć mają w brzuchu pęcherz pławny, czyli worek z gazem. A gaz łatwo się ściska. Gdy przychodzi fala dźwięku, pęcherz kurczy się i rozszerza, trochę jak membrana głośnika. Z uchem łączą go cztery drobne kosteczki, które powstały z pierwszych kręgów. To aparat Webera. Kosteczki przenoszą drgania pęcherza prosto do ucha. Działa to jak wzmacniacz, więc karp słyszy bardzo ciche dźwięki, aż do kilku tysięcy herców.",
+      "zrodla": [
+        "dosits",
+        "wiki_pecherz",
+        "wiki_weber",
+        "wiki_ostario",
+        "amoser"
+      ],
+      "nazwa": "Aparat Webera: karp i płoć"
+    },
+    {
+      "typ": "drapiezniki",
+      "lektor": "A drapieżniki? Okoń i szczupak takiego wzmacniacza nie mają. W badaniach z Wiednia okoń był dużo mniej czuły niż karp i najlepiej słyszał niskie tony, od stu do trzystu herców.",
+      "zrodla": [
+        "amoser",
+        "wiki_ostario"
+      ],
+      "nazwa": "Okoń i szczupak"
+    },
+    {
+      "typ": "linia",
+      "lektor": "Za to każda ryba ma linię boczną. Czuje ruch wody i drgania z bliska, bardzo niskie, poniżej stu herców. A kroki na brzegu, trzask gałęzi pod butem, tupnięcie na pomoście czy pudełko upuszczone w łódce nie muszą przechodzić przez taflę. Te drgania idą przez ziemię, pale i burtę prosto do wody. Nikt dokładnie nie zmierzył, jak bardzo płoszą ryby, ale ryba ma czym je poczuć.",
+      "zrodla": [
+        "wiki_linia",
+        "wiki_anatomia",
+        "substrat"
+      ],
+      "nazwa": "Linia boczna i drgania"
+    },
+    {
+      "typ": "badanie",
+      "lektor": "A łódka z silnikiem? To akurat sprawdzili naukowcy z Danii. Założyli rybom w jeziorze nadajniki i pływali taką łódką. Płocie przyspieszały zaraz po odpaleniu silnika. Okonie były bardziej ruchliwe tylko przez pierwszą godzinę. A szczupaki? Bez zmian.",
+      "zrodla": [
+        "jacobsen"
+      ],
+      "nazwa": "Łódka z silnikiem"
+    },
+    {
+      "typ": "wedkowanie",
+      "lektor": "Co ciekawe, rzucanie przynętą między przejazdami nic już nie dodało. Ryby płoszyła łódka, a nie sam wędkarz.",
+      "zrodla": [
+        "jacobsen"
+      ],
+      "nazwa": "Rzuty przynętą"
+    },
+    {
+      "typ": "rady",
+      "lektor": "Co z tego wynika dla nas? Rozmawiać możesz spokojnie. Ale po brzegu i po pomoście stąpaj cicho. W łódce nie rzucaj sprzętem. A silnik wyłącz z daleka i ostatni kawałek podpłyń wiosłem.",
+      "zrodla": [
+        "jacobsen",
+        "wiki_linia"
+      ],
+      "nazwa": "Co z tego wynika"
+    },
+    {
+      "typ": "cta",
+      "lektor": "Wiesz już, że szeptać nie musisz. A czy ryby czują zapach twoich rąk na przynęcie? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+      "zrodla": [],
+      "nazwa": "Następny odcinek"
+    }
+  ]
 }
