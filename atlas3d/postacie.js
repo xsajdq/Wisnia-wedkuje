@@ -1370,7 +1370,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
   const anim = (t, st = {}) => {
     if (kiwokSegs.length) { const kat = (st.kiwok ?? .65) + (st.kiwokDrz ?? 0) * Math.sin(t * 31) * .5; kiwokSegs.forEach((sg, i) => { sg.rotation.x = i ? kat / (kiwokSegs.length - 1) : 0; }); }   /* ugięcie kiwoka w stronę spodu wędki (+z) */
     const cel = { ...(st.hol ? POZY.hol : st.trzyma ? POZY.trzyma : POZY.spokoj) }; cel.kleczy = st.kleczy ?? 0;
-    if ((st.bezWedki || (st.wedkaNaW ?? 0) > .99) && !st.celP && !st.hol && !st.trzyma) { cel.pSx = -.08; cel.pSz = .16; cel.pE = -.3; }   // pusta ręka zwisa swobodnie
+    if ((st.bezWedki || (st.wedkaNaW ?? 0) > .99) && !st.hol && !st.trzyma) { cel.pSx = -.08; cel.pSz = .16; cel.pE = -.3; }   // pusta ręka zwisa swobodnie
     if (st.schyl) { cel.pochyl += .8 * st.schyl; cel.kolana += .5 * st.schyl * (1 - (st.kleczy ?? 0)); cel.gX += .3 * st.schyl; }   // schyl: pochylenie (i przysiad) – np. przy odkładaniu ryby
     if (st.korba) cel.skret -= .2;   // przy kręceniu lewy bark lekko do przodu – ręka sięga gałki ugięta, nie wyprostowana
    // prowadzenie / hol z kręceniem: wędka przed brzuchem, kołowrotek w zasięgu lewej ręki
@@ -1427,7 +1427,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       if (rusz && d0 === true && wedka.parent === R.nadg) { const u1 = R.dl.localToWorld(PIESC.clone()), o = wedka.getWorldPosition(new THREE.Vector3()), v = u1.clone().sub(o);
         const pw = o.add(v.addScaledVector(d, -v.dot(d)).multiplyScalar(R.kw)); wedka.position.copy(R.nadg.worldToLocal(pw)); grupa.updateMatrixWorld(true); } };
     if (!(st.wzdluzP === true)) Pr.dl.position.lerp(new THREE.Vector3(0, -.03 * H, 0), k);
-    Pr.kw += ((st.wzdluzP ? 1 : 0) - Pr.kw) * k; Pr.kciukW(Pr.kw);
+    Pr.kw += ((st.wzdluzP ? 1 : 0) - Pr.kw) * k; Pr.kciukW(st.kciukZgiety ? 0 : Pr.kw);   /* st.kciukZgiety: pięść wokół uchwytu (np. pałąka wiadra), kciuk owinięty, nie wzdłuż */
     if (wedka.parent === Pr.nadg) { wedka.userData.p0 ??= wedka.position.clone(); wedka.position.copy(wedka.userData.p0); }
     wzdluz(Pr, st.wzdluzP, true);
     polozKorbe();
