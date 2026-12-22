@@ -1,7 +1,7 @@
 # Lisica – RYBY BAŁTYKU 11
 
 ## Lektor
-1. Ta ryba ma rogi na pysku i gęstą brodę! Całe jej ciało chroni kostny pancerz.
+1. Ta ryba wykluwa się nawet jedenaście miesięcy! Tobie wystarczyło dziewięć. Do tego ma rogi na pysku i gęstą brodę.
 2. To lisica, mała ryba z morskiego dna. W Bałtyku trafia się rzadko.
 3. Poznasz ją po dwóch hakach na końcu pyska. Pod głową ma gęste wąsiki. Ciało okrywają rzędy kostnych płytek. Widać na nim ciemne pasy.
 4. Zwykle mierzy około czternastu centymetrów. Samica składa do trzech tysięcy jaj. Larwy wykluwają się dopiero po dziesięciu, jedenastu miesiącach.

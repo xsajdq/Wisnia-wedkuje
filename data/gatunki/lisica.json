@@ -13,14 +13,14 @@
  "cta_slowo": "serię",
  "cta_pytanie": "Wiedziałeś, że taka ryba żyje w Bałtyku?",
  "hook": {
-  "tekst": "Ta ryba ma rogi na pysku",
-  "wyroznienie": "i gęstą brodę!",
+  "tekst": "Ta ryba wykluwa się nawet 11 miesięcy!",
+  "wyroznienie": "Tobie wystarczyło 9!",
   "zrodla": [
    "fishbase"
   ],
-  "napisy_od": "całe",
+  "napisy_od": "do",
   "pokaz_zrodlo": true,
-  "rozmiar": 104
+  "rozmiar": 92
  },
  "rozpoznanie": [
   {
@@ -213,7 +213,7 @@
   "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
  },
  "lektor": [
-  "Ta ryba ma rogi na pysku i gęstą brodę! Całe jej ciało chroni kostny pancerz.",
+  "Ta ryba wykluwa się nawet jedenaście miesięcy! Tobie wystarczyło dziewięć. Do tego ma rogi na pysku i gęstą brodę.",
   "To lisica, mała ryba z morskiego dna. W Bałtyku trafia się rzadko.",
   "Poznasz ją po dwóch hakach na końcu pyska. Pod głową ma gęste wąsiki. Ciało okrywają rzędy kostnych płytek. Widać na nim ciemne pasy.",
   "Zwykle mierzy około czternastu centymetrów. Samica składa do trzech tysięcy jaj. Larwy wykluwają się dopiero po dziesięciu, jedenastu miesiącach.",
@@ -224,6 +224,14 @@
   "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: makrela."
  ],
  "napisy_zamiany": [
+  [
+   "jedenaście miesięcy",
+   "11 miesięcy"
+  ],
+  [
+   "wystarczyło dziewięć",
+   "wystarczyło 9"
+  ],
   [
    "czternastu centymetrów",
    "14 cm"

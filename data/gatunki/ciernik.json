@@ -13,13 +13,13 @@
  "cta_slowo": "serię",
  "cta_pytanie": "Łapałeś cierniki w dzieciństwie?",
  "hook": {
-  "tekst": "Ta ryba klei gniazdo klejem",
+  "tekst": "Ta ryba buduje gniazdo na klej",
   "wyroznienie": "z własnych nerek!",
   "zrodla": [
    "wiki_pl",
    "wiki_en"
   ],
-  "napisy_od": "buduje",
+  "napisy_od": "robi",
   "pokaz_zrodlo": true,
   "rozmiar": 100
  },
@@ -216,7 +216,7 @@
   "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
  },
  "lektor": [
-  "Ta ryba klei gniazdo klejem z własnych nerek! Buduje je samiec i sam pilnuje w nim ikry.",
+  "Ta ryba buduje gniazdo na klej z własnych nerek! Robi to samiec i sam pilnuje w nim ikry.",
   "To ciernik, mała ryba z ostrymi kolcami. Żyje w Bałtyku, ale też w rzekach i jeziorach.",
   "Poznasz go po kolcach na grzbiecie, zwykle ma ich trzy. Zamiast łusek ma kostne płytki. W miejscu płetw brzusznych też sterczą kolce. A w czasie tarła samiec ma czerwone gardło.",
   "Zwykle mierzy od pięciu do ośmiu centymetrów. Samica składa od czterdziestu do trzystu jaj. W ciepłej wodzie młode wylęgają się po siedmiu, ośmiu dniach.",

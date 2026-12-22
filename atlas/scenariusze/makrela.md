@@ -1,7 +1,7 @@
 # Makrela – RYBY BAŁTYKU 12
 
 ## Lektor
-1. Ta ryba płynie bez przerwy nawet siedemnaście lat! Nie ma pęcherza pławnego, więc bez ruchu by zatonęła.
+1. Ta ryba może pływać siedemnaście lat bez przerwy, bo inaczej zatonie! Nie ma pęcherza pławnego, który utrzymałby ją w wodzie.
 2. To makrela, wędrowiec z otwartego morza. Zagląda też do Bałtyku.
 3. Poznasz ją po ciemnych, falistych pręgach na grzbiecie. Brzuch ma srebrzysty i bez wzorów. Płetwy grzbietowe są dwie, daleko od siebie. Przed ogonem widać rząd małych płetewek. Łuski są tak drobne, że w dotyku przypominają aksamit.
 4. Zwykle mierzy około trzydziestu centymetrów. Samica składa nawet czterysta pięćdziesiąt tysięcy jaj. A ławice bywają długie nawet na trzydzieści dwa kilometry!

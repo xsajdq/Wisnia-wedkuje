@@ -1,7 +1,7 @@
 # Ciernik – RYBY BAŁTYKU 10
 
 ## Lektor
-1. Ta ryba klei gniazdo klejem z własnych nerek! Buduje je samiec i sam pilnuje w nim ikry.
+1. Ta ryba buduje gniazdo na klej z własnych nerek! Robi to samiec i sam pilnuje w nim ikry.
 2. To ciernik, mała ryba z ostrymi kolcami. Żyje w Bałtyku, ale też w rzekach i jeziorach.
 3. Poznasz go po kolcach na grzbiecie, zwykle ma ich trzy. Zamiast łusek ma kostne płytki. W miejscu płetw brzusznych też sterczą kolce. A w czasie tarła samiec ma czerwone gardło.
 4. Zwykle mierzy od pięciu do ośmiu centymetrów. Samica składa od czterdziestu do trzystu jaj. W ciepłej wodzie młode wylęgają się po siedmiu, ośmiu dniach.

@@ -14,7 +14,7 @@
  "cta_pytanie": "Odróżnisz gładzicę od storni?",
  "hook": {
   "tekst": "Ta ryba może mieć nawet 50 lat!",
-  "wyroznienie": "Jest starsza od Ciebie?",
+  "wyroznienie": "A Ty ile masz?",
   "zrodla": [
    "ices",
    "fishbase"
@@ -213,7 +213,7 @@
   "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
  },
  "lektor": [
-  "Ta ryba może mieć nawet pięćdziesiąt lat! Jest starsza od Ciebie? Zmienia kolor pod dno, ale zdradzają ją kropki.",
+  "Ta ryba może mieć nawet pięćdziesiąt lat! A Ty ile masz? Zmienia kolor pod dno, ale zdradzają ją kropki.",
   "To gładzica, płaska krewna storni. Żyje także w Bałtyku.",
   "Poznasz ją po pomarańczowych albo czerwonych kropkach. Skórę ma gładką, a stornia jest szorstka. Jej linia boczna jest prawie prosta. Oboje oczu ma po prawej stronie.",
   "Zwykle mierzy około czterdziestu centymetrów. Kiedy jako larwa osiada na dnie, ma trzynaście, czternaście milimetrów. Dorosła samica składa od sześćdziesięciu do stu tysięcy jaj.",

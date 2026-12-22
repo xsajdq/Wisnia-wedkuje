@@ -1,7 +1,7 @@
 # Gładzica – RYBY BAŁTYKU 09
 
 ## Lektor
-1. Ta ryba może mieć nawet pięćdziesiąt lat! Jest starsza od Ciebie? Zmienia kolor pod dno, ale zdradzają ją kropki.
+1. Ta ryba może mieć nawet pięćdziesiąt lat! A Ty ile masz? Zmienia kolor pod dno, ale zdradzają ją kropki.
 2. To gładzica, płaska krewna storni. Żyje także w Bałtyku.
 3. Poznasz ją po pomarańczowych albo czerwonych kropkach. Skórę ma gładką, a stornia jest szorstka. Jej linia boczna jest prawie prosta. Oboje oczu ma po prawej stronie.
 4. Zwykle mierzy około czterdziestu centymetrów. Kiedy jako larwa osiada na dnie, ma trzynaście, czternaście milimetrów. Dorosła samica składa od sześćdziesięciu do stu tysięcy jaj.
