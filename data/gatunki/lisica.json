@@ -1,0 +1,257 @@
+{
+ "nr": 11,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Lisica",
+ "lacina": "Agonus cataphractus",
+ "rodzaj": "z",
+ "tagi": [
+  "ryba w pancerzu",
+  "rzadka w Bałtyku",
+  "ryba denna"
+ ],
+ "nastepny": "makrela",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Wiedziałeś, że taka ryba żyje w Bałtyku?",
+ "hook": {
+  "tekst": "Ta ryba ma rogi na pysku",
+  "wyroznienie": "i gęstą brodę!",
+  "zrodla": [
+   "fishbase"
+  ],
+  "napisy_od": "całe",
+  "pokaz_zrodlo": true,
+  "rozmiar": 104
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Dwa mocne haki na końcu pyska",
+   "px": [
+    232,
+    905
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "hakach"
+  },
+  {
+   "tekst": "Gęste wąsiki pod głową",
+   "px": [
+    600,
+    1072
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "wąsiki"
+  },
+  {
+   "tekst": "Rzędy kostnych płytek",
+   "px": [
+    980,
+    560
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "rzędy"
+  },
+  {
+   "tekst": "Ciemne pasy na ciele",
+   "px": [
+    1440,
+    455
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "pasy"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "14",
+   "jednostka": "cm",
+   "opis": "typowa długość (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "3",
+   "jednostka": "tys.",
+   "opis": "do tylu jaj składa samica (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "składa"
+  },
+  {
+   "etykieta": "rozwój ikry",
+   "wartosc": "10–11",
+   "jednostka": "mies.",
+   "opis": "dopiero po tylu wykluwają się larwy (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "larwy"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Północny Atlantyk i południowy Bałtyk",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🏖️",
+    "tekst": "Leży na piaszczystym dnie, do 270 m",
+    "przy": "leży"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je skorupiaki i wieloszczety",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło od lutego do kwietnia, ikra w wodorostach",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "fishbase"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Gość w Zatoce Pomorskiej",
+  "tekst": "Naukowcy pierwszy raz opisali ją tam dopiero w badaniach z lat 2010–2013. Zmierzyli ją i wypuścili żywą.",
+  "zrodla": [
+   "hmr"
+  ]
+ },
+ "rekord": "Lisica",
+ "bez_rekordu": {
+  "tytul": "Rekordowe <span>okazy</span>",
+  "masa": {
+   "v": "3",
+   "j": "lata",
+   "k": "wiek",
+   "kto": "najstarsza opisana",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "21",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski lisicy nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "trzy",
+  "dlugosc": "dwadzieścia",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "rzadka",
+  "dopisek": "To rzadka ryba, więc najlepiej ją wypuść. Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Dz.U. 2023 poz. 2816.",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "lis_piasek",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "lis_piasek",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "lis_piasek",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "lis_braz",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "lis_glony"
+  },
+  "ciekawostka": {
+   "nazwa": "lis_szara",
+   "wycinek": true
+  },
+  "rekord": {
+   "nazwa": "lis_glony",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "lis_piasek",
+   "wycinek": true
+  }
+ },
+ "zrodla": {
+  "fishbase": "FishBase: Agonus cataphractus",
+  "wiki_pl": "Wikipedia: Lisica (ryba)",
+  "hmr": "Więcaszek i in. 2015, Helgoland Marine Research",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba ma rogi na pysku i gęstą brodę! Całe jej ciało chroni kostny pancerz.",
+  "To lisica, mała ryba z morskiego dna. W Bałtyku trafia się rzadko.",
+  "Poznasz ją po dwóch hakach na końcu pyska. Pod głową ma gęste wąsiki. Ciało okrywają rzędy kostnych płytek. Widać na nim ciemne pasy.",
+  "Zwykle mierzy około czternastu centymetrów. Samica składa do trzech tysięcy jaj. Larwy wykluwają się dopiero po dziesięciu, jedenastu miesiącach.",
+  "Żyje w północnym Atlantyku i w południowym Bałtyku. Leży na piaszczystym dnie, nawet dwieście siedemdziesiąt metrów pod wodą. Je skorupiaki i wieloszczety. Tarło ma od lutego do kwietnia, a ikrę składa w wodorostach.",
+  "Ciekawostka: w Zatoce Pomorskiej naukowcy opisali ją pierwszy raz dopiero kilkanaście lat temu. Zmierzyli ją i wypuścili żywą.",
+  "Najstarsza opisana lisica miała trzy lata. Najdłuższa mierzyła dwadzieścia jeden centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych lisica nie ma na morzu ani wymiaru, ani okresu ochronnego. To rzadka ryba, więc jeśli ją złowisz, najlepiej ją wypuść. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: makrela."
+ ],
+ "napisy_zamiany": [
+  [
+   "czternastu centymetrów",
+   "14 cm"
+  ],
+  [
+   "trzech tysięcy",
+   "3 tys."
+  ],
+  [
+   "dziesięciu, jedenastu miesiącach",
+   "10–11 miesiącach"
+  ],
+  [
+   "dwieście siedemdziesiąt metrów",
+   "270 m"
+  ],
+  [
+   "trzy lata",
+   "3 lata"
+  ],
+  [
+   "dwadzieścia jeden centymetrów",
+   "21 cm"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

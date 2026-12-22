@@ -1,0 +1,266 @@
+{
+ "nr": 12,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Makrela",
+ "lacina": "Scomber scombrus",
+ "rodzaj": "z",
+ "tagi": [
+  "ryba wędrowna",
+  "ryba ławicowa",
+  "drapieżnik"
+ ],
+ "nastepny": "zimnica",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Łowiłeś kiedyś makrele?",
+ "hook": {
+  "tekst": "Ta ryba płynie bez przerwy",
+  "wyroznienie": "nawet 17 lat!",
+  "zrodla": [
+   "nl",
+   "fishbase"
+  ],
+  "napisy_od": "nie",
+  "pokaz_zrodlo": true,
+  "rozmiar": 108
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Ciemne, faliste pręgi na grzbiecie",
+   "px": [
+    560,
+    700
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "pręgach"
+  },
+  {
+   "tekst": "Srebrzysty brzuch bez wzorów",
+   "px": [
+    1010,
+    860
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "brzuch"
+  },
+  {
+   "tekst": "Dwie płetwy grzbietowe, daleko od siebie",
+   "px": [
+    905,
+    400
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "dwie"
+  },
+  {
+   "tekst": "Małe płetewki przed ogonem",
+   "px": [
+    1640,
+    300
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "płetewek"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "30",
+   "jednostka": "cm",
+   "opis": "typowa długość (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "450",
+   "jednostka": "tys.",
+   "opis": "nawet tyle jaj składa samica (Wikipedia)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "składa"
+  },
+  {
+   "etykieta": "ławica",
+   "wartosc": "32",
+   "jednostka": "km",
+   "opis": "nawet tak długie bywają ławice",
+   "zrodla": [
+    "nl"
+   ],
+   "przy": "ławice"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Północny Atlantyk, Morze Śródziemne i Czarne",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🧭",
+    "tekst": "Do Bałtyku wpływa po tarle, znika przed zimą",
+    "przy": "bałtyku"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Pływa w ławicach, zwykle do 200 m",
+    "przy": "ławicach"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je plankton i małe ryby",
+    "przy": "je"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "fishbase"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Żywa sieć",
+  "tekst": "Ławica płynie ciasno, z szeroko otwartymi pyskami. Działa jak sieć, która zbiera plankton.",
+  "zrodla": [
+   "nl"
+  ]
+ },
+ "rekord": "Makrela",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "3,4",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "60",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski makreli nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "trzy",
+  "dlugosc": "sześćdziesiąt",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "siedem",
+  "dopisek": "Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "mak_zywa",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "mak_teczowa",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "mak_teczowa",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "mak_deska",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "mak_morze"
+  },
+  "ciekawostka": {
+   "nazwa": "mak_morze"
+  },
+  "rekord": {
+   "nazwa": "mak_zywa",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "mak_teczowa",
+   "wycinek": true
+  }
+ },
+ "zrodla": {
+  "nl": "Rząd Nowej Fundlandii i Labradoru: Atlantic Mackerel",
+  "wiki_pl": "Wikipedia: Makrela atlantycka",
+  "wiki_en": "Wikipedia (en): Atlantic mackerel",
+  "fishbase": "FishBase: Scomber scombrus",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba płynie bez przerwy nawet siedemnaście lat! Nie ma pęcherza pławnego, więc bez ruchu by zatonęła.",
+  "To makrela, wędrowiec z otwartego morza. Zagląda też do Bałtyku.",
+  "Poznasz ją po ciemnych, falistych pręgach na grzbiecie. Brzuch ma srebrzysty i bez wzorów. Płetwy grzbietowe są dwie, daleko od siebie. Przed ogonem widać rząd małych płetewek. Łuski są tak drobne, że w dotyku przypominają aksamit.",
+  "Zwykle mierzy około trzydziestu centymetrów. Samica składa nawet czterysta pięćdziesiąt tysięcy jaj. A ławice bywają długie nawet na trzydzieści dwa kilometry!",
+  "Żyje w północnym Atlantyku, w Morzu Śródziemnym i Czarnym. Do zachodniego Bałtyku wpływa po tarle, a przed zimą odpływa. Pływa w ławicach, zwykle do dwustu metrów głębokości. Je plankton i małe ryby.",
+  "Ciekawostka: ławica makreli działa jak żywa sieć. Ryby płyną ciasno, z szeroko otwartymi pyskami, i zbierają plankton.",
+  "Największa opisana makrela ważyła trzy kilogramy i czterysta gramów. Najdłuższa miała sześćdziesiąt centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych makrela nie ma na morzu ani wymiaru, ani okresu ochronnego. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: zimnica."
+ ],
+ "napisy_zamiany": [
+  [
+   "trzydziestu centymetrów",
+   "30 cm"
+  ],
+  [
+   "czterysta pięćdziesiąt tysięcy",
+   "450 tys."
+  ],
+  [
+   "siedemnaście lat",
+   "17 lat"
+  ],
+  [
+   "trzydzieści dwa kilometry",
+   "32 km"
+  ],
+  [
+   "dwustu metrów",
+   "200 m"
+  ],
+  [
+   "trzy kilogramy i czterysta gramów",
+   "3,4 kg"
+  ],
+  [
+   "sześćdziesiąt centymetrów",
+   "60 cm"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

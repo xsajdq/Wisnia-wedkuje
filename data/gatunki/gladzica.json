@@ -1,0 +1,261 @@
+{
+ "nr": 9,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Gładzica",
+ "lacina": "Pleuronectes platessa",
+ "rodzaj": "z",
+ "tagi": [
+  "ryba płaska",
+  "ryba w kropki",
+  "ryba denna"
+ ],
+ "nastepny": "ciernik",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Odróżnisz gładzicę od storni?",
+ "hook": {
+  "tekst": "Ta ryba może mieć nawet 50 lat!",
+  "wyroznienie": "Jest starsza od Ciebie?",
+  "zrodla": [
+   "ices",
+   "fishbase"
+  ],
+  "napisy_od": "zmienia",
+  "pokaz_zrodlo": true,
+  "rozmiar": 100
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Pomarańczowe lub czerwone kropki",
+   "px": [
+    1307,
+    677
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "kropkach"
+  },
+  {
+   "tekst": "Skóra gładka, bez kolców",
+   "px": [
+    1120,
+    330
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "skórę"
+  },
+  {
+   "tekst": "Prawie prosta linia boczna",
+   "px": [
+    788,
+    583
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "linia"
+  },
+  {
+   "tekst": "Oczy po prawej stronie",
+   "px": [
+    1886,
+    562
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "oczu"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "40",
+   "jednostka": "cm",
+   "opis": "typowa długość (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "start na dnie",
+   "wartosc": "13–14",
+   "jednostka": "mm",
+   "opis": "długość, gdy larwa osiada na dnie (ICES)",
+   "zrodla": [
+    "ices"
+   ],
+   "przy": "osiada"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "100",
+   "jednostka": "tys.",
+   "opis": "do tylu jaj składa samica długa na 35 cm (ICES)",
+   "zrodla": [
+    "ices"
+   ],
+   "przy": "składa"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Od Morza Barentsa po Półwysep Iberyjski i Bałtyk",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🏖️",
+    "tekst": "Dno z piasku i mułu, zwykle 10–50 m",
+    "przy": "lubi"
+   },
+   {
+    "ikona": "🐚",
+    "tekst": "Je małże, wieloszczety i skorupiaki",
+    "przy": "je"
+   },
+   {
+    "ikona": "😴",
+    "tekst": "W dzień leży zakopana w piasku",
+    "przy": "dzień"
+   }
+  ],
+  "zrodla": [
+   "wiki_en",
+   "fishbase"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Podróż z prądem",
+  "tekst": "W Morzu Północnym unosi się, gdy prąd płynie w jej stronę. Kiedy zawraca, kładzie się na dnie i czeka.",
+  "zrodla": [
+   "ices"
+  ]
+ },
+ "rekord": "Gładzica",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "7",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "100",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski gładzicy nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "siedem",
+  "dlugosc": "metr",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "25 cm",
+  "okres": "brak",
+  "przy_uwaga": "siedem",
+  "dopisek": "Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "gla_deska",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "gla_dno",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "gla_deska",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "gla_siec",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "gla_skala"
+  },
+  "ciekawostka": {
+   "nazwa": "gla_skala"
+  },
+  "rekord": {
+   "nazwa": "gla_dno",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "gla_siec"
+  }
+ },
+ "zrodla": {
+  "marlin": "MarLIN: Plaice (Pleuronectes platessa)",
+  "ices": "ICES FishMap: Plaice",
+  "wiki_en": "Wikipedia (en): European plaice",
+  "fishbase": "FishBase: Pleuronectes platessa",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba może mieć nawet pięćdziesiąt lat! Jest starsza od Ciebie? Zmienia kolor pod dno, ale zdradzają ją kropki.",
+  "To gładzica, płaska krewna storni. Żyje także w Bałtyku.",
+  "Poznasz ją po pomarańczowych albo czerwonych kropkach. Skórę ma gładką, a stornia jest szorstka. Jej linia boczna jest prawie prosta. Oboje oczu ma po prawej stronie.",
+  "Zwykle mierzy około czterdziestu centymetrów. Kiedy jako larwa osiada na dnie, ma trzynaście, czternaście milimetrów. Dorosła samica składa od sześćdziesięciu do stu tysięcy jaj.",
+  "Żyje od Morza Barentsa po Półwysep Iberyjski i w Bałtyku. Lubi piasek i muł, zwykle od dziesięciu do pięćdziesięciu metrów głębokości. Je małże, wieloszczety i skorupiaki. W dzień długo leży zakopana w piasku.",
+  "Ciekawostka: gładzica podróżuje z prądem. W Morzu Północnym unosi się, gdy prąd płynie w jej stronę. Kiedy zawraca, kładzie się na dnie i czeka.",
+  "Największa opisana gładzica ważyła siedem kilogramów. Najdłuższa miała metr. To dane spoza Polski.",
+  "Według przepisów państwowych wymiar ochronny gładzicy na morzu to dwadzieścia pięć centymetrów. Okresu ochronnego nie ma. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: ciernik."
+ ],
+ "napisy_zamiany": [
+  [
+   "czterdziestu centymetrów",
+   "40 cm"
+  ],
+  [
+   "trzynaście, czternaście milimetrów",
+   "13–14 mm"
+  ],
+  [
+   "pięćdziesiąt lat",
+   "50 lat"
+  ],
+  [
+   "sześćdziesięciu do stu tysięcy",
+   "60 do 100 tys."
+  ],
+  [
+   "dziesięciu do pięćdziesięciu metrów",
+   "10 do 50 m"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "dwadzieścia pięć centymetrów",
+   "25 cm"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

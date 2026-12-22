@@ -322,3 +322,28 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - weg_zloto – Rita Jansen, CC BY-NC-SA – https://www.inaturalist.org/observations/59663317
 - weg_morze – Micha Baum, CC BY-SA – https://www.inaturalist.org/observations/119398194
 - weg_luk – Rita Jansen, CC BY-NC-SA – https://www.inaturalist.org/observations/105328638
+
+## Gładzica (Pleuronectes platessa)
+- gla_deska – Ahlers, CC BY-NC – https://www.inaturalist.org/observations/29441741
+- gla_dno – Frédéric ANDRE, CC BY-NC – https://www.inaturalist.org/observations/179180505
+- gla_siec – Ahlers, CC BY-NC – https://www.inaturalist.org/observations/29441741
+- gla_skala – Julien Renoult, CC BY – https://www.inaturalist.org/observations/29877340
+
+## Ciernik (Gasterosteus aculeatus)
+- cie_zloty – chris buelow, CC BY-NC – https://www.inaturalist.org/observations/38762876
+- cie_samiec – Riccardo Novaga, CC BY-NC – https://www.inaturalist.org/observations/142742226
+- cie_akwarium – André Giraldi, CC BY-NC – https://www.inaturalist.org/observations/255220843
+- cie_staw – Krzysztof Ostrowski, CC BY-NC-ND – https://www.inaturalist.org/observations/409071244
+- cie_srebrny – Hanyang Ye, © (prawo cytatu) – https://www.inaturalist.org/observations/263987507
+
+## Lisica (Agonus cataphractus)
+- lis_piasek – Jim Greenfield, © (prawo cytatu) – https://www.inaturalist.org/observations/37270926
+- lis_braz – Ramona Reichert, © (prawo cytatu) – https://www.inaturalist.org/observations/388730896
+- lis_glony – Klaus Kevin Kristensen, CC BY – https://www.inaturalist.org/observations/104939949
+- lis_szara – peterraskmoller, © (prawo cytatu) – https://www.inaturalist.org/observations/306571046
+
+## Makrela (Scomber scombrus)
+- mak_zywa – Koaw Nature, CC BY-NC – https://www.inaturalist.org/observations/139553415
+- mak_teczowa – ovillegas, CC BY-NC – https://www.inaturalist.org/observations/67461684
+- mak_deska – Jeff Stauffer, © (prawo cytatu) – https://www.inaturalist.org/observations/191902421
+- mak_morze – elli, CC BY-NC – https://www.inaturalist.org/observations/397607057

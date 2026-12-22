@@ -1,0 +1,256 @@
+{
+ "nr": 10,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Ciernik",
+ "lacina": "Gasterosteus aculeatus",
+ "rodzaj": "m",
+ "tagi": [
+  "trzy kolce",
+  "budowniczy gniazd",
+  "mała ryba"
+ ],
+ "nastepny": "lisica",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Łapałeś cierniki w dzieciństwie?",
+ "hook": {
+  "tekst": "Ta ryba klei gniazdo klejem",
+  "wyroznienie": "z własnych nerek!",
+  "zrodla": [
+   "wiki_pl",
+   "wiki_en"
+  ],
+  "napisy_od": "buduje",
+  "pokaz_zrodlo": true,
+  "rozmiar": 100
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Zwykle trzy kolce na grzbiecie",
+   "px": [
+    511,
+    262
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "kolcach"
+  },
+  {
+   "tekst": "Kostne płytki zamiast łusek",
+   "px": [
+    790,
+    440
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "płytki"
+  },
+  {
+   "tekst": "Kolec zamiast płetwy brzusznej",
+   "px": [
+    570,
+    550
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "brzusznych"
+  },
+  {
+   "tekst": "Czerwone gardło samca w czasie tarła",
+   "px": [
+    322,
+    445
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "gardło"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "5–8",
+   "jednostka": "cm",
+   "opis": "tyle dorasta większość (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "300",
+   "jednostka": "jaj",
+   "opis": "do tylu składa samica, od 40 (Wikipedia)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "składa"
+  },
+  {
+   "etykieta": "wylęg",
+   "wartosc": "7–8",
+   "jednostka": "dni",
+   "opis": "w wodzie o temperaturze 18–20°C (Wikipedia)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "wylęgają"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌍",
+    "tekst": "Półkula północna: morza, rzeki i jeziora",
+    "przy": "półkuli"
+   },
+   {
+    "ikona": "🌿",
+    "tekst": "Płycizny przy brzegu, wśród roślin",
+    "przy": "trzyma"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je larwy owadów, skorupiaki i ikrę ryb",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło od końca marca do początku lipca",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "wiki_en"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Ojciec na etacie",
+  "tekst": "Gdy młode uciekają z gniazda, samiec wciąga je do pyska i wypluwa z powrotem do środka.",
+  "zrodla": [
+   "wiki_en"
+  ]
+ },
+ "rekord": "Ciernik",
+ "bez_rekordu": {
+  "tytul": "Rekordowe <span>okazy</span>",
+  "masa": {
+   "v": "8",
+   "j": "lat",
+   "k": "wiek",
+   "kto": "najstarszy opisany",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "11",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski ciernika nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "osiem",
+  "dlugosc": "jedenaście",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "podobny",
+  "dopisek": "Uwaga: podobny pocierniec jest pod ochroną częściową (Dz.U. 2022 poz. 2380). Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Dz.U. 2023 poz. 2816.",
+  "zrodla": [
+   "rozp_morskie",
+   "ochrona"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "cie_zloty",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "cie_samiec",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "cie_samiec",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "cie_akwarium",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "cie_staw"
+  },
+  "ciekawostka": {
+   "nazwa": "cie_samiec",
+   "wycinek": true
+  },
+  "rekord": {
+   "nazwa": "cie_srebrny",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "cie_zloty",
+   "wycinek": true
+  }
+ },
+ "zrodla": {
+  "wiki_pl": "Wikipedia: Ciernik",
+  "wiki_en": "Wikipedia (en): Three-spined stickleback",
+  "fishbase": "FishBase: Gasterosteus aculeatus",
+  "ochrona": "Rozporządzenie w sprawie ochrony gatunkowej zwierząt (Dz.U. 2022 poz. 2380)",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba klei gniazdo klejem z własnych nerek! Buduje je samiec i sam pilnuje w nim ikry.",
+  "To ciernik, mała ryba z ostrymi kolcami. Żyje w Bałtyku, ale też w rzekach i jeziorach.",
+  "Poznasz go po kolcach na grzbiecie, zwykle ma ich trzy. Zamiast łusek ma kostne płytki. W miejscu płetw brzusznych też sterczą kolce. A w czasie tarła samiec ma czerwone gardło.",
+  "Zwykle mierzy od pięciu do ośmiu centymetrów. Samica składa od czterdziestu do trzystu jaj. W ciepłej wodzie młode wylęgają się po siedmiu, ośmiu dniach.",
+  "Żyje na półkuli północnej, a w Polsce jest pospolity. Trzyma się płycizn przy brzegu, wśród roślin. Je larwy owadów, skorupiaki i ikrę innych ryb. Tarło ma od końca marca do początku lipca.",
+  "Ciekawostka: samiec przez kilka dni pilnuje młodych. Gdy któreś ucieka, wciąga je do pyska i wypluwa z powrotem do gniazda.",
+  "Najstarszy opisany ciernik miał osiem lat. Najdłuższy mierzył jedenaście centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych ciernik nie ma na morzu ani wymiaru, ani okresu ochronnego. Ale uwaga: podobny pocierniec jest pod ochroną, więc jeśli nie masz pewności, wypuść rybę. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: lisica."
+ ],
+ "napisy_zamiany": [
+  [
+   "pięciu do ośmiu centymetrów",
+   "5 do 8 cm"
+  ],
+  [
+   "czterdziestu do trzystu",
+   "40 do 300"
+  ],
+  [
+   "siedmiu, ośmiu dniach",
+   "7–8 dniach"
+  ],
+  [
+   "osiem lat",
+   "8 lat"
+  ],
+  [
+   "jedenaście centymetrów",
+   "11 cm"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

@@ -3630,5 +3630,277 @@
   "autor": "Micha Baum",
   "licencja": "CC BY-SA",
   "zrodlo": "https://www.inaturalist.org/observations/119398194"
+ },
+ "gla_dno": {
+  "plik": "ryby/gla_dno.jpg",
+  "wycinek": "ryby/gla_dno.png",
+  "oryginal": "photos/gla_dno.jpg",
+  "w": 1600,
+  "h": 1200,
+  "bbox": [
+   79,
+   206,
+   1530,
+   878
+  ],
+  "autor": "Frédéric ANDRE",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/179180505"
+ },
+ "lis_glony": {
+  "plik": "ryby/lis_glony.jpg",
+  "wycinek": "ryby/lis_glony.png",
+  "oryginal": "photos/lis_glony.jpg",
+  "w": 2048,
+  "h": 1367,
+  "bbox": [
+   139,
+   479,
+   1488,
+   1041
+  ],
+  "autor": "Klaus Kevin Kristensen",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/104939949"
+ },
+ "gla_deska": {
+  "plik": "ryby/gla_deska.jpg",
+  "wycinek": "ryby/gla_deska.png",
+  "oryginal": "photos/gla_deska.jpg",
+  "w": 2048,
+  "h": 1152,
+  "bbox": [
+   266,
+   119,
+   2013,
+   1054
+  ],
+  "autor": "Ahlers",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/29441741"
+ },
+ "gla_siec": {
+  "plik": "ryby/gla_siec.jpg",
+  "wycinek": "ryby/gla_siec.png",
+  "oryginal": "photos/gla_siec.jpg",
+  "w": 2048,
+  "h": 1152,
+  "bbox": [
+   77,
+   50,
+   1753,
+   908
+  ],
+  "autor": "Ahlers",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/29441741"
+ },
+ "lis_braz": {
+  "plik": "ryby/lis_braz.jpg",
+  "wycinek": "ryby/lis_braz.png",
+  "oryginal": "photos/lis_braz.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   164,
+   306,
+   1738,
+   1255
+  ],
+  "autor": "Ramona Reichert",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/388730896"
+ },
+ "gla_skala": {
+  "plik": "ryby/gla_skala.jpg",
+  "wycinek": "ryby/gla_skala.png",
+  "oryginal": "photos/gla_skala.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   202,
+   486,
+   1936,
+   1296
+  ],
+  "autor": "Julien Renoult",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/29877340"
+ },
+ "lis_szara": {
+  "plik": "ryby/lis_szara.jpg",
+  "wycinek": "ryby/lis_szara.png",
+  "oryginal": "photos/lis_szara.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   231,
+   460,
+   1625,
+   1032
+  ],
+  "autor": "peterraskmoller",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/306571046"
+ },
+ "cie_samiec": {
+  "plik": "ryby/cie_samiec.jpg",
+  "wycinek": "ryby/cie_samiec.png",
+  "oryginal": "photos/cie_samiec.jpg",
+  "w": 1200,
+  "h": 800,
+  "bbox": [
+   75,
+   225,
+   1125,
+   576
+  ],
+  "autor": "Riccardo Novaga",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/142742226"
+ },
+ "mak_teczowa": {
+  "plik": "ryby/mak_teczowa.jpg",
+  "wycinek": "ryby/mak_teczowa.png",
+  "oryginal": "photos/mak_teczowa.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   21,
+   72,
+   2012,
+   1206
+  ],
+  "autor": "ovillegas",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/67461684"
+ },
+ "cie_staw": {
+  "plik": "ryby/cie_staw.jpg",
+  "wycinek": "ryby/cie_staw.png",
+  "oryginal": "photos/cie_staw.jpg",
+  "w": 900,
+  "h": 600,
+  "bbox": [
+   71,
+   283,
+   495,
+   442
+  ],
+  "autor": "Krzysztof Ostrowski",
+  "licencja": "CC BY-NC-ND",
+  "zrodlo": "https://www.inaturalist.org/observations/409071244"
+ },
+ "cie_akwarium": {
+  "plik": "ryby/cie_akwarium.jpg",
+  "wycinek": "ryby/cie_akwarium.png",
+  "oryginal": "photos/cie_akwarium.jpg",
+  "w": 2048,
+  "h": 1260,
+  "bbox": [
+   155,
+   304,
+   1935,
+   1084
+  ],
+  "autor": "André Giraldi",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/255220843"
+ },
+ "mak_zywa": {
+  "plik": "ryby/mak_zywa.jpg",
+  "wycinek": "ryby/mak_zywa.png",
+  "oryginal": "photos/mak_zywa.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   113,
+   289,
+   1993,
+   820
+  ],
+  "autor": "Koaw Nature",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/139553415"
+ },
+ "cie_zloty": {
+  "plik": "ryby/cie_zloty.jpg",
+  "wycinek": "ryby/cie_zloty.png",
+  "oryginal": "photos/cie_zloty.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   53,
+   161,
+   1899,
+   946
+  ],
+  "autor": "chris buelow",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/38762876"
+ },
+ "cie_srebrny": {
+  "plik": "ryby/cie_srebrny.jpg",
+  "wycinek": "ryby/cie_srebrny.png",
+  "oryginal": "photos/cie_srebrny.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   777,
+   434,
+   1983,
+   972
+  ],
+  "autor": "Hanyang Ye",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/263987507"
+ },
+ "mak_deska": {
+  "plik": "ryby/mak_deska.jpg",
+  "wycinek": "ryby/mak_deska.png",
+  "oryginal": "photos/mak_deska.jpg",
+  "w": 1662,
+  "h": 1128,
+  "bbox": [
+   79,
+   402,
+   1523,
+   741
+  ],
+  "autor": "Jeff Stauffer",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/191902421"
+ },
+ "lis_piasek": {
+  "plik": "ryby/lis_piasek.jpg",
+  "wycinek": "ryby/lis_piasek.png",
+  "oryginal": "photos/lis_piasek.jpg",
+  "w": 2000,
+  "h": 1333,
+  "bbox": [
+   178,
+   185,
+   1937,
+   1113
+  ],
+  "autor": "Jim Greenfield",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/37270926"
+ },
+ "mak_morze": {
+  "plik": "ryby/mak_morze.jpg",
+  "wycinek": "ryby/mak_morze.png",
+  "oryginal": "photos/mak_morze.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   829,
+   737,
+   1868,
+   996
+  ],
+  "autor": "elli",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/397607057"
  }
 }
