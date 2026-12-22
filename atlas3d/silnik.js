@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { stworzOkonia, stworzOkonia3D, stworzSandacza3D, stworzSzczupaka, stworzWedkarza, stworzWedkarza3D, stworzPlotke, stworzUkleje, stworzPlotke3D, stworzUkleje3D, stworzRybe3D, POSTACIE, INK } from './postacie.js';
 import { PRZYNETY } from './przynety.js';
 import { REKWIZYTY, ustawLosowanie } from './rekwizyty.js';
+import { TEK, posadzLas, murawa, krzewy, materialTerenu, skosMurawe } from './otoczenie.js';
 
 // ?poziom=1 – wersja pozioma (YouTube 1920×1080): ten sam świat i te same sceny, kamera z tym samym kątem w pionie
 // (w kadrze wszystko, co w pionie, i więcej otoczenia po bokach), napisy przeliczone na kadr 16:9
@@ -312,24 +313,11 @@ const rzekaH = (x, z) => {
   return lerp(y, Math.min(y, ZATOKA.gl + .12 * szum(x * 2, z * 2)), zt);
 };
 
-// tekstura szczegółu terenu (kępki trawy, ziarna piasku, kamyczki) – mnożona przez kolor wierzchołków
-let _tekTeren = null;
-function teksturaTerenu() {
-  if (_tekTeren) return _tekTeren;
-  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 900; i++) { const v = 200 + r() * 55 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(r() * 256, r() * 256, 2, 2); }
-  g.lineCap = 'round';
-  for (let i = 0; i < 90; i++) { const x = r() * 256, y = r() * 256, v = 205 + r() * 35 | 0; g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - .5) * 6, y - 6 - r() * 8); g.stroke(); }
-  for (let i = 0; i < 40; i++) { const v = 150 + r() * 60 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.ellipse(r() * 256, r() * 256, 2 + r() * 3, 1.5 + r() * 2, r() * 3, 0, 7); g.fill(); }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(110, 110); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return (_tekTeren = t);
-}
 function teren(H, o = {}) {
   TEREN = H; o = { ...o, tafla: PORA.tafla || o.tafla, trawa: PORA.trawa || o.trawa, wzg: PORA.wzg || o.wzg };   // pora dnia/roku (noc, deszcz, jesień) przestawia kolory tafli i trawy
   const S = 260, n = 380, geo = new THREE.PlaneGeometry(S, S, n, n); geo.rotateX(-Math.PI / 2);   // oczko ok. 0,7 m – gładkie stoki górek i spadów
   const pos = geo.attributes.position, kol = [];
-  const cTrawa = C(o.trawa || '#79b84a'), cWzg = C(o.wzg || '#5d9440'), cPiasek = C('#d8c38a'), cDno = C('#b9a77a'), cMul = C('#6c6a4c'), cSnieg = C('#f2f6fb'), cMulPlat = C('#585638'), cZwir = C('#948f84'), cRosl = C(o.snieg ? '#5e5b38' : '#5d7a38');   // zimą rośliny denne obumarłe, brunatnooliwkowe
+  const cTrawa = C(o.trawa || '#79b84a'), cWzg = C(o.wzg || '#5d9440'), cPiasek = C('#d8c38a'), cDno = C('#b9a77a'), cMul = C('#6c6a4c'), cMokry = C('#a98f5f'), cSnieg = C('#f2f6fb'), cMulPlat = C('#585638'), cZwir = C('#948f84'), cRosl = C(o.snieg ? '#5e5b38' : '#5d7a38');   // zimą rośliny denne obumarłe, brunatnooliwkowe
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i), y = H(x, z); pos.setY(i, y);
     let c;
@@ -340,13 +328,13 @@ function teren(H, o = {}) {
       if (pz > .35) c.lerp(cZwir, .75 * sm((pz - .35) / .25));
       if (pr > .3 && y > -4.5) c.lerp(cRosl, .55 * sm((pr - .3) / .3));
     }
-    else if (y < .45) c = cPiasek.clone();
+    else if (y < .45) c = cPiasek.clone().lerp(cMokry, .75 * sm((.16 - y) / .22));   // mokry pas piasku przy wodzie
     else c = cTrawa.clone().lerp(cWzg, sm((y - 2) / 8));
     if (o.snieg && y > .04) c = cSnieg.clone().lerp(C('#dfe7f0'), sm((y - 3) / 10));
     c.offsetHSL(0, 0, (R() - .5) * .035); kol.push(c.r, c.g, c.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(kol, 3)); geo.computeVertexNormals();
-  const m = cien(new THREE.Mesh(geo, toon('#ffffff', { vertexColors: true, map: teksturaTerenu() }))); scene.add(m); m.userData.teren = true;
+  const m = cien(new THREE.Mesh(geo, materialTerenu(!!o.snieg))); scene.add(m); m.userData.teren = true;
   // tafla (widoczna z góry i od spodu); kamera na poziomie tafli widzi ją pod kątem prostym – wtedy działa linia menisku
   const tcv = document.createElement('canvas'); tcv.width = tcv.height = 512; const t2 = tcv.getContext('2d');
   t2.fillStyle = o.tafla || '#5fc3d6'; t2.fillRect(0, 0, 512, 512); t2.strokeStyle = 'rgba(255,255,255,.5)'; t2.lineWidth = 5; t2.lineCap = 'round';
@@ -356,6 +344,7 @@ function teren(H, o = {}) {
   tafla.layers.set(NOINK); tafla.renderOrder = 3; tafla.position.y = .005; scene.add(tafla);
   tafle.push([tt, o.nurt ? 0 : .02, o.nurt ? -.35 : 0, tafla]);
   dnoSzczegoly(H, !!o.snieg);
+  if (!o.snieg) murawa(H, x => { x.layers.set(NOINK); scene.add(x); }, { kolor: '#' + cTrawa.getHexString(), kwiaty: !PORA.liscie && !PORA.przyciemnij });
   return m;
 }
 // szczegóły dna w płatach z teren(): żwir (kamyczki) i kępki roślin dennych; bez tuszu (NOINK), żeby nie robić szumu linii
@@ -376,22 +365,16 @@ function dnoSzczegoly(H, zima = false) {   // zima: kępki dna obumarłe (brunat
 }
 // las i pagórki dookoła (instancje, żeby świat nie kończył się na brzegu)
 function las(H, dMin, dMax, n, fn, o = {}) {
-  const pien = new THREE.InstancedMesh(new THREE.CylinderGeometry(.18, .28, 2.2, 6), toon('#6b4630'), n);
-  const kor = new THREE.InstancedMesh(o.liscie ? new THREE.IcosahedronGeometry(1.6, 1) : new THREE.ConeGeometry(1.7, 4.2, 7), toon(o.snieg ? '#e9f0f6' : o.kolor || (o.liscie ? '#4e9a3a' : '#2f7a45')), n);
-  const kor2 = o.liscie ? null : new THREE.InstancedMesh(new THREE.ConeGeometry(1.25, 3.2, 7), toon(o.snieg ? '#f6f9fc' : '#367f4c'), n);
-  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
-  let k = 0;
-  for (let i = 0; i < n * 6 && k < n; i++) {
+  const lista = [], jesien = !o.snieg && PORA.liscie;   // wygląd drzew: otoczenie.js; kolejność R() bez zmian – drzewa stoją tam, gdzie dotąd
+  for (let i = 0; i < n * 6 && lista.length < n; i++) {
     const a = R() * Math.PI * 2, d = lerp(dMin, dMax, Math.sqrt(R())), [x, z] = fn(a, d);
     if (o.pomin && o.pomin(x, z)) continue;
     const y = H(x, z); if (y < .4) continue;
-    const sc = .8 + R() * .7; q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), R() * 6);
-    M.compose(p.set(x, y + 1.1 * sc, z), q, s.set(sc, sc, sc)); pien.setMatrixAt(k, M);
-    M.compose(p.set(x, y + (o.liscie ? 3.4 : 3.6) * sc, z), q, s.set(sc, sc * (o.liscie ? .85 : 1), sc)); kor.setMatrixAt(k, M); if (o.liscie && PORA.liscie && !o.snieg) { kor.material.color.set('#ffffff'); kor.setColorAt(k, C(PORA.liscie[k % PORA.liscie.length])); }   // jesień: liście w kilku kolorach
-    if (kor2) { M.compose(p.set(x, y + 5.4 * sc, z), q, s.set(sc, sc, sc)); kor2.setMatrixAt(k, M); }
-    k++;
+    lista.push({ x, y, z, sc: .8 + R() * .7, rot: R() * 6 });
   }
-  for (const m of [pien, kor, kor2]) if (m) { m.count = k; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; cien(m); scene.add(m); }
+  const dodaj = m => { cien(m); m.frustumCulled = false; scene.add(m); };
+  posadzLas(lista, dodaj, { liscie: o.liscie, snieg: o.snieg, kolor: o.kolor, jesien });
+  if (o.liscie) krzewy(lista.flatMap((d, i) => i % 2 ? [] : [0, 1].map(k => { const a = d.rot + k * 2.1, x = d.x + 1.5 * Math.cos(a), z = d.z + 1.5 * Math.sin(a); return { x, z, y: H(x, z), sc: .38 + .22 * (d.sc - .8), rot: a }; })).filter(d => d.y > .7 && !(o.pomin && o.pomin(d.x, d.z))), dodaj, { jesien });
 }
 // ---------- rekwizyty z biblioteki rekwizyty.js (kamienie, kłody, roślinność) ----------
 // wstaw: stawia rekwizyt na dnie (albo na wysokości y), obraca, dopisuje kołysanie i kolizje dla ryb
@@ -444,11 +427,11 @@ function otoczka(g, gr = .025) { const lista = []; g.traverse(o => { if (o.isMes
     o.position.copy(c).multiply(new THREE.Vector3(1, 1, 1).sub(o.scale)); o.renderOrder = m.renderOrder; m.add(o); } return g; }
 // rośliny (trzcina, pałka itd.) nie mogą rosnąć przez pomost ani łódkę: ukryj każdą łodygę/kępkę z listy `kolysz` w prostokącie (x0..x1, z0..z1)
 function bezRoslin(x0, x1, z0, z1) { const v = new THREE.Vector3(); scene.updateMatrixWorld(true);
-  scene.traverse(o => { for (const pl of o.userData?.kolysz || []) { pl.getWorldPosition(v); if (v.x > x0 && v.x < x1 && v.z > z0 && v.z < z1) pl.visible = false; } }); }
+  scene.traverse(o => { for (const pl of o.userData?.kolysz || []) { pl.getWorldPosition(v); if (v.x > x0 && v.x < x1 && v.z > z0 && v.z < z1) pl.visible = false; } }); skosMurawe(scene, x0, x1, z0, z1); }
 function pomost(x, z0, z1, { tuszSwiata = false } = {}) {   // tuszSwiata: zwykły tusz świata (ujęcia nad wodą z bliska, gdzie otoczka desek zlewa się w czerń)   // pomost od brzegu (z0) w głąb jeziora (z1), deski na 0,6 m
   const g = new THREE.Group(), dl = Math.abs(z1 - z0), kier = Math.sign(z1 - z0), n = Math.round(dl / .35);
-  for (let i = 0; i < n; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(1.6, .1, .3), toon(i % 3 ? '#b07a45' : '#a06c3b')); d.position.set(0, .6, z0 + kier * i * .35); g.add(d); }
-  const pal = toon('#7a5030'), palMokry = toon('#6b4a2c');
+  for (let i = 0; i < n; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(1.6, .1, .3), toon(i % 3 ? '#b8814b' : '#a87340', { map: TEK.drewno() })); { const uv = d.geometry.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) + i * .37, uv.getY(k) * .5 + i * .23); }   /* każda deska: inny kawałek słojów */ d.position.set(0, .6, z0 + kier * i * .35); g.add(d); }
+  const pal = toon('#83573a', { map: TEK.kora() }), palMokry = toon('#73502f', { map: TEK.kora() });
   // pale: lite drewno z konturem nad i pod wodą (nie mogą wyglądać na przezroczyste); pod wodą ciemniejsze, mokre, przy tafli pas glonów
   for (let i = 0; i <= dl; i += 2.4) for (const s of [-.75, .75]) { const zz = z0 + kier * i, yb = TEREN(x + s, zz);
     const gora = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .72, 7), pal); gora.position.set(s, .34, zz); g.add(gora);

@@ -45,6 +45,7 @@
  "ikony/zegar.svg": "atlas3d/out/zapach_film/podglad/ikony/zegar.svg",
  "lektor.mp3": "atlas3d/out/zapach_film/podglad/lektor.mp3",
  "odtwarzacz.js": "atlas3d/out/zapach_film/podglad/odtwarzacz.js",
+ "otoczenie.js": "atlas3d/out/zapach_film/podglad/otoczenie.js",
  "postacie.js": "atlas3d/out/zapach_film/podglad/postacie.js",
  "przynety.js": "atlas3d/out/zapach_film/podglad/przynety.js",
  "rekwizyty.js": "atlas3d/out/zapach_film/podglad/rekwizyty.js",
