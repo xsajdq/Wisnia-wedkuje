@@ -199,6 +199,10 @@ def main():
     podglad.save(os.path.join(out, f"{a.nazwa}_maska.png"))
 
     rej = os.path.join(ROOT, "data", "zdjecia.json")
+    # blokada: kilka wycięć może iść równolegle
+    import fcntl
+    blokada = open(rej + ".lock", "w")
+    fcntl.flock(blokada, fcntl.LOCK_EX)
     dane = json.load(open(rej)) if os.path.exists(rej) else {}
     dane[a.nazwa] = {
         "plik": f"ryby/{a.nazwa}.jpg",
@@ -207,7 +211,9 @@ def main():
         "w": W, "h": H, "bbox": bbox,
         "autor": a.autor, "licencja": a.licencja, "zrodlo": a.zrodlo,
     }
-    json.dump(dane, open(rej, "w"), ensure_ascii=False, indent=1)
+    with open(rej, "w") as f:
+        json.dump(dane, f, ensure_ascii=False, indent=1)
+    fcntl.flock(blokada, fcntl.LOCK_UN)
     print(a.nazwa, (W, H), "bbox", bbox)
 
 

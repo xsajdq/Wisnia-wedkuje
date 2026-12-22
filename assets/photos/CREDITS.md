@@ -295,3 +295,30 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - sle_zywy – Peter, © (prawo cytatu) – https://www.inaturalist.org/observations/51715545
 - sle_swiezy – William Dulac, © (prawo cytatu) – https://www.inaturalist.org/observations/129358376
 - sle_duzy – jelle_wissink, CC BY-NC – https://www.inaturalist.org/observations/409705681
+
+## Turbot (Scophthalmus maximus)
+- tur_zloty – jelle_wissink, CC BY-NC – https://www.inaturalist.org/observations/409518615
+- tur_duzy – Giuseppe Buscemi, CC BY-NC – https://www.inaturalist.org/observations/83927966
+- tur_oczy – ward123, CC BY-NC – https://www.inaturalist.org/observations/186081309
+- tur_morze – whodden, CC BY-NC – https://www.inaturalist.org/observations/19758342
+- tur_plaza – Nuno Veríssimo P., CC BY-NC-SA – https://www.inaturalist.org/observations/309684191
+
+## Tasza (Cyclopterus lumpus)
+- tas_samiec – Emil B, CC BY-NC – https://www.inaturalist.org/observations/43610162
+- tas_zolta – Alex Shure, CC BY-NC – https://www.inaturalist.org/observations/328909460
+- tas_kropki – Halvard Bay Midtun, © (prawo cytatu) – https://www.inaturalist.org/observations/186402698
+- tas_ton – Christopher Power, CC BY-NC – https://www.inaturalist.org/observations/307992011
+
+## Kur diabeł (Myoxocephalus scorpius)
+- kur_glowa – Antanas Petraška, © (prawo cytatu) – https://www.inaturalist.org/observations/200950495
+- kur_paski – William Dulac, © (prawo cytatu) – https://www.inaturalist.org/observations/90738643
+- kur_brzeg – Tse Chung Yi, CC BY-NC – https://www.inaturalist.org/observations/19672368
+- kur_morze – Adam Maire, CC BY-NC – https://www.inaturalist.org/observations/266313590
+- kur_zywy – Pat Webster @underwaterpat, © (prawo cytatu) – https://www.inaturalist.org/observations/177164206
+
+## Węgorzyca (Zoarces viviparus)
+- weg_srebro – Frédéric ANDRE, CC BY-NC – https://www.inaturalist.org/observations/380821780
+- weg_wzor – Rita Jansen, CC BY-NC-SA – https://www.inaturalist.org/observations/61416085
+- weg_zloto – Rita Jansen, CC BY-NC-SA – https://www.inaturalist.org/observations/59663317
+- weg_morze – Micha Baum, CC BY-SA – https://www.inaturalist.org/observations/119398194
+- weg_luk – Rita Jansen, CC BY-NC-SA – https://www.inaturalist.org/observations/105328638

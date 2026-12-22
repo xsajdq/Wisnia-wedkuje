@@ -1,0 +1,255 @@
+{
+ "nr": 6,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Tasza",
+ "lacina": "Cyclopterus lumpus",
+ "rodzaj": "z",
+ "tagi": [
+  "zając morski",
+  "ryba z przyssawką",
+  "kawior"
+ ],
+ "nastepny": "kur diabeł",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Widziałeś kiedyś taszę?",
+ "hook": {
+  "tekst": "Ta ryba ma na brzuchu",
+  "wyroznienie": "przyssawkę!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "trzyma",
+  "pokaz_zrodlo": true,
+  "rozmiar": 110
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Wysoki garb na grzbiecie",
+   "px": [
+    999,
+    223
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "garbie"
+  },
+  {
+   "tekst": "Skóra bez łusek",
+   "px": [
+    749,
+    482
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "skórę"
+  },
+  {
+   "tekst": "Rzędy dużych guzów na bokach",
+   "px": [
+    1052,
+    794
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "rzędy"
+  },
+  {
+   "tekst": "Przyssawka z płetw brzusznych",
+   "px": [
+    1391,
+    928
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "przyssawkę"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "w Bałtyku",
+   "wartosc": "30",
+   "jednostka": "cm",
+   "opis": "maksymalnie, rośnie tu słabiej (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "bałtyku"
+  },
+  {
+   "etykieta": "w Atlantyku",
+   "wartosc": "50",
+   "jednostka": "cm",
+   "opis": "zwykle do tylu rosną samice (Wikipedia)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "atlantyku"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "220",
+   "jednostka": "tys.",
+   "opis": "nawet tyle jaj składa samica (Wikipedia)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "składa"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Północny Atlantyk, Morze Barentsa i Bałtyk",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🧊",
+    "tekst": "Zimą schodzi głębiej, nawet na 400 m",
+    "przy": "zimą"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je skorupiaki, meduzy i małe ryby",
+    "przy": "je"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło wczesną wiosną, płytko nad kamieniami",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Ojciec na posterunku",
+  "tekst": "Samiec pilnuje ikry przyssany do kamienia. Około miesiąca wachluje ją płetwami i w tym czasie nie je.",
+  "zrodla": [
+   "wiki_pl",
+   "wiki_en"
+  ]
+ },
+ "rekord": "Tasza",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "9,5",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "61",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane z oceanu, nie z Polski. Oficjalnego rekordu Polski taszy nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "dziewięć",
+  "dlugosc": "sześćdziesiąt",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "siedem",
+  "dopisek": "Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "tas_samiec"
+  },
+  "karta": {
+   "nazwa": "tas_zolta"
+  },
+  "rozpoznanie": {
+   "nazwa": "tas_zolta"
+  },
+  "rozmiary": {
+   "nazwa": "tas_kropki"
+  },
+  "tlo": {
+   "nazwa": "tas_ton"
+  },
+  "ciekawostka": {
+   "nazwa": "tas_samiec"
+  },
+  "rekord": {
+   "nazwa": "tas_kropki"
+  },
+  "cta": {
+   "nazwa": "tas_ton"
+  }
+ },
+ "zrodla": {
+  "wiki_pl": "Wikipedia: Tasza",
+  "wiki_en": "Wikipedia (en): Cyclopterus",
+  "fishbase": "FishBase: Cyclopterus lumpus",
+  "utmsi": "University of Texas Marine Science Institute: Lumpsuckers",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba ma na brzuchu przyssawkę! Trzyma się nią kamieni, żeby nie porwały jej fale.",
+  "To tasza, nazywana też zającem morskim. Żyje również w Bałtyku.",
+  "Poznasz ją po wysokim garbie na grzbiecie. Skórę ma grubą i bez łusek. Na bokach ciągną się rzędy dużych guzów. Przyssawkę tworzą zrośnięte płetwy brzuszne.",
+  "W Bałtyku dorasta najwyżej do trzydziestu centymetrów. W Atlantyku samice mają zwykle do pięćdziesięciu. Jedna samica składa nawet dwieście dwadzieścia tysięcy jaj.",
+  "Żyje w północnym Atlantyku, w Morzu Barentsa i w Bałtyku. Zimą schodzi głębiej, nawet na czterysta metrów. Je skorupiaki, meduzy i małe ryby. Tarło ma wczesną wiosną, płytko nad kamieniami. Samiec robi się wtedy pomarańczowy.",
+  "Ciekawostka: to samiec pilnuje ikry, przyssany do kamienia. Około miesiąca wachluje ją płetwami i w tym czasie nie je.",
+  "Największa opisana tasza ważyła dziewięć i pół kilograma. Najdłuższa miała sześćdziesiąt jeden centymetrów. To dane z oceanu, nie z Polski.",
+  "Według przepisów państwowych tasza nie ma na morzu ani wymiaru, ani okresu ochronnego. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: kur diabeł."
+ ],
+ "napisy_zamiany": [
+  [
+   "trzydziestu centymetrów",
+   "30 cm"
+  ],
+  [
+   "do pięćdziesięciu",
+   "do 50 cm"
+  ],
+  [
+   "dwieście dwadzieścia tysięcy",
+   "220 tys."
+  ],
+  [
+   "czterysta metrów",
+   "400 m"
+  ],
+  [
+   "dziewięć i pół kilograma",
+   "9,5 kg"
+  ],
+  [
+   "sześćdziesiąt jeden centymetrów",
+   "61 cm"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

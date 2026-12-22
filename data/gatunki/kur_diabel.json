@@ -1,0 +1,256 @@
+{
+ "nr": 7,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Kur diabeł",
+ "lacina": "Myoxocephalus scorpius",
+ "rodzaj": "m",
+ "tagi": [
+  "ryba denna",
+  "kolce na głowie",
+  "drapieżnik"
+ ],
+ "nastepny": "węgorzyca",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Trafił Ci się kur diabeł?",
+ "hook": {
+  "tekst": "Ta ryba burczy,",
+  "wyroznienie": "gdy ją złowisz!",
+  "zrodla": [
+   "wiki_pl"
+  ],
+  "napisy_od": "wystarczy",
+  "pokaz_zrodlo": true,
+  "rozmiar": 110
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Trzy pary kolców na głowie",
+   "px": [
+    1717,
+    288
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "trzy"
+  },
+  {
+   "tekst": "Bardzo szeroka paszcza",
+   "px": [
+    1821,
+    592
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "paszcza"
+  },
+  {
+   "tekst": "Ciało bez łusek",
+   "px": [
+    1005,
+    424
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "łusek"
+  },
+  {
+   "tekst": "Ciemne pasy na płetwach",
+   "px": [
+    1277,
+    654
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "pasy"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "24",
+   "jednostka": "cm",
+   "opis": "typowa długość (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "w Arktyce",
+   "wartosc": "60",
+   "jednostka": "cm",
+   "opis": "tam rośnie największy (Wikipedia)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "arktyce"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "5",
+   "jednostka": "tyg.",
+   "opis": "po tylu wykluwają się larwy (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "larwy"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Atlantyk, Arktyka i Bałtyk, do 250 m",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🪨",
+    "tekst": "Dno z kamieniami i wodorostami",
+    "przy": "siedzi"
+   },
+   {
+    "ikona": "🦀",
+    "tekst": "Zjada ryby i duże skorupiaki",
+    "przy": "zjada"
+   },
+   {
+    "ikona": "🥚",
+    "tekst": "Tarło jesienią i zimą, ikry pilnuje samiec",
+    "przy": "tarło"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "fishbase"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Naturalny odmrażacz",
+  "tekst": "Kur diabeł ma we krwi białka, które chronią ją przed zamarzaniem. Przeżyje nawet w wodzie o temperaturze około zera.",
+  "zrodla": [
+   "wiki_en"
+  ]
+ },
+ "rekord": "Kur diabeł",
+ "bez_rekordu": {
+  "tytul": "Rekordowe <span>okazy</span>",
+  "masa": {
+   "v": "18",
+   "j": "lat",
+   "k": "wiek",
+   "kto": "najstarszy opisany",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "78",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski kura diabła nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "osiemnaście",
+  "dlugosc": "siedemdziesiąt",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "podobny",
+  "dopisek": "Uwaga: podobny kur rogacz jest pod ochroną częściową (Dz.U. 2022 poz. 2380). Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Dz.U. 2023 poz. 2816.",
+  "zrodla": [
+   "rozp_morskie",
+   "ochrona"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "kur_glowa",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "kur_paski",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "kur_paski",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "kur_brzeg",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "kur_morze"
+  },
+  "ciekawostka": {
+   "nazwa": "kur_zywy"
+  },
+  "rekord": {
+   "nazwa": "kur_brzeg"
+  },
+  "cta": {
+   "nazwa": "kur_glowa"
+  }
+ },
+ "zrodla": {
+  "wiki_pl": "Wikipedia: Kur diabeł",
+  "wiki_en": "Wikipedia (en): Myoxocephalus scorpius",
+  "fishbase": "FishBase: Myoxocephalus scorpius",
+  "ochrona": "Rozporządzenie w sprawie ochrony gatunkowej zwierząt (Dz.U. 2022 poz. 2380)",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba burczy, gdy ją złowisz! Wystarczy wyjąć ją z wody.",
+  "To kur diabeł, kolczasty drapieżnik z dna Bałtyku.",
+  "Poznasz go po wielkiej głowie, na której ma trzy pary kolców. Paszcza jest bardzo szeroka. Ciało nie ma łusek, a kolor bywa różny. Na płetwach widać ciemne pasy. Nie jest jadowity, ale uważaj na kolce, kiedy zdejmujesz go z haczyka.",
+  "Zwykle mierzy około dwudziestu czterech centymetrów. Największe żyją w Arktyce i dorastają do sześćdziesięciu. Larwy wykluwają się po około pięciu tygodniach.",
+  "Żyje w Atlantyku, w Arktyce i w Bałtyku, od płycizn do dwustu pięćdziesięciu metrów. Siedzi na dnie między kamieniami i wodorostami. Zjada ryby i duże skorupiaki, i jest bardzo żarłoczny. Tarło ma jesienią i zimą, a ikry pilnuje samiec.",
+  "Ciekawostka: kur diabeł ma we krwi białka, które chronią ją przed zamarzaniem. Przeżyje nawet w wodzie o temperaturze około zera.",
+  "Najstarszy opisany kur diabeł miał osiemnaście lat. Najdłuższy mierzył siedemdziesiąt osiem centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych kur diabeł nie ma na morzu ani wymiaru, ani okresu ochronnego. Ale uwaga: podobny kur rogacz jest pod ochroną, więc jeśli nie masz pewności, wypuść rybę. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: węgorzyca."
+ ],
+ "napisy_zamiany": [
+  [
+   "dwudziestu czterech centymetrów",
+   "24 cm"
+  ],
+  [
+   "do sześćdziesięciu",
+   "do 60 cm"
+  ],
+  [
+   "pięciu tygodniach",
+   "5 tygodniach"
+  ],
+  [
+   "dwustu pięćdziesięciu metrów",
+   "250 m"
+  ],
+  [
+   "osiemnaście lat",
+   "18 lat"
+  ],
+  [
+   "siedemdziesiąt osiem centymetrów",
+   "78 cm"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

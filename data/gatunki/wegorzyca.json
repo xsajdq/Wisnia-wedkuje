@@ -1,0 +1,262 @@
+{
+ "nr": 8,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Węgorzyca",
+ "lacina": "Zoarces viviparus",
+ "rodzaj": "z",
+ "tagi": [
+  "ryba żyworodna",
+  "zielone ości",
+  "ryba denna"
+ ],
+ "nastepny": "gładzica",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Słyszałeś o węgorzycy?",
+ "hook": {
+  "tekst": "Ta ryba karmi młode,",
+  "wyroznienie": "zanim je urodzi!",
+  "zrodla": [
+   "skov"
+  ],
+  "napisy_od": "zarodki",
+  "pokaz_zrodlo": true,
+  "rozmiar": 110
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Szeroki łeb i grube wargi",
+   "px": [
+    430,
+    690
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "łbie"
+  },
+  {
+   "tekst": "Żółty brzeg płetw piersiowych",
+   "px": [
+    650,
+    1010
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "piersiowe"
+  },
+  {
+   "tekst": "Płetwa grzbietowa łączy się z ogonową",
+   "px": [
+    1250,
+    790
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "grzbietowa"
+  },
+  {
+   "tekst": "Rząd ciemnych plam na bokach",
+   "px": [
+    1000,
+    900
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "rząd"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "30",
+   "jednostka": "cm",
+   "opis": "typowa długość (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "noworodek",
+   "wartosc": "3,5–5,5",
+   "jednostka": "cm",
+   "opis": "długość po urodzeniu (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "urodzeniu"
+  },
+  {
+   "etykieta": "młode",
+   "wartosc": "400",
+   "jednostka": "szt.",
+   "opis": "nawet tyle rodzi samica (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "rodzi"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Północno-wschodni Atlantyk i Bałtyk, do 40 m",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🌿",
+    "tekst": "Dno z glonami, kamieniami i mułem",
+    "przy": "kryje"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je skorupiaki, mięczaki, robaki i małe ryby",
+    "przy": "je"
+   },
+   {
+    "ikona": "👶",
+    "tekst": "Gody w sierpniu i wrześniu, młode zimą",
+    "przy": "gody"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "fishbase",
+   "wiki_en"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Karmienie w brzuchu",
+  "tekst": "Zarodki przysysają się do pęcherzyków w jajniku matki. Płynie z nich pokarm: białka, tłuszcze i glukoza.",
+  "zrodla": [
+   "skov",
+   "wiki_en"
+  ]
+ },
+ "rekord": "Węgorzyca",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "510",
+   "j": "g",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "52",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski węgorzycy nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "pięćset",
+  "dlugosc": "pięćdziesiąt",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "siedem",
+  "dopisek": "Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "weg_srebro",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "weg_wzor",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "weg_wzor",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "weg_zloto",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "weg_morze"
+  },
+  "ciekawostka": {
+   "nazwa": "weg_luk",
+   "wycinek": true
+  },
+  "rekord": {
+   "nazwa": "weg_zloto"
+  },
+  "cta": {
+   "nazwa": "weg_srebro"
+  }
+ },
+ "zrodla": {
+  "skov": "Skov, Steffensen, Sørensen, Qvortrup 2010, J. Exp. Mar. Biol. Ecol.",
+  "wiki_pl": "Wikipedia: Węgorzyca",
+  "wiki_en": "Wikipedia (en): Viviparous eelpout",
+  "fishbase": "FishBase: Zoarces viviparus",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba karmi młode, zanim je urodzi! Zarodki ssą pokarm prosto w brzuchu matki.",
+  "To węgorzyca, jedyna żyworodna ryba w Bałtyku.",
+  "Poznasz ją po szerokim łbie i grubych wargach. Płetwy piersiowe mają żółty brzeg. Długa płetwa grzbietowa łączy się z ogonową. Na bokach widać rząd ciemnych plam. A ości ma zielone, podobnie jak belona.",
+  "Zwykle mierzy około trzydziestu centymetrów. Młode po urodzeniu mają od trzech i pół do pięciu i pół centymetra. Jedna samica rodzi ich nawet czterysta.",
+  "Żyje w północno-wschodnim Atlantyku i w Bałtyku, najwyżej do czterdziestu metrów głębokości. Kryje się na dnie wśród glonów i kamieni. Je skorupiaki, mięczaki, robaki i małe ryby. Gody ma w sierpniu i wrześniu, a młode rodzi zimą.",
+  "Ciekawostka: zarodki przysysają się do pęcherzyków w jajniku matki. Płynie z nich pokarm: białka, tłuszcze i glukoza.",
+  "Największa opisana węgorzyca ważyła pięćset dziesięć gramów. Najdłuższa miała pięćdziesiąt dwa centymetry. To dane spoza Polski.",
+  "Według przepisów państwowych węgorzyca nie ma na morzu ani wymiaru, ani okresu ochronnego. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: gładzica."
+ ],
+ "napisy_zamiany": [
+  [
+   "trzydziestu centymetrów",
+   "30 cm"
+  ],
+  [
+   "trzech i pół do pięciu i pół centymetra",
+   "3,5 do 5,5 cm"
+  ],
+  [
+   "nawet czterysta",
+   "nawet 400"
+  ],
+  [
+   "czterdziestu metrów",
+   "40 m"
+  ],
+  [
+   "pięćset dziesięć gramów",
+   "510 g"
+  ],
+  [
+   "pięćdziesiąt dwa centymetry",
+   "52 cm"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

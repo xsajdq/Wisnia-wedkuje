@@ -3326,5 +3326,309 @@
   "autor": "Mark Schwalm",
   "licencja": "©",
   "zrodlo": "https://www.inaturalist.org/observations/413264869"
+ },
+ "weg_zloto": {
+  "plik": "ryby/weg_zloto.jpg",
+  "wycinek": "ryby/weg_zloto.png",
+  "oryginal": "photos/weg_zloto.jpg",
+  "w": 2002,
+  "h": 1502,
+  "bbox": [
+   67,
+   372,
+   1739,
+   1110
+  ],
+  "autor": "Rita Jansen",
+  "licencja": "CC BY-NC-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/59663317"
+ },
+ "kur_paski": {
+  "plik": "ryby/kur_paski.jpg",
+  "wycinek": "ryby/kur_paski.png",
+  "oryginal": "photos/kur_paski.jpg",
+  "w": 2048,
+  "h": 1152,
+  "bbox": [
+   377,
+   60,
+   1949,
+   912
+  ],
+  "autor": "William Dulac",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/90738643"
+ },
+ "weg_wzor": {
+  "plik": "ryby/weg_wzor.jpg",
+  "wycinek": "ryby/weg_wzor.png",
+  "oryginal": "photos/weg_wzor.jpg",
+  "w": 2048,
+  "h": 1535,
+  "bbox": [
+   271,
+   595,
+   1986,
+   1106
+  ],
+  "autor": "Rita Jansen",
+  "licencja": "CC BY-NC-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/61416085"
+ },
+ "tas_kropki": {
+  "plik": "ryby/tas_kropki.jpg",
+  "wycinek": "ryby/tas_kropki.png",
+  "oryginal": "photos/tas_kropki.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   83,
+   185,
+   1847,
+   1161
+  ],
+  "autor": "Halvard Bay Midtun",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/186402698"
+ },
+ "weg_srebro": {
+  "plik": "ryby/weg_srebro.jpg",
+  "wycinek": "ryby/weg_srebro.png",
+  "oryginal": "photos/weg_srebro.jpg",
+  "w": 1600,
+  "h": 1200,
+  "bbox": [
+   263,
+   422,
+   1445,
+   841
+  ],
+  "autor": "Frédéric ANDRE",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/380821780"
+ },
+ "tas_ton": {
+  "plik": "ryby/tas_ton.jpg",
+  "wycinek": "ryby/tas_ton.png",
+  "oryginal": "photos/tas_ton.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   874,
+   315,
+   1754,
+   910
+  ],
+  "autor": "Christopher Power",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/307992011"
+ },
+ "kur_glowa": {
+  "plik": "ryby/kur_glowa.jpg",
+  "wycinek": "ryby/kur_glowa.png",
+  "oryginal": "photos/kur_glowa.jpg",
+  "w": 2048,
+  "h": 1173,
+  "bbox": [
+   80,
+   283,
+   1969,
+   1023
+  ],
+  "autor": "Antanas Petraška",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/200950495"
+ },
+ "weg_luk": {
+  "plik": "ryby/weg_luk.jpg",
+  "wycinek": "ryby/weg_luk.png",
+  "oryginal": "photos/weg_luk.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   423,
+   257,
+   1609,
+   1455
+  ],
+  "autor": "Rita Jansen",
+  "licencja": "CC BY-NC-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/105328638"
+ },
+ "tur_duzy": {
+  "plik": "ryby/tur_duzy.jpg",
+  "wycinek": "ryby/tur_duzy.png",
+  "oryginal": "photos/tur_duzy.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   122,
+   101,
+   1876,
+   1404
+  ],
+  "autor": "Giuseppe Buscemi",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/83927966"
+ },
+ "tas_samiec": {
+  "plik": "ryby/tas_samiec.jpg",
+  "wycinek": "ryby/tas_samiec.png",
+  "oryginal": "photos/tas_samiec.jpg",
+  "w": 2048,
+  "h": 1448,
+  "bbox": [
+   234,
+   287,
+   1733,
+   1293
+  ],
+  "autor": "Emil B",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/43610162"
+ },
+ "kur_zywy": {
+  "plik": "ryby/kur_zywy.jpg",
+  "wycinek": "ryby/kur_zywy.png",
+  "oryginal": "photos/kur_zywy.jpg",
+  "w": 2048,
+  "h": 1329,
+  "bbox": [
+   122,
+   110,
+   1905,
+   1196
+  ],
+  "autor": "Pat Webster @underwaterpat",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/177164206"
+ },
+ "tur_zloty": {
+  "plik": "ryby/tur_zloty.jpg",
+  "wycinek": "ryby/tur_zloty.png",
+  "oryginal": "photos/tur_zloty.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   292,
+   192,
+   1805,
+   1310
+  ],
+  "autor": "jelle_wissink",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/409518615"
+ },
+ "tas_zolta": {
+  "plik": "ryby/tas_zolta.jpg",
+  "wycinek": "ryby/tas_zolta.png",
+  "oryginal": "photos/tas_zolta.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   214,
+   177,
+   1619,
+   1148
+  ],
+  "autor": "Alex Shure",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/328909460"
+ },
+ "kur_brzeg": {
+  "plik": "ryby/kur_brzeg.jpg",
+  "wycinek": "ryby/kur_brzeg.png",
+  "oryginal": "photos/kur_brzeg.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   61,
+   186,
+   1947,
+   1078
+  ],
+  "autor": "Tse Chung Yi",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/19672368"
+ },
+ "tur_oczy": {
+  "plik": "ryby/tur_oczy.jpg",
+  "wycinek": "ryby/tur_oczy.png",
+  "oryginal": "photos/tur_oczy.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   291,
+   43,
+   1969,
+   1293
+  ],
+  "autor": "ward123",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/186081309"
+ },
+ "tur_plaza": {
+  "plik": "ryby/tur_plaza.jpg",
+  "wycinek": "ryby/tur_plaza.png",
+  "oryginal": "photos/tur_plaza.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   81,
+   92,
+   1962,
+   1462
+  ],
+  "autor": "Nuno Veríssimo P.",
+  "licencja": "CC BY-NC-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/309684191"
+ },
+ "kur_morze": {
+  "plik": "ryby/kur_morze.jpg",
+  "wycinek": "ryby/kur_morze.png",
+  "oryginal": "photos/kur_morze.jpg",
+  "w": 2000,
+  "h": 1125,
+  "bbox": [
+   325,
+   184,
+   1470,
+   949
+  ],
+  "autor": "Adam Maire",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/266313590"
+ },
+ "tur_morze": {
+  "plik": "ryby/tur_morze.jpg",
+  "wycinek": "ryby/tur_morze.png",
+  "oryginal": "photos/tur_morze.jpg",
+  "w": 720,
+  "h": 540,
+  "bbox": [
+   45,
+   55,
+   613,
+   432
+  ],
+  "autor": "whodden",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/19758342"
+ },
+ "weg_morze": {
+  "plik": "ryby/weg_morze.jpg",
+  "wycinek": "ryby/weg_morze.png",
+  "oryginal": "photos/weg_morze.jpg",
+  "w": 2048,
+  "h": 1392,
+  "bbox": [
+   139,
+   195,
+   2048,
+   872
+  ],
+  "autor": "Micha Baum",
+  "licencja": "CC BY-SA",
+  "zrodlo": "https://www.inaturalist.org/observations/119398194"
  }
 }
