@@ -37,11 +37,11 @@ export const TEK = {
   trawa: () => raz('trawa', () => kafel(512, [80, 80], (g, r, n, w) => {   // murawa: miękkie plamy tonu i kępki po 3–4 źdźbła (bez ciemnych kropek)
     g.fillStyle = sz(238); g.fillRect(0, 0, n, n); plamy(g, r, n, w, 18, 205, 255, 90);
     for (let i = 0; i < 95; i++) { const d = i % 3 ? 1 : 0, m = 3 + (r() * 2 | 0), s = .8 + r() * .7; w(r() * n, r() * n, 30, () => { g.strokeStyle = sz(d ? 188 + r() * 14 : 255); g.lineWidth = 3.4; for (let k = 0; k < m; k++) { const b = (k - (m - 1) / 2) * 6 * s; g.beginPath(); g.moveTo(b * .5, 0); g.quadraticCurveTo(b * .7, -9 * s, b * 1.7, -(13 + 5 * (k % 2)) * s); g.stroke(); } }); } }, 3)),
-  dno: () => raz('dno', () => kafel(512, [70, 70], (g, r, n, w) => {   // piasek i dno: drobne ziarno, faliste zmarszczki, małe kamyki z jasnym wierzchem
-    g.fillStyle = sz(240); g.fillRect(0, 0, n, n); plamy(g, r, n, w, 14, 208, 255, 100);
-    for (let i = 0; i < 1500; i++) { g.fillStyle = sz(212 + r() * 43); g.fillRect(r() * n, r() * n, 2, 2); }
-    for (let i = 0; i < 20; i++) { const L = 60 + r() * 80; w(r() * n, r() * n, 150, () => { g.strokeStyle = sz(i % 2 ? 222 : 254); g.lineWidth = 4; g.beginPath(); g.moveTo(-L / 2, 0); g.bezierCurveTo(-L / 4, -9, L / 4, 9, L / 2, 0); g.stroke(); }); }
-    for (let i = 0; i < 34; i++) { const R = 3 + r() * r() * 7, k = r() * 3; w(r() * n, r() * n, 14, () => { g.rotate(k); g.fillStyle = sz(168); g.beginPath(); g.ellipse(0, 1.5, R * 1.25, R, 0, 0, 7); g.fill(); g.fillStyle = sz(r() < .5 ? 214 : 236); g.beginPath(); g.ellipse(0, 0, R * 1.1, R * .8, 0, 0, 7); g.fill(); }); } }, 7)),
+  dno: () => raz('dno', () => kafel(1024, [100, 100], (g, r, n, w) => {   // piasek i dno z bliska: drobne ziarno, faliste zmarszczki, małe kamyki z jasnym wierzchem (kafelek 2,6 m)
+    g.fillStyle = sz(240); g.fillRect(0, 0, n, n); plamy(g, r, n, w, 14, 212, 255, 200);
+    for (let i = 0; i < 5200; i++) { g.fillStyle = sz(208 + r() * 47); const q = 2 + r() * 2; g.fillRect(r() * n, r() * n, q, q); }
+    for (let i = 0; i < 26; i++) { const L = 120 + r() * 170; w(r() * n, r() * n, 300, () => { g.strokeStyle = sz(i % 2 ? 224 : 254); g.lineWidth = 6; g.beginPath(); g.moveTo(-L / 2, 0); g.bezierCurveTo(-L / 4, -16, L / 4, 16, L / 2, 0); g.stroke(); }); }
+    for (let i = 0; i < 120; i++) { const R = 3 + r() * r() * 8, k = r() * 3; w(r() * n, r() * n, 16, () => { g.rotate(k); g.fillStyle = sz(182); g.beginPath(); g.ellipse(0, 1.5, R * 1.2, R, 0, 0, 7); g.fill(); g.fillStyle = sz(r() < .5 ? 218 : 244); g.beginPath(); g.ellipse(0, 0, R * 1.05, R * .8, 0, 0, 7); g.fill(); }); } }, 7)),
   drewno: () => raz('drewno', () => kafel(256, [1, 1], (g, r, n, w) => {   // deska: słoje wzdłuż osi u, kilka sęków
     g.fillStyle = sz(236); g.fillRect(0, 0, n, n);
     for (let i = 0; i < 17; i++) { const y = (i + .5) * n / 17, a = 2 + r() * 4, f = r() * 6.28; g.strokeStyle = sz(i % 4 === 0 ? 176 : i % 4 === 2 ? 254 : 206); g.lineWidth = 2 + r() * 3; g.beginPath(); for (let x = 0; x <= n; x += 8) g.lineTo(x, y + a * Math.sin(x / n * 6.2832 + f)); g.stroke(); }
@@ -117,6 +117,28 @@ export function posadzLas(lista, dodaj, { liscie = false, snieg = false, kolor, 
       K.set(snieg ? '#eef4f9' : jesien && l ? jesien[d.i % jesien.length] : kolor || (l ? b ? '#7fb94a' : '#58a53e' : '#368450')); if (!snieg) K.offsetHSL(a * .035, 0, c * .07); mK.setColorAt(k, K); });
     dodaj(mP); dodaj(mK); }
 }
+// kępa podwodnej trawy: wygięte, zwężające się wstążki (ciemne u dołu, jasne na końcach) zamiast sztywnych stożków
+export function kepaDenna() {
+  const b = new Bryla(), N = [0, .8, .6];
+  for (let i = 0; i < 11; i++) { const a = i * 2.4, h = .17 + .17 * ((i * 5 % 11) / 11), o = .008 + .012 * (i % 3), L = h * (.18 + .5 * ((i * 7 % 11) / 11)), w = .0075, ca = Math.cos(a), sa = Math.sin(a), K = 4, pk = [];
+    for (let k = 0; k <= K; k++) { const u = k / K, d = o + L * u * u, y = h * (u - .12 * u * u), ww = w * (1 - u * .92) * (.7 + u * .9); pk.push([[ca * d - sa * ww, y, sa * d + ca * ww], [ca * d + sa * ww, y, sa * d - ca * ww], .62 + .6 * u]); }
+    for (let k = 0; k < K; k++) { const [A, B, c] = pk[k], [C, D, c2] = pk[k + 1]; b.w(A, N, [0, 0], c); b.w(B, N, [0, 0], c); b.w(C, N, [0, 0], c2); b.w(B, N, [0, 0], c); b.w(D, N, [0, 0], c2); b.w(C, N, [0, 0], c2); } }
+  return b.geo();
+}
+// drobiazgi na dnie w miejscu akcji (promień R wokół x, z): kamyki i muszle szczeżuj; własna losowość, małe (≤ 8 cm), ryby ich nie omijają
+export function drobiazgiDna(H, dodaj, x0, z0, { n = 150, promien = 3.2, muszle = 7, ziarno = 77 } = {}) {
+  const r = los(ziarno), ks = new THREE.IcosahedronGeometry(1, 2), p = ks.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + .13 * Math.sin(p.getX(i) * 3.1 + 1) * Math.cos(p.getZ(i) * 2.7) + .08 * Math.sin(p.getY(i) * 5); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } ks.computeVertexNormals();
+  { const nn = ks.attributes.normal; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i)).normalize(); nn.setXYZ(i, v.x, v.y, v.z); } }
+  const kam = new THREE.InstancedMesh(ks, toon('#ffffff', { map: TEK.skala() }), n), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), K = new THREE.Color();
+  const wach = new THREE.SphereGeometry(1, 18, 8, 0, 6.2832, 0, 1.57), wp = wach.attributes.position, kol = []; for (let i = 0; i < wp.count; i++) { const x = wp.getX(i), z = wp.getZ(i); wp.setXYZ(i, x * (1 + .15 * x), wp.getY(i) * .5, z * (.62 + .1 * x)); const d = Math.hypot(x - .45, z), pr = .5 + .5 * Math.sin(d * 24); kol.push(.72 + .28 * pr, .72 + .28 * pr, .72 + .28 * pr); } wach.setAttribute('color', new THREE.Float32BufferAttribute(kol, 3)); wach.computeVertexNormals();
+  const mus = new THREE.InstancedMesh(wach, toon('#ffffff', { vertexColors: true, side: THREE.DoubleSide }), muszle);
+  const poloz = (m, i, s, wys, kolory) => { const a = r() * 6.28, d = promien * Math.sqrt(r()), x = x0 + Math.cos(a) * d, z = z0 + Math.sin(a) * d, y = H(x, z); if (y > -.3) { m.setMatrixAt(i, M.makeScale(0, 0, 0)); return; }
+    const gx = (H(x + .1, z) - H(x - .1, z)) / .2, gz = (H(x, z + .1) - H(x, z - .1)) / .2; Q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-gx, 1, -gz).normalize()).multiply(new THREE.Quaternion().setFromEuler(E.set(0, r() * 6.28, 0)));
+    m.setMatrixAt(i, M.compose(new THREE.Vector3(x, y + s * wys * .25, z), Q, new THREE.Vector3(s * (1 + r() * .5), s * wys, s))); m.setColorAt(i, K.set(kolory[i % kolory.length]).offsetHSL(0, 0, (r() - .5) * .1)); };
+  for (let i = 0; i < n; i++) poloz(kam, i, .009 + .03 * Math.pow(r(), 3), .55, ['#a9a392', '#8f8a7c', '#b8ad93', '#7f7e79', '#988a76']);
+  for (let i = 0; i < muszle; i++) poloz(mus, i, .035 + .02 * r(), .8, ['#8d7a4c', '#a8925c', '#6f6a45']);
+  for (const m of [kam, mus]) { m.receiveShadow = true; m.frustumCulled = false; dodaj(m); }
+}
 // ---------- trawa na brzegu: kępki źdźbeł i kwiaty (bez tuszu), krzewy na skraju lasu ----------
 export function murawa(H, dodaj, { kolor = '#79b84a', kwiaty = true, n = 3600 } = {}) {
   const r = los(4711), b = new Bryla();
@@ -145,7 +167,7 @@ export function materialTerenu(snieg) {
   m.onBeforeCompile = sh => { sh.uniforms.uDno = dno; sh.uniforms.uProg = prog;
     sh.vertexShader = 'varying float vWys;\nvarying vec2 vPl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWys = position.y; vPl = position.xz;');
     sh.fragmentShader = 'uniform sampler2D uDno;\nuniform vec2 uProg;\nvarying float vWys;\nvarying vec2 vPl;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
-      { vec3 tG = texture2D(map, vMapUv).rgb; vec3 tD = texture2D(uDno, vPl / 3.4).rgb; diffuseColor.rgb *= mix(tD, ${snieg ? 'mix(tG, vec3(1.), .8)' : 'tG'}, smoothstep(uProg.x, uProg.y, vWys)); }`); };
+      { vec3 tG = texture2D(map, vMapUv).rgb; vec3 tD = texture2D(uDno, vPl / 2.6).rgb; diffuseColor.rgb *= mix(tD, ${snieg ? 'mix(tG, vec3(1.), .8)' : 'tG'}, smoothstep(uProg.x, uProg.y, vWys)); }`); };
   m.customProgramCacheKey = () => 'terenDwaRodzaje' + (snieg ? 1 : 0); return m;
 }
 // zdejmij kępki i krzewy z prostokąta (pomost, łódka, budowla)

@@ -8,7 +8,8 @@ import { przegladarka, serwer } from './przegladarka.mjs';
 import { przejdzScene, analizaRuchu, unikalne } from './kontrole.mjs';
 const film = process.argv[2]; if (!film) { console.error('użycie: node atlas3d/kontrola_podgladu.mjs <film>'); process.exit(1); }
 const A3 = path.dirname(new URL(import.meta.url).pathname), PD = path.join(A3, 'out', film, 'podglad');
-const TMP = path.join(A3, 'out', film, 'kontrola_tmp'); fs.mkdirSync(TMP, { recursive: true });
+const CZ = process.env.SCENY ? '_' + process.env.SCENY.replace(/,/g, '-') : '';   // części liczone równolegle (SCENY=1,2,3) nie wchodzą sobie w drogę
+const TMP = path.join(A3, 'out', film, 'kontrola_tmp' + CZ); fs.mkdirSync(TMP, { recursive: true });
 if (!fs.existsSync(path.join(PD, 'index.html'))) { console.error('brak paczki podglądu – uruchom podglad_artefakt.mjs'); process.exit(1); }
 // index.html podglądu to treść strony (szkielet dokłada claude.ai) – lokalnie dokładamy go sami
 const TYP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
@@ -73,7 +74,7 @@ if (!process.env.BEZ_KONTROLI) console.log(zgl.length ? `kontrole (ruch, napisy,
 console.log(ok && fOk && dlOk && !bledy.length ? 'WYNIK: podgląd identyczny z renderem' : 'WYNIK: SĄ RÓŻNICE – sprawdź');
 
 // arkusz kadrów (2 na scenę: 30% i 80% sceny) do obejrzenia
-const wy = path.join(A3, 'out', film, 'podglad_kontrola.jpg'), kol = Math.min(6, arkusz.length), wier = Math.ceil(arkusz.length / kol);
+const wy = path.join(A3, 'out', film, `podglad_kontrola${CZ}.jpg`), kol = Math.min(6, arkusz.length), wier = Math.ceil(arkusz.length / kol);
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', ...arkusz.flatMap(f => ['-i', f]), '-filter_complex',
   arkusz.map((_, i) => `[${i}]scale=270:480[s${i}]`).join(';') + ';' + arkusz.map((_, i) => `[s${i}]`).join('') + `xstack=inputs=${arkusz.length}:layout=` +
   arkusz.map((_, i) => `${(i % kol) * 270}_${Math.floor(i / kol) * 480}`).join('|') + `:fill=black`, '-frames:v', '1', '-q:v', '4', wy]);

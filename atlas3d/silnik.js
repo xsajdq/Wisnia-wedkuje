@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { stworzOkonia, stworzOkonia3D, stworzSandacza3D, stworzSzczupaka, stworzWedkarza, stworzWedkarza3D, stworzPlotke, stworzUkleje, stworzPlotke3D, stworzUkleje3D, stworzRybe3D, POSTACIE, INK } from './postacie.js';
 import { PRZYNETY } from './przynety.js';
 import { REKWIZYTY, ustawLosowanie } from './rekwizyty.js';
-import { TEK, posadzLas, murawa, krzewy, materialTerenu, skosMurawe } from './otoczenie.js';
+import { TEK, kepaDenna, drobiazgiDna, posadzLas, murawa, krzewy, materialTerenu, skosMurawe } from './otoczenie.js';
 
 // ?poziom=1 – wersja pozioma (YouTube 1920×1080): ten sam świat i te same sceny, kamera z tym samym kątem w pionie
 // (w kadrze wszystko, co w pionie, i więcej otoczenia po bokach), napisy przeliczone na kadr 16:9
@@ -112,6 +112,9 @@ const kompozycja = new THREE.ShaderMaterial({
         float eb = edge(vUv + vec2(texel.x, 0.), w) + edge(vUv - vec2(texel.x, 0.), w) + edge(vUv + vec2(0., texel.y), w) + edge(vUv - vec2(0., texel.y), w);
         e = smoothstep(0., 1., (e + .14 * eb) / (.44 + .14 * 4.) * 1.08); }
       e *= 1. - smoothstep(fogR.x, fogR.y, z) * .75;
+      // świat nad wodą oglądany spod tafli: tusz delikatny (gęste czarne gałęzie i pnie odciągały wzrok od ryb)
+      { vec4 vt = invProj * vec4(vUv * 2. - 1., 1., 1.); vec3 kt = normalize(vt.xyz / vt.w); float dt = normalize((camWorld * vec4(kt, 0.)).xyz).y, kY = camPos.y - wodaY;
+        if (kY < -.12 && dt > 1e-4 && raw < 1. && -kY / dt < z / max(-kt.z, 1e-3)) e *= .32; }
       e *= 1. - maska * step(rawM, raw + 1e-6);   // tusz świata gaszony tylko pod postacią/rośliną stojącą PRZED nim
       col = mix(col, mix(ink, fogC, smoothstep(fogR.x, fogR.y, z) * .3), e);
 
@@ -336,10 +339,12 @@ function teren(H, o = {}) {
   geo.setAttribute('color', new THREE.Float32BufferAttribute(kol, 3)); geo.computeVertexNormals();
   const m = cien(new THREE.Mesh(geo, materialTerenu(!!o.snieg))); scene.add(m); m.userData.teren = true;
   // tafla (widoczna z góry i od spodu); kamera na poziomie tafli widzi ją pod kątem prostym – wtedy działa linia menisku
-  const tcv = document.createElement('canvas'); tcv.width = tcv.height = 512; const t2 = tcv.getContext('2d');
+  const tcv = document.createElement('canvas'); tcv.width = tcv.height = 1024; const t2 = tcv.getContext('2d'); t2.scale(2, 2);
   t2.fillStyle = o.tafla || '#5fc3d6'; t2.fillRect(0, 0, 512, 512); t2.strokeStyle = 'rgba(255,255,255,.5)'; t2.lineWidth = 5; t2.lineCap = 'round';
-  for (let i = 0; i < 70; i++) { const x = R() * 512, y = R() * 512, l = 12 + R() * 36; t2.beginPath(); t2.moveTo(x, y); t2.lineTo(x + l, y); t2.stroke(); }
-  const tt = new THREE.CanvasTexture(tcv); tt.colorSpace = THREE.SRGBColorSpace; tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(30, 30);
+  for (let i = 0; i < 70; i++) { const x = R() * 512, y = R() * 512, l = 12 + R() * 36;   // odblask = 3 cienkie, falujące, zwężające się na końcach falki (proste grube kreski wyglądały z bliska jak białe deski)
+    for (let k = 0; k < 3; k++) { const lk = l * [.5, .85, .4][k], xk = x + [-.15, 0, .3][k] * l, yk = y + (k - 1) * 4.2, gr = [.9, 1.5, .8][k], f = Math.sin(x + k * 2) * 2.4; t2.fillStyle = `rgba(255,255,255,${[.34, .5, .3][k]})`;
+      t2.beginPath(); t2.moveTo(xk, yk); t2.bezierCurveTo(xk + lk * .3, yk + f - gr, xk + lk * .65, yk - f - gr, xk + lk, yk); t2.bezierCurveTo(xk + lk * .65, yk - f + gr, xk + lk * .3, yk + f + gr, xk, yk); t2.fill(); } }
+  const tt = new THREE.CanvasTexture(tcv); tt.anisotropy = 8; tt.colorSpace = THREE.SRGBColorSpace; tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(30, 30);
   const tafla = new THREE.Mesh(new THREE.PlaneGeometry(S, S).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tt, transparent: true, opacity: o.taflaOp ?? .6, depthWrite: false, side: THREE.DoubleSide }));
   tafla.layers.set(NOINK); tafla.renderOrder = 3; tafla.position.y = .005; scene.add(tafla);
   tafle.push([tt, o.nurt ? 0 : .02, o.nurt ? -.35 : 0, tafla]);
@@ -352,8 +357,7 @@ function scal(geos) { const pos = [], nor = []; for (const g0 of geos) { const g
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return out; }
 function dnoSzczegoly(H, zima = false) {   // zima: kępki dna obumarłe (brunatnooliwkowe, niższe, przygięte)
   const NK = 1400, NR = 600, kam = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), toon('#ffffff'), NK);
-  const kepa = scal(Array.from({ length: 7 }, (_, i) => { const h = .16 + (i % 3) * .07, c = new THREE.ConeGeometry(.018, h, 3); c.translate(0, h / 2, 0); c.rotateZ((i / 7 - .5) * .9); c.rotateY(i * 2.4); return c; }));
-  const KOL_R = zima ? ['#6f6a3c', '#7d6d43', '#5e6438'] : ['#5f8a3a'], rosl = new THREE.InstancedMesh(kepa, toon('#ffffff'), NR), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sx = new THREE.Vector3(), P = new THREE.Vector3(), E = new THREE.Euler(), kol = new THREE.Color();
+  const KOL_R = zima ? ['#6f6a3c', '#7d6d43', '#5e6438'] : ['#5f8a3a'], rosl = new THREE.InstancedMesh(kepaDenna(), toon('#ffffff', { vertexColors: true, side: THREE.DoubleSide }), NR), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sx = new THREE.Vector3(), P = new THREE.Vector3(), E = new THREE.Euler(), kol = new THREE.Color();
   let ik = 0, ir = 0;
   for (let n = 0; n < 40000 && (ik < NK || ir < NR); n++) { const x = (R() - .5) * 120, z = (R() - .5) * 100, y = H(x, z); if (y > -.35) continue;
     const pz = szum(x * .43 - 31, z * .47 + 13), pr = szum(x * .37 + 5, z * .33 + 41);
@@ -1365,6 +1369,6 @@ export function uruchom(cfg) {
 
 export { bezRoslin };
 export { plywanie3d, STYLE_RYB, przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, losos3d, wedkarz, wedkarz3d,
-  scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
+  scene, camera, TEREN, kamienie, anim, linka, drobiazgiDna, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };

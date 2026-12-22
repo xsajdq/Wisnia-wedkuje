@@ -5,7 +5,7 @@
 // → jezioro (polskie ryby, jedno ciągłe ujęcie): karaś i okoń (nos) → karp i sum z wąsikami (smak) → sum idzie śladem ryby w ciemności → leszcz, karaś, karp, lin (smaki)
 // → leszcz, karaś, kleń i seryna → zapach suma: płoć, wzdręga, okoń → brak badań → wędkarz płucze dłonie za burtą → zapowiedź.
 import { POSTACIE, THREE, add, kam, postaw, wedkarz3d, okon3d, plotka3d, karp3d, leszcz3d, karas3d, lin3d, klen3d, wzdrega3d, ukleja3d, rdestnice, sum3d, losos3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro, swiatRzeka,
-  rzekaX, pomost, LATO, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, NAKLADKA, scene, camera, PRZYNETY, bezRoslin } from './silnik.js';
+  rzekaX, pomost, LATO, wskaz, przypnij, babelki, mul, promienie, kregi, wazka, ustawObszar, toon, otoczka, NOINK, NAKLADKA, scene, camera, PRZYNETY, bezRoslin, drobiazgiDna } from './silnik.js';
 import { REKWIZYTY } from './rekwizyty.js';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -230,9 +230,11 @@ function kluczeJezioro() {
     Q2(T(11, 7), [-.25, .98, 2.5], [.3, .48, -.2]),                           // 11: ławica płoci i rośliny (kryjówka)
     Q2(T(11, DP[10]), [-.1, .95, 2.35], [.2, .42, 0]),
     Q2(S0[12] - .9, [.1, .95, 2.3], [.2, .4, 0]),                      // 12: płoć, karp, okoń; wynurzenie na początku sc. 13
-    L(S0[12] + 1.05, [2.75, .82, 3.6], [.7, .16, .74]),                            // 9: płukanie dłoni za burtą – pół na pół
+    L(S0[12] + .55, [2.9, .95, 3.6], [.35, .64, .8]),                             // 13: najpierw cała postać (stoi), potem kamera schodzi razem z klękaniem
+    L(T(13, 2.6), [2.75, .82, 3.6], [.7, .16, .74]),                            // 9: płukanie dłoni za burtą – pół na pół
     L(T(13, DP[12]), [2.65, .76, 3.6], [.7, .1, .74]),
-    L(S0[13] + 1.6, [3.8, 1.2, .3], [0, .5, .9]),                              // 10: zapowiedź
+    L(S0[13] + .5, [3.6, 1.15, 2.2], [.2, .74, .86]),
+    L(S0[13] + 1.9, [3.8, 1.2, .3], [0, .5, .9]),                              // 10: zapowiedź
     L(T(14, DP[13]), [4.3, 1.35, 0], [0, .5, .9]),
   ];
 }
@@ -317,6 +319,7 @@ function gladkiKat(kier, od, doT, okno = .75) { const F = 30, N = Math.ceil((doT
 
 // ---------- nasze ryby (sc. 6–12): każda wpływa w kadr przy swoim słowie i odpływa poza kadr; stan zależy tylko od czasu filmu (ciągłe ujęcie bez przeskoków) ----------
 function RYBY_JEZIORA(n, plyw) {
+  if (n >= 6 && n <= 12) for (const [q, z] of [[JQ(), 77], [JQ2(), 131]]) drobiazgiDna(TEREN, m => { m.layers.set(NOINK); scene.add(m); }, q[0], q[2] - .3, { promien: 2.8, ziarno: z });   // kamyki i muszle w miejscach akcji
   const Q1 = JQ(), Q2 = JQ2(), wSc = (od, doT) => S0[n - 1] < doT && S0[n] > od;
   // gość: wpływa od strony −kier, staje przy (x, y nad dnem, z), powoli dryfuje, po „doT” odpływa dalej w tę samą stronę
   const gosc = (mk, od, doT, { q = Q2, x = 0, y = .4, z = 0, kier = 1, f = 0, dryf = .045 } = {}) => { od -= 1.9; if (!wSc(od, doT + 3)) return null;
@@ -350,7 +353,7 @@ function RYBY_JEZIORA(n, plyw) {
     chmura(420, (g, i, r) => { const te = SL0() + (i + r[3]) / 420 * D[7], u = g - te; if (u < .25 || u > 10) return null; const p = tropem(Q1, te), a = 6.28 * r[0] + 1.6 * u * (i % 2 ? 1 : -1) * Math.exp(-.25 * u), R = (.02 + .035 * Math.sqrt(u)) * (.4 + r[1]); return [p[0] - .12, p[1] + R * Math.sin(a), p[2] + R * Math.cos(a), Math.min(1, u * 3) * (1 - u / 10)]; }, { kolor: '#c8f4ff', r: .009, op: .9, nakladka: false });
     if (n === 8) { const noc = g => { const e = document.getElementById('noc'), l = g - S0[7]; if (e) e.style.opacity = (sm((l - .8) / 1.4) * (1 - sm((l - D[7] + 1.1) / 1))).toFixed(3); }; anim.push(noc); } }
   // 9: młode leszcze (alanina), karaś (kwasek wypluwa), karp i lin (kwasek smakuje)
-  const L9 = [[0, 0, 0, 0], [-.42, .2, -.25, 1.3], [.3, .28, -.4, 2.4]].map(([x, y, z, f], i) => gosc(() => leszcz3d(.17), T(9, 3.0) + .15 * i, T(9, 7.3) + .1 * i, { x: x - .05, y: .42 + y, z, f }));
+  const L9 = [[0, 0, 0, 0], [-.42, .2, -.25, 1.3], [.3, .28, -.4, 2.4]].map(([x, y, z, f], i) => gosc(() => leszcz3d(.17), T(9, 1.5) + .2 * i, T(9, 7.3) + .1 * i, { x: x - .05, y: .42 + y, z, f }));
   L9.forEach((r, i) => granulka(r, T(9, 4.3 + .55 * i)));
   const kar9 = gosc(() => karas3d(.25), T(9, 8.1), T(9, 11.9), { x: .32, y: .48, z: .1, kier: -1 }); if (kar9) kar9.userData.kierG = -1;
   granulka(kar9, T(9, 8.75)); granulka(kar9, T(9, 10.4), '#ffe14a', true);
