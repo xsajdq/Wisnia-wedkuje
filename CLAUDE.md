@@ -35,6 +35,9 @@
 - **Wycinanie ryb**: `przygotuj_zdjecie.py` domyka i zaokrągla kontur (`--wygladz`) i dodaje zapas pikseli (`--rozszerz`).
   Po każdym wycięciu porównaj maskę z oryginałem (cała ryba, wszystkie płetwy, koniec ogona) – brakujące
   fragmenty dopnij dodatkowymi `--punkt`.
+  **Nowe zdjęcia wycinaj z `--matting`** (prawdziwa przezroczystość płetw i dzioba, bez obwódki i poświaty z tła) i z oryginału
+  w pełnej rozdzielczości (iNaturalist: `original.jpg`, nie `large`). Płetwy, ogon i koniec pyska zaznacz `--niepewny`, resztki
+  tła usuń `--usun-wielokat`. Po zmianie rozdzielczości zdjęcia przelicz `px` kropek w scenie 3.
 - **Szukanie zdjęć w wielu źródłach**: `python3 narzedzia/szukaj_zdjec.py "<Nazwa łacińska>" <katalog> --hasla "<nazwa polska>;<niemiecka>;<angielska>;… underwater"`
   – iNaturalist, GBIF (muzea, observation.org, PlutoF), Wikimedia Commons (kategoria + wyszukiwanie po nazwach) i **Openverse**
   (Flickr, Wikimedia, muzea i inne – najwięcej zdjęć żywych ryb pod wodą). Każde źródło ma osobny limit. Zawsze podawaj `--hasla`

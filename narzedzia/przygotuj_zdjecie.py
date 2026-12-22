@@ -30,6 +30,55 @@ def para(s):
     return [int(float(v)) for v in s.split(",")]
 
 
+def wielokaty(rozmiar, lista):
+    from PIL import ImageDraw
+    w = Image.new("L", rozmiar, 0)
+    for p in lista:
+        ImageDraw.Draw(w).polygon(list(zip(p[0::2], p[1::2])), fill=255)
+    return np.array(w) > 0
+
+
+def matting(img, m, a):
+    """Krawędź z closed-form matting: pewna ryba (maska zwężona), pewne tło (daleko od maski), pas między nimi liczony.
+
+    Zwraca (zdjęcie z kolorem samej ryby, alfa, bbox, zdjęcie tła bez ryby – do rozmycia, żeby ryba nie świeciła poświatą)."""
+    from pymatting import estimate_alpha_cf, estimate_foreground_ml
+    from scipy import ndimage
+    W, H = img.size
+    pas = a.pas or max(4, max(W, H) / 170)
+    d_out = ndimage.distance_transform_edt(~m)
+    d_in = ndimage.distance_transform_edt(m)
+    niep = wielokaty((W, H), a.niepewny)
+    tri = np.full((H, W), 0.5)
+    tri[(d_in > pas * 0.8) & ~niep] = 1
+    tri[(d_out > pas) & ~niep] = 0
+    if a.usun_wielokat:
+        tri[wielokaty((W, H), a.usun_wielokat)] = 0
+    ys, xs = np.where(tri > 0)
+    z = 24
+    x0, y0, x1, y1 = max(0, xs.min() - z), max(0, ys.min() - z), min(W, xs.max() + z), min(H, ys.max() + z)
+    arr = np.array(img).astype(np.float64) / 255
+    wyc = arr[y0:y1, x0:x1]
+    al = estimate_alpha_cf(wyc, tri[y0:y1, x0:x1])
+    al = np.clip((al - 0.06) / 0.88, 0, 1)                    # bez mgiełki tła i dziurek w rybie
+    lab, n = ndimage.label(al > 0.08)                         # bez okruchów (pyłki w wodzie, piasek)
+    if n > 1:
+        pola = ndimage.sum(al, lab, range(1, n + 1))
+        al = al * ndimage.gaussian_filter(np.isin(lab, [i + 1 for i, p in enumerate(pola) if p >= pola.max()]).astype(float), 0.7)
+    al = np.clip(ndimage.gaussian_filter(al, max(W, H) / 2600), 0, 1)
+    fg = np.clip(estimate_foreground_ml(wyc, al), 0, 1)
+    alfa = np.zeros((H, W)); alfa[y0:y1, x0:x1] = al
+    kolor = arr.copy(); kolor[y0:y1, x0:x1] = fg
+    # tło bez ryby: pod rybą (z zapasem) najbliższy kolor tła
+    pod = ndimage.binary_dilation(alfa > 0.02, iterations=int(pas * 2)) | (d_out < pas * 2)
+    idx = ndimage.distance_transform_edt(pod, return_distances=False, return_indices=True)
+    tlo = ndimage.gaussian_filter(arr, (6, 6, 0))[idx[0], idx[1]]
+    ys, xs = np.where(alfa > 0.02)
+    bbox = [int(max(0, xs.min() - 4)), int(max(0, ys.min() - 4)), int(min(W, xs.max() + 5)), int(min(H, ys.max() + 5))]
+    na8 = lambda t: Image.fromarray((np.clip(t, 0, 1) * 255).round().astype("uint8"))
+    return na8(kolor), na8(alfa), bbox, na8(tlo)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plik")
@@ -49,6 +98,11 @@ def main():
                     help="x1,y1,x2,y2,... – obszar dopisany ręcznie do maski (np. płetwa na tle innej ryby)")
     ap.add_argument("--usun-wielokat", type=para, action="append", default=[],
                     help="x1,y1,x2,y2,... – obszar wycięty z maski (np. miarka przyklejona do ogona)")
+    ap.add_argument("--matting", action="store_true",
+                    help="prawdziwa przezroczystość krawędzi (płetwy, dziób) i kolor ryby bez domieszki tła – zalecane; bierz zdjęcie w pełnej rozdzielczości")
+    ap.add_argument("--pas", type=float, default=0, help="matting: szerokość niepewnego pasa na zewnątrz maski w px (domyślnie ~1/170 boku)")
+    ap.add_argument("--niepewny", type=para, action="append", default=[],
+                    help="matting: x1,y1,x2,y2,... – obszar, w którym przezroczystość liczy algorytm (płetwy, ogon, koniec dzioba)")
     ap.add_argument("--autor", default="")
     ap.add_argument("--licencja", default="")
     ap.add_argument("--zrodlo", default="")
@@ -102,7 +156,10 @@ def main():
         raise SystemExit("Pusta maska – popraw ramkę/punkty")
     bbox = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
 
-    if a.stara_krawedz:
+    czyste_tlo = None
+    if a.matting:
+        img, miekka, bbox, czyste_tlo = matting(img, m, a)
+    elif a.stara_krawedz:
         # dawna krawędź: kwadratowe poszerzenie + rozmycie (ucinana na bbox maski)
         miekka = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(a.rozszerz | 1)).filter(ImageFilter.GaussianBlur(3))
     else:
@@ -127,7 +184,7 @@ def main():
             img = Image.fromarray((arr * (1 - w) + brzeg * w).round().astype("uint8"))
         z = int(a.szerzej + a.pioro + 3)                          # bbox z zapasem, żeby nie ucinać rozmytej krawędzi
         bbox = [max(0, bbox[0] - z), max(0, bbox[1] - z), min(W, bbox[2] + z), min(H, bbox[3] + z)]
-    rozmyte = img.filter(ImageFilter.GaussianBlur(a.rozmycie))
+    rozmyte = (czyste_tlo or img).filter(ImageFilter.GaussianBlur(a.rozmycie))
     wynik = Image.composite(img, rozmyte, miekka)
 
     out = os.path.join(ROOT, "assets", "ryby")

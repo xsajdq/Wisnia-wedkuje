@@ -3187,13 +3187,13 @@
   "plik": "ryby/bel_plaza.jpg",
   "wycinek": "ryby/bel_plaza.png",
   "oryginal": "photos/bel_plaza.jpg",
-  "w": 1024,
-  "h": 683,
+  "w": 2048,
+  "h": 1365,
   "bbox": [
-   169,
-   112,
-   893,
-   622
+   352,
+   235,
+   1773,
+   1234
   ],
   "autor": "Dawid Wojtachnio",
   "licencja": "CC BY-NC",
@@ -3203,13 +3203,13 @@
   "plik": "ryby/bel_skala.jpg",
   "wycinek": "ryby/bel_skala.png",
   "oryginal": "photos/bel_skala.jpg",
-  "w": 1024,
-  "h": 547,
+  "w": 2048,
+  "h": 1094,
   "bbox": [
-   40,
-   258,
-   992,
-   367
+   92,
+   531,
+   1970,
+   706
   ],
   "autor": "Yurij Ivancea",
   "licencja": "CC BY-NC",
@@ -3219,13 +3219,13 @@
   "plik": "ryby/bel_noc.jpg",
   "wycinek": "ryby/bel_noc.png",
   "oryginal": "photos/bel_noc.jpg",
-  "w": 1024,
-  "h": 768,
+  "w": 1600,
+  "h": 1200,
   "bbox": [
-   137,
-   281,
-   929,
-   531
+   223,
+   455,
+   1425,
+   819
   ],
   "autor": "Frédéric Andre",
   "licencja": "CC BY-NC",
@@ -3238,10 +3238,10 @@
   "w": 1000,
   "h": 536,
   "bbox": [
-   89,
-   282,
-   803,
-   402
+   86,
+   285,
+   799,
+   396
   ],
   "autor": "eduardmarques",
   "licencja": "CC BY-NC",
@@ -3251,13 +3251,13 @@
   "plik": "ryby/bel_blysk.jpg",
   "wycinek": "ryby/bel_blysk.png",
   "oryginal": "photos/bel_blysk.jpg",
-  "w": 1024,
-  "h": 773,
+  "w": 2048,
+  "h": 1545,
   "bbox": [
-   88,
-   198,
-   882,
-   409
+   185,
+   405,
+   1750,
+   799
   ],
   "autor": "Philippe Geniez",
   "licencja": "CC BY-NC",
@@ -3267,13 +3267,13 @@
   "plik": "ryby/bel_mrok.jpg",
   "wycinek": "ryby/bel_mrok.png",
   "oryginal": "photos/bel_mrok.jpg",
-  "w": 1024,
-  "h": 597,
+  "w": 2048,
+  "h": 1193,
   "bbox": [
-   165,
-   306,
-   739,
-   410
+   335,
+   626,
+   1439,
+   804
   ],
   "autor": "Bernat Espigulé",
   "licencja": "CC BY-NC",
