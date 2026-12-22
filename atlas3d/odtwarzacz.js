@@ -44,8 +44,12 @@ html{background:#0b1720;overflow:hidden;height:100%}
 #ls button.akt{outline:3px solid #ffd400;outline-offset:-3px}
 #lu{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:2px}
 #lu div{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #23384a;font-weight:500;overflow-wrap:anywhere}
-#lu div.ok span{opacity:.55;text-decoration:line-through}
+#lu h3{margin:8px 0 2px;font-size:14px;font-weight:700;color:#cfe0ea}
+#lu .stan{display:block;font-size:13px;font-weight:700;color:#3ddc84}
+#lu .stan svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
 #lu small{display:block;color:#9fe0ff;text-decoration:none}
+#pu2 .msg{flex:1;min-width:0}
+#pl{flex:none;width:auto;white-space:nowrap;padding:0 12px;font-size:15px}
 #lu button{min-height:36px;padding:0 10px;font-size:14px}`;
 document.head.append(css);
 const panel = document.createElement('div'); panel.id = 'pd';
@@ -160,15 +164,18 @@ let db = null, uwagi = [];
 const el = (n, tx, k) => { const e = document.createElement(n); if (tx != null) e.textContent = tx; if (k) e.className = k; return e; };
 function pokazUwagi() {
   uwagi.sort((a, b) => (a.t || 0) - (b.t || 0));
-  $('pl').textContent = `Uwagi (${uwagi.filter(u => !u.zrobione).length})`;
+  const nowe = uwagi.filter(u => !u.zrobione), gotowe = uwagi.filter(u => u.zrobione);
+  $('pl').textContent = `Uwagi (${nowe.length})` + (gotowe.length ? ` · ✓ ${gotowe.length}` : '');
   $('znk').replaceChildren(...uwagi.map(u => { const i = el('i', null, u.zrobione ? 'ok' : ''); i.style.left = (100 * (u.t || 0) / CALOSC) + '%'; return i; }));
-  $('lu').replaceChildren(...uwagi.map(u => {
+  const wiersz = u => {
     const r = el('div', null, u.zrobione ? 'ok' : ''), g = el('button', fmt(u.t || 0), 'b'), x = el('button', 'Usuń', 'b'), m = el('span', String(u.tekst ?? ''));
+    if (u.zrobione) { const z = el('b', null, 'stan'); z.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#3ddc84"/><path d="M4 8.4l2.7 2.7L12 5.6" fill="none" stroke="#08121a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; z.append('Poprawione'); m.prepend(z); }   // historia: wdrożona uwaga z ptaszkiem
     g.type = x.type = 'button';
     if (u.odp) m.append(el('small', 'Claude: ' + String(u.odp)));
     g.onclick = () => { graj(false); skocz(u.t || 0); };
     x.onclick = async () => { try { await db.doc('uwagi/' + u.id).delete(); } catch (e) { $('pm').textContent = 'Nie udało się usunąć uwagi.'; } };
-    r.append(g, m, x); return r; }));
+    r.append(g, m, x); return r; };
+  $('lu').replaceChildren(...(nowe.length ? [el('h3', `Do poprawy (${nowe.length})`), ...nowe.map(wiersz)] : []), ...(gotowe.length ? [el('h3', `Historia – poprawione (${gotowe.length})`), ...gotowe.map(wiersz)] : []), ...(uwagi.length ? [] : [el('p', 'Nie ma jeszcze uwag.')]));
 }
 $('pl').onclick = () => { $('lu').hidden = !$('lu').hidden; dopasuj(); };
 $('pu').onfocus = () => { graj(false); $('pm').textContent = `Uwaga do ${fmt(t)} (scena ${scena + 1})`; };
