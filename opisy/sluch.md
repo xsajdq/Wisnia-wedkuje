@@ -1,6 +1,6 @@
 # Opis rolki IG / TikTok – Rybia Nauka 04: Czy ryby słyszą, jak rozmawiasz na brzegu? (Atlas 3D)
 
-Film: `wideo/sluch_film.mp4` (1080×1920, 147 s). Skopiuj tekst poniżej linii do opisu rolki.
+Film: `wideo/sluch_film.mp4` (1080×1920, 149 s). Skopiuj tekst poniżej linii do opisu rolki.
 
 ---
 
@@ -34,7 +34,7 @@ Amoser i Ladich 2005, J. Exp. Biol. 208: 3533–3542 · Hawkins i in. 2021, JASA
 - **Przypięty komentarz:** „Szepczesz na łowisku? Przyznaj się 😄 A co według ciebie płoszy ryby najbardziej?”
 - **Okładka (IG, TikTok, YouTube Shorts):** `wideo/sluch_film_okladka.jpg` (1080×1920). **Miniatura YouTube 16:9:** `wideo/sluch_film_miniatura_yt.jpg` (1920×1080).
 - **TikTok:** te same akapity i te same 5 hashtagów.
-- Film ma 147 s – na TikToku i IG to nadal jedna rolka (limit 3 min).
+- Film ma 149 s – na TikToku i IG to nadal jedna rolka (limit 3 min).
 - Koniec filmu zapowiada RN05: „czy ryby czują zapach twoich rąk na przynęcie?”.
 
 ---
