@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Karta łódki i roślin pod wodą</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<!-- Zbliżenia łódki (z boku, z góry, rufa, spod wody) i roślin podwodnych: node atlas3d/kadry_scen.mjs karta_lodz <katalog> 1:1 2:1 3:1 4:1 5:1 6:1 7:1 8:1 -->
+<link rel="stylesheet" href="styl3d.css">
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<script type="module">
+import { TEREN, nowaScena, swiatJezioro, kam, grzybienie, grazele, rdestPlat, rdestnice, rogatki, trzciny, palki, konar, wstaw,
+  babelki, mul, promienie, LATO, uruchom } from './silnik.js';
+import { REKWIZYTY } from './rekwizyty.js';
+const jezioro = () => { nowaScena({ ...LATO, seed: 77 }); swiatJezioro({ bezKonarow: true }); };
+const X = -4.6, Z = 9.8, lodka = () => { jezioro(); return wstaw(REKWIZYTY.lodz({}), X, Z, { y: .2, cienie: false }); }, o = { fov: 46, najazd: [0, 0], orbita: 0 };
+const SCENY = {
+  1: () => { lodka(); kam([X + 1.6, 1.3, Z + 4.4], [X, .1, Z], o); return ''; },                          // łódka z boku
+  2: () => { lodka(); kam([X + .2, 2.9, Z + 1.9], [X, .1, Z], o); return ''; },                            // wnętrze z góry
+  3: () => { lodka(); kam([X - 3.6, 1.1, Z + 1.7], [X - 1, .15, Z], o); return ''; },                      // rufa
+  4: () => { lodka(); grzybienie(X + 1.4, Z - 2.2, 7, 2); kam([X + .9, -1.2, Z + 3.4], [X, 0, Z], o); babelki(); promienie(4, .2); return ''; },   // spod wody
+  5: () => { jezioro(); const x = -17; rdestnice(x - .45, 6.4, 1.2); rogatki(x + .5, 6.6, 1); { const d = TEREN(x, 6.5); kam([x, d + .75, 9], [x, d + .55, 6.4], o); }; return ''; },   // rośliny zanurzone
+  6: () => { jezioro(); const x = -17; grazele(x + .3, 6.2, 5, 1.6); rdestPlat(x - 1, 7, 4, 1.6); kam([x, -.95, 8.8], [x, -.1, 6.2], o); return ''; },  // liście pływające od spodu
+  7: () => { jezioro(); const x = -20.2; trzciny(x, 10.6, 12, .8); palki(x + 1.4, 10.2, 8, .5); kam([x + 3.4, -.3, 11.6], [x + .4, -.35, 10.5], o); return ''; },   // trzcina i pałka pod wodą
+  8: () => { jezioro(); const x = -16; konar(x, 5.4, 3.2, .2); rogatki(x + 1, 6, .8); { const d = TEREN(x, 5.4); kam([x + .3, d + .9, 8.6], [x, d + .3, 5.4], o); }; return ''; },       // kłoda na dnie
+};
+uruchom({ sceny: SCENY, liczba: 8, tytul: 'KARTA <b>ŁÓDKI</b>', dlugosc: () => 3, kadry: Array.from({ length: 8 }, (_, i) => [i + 1, 1]) });
+</script>
+</body>
+</html>
