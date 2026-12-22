@@ -204,8 +204,8 @@ const okon = (wys, o = {}) => { const g = stworzOkonia({ wys, mina: o.mina }); c
     pysk: () => { b.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3((928 - 500) * s, (290 - 304) * s, 0)); } }; return b; };   // kącik pyska (żyłka po braniu)
 // szczupak: wys = wysokość projektu (420 px) w metrach; długość ≈ 3,3 × wys
 const szczupak = (wys, o = {}) => { const g = stworzSzczupaka({ wys, mina: o.mina }); const b = owin(g, o.lewo ? -1 : 1), s = wys / 420;
-  b.userData.ryba = { kier: o.lewo ? -1 : 1, wys: wys * .55, dl: wys * 3.3, anim: g.userData.okon.anim, st: o.st || {},
-    pysk: () => { b.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3(wys * 3.3 * .84 * .5, -wys * 3.3 * .84 * .012, 0)); } }; return b; };
+  b.userData.ryba = { kier: o.lewo ? -1 : 1, wys: wys * .55, dl: wys * 3.3, anim: g.userData.okon.anim, st: o.st || {}, anat: g.userData.anat,
+    pysk: () => { b.updateMatrixWorld(true); const p = g.userData.anat.pysk; return g.localToWorld(new THREE.Vector3(p[0], p[1], 0)); } }; return b; };
 // okoń 3D (bryła jak szczupak): wys jak w okon() (TL ≈ 1,7 × wys); anat = pęcherz, pysk, oko w układzie ryby
 const okon3d = (wys, o = {}) => { const g = stworzOkonia3D({ wys, mina: o.mina }); const b = owin(g, o.lewo ? -1 : 1), A = g.userData.anat;
   b.userData.ryba = { kier: o.lewo ? -1 : 1, wys, dl: wys * 1.7, anim: g.userData.okon.anim, st: o.st || {}, anat: A,

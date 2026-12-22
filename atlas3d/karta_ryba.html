@@ -38,7 +38,8 @@ const widoki = [
   [980, 670, 900, 380, -.9, .25, () => kam(20, new THREE.Vector3(cx * .3, 0, L * 1.8), new THREE.Vector3(cx * .3, 0, 0))],
   [1380, 140, 500, 480, 0, 0, () => kam(20, new THREE.Vector3(A.Lb * .32, 0, A.Lb * 1.15), new THREE.Vector3(A.Lb * .32, 0, 0))],
 ];
-window.klatka = t => { ryba.userData.okon.anim(t); r.setScissor(0, 0, W, H); r.setViewport(0, 0, W, H); r.clear();
+const PAR = new URLSearchParams(location.search), ST = {}; for (const k of ['paszcza', 'luk', 'zwis', 'esowanie', 'kolce']) if (PAR.has(k)) ST[k] = +PAR.get(k);   // stany do sprawdzenia: &paszcza=1
+window.klatka = t => { ryba.userData.okon.anim(t, ST); r.setScissor(0, 0, W, H); r.setViewport(0, 0, W, H); r.clear();
   for (const [x, y, w, h, rx, ry, k] of widoki) { const c = k(); c.aspect = w / h; c.updateProjectionMatrix(); piw.rotation.set(rx, ry, 0);
     r.setViewport(x, H - y - h, w, h); r.setScissor(x, H - y - h, w, h); r.render(sc, c); } };
 window.klatka(.4); window.gotowe = true;
