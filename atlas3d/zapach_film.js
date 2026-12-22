@@ -43,7 +43,8 @@ const PM = [-20, 11.4], WODA5 = { wodaC: '#4cc3d2', wodaG: '#1f7fa6', wodaK: .07
 function JEZIORO() { nowaScena({ ...LATO, ...WODA5, seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); pomost(PM[0], 21.5, PM[1]); scene.traverse(o => { if (Math.abs(o.position.x + 14) < .01 && Math.abs(o.position.z + 6) < .01) o.visible = false; }); bezRoslin(LB[0] + 1.6, LB[0] + 7.6, LB[1] - .4, LB[1] + 2.6); }   // tor kamery sc. 6–12 bez łodyg przy obiektywie
 const LB = [-18.25, -7.6];                                     // łódka (dziób w stronę −z)
 const LODZ_Y = g => .15 + .02 * Math.sin(g * 1.7);
-const PLF = g => sm((g - T(13, 1.2)) / 1.3) * (1 - sm((g - T(13, DP[12] - .7)) / .7));   // sc. 9: wychylenie nad burtę (0..1)
+const PLF = g => sm((g - T(13, 1.2)) / 1.3) * (1 - sm((g - S0[13] + 1.12) / 1.08));   // wstaje w całości przed końcem sceny (czas rzeczywisty nagrania), bez skoku pozy na cięciu
+//   // sc. 9: wychylenie nad burtę (0..1)
 const LODZ_PRW = g => .19 * PLF(g);              // łódka przechyla się pod ciężarem ku burcie
 const LODZ_PRZ = g => .012 * Math.sin(g * 1.3);
 const SIEDZ = [-.9, -.12, 0];                                  // miejsce w łódce (układ łódki: +x = dziób, +z = prawa burta → świat +x)
@@ -139,7 +140,8 @@ function hook() {
   const nosW = t1.userData.przyneta.nos.clone().applyEuler(new THREE.Euler(0, -Math.PI / 2, .1)), poz = g => { const gg = Math.min(g, RZUT), A = zLodzi(gg, CHWYT_P(gg, 1).map((v, i) => v + ODS[i])).sub(nosW); if (g <= RZUT) return A; if (g < WPAD) { const u = (g - RZUT) / (WPAD - RZUT); return V3(lerp(A.x, G1[0], u), lerp(A.y, 0, u) + 1.1 * u * (1 - u), lerp(A.z, G1[2], u)); }
     const u = g - WPAD; return V3(G1[0] + .02 * Math.sin(3 * u), G1[1] * (1 - Math.exp(-1.7 * u)), G1[2]); };
   const lin = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(), V3(), V3()]), new THREE.LineBasicMaterial({ color: '#f4f7fa', transparent: true, opacity: .8 })); lin.frustumCulled = false; lin.layers.set(NOINK); add(lin, 0, 0, 0);
-  anim.push(g => { const p = poz(g), w = sm((g - RZUT) / .4); t1.position.copy(p); t1.rotation.set(0, lerp(-Math.PI / 2, .85, w), .1 + .05 * w + .25 * w * Math.sin(5 * g) * Math.exp(-.8 * Math.max(0, g - WPAD)));
+  anim.push(g => { t1.userData.przyneta.anim(g, { predkosc: .55 * sm((g - RZUT) / .3) * (1 - .55 * sm((g - WPAD - 1) / 1.6)) });   /* w locie i w opadzie ogonek trzepocze, w pauzie tylko lekko faluje */
+    const p = poz(g), w = sm((g - RZUT) / .4); t1.position.copy(p); t1.rotation.set(0, lerp(-Math.PI / 2, .85, w), .1 + .05 * w + .25 * w * Math.sin(5 * g) * Math.exp(-.8 * Math.max(0, g - WPAD)));
     t1.updateMatrixWorld(true); const n0 = t1.localToWorld((t1.userData.przyneta.nos.clone())), h = zLodzi(g, CHWYT_P(g, 1)), a = lin.geometry.attributes.position; lin.visible = g > RZUT;
     a.setXYZ(0, n0.x, n0.y, n0.z); a.setXYZ(1, (n0.x + h.x) / 2, (n0.y + h.y) / 2 - .05, (n0.z + h.z) / 2); a.setXYZ(2, h.x, h.y, h.z); a.needsUpdate = true; });
   chmura(110, (g, i, r) => { const t0 = WPAD + 2.6 * r[3], u = g - t0; if (u < 0) return null; const p = poz(t0), a = r[0] * 6.28, s = .05 + .2 * u; return [p.x + Math.cos(a) * s * r[1] + .1 * u, Math.min(-.04, p.y + (r[2] - .5) * .5 * s + .03 * u), p.z + Math.sin(a) * s * r[1] - .12 * u, Math.min(1, u * 4) * Math.max(0, 1 - u / 5)]; }, { r: .012, op: .8 });
@@ -232,9 +234,10 @@ function kluczeJezioro() {
     Q2(S0[12] - .9, [.1, .95, 2.3], [.2, .4, 0]),                      // 12: płoć, karp, okoń; wynurzenie na początku sc. 13
     L(S0[12] + .55, [2.9, .95, 3.6], [.35, .64, .8]),                             // 13: najpierw cała postać (stoi), potem kamera schodzi razem z klękaniem
     L(T(13, 2.6), [2.75, .82, 3.6], [.7, .16, .74]),                            // 9: płukanie dłoni za burtą – pół na pół
-    L(T(13, DP[12]), [2.65, .76, 3.6], [.7, .1, .74]),
-    L(S0[13] + .5, [3.6, 1.15, 2.2], [.2, .74, .86]),
-    L(S0[13] + 1.9, [3.8, 1.2, .3], [0, .5, .9]),                              // 10: zapowiedź
+    L(S0[13] - 1.3, [2.67, .77, 3.6], [.7, .1, .74]),
+    L(S0[13], [3.05, .98, 3.3], [.45, .66, .82]),                               //   wstaje – kamera unosi się razem z nim (głowa cały czas w kadrze)
+    L(S0[13] + 1.2, [3.6, 1.15, 2.1], [.2, .74, .86]),
+    L(S0[13] + 2.3, [3.8, 1.2, .3], [0, .5, .9]),                              // 10: zapowiedź
     L(T(14, DP[13]), [4.3, 1.35, 0], [0, .5, .9]),
   ];
 }

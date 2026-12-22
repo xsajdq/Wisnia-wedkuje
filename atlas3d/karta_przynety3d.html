@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Przynęty 3D</title>
+<style>*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#efe8d8;font-family:Inter,sans-serif;color:#241726}canvas{position:absolute;inset:0}.t{position:absolute;font:900 24px Inter,sans-serif;transform:translateX(-50%);white-space:nowrap}</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script></head><body><div id="ui"></div>
+<script type="module">
+// Karta wszystkich przynęt: ?k=bok | gora | skos | spod; ruch: --animacja
+import * as THREE from 'three'; import { POSTACIE } from './postacie.js'; import { PRZYNETY } from './przynety.js';
+const W = 1920, H = 1080, k = new URLSearchParams(location.search).get('k') || 'bok', KAT = { bok: [0, 0], gora: [1.5, 0], skos: [.35, .65], przod: [0, 1.4], spod: [-.9, .3] }[k];
+window.losuj = (() => { let s = 5; return () => (s = s * 16807 % 2147483647) / 2147483647; })();
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); document.body.prepend(r.domElement);
+const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, W, H, 0, -3000, 3000); cam.layers.enable(POSTACIE);
+sc.add(new THREE.HemisphereLight('#dcecff', '#a08a68', 1.15)); const sun = new THREE.DirectionalLight('#fff3e0', 2.8); sun.position.set(300, 450, 600); sc.add(sun);
+const P = [['twister'], ['ripper'], ['tanta'], ['jaskolka'], ['wahadlowka'], ['obrotowka'], ['wobler', { malowanie: 'plotka' }], ['jerk'], ['popper'], ['zaba'], ['mormyszka', { ochotka: 3 }, 200], ['diabelek', {}, 190], ['poziomka'], ['blaszka', {}, 190], ['splawik', {}, 210], ['wobler', { malowanie: 'okon' }]];
+let html = ''; const L = P.map(([n, o = {}, dl = 340], i) => { const g = PRZYNETY[n]({ dl, ...o }), p = new THREE.Group(), x = 240 + i % 4 * 480, y = 145 + Math.floor(i / 4) * 262; p.add(g); p.position.set(x, H - y, 0); p.rotation.set(...KAT, 0); sc.add(p); html += `<div class="t" style="left:${x}px;top:${y + 88}px">${n}</div>`; return g; });
+document.getElementById('ui').innerHTML = html;
+window.klatka = t => { L.forEach(g => g.userData.przyneta.anim(t, {})); r.render(sc, cam); }; window.klatka(.4); window.gotowe = true;
+</script></body></html>

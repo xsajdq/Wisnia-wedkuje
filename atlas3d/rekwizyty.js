@@ -551,72 +551,87 @@ export function czerpak({ kuchenny = false, raczka = '#e2622a' } = {}) {
   return g;
 }
 
+// ---------- SPRZĘT v2: wspólne bryły i materiały (rysunkowe tekstury zamiast jednolitych płaszczyzn) ----------
+const losS = z => () => (z = (z * 16807) % 2147483647) / 2147483647;   // własna losowość tekstur sprzętu
+const SPT = {}; const spt = (k, w, h, f) => SPT[k] ??= tekstura(w, h, f);
+const jasniej = (k, d) => { const c = new THREE.Color(k), h = {}; c.getHSL(h); return '#' + c.setHSL(h.h, h.s, Math.min(1, Math.max(0, h.l + d))).getHexString(); };
+const grd = (c, x0, y0, x1, y1, st) => { const g = c.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, k]) => g.addColorStop(o, k)); return g; };
+const tMetal = (k = '#b9c3cb') => spt('m' + k, 128, 32, (c, w, h) => { c.fillStyle = grd(c, 0, 0, w, 0, [[0, jasniej(k, -.16)], [.18, jasniej(k, .1)], [.3, k], [.55, jasniej(k, -.1)], [.72, jasniej(k, .06)], [1, jasniej(k, -.16)]]); c.fillRect(0, 0, w, h); });   // walec: światło wzdłuż boku
+const tGuma = (n = 10, k = '#26292e') => spt('g' + n + k, 32, 256, (c, w, h) => { c.fillStyle = k; c.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { const y = (i + .5) / n * h; c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(0, y, w, h / n * .28); c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(0, y + h / n * .28, w, h / n * .16); } });   // karby pod palce
+const tKorek = () => spt('korek', 256, 512, (c, w, h) => { c.fillStyle = '#cfa56c'; c.fillRect(0, 0, w, h); const r = losS(21); for (let i = 0; i < 420; i++) { c.fillStyle = r() < .6 ? 'rgba(110,68,30,.5)' : 'rgba(255,232,190,.45)'; c.beginPath(); c.ellipse(r() * w, r() * h, 2 + 5 * r(), 1.5 + 2.5 * r(), r() * 3, 0, 7); c.fill(); } for (let i = 1; i < 9; i++) { c.fillStyle = 'rgba(110,70,34,.55)'; c.fillRect(0, i * h / 9, w, 3); } });   // pierścienie korka
+const zmat = (map, o = {}) => toon('#ffffff', { map, ...o });
+// bryła „pudełko z zaokrągleniem” (superelipsoida): e małe = kanciasta, 1 = kula; rzut boczny z rysunku (uv = x, y)
+function obla(w, h, d, e = .35, ez = e, zw = null) { const NU = 44, NV = 26, poz = [], uv = [], idx = [], P = (v, q) => Math.sign(v) * Math.pow(Math.abs(v), q);
+  for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) { const b = -Math.PI / 2 + Math.PI * j / NV, a = 2 * Math.PI * i / NU; let x = P(Math.cos(b), ez) * P(Math.cos(a), e) * w / 2, y = P(Math.sin(b), ez) * h / 2, z = P(Math.cos(b), ez) * P(Math.sin(a), e) * d / 2; if (zw) [x, y, z] = zw(x, y, z); poz.push(x, y, z); uv.push(.5 + .985 * x / w, .5 + .985 * y / h); }
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + NU + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const N = g.attributes.normal; for (let j = 0; j <= NV; j++) { const a = j * (NU + 1), b = a + NU, x = N.getX(a) + N.getX(b), y = N.getY(a) + N.getY(b), z = N.getZ(a) + N.getZ(b), l = Math.hypot(x, y, z) || 1; N.setXYZ(a, x / l, y / l, z / l); N.setXYZ(b, x / l, y / l, z / l); } return g; }
+const tocz = (pr, m, n = 24) => new THREE.Mesh(new THREE.LatheGeometry(pr.map(([r, y]) => new THREE.Vector2(r, y)), n), m);   // bryła toczona [promień, y]
+// kołowrotek spinningowy (oś szpuli = +y, stopka przy z = 0, korpus w stronę +z): wymiary jak u wędkarza, H = wzrost (1,9 m)
+function kolowrotekSpin(H = 1.9) { const g = new THREE.Group(), kad = zmat(tMetal('#59626c')), cie = zmat(tMetal('#343a43')), sre = zmat(tMetal('#cfd6dc')), M = (...a) => a.map(v => v * H);
+  const st = new THREE.Mesh(new THREE.CapsuleGeometry(.0042 * H, .03 * H, 4, 10), cie); st.scale.z = .55; g.add(st); g.add(walec(V(0, 0, 0), V(0, -.009 * H, .036 * H), .005 * H, .0065 * H, kad, 12));
+  const os = new THREE.Group(); os.position.z = .046 * H; g.add(os); const kp = new THREE.Mesh(new THREE.SphereGeometry(.014 * H, 18, 14), kad); kp.scale.set(.85, 1.2, 1); kp.position.y = -.0135 * H; os.add(kp);
+  os.add(tocz([[.008, -.0035], [.0128, -.001], [.0145, .004], [.0145, .0105]].map(q => M(...q)), cie), tocz([[.0126, .0095], [.0129, .0165], [.0104, .0182]].map(q => M(...q)), sre), tocz([[.0104, .0182], [.0112, .021], [.0112, .0262], [.0106, .0288]].map(q => M(...q)), zmat(tZylka())), tocz([[.0106, .0286], [.0126, .0294], [.0126, .0306], [.0088, .0318], [.0088, .0336], [0, .035]].map(q => M(...q)), sre));
+  const kb = new THREE.Mesh(new THREE.TorusGeometry(.0165 * H, .0012 * H, 6, 24, Math.PI), sre); kb.position.y = .0235 * H; kb.rotation.x = .5; os.add(kb);
+  os.add(walec(V(.008 * H, -.0125 * H, 0), V(.026 * H, -.0125 * H, 0), .004 * H, .004 * H, cie, 10), walec(V(.026 * H, -.0125 * H, 0), V(.028 * H, -.03 * H, .012 * H), .003 * H, .003 * H, sre, 8)); const ga = new THREE.Mesh(new THREE.CapsuleGeometry(.0075 * H, .009 * H, 4, 12), zmat(tGuma(4))); ga.rotation.z = Math.PI / 2; ga.position.set(.039 * H, -.03 * H, .012 * H); os.add(ga); return g; }
+const tZylka = () => spt('zylka', 16, 128, (c, w, h) => { c.fillStyle = '#86cc4a'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { c.fillStyle = 'rgba(40,90,20,.55)'; c.fillRect(0, y, w, 2); c.fillStyle = 'rgba(235,255,200,.5)'; c.fillRect(0, y + 3, w, 2); } });   // zwoje żyłki
 // ======================================================= WĘDKA W UCHWYCIE (trolling) ==========================================
 // wędka 3D do uchwytu na burcie: dolnik z korka, uchwyt kołowrotka z kołowrotkiem POD blankiem, blank zwężający się ku szczytówce,
 // przelotki pod blankiem (po stronie kołowrotka). Oś wędki = +Y układu (dolnik w 0). userData.czubek = punkt szczytówki (lokalnie).
 export function wedkaUchwyt({ dl = 2.4 } = {}) {
-  const g = new THREE.Group(), blank = toon('#3b3f48'), korek = toon('#c9a070'), metal = toon('#9aa3ad');
-  const wal = (r0, r1, h, m, y) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, h, 12), m); o.position.y = y + h / 2; g.add(o); return o; };
-  wal(.024, .022, .38, korek, 0);                      // dolnik
-  wal(.02, .018, .12, metal, .38);                     // uchwyt kołowrotka
-  wal(.018, .006, dl - .5, blank, .5);                 // blank do szczytówki
-  const kol = new THREE.Group(); kol.position.set(0, .44, .07); g.add(kol);   // kołowrotek pod blankiem (+z = spód wędki)
-  const stopka = new THREE.Mesh(new THREE.BoxGeometry(.016, .02, .06), metal); stopka.position.z = -.03; kol.add(stopka);
-  const korpus = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .06, 16), blank); korpus.rotation.x = Math.PI / 2; korpus.position.z = .03; kol.add(korpus);
-  const szpula = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .05, 16), toon('#7bc043')); szpula.position.set(0, .05, .03); kol.add(szpula);
-  for (let i = 1; i <= 5; i++) { const y = .5 + (dl - .55) * (1 - Math.pow(1 - i / 5.6, 1.4)), r = .03 * (1 - i / 7); const p = new THREE.Mesh(new THREE.TorusGeometry(r, .004, 6, 14), metal); p.position.set(0, y, .02 + r); g.add(p); }
+  const g = new THREE.Group(), cie = zmat(tMetal('#343a43')), sre = zmat(tMetal('#cfd6dc')), kor = zmat(tKorek());
+  g.add(tocz([[0, -.012], [.021, -.01], [.026, .004], [.026, .03], [.022, .034]], zmat(tGuma(3))), tocz([[.022, .03], [.0235, .1], [.021, .2], [.0225, .3], [.021, .345]], kor), tocz([[.021, .34], [.0215, .36], [.0185, .368], [.0185, .5], [.0215, .505], [.0215, .53]], cie), tocz([[.0205, .53], [.022, .56], [.0215, .62], [.015, .66]], kor), tocz([[.015, .655], [.0165, .665], [.0125, .68]], sre));
+  const L0 = .67, r = y => .0115 - .0085 * (y - L0) / (dl - L0);   // blank: lakier z jasnym refleksem
+  g.add(walec(V(0, L0, 0), V(0, dl, 0), r(L0), r(dl), zmat(tMetal('#3a424e')), 12));
+  const rl = kolowrotekSpin(1.9); rl.position.set(0, .435, .02); g.add(rl);
+  for (let i = 1; i <= 6; i++) { const y = L0 + .1 + (dl - L0 - .12) * (1 - Math.pow(1 - i / 6, 1.35)), R0 = .024 * (1 - .74 * (i - 1) / 5), rr = r(y); const p = new THREE.Mesh(new THREE.TorusGeometry(R0, R0 * .16 + .0008, 8, 22), sre); p.rotation.x = Math.PI / 2; p.position.set(0, y, rr + R0 * 1.35); g.add(p);
+    if (i < 6) for (const s of [-1, 1]) { g.add(walec(V(0, y + s * R0 * 1.7, rr * .9), V(0, y, rr + R0 * .4), R0 * .11, R0 * .1, sre, 6)); g.add(walec(V(0, y + s * R0 * 1.3, 0), V(0, y + s * R0 * 2.1, 0), rr * 1.22, rr * 1.22, toon('#e2622a'), 10)); } }   // przelotka na dwóch stopkach, omotki
   g.userData.czubek = V(0, dl, 0); return g;
 }
 // ---------- SKRZYNKA PODLODOWA (torba-siedzisko w kształcie sześciokąta) ----------
 // Sztywna, sześciokątna torba-skrzynka (ok. 40 cm szer., 38 cm wys.): korpus z grubej tkaniny ze lamówkami na krawędziach, miękka poduszka-wieko,
 // kieszeń z przodu, dwa uchwyty i pas na ramię. Podstawa w y = 0, góra siedziska w userData.wys (do posadzenia wędkarza).
-export function skrzynka({ kolor = '#3d5236', lamowka = '#20261d', wieko = '#2b2b2e', R0 = .2, Hs = .36 } = {}) {
-  const g = new THREE.Group();
-  const tkanina = tekstura(256, 256, (c, w, h) => { c.fillStyle = kolor; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${Math.random() < .5 ? '0,0,0' : '255,255,255'},${.03 + Math.random() * .05})`; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); }   // splot tkaniny
-    c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1; for (let y = 8; y < h; y += 8) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } });
-  const korpusM = toon('#ffffff', { map: tkanina }), lamM = toon(lamowka), wiekoM = toon(wieko);
-  const korpus = new THREE.Mesh(new THREE.CylinderGeometry(R0, R0 * .97, Hs, 6, 1), korpusM); korpus.position.y = Hs / 2; korpus.rotation.y = Math.PI / 6; g.add(korpus);
-  // lamówki na pionowych krawędziach i wokół dna/góry
-  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, r = R0 * .985; g.add(walec(V(Math.cos(a) * r * .97, .006, Math.sin(a) * r * .97), V(Math.cos(a) * r, Hs - .004, Math.sin(a) * r), .0065, .0065, lamM, 5)); }
-  for (const y of [.008, Hs - .006]) { const ob = new THREE.Mesh(new THREE.TorusGeometry(R0 * (y < .1 ? .97 : 1) * .97, .007, 5, 6), lamM); ob.rotation.set(Math.PI / 2, 0, Math.PI / 6 - Math.PI / 6); ob.position.y = y; ob.rotation.z = 0; g.add(ob); }
-  // poduszka-wieko: miękka, lekko wypukła, z obszyciem
-  const pod = new THREE.Mesh(new THREE.CylinderGeometry(R0 * 1.03, R0 * 1.03, .05, 6, 1), wiekoM); pod.position.y = Hs + .025; pod.rotation.y = Math.PI / 6; g.add(pod);
-  const wyp = new THREE.Mesh(new THREE.SphereGeometry(R0 * .98, 6, 6, 0, Math.PI * 2, 0, Math.PI / 2), wiekoM); wyp.scale.y = .09; wyp.position.y = Hs + .05; wyp.rotation.y = Math.PI / 6; g.add(wyp);
-  const szew = new THREE.Mesh(new THREE.TorusGeometry(R0 * 1.03, .005, 4, 6), lamM); szew.rotation.x = Math.PI / 2; szew.position.y = Hs + .05; g.add(szew);
-  // kieszeń z przodu (na ściance +z) z klapką
-  const kie = new THREE.Mesh(new THREE.BoxGeometry(R0 * .75, Hs * .42, .03), toon(kolor)); kie.position.set(0, Hs * .38, R0 * .866 + .012); g.add(kie);
-  const klap = new THREE.Mesh(new THREE.BoxGeometry(R0 * .78, Hs * .12, .036), lamM); klap.position.set(0, Hs * .58, R0 * .866 + .014); g.add(klap);
-  // uchwyty (dwie pętle taśmy na bokach) i pas na ramię
-  for (const sx of [-1, 1]) { const u = new THREE.Mesh(new THREE.TorusGeometry(.045, .008, 5, 12, Math.PI), lamM); u.position.set(sx * R0 * .95, Hs * .82, 0); u.rotation.set(0, Math.PI / 2, 0); g.add(u); }
-  const pas = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-R0 * .98, Hs * .8, 0), V(-R0 * 1.15, Hs * .35, .05), V(-R0 * .2, .02, R0 * 1.2), V(R0 * 1.1, Hs * .3, .08), V(R0 * .98, Hs * .8, 0)]), 30, .009, 5), lamM); g.add(pas);   // pas leży luźno na lodzie
+export function skrzynka({ kolor = '#4a6340', lamowka = '#20261d', wieko = '#33363a', R0 = .2, Hs = .36 } = {}) {
+  const g = new THREE.Group(), tasma = toon(lamowka), metal = zmat(tMetal('#cfd6dc')), akc = toon('#ef6a1f');
+  const tka = (k, szw) => spt('tk' + k + szw, 256, 256, (c, w, h) => { c.fillStyle = grd(c, 0, 0, 0, h, [[0, jasniej(k, .07)], [.5, k], [1, jasniej(k, -.07)]]); c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(0,0,0,.1)'; c.lineWidth = 2; for (let i = -h; i < w; i += 9) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + h, h); c.stroke(); } c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 3; c.setLineDash([10, 7]); if (szw) c.strokeRect(14, 14, w - 28, h - 28); });   // skośny splot i jasne przeszycie
+  const sz6 = (r0, r1, y0, y1, m) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, 6, 1), m); o.geometry = o.geometry.toNonIndexed(); { const u = o.geometry.attributes.uv; for (let i = 0; i < 36; i++) { const v = u.getX(i) * 6, k = Math.floor(i / 6); u.setX(i, v - k); } } o.geometry.computeVertexNormals(); o.position.y = (y0 + y1) / 2; o.rotation.y = Math.PI / 6; g.add(o); return o; };
+  sz6(R0 * .97, R0, .012, Hs, zmat(tka(kolor, true))); sz6(R0 * .985, R0 * .985, 0, .028, tasma); sz6(R0 * 1.012, R0 * 1.012, Hs - .035, Hs - .02, toon(jasniej(kolor, -.13)));   // korpus, gumowane dno, pas pod wiekiem
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.add(walec(V(Math.cos(a) * R0 * .965, .02, Math.sin(a) * R0 * .965), V(Math.cos(a) * R0 * .99, Hs, Math.sin(a) * R0 * .99), .006, .006, tasma, 8)); }
+  { const o = new THREE.Mesh(new THREE.LatheGeometry([[0, .062], [.6, .061], [.86, .055], [1, .036], [1.045, .02], [1.03, .003], [.96, 0]].map(([r, y]) => new THREE.Vector2(r * R0, y)).reverse(), 6), zmat(tka(wieko, false))); o.position.y = Hs; o.rotation.y = Math.PI / 2; g.add(o);   // miękkie siedzisko
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.add(walec(V(0, Hs + .062, 0), V(Math.cos(a) * R0 * .84, Hs + .056, Math.sin(a) * R0 * .84), .0025, .0025, toon('#17191b'), 5)); } const gz = new THREE.Mesh(new THREE.SphereGeometry(.011, 12, 8), tasma); gz.scale.y = .5; gz.position.y = Hs + .063; g.add(gz); }   // pikowanie z guzikiem
+  const F = R0 * .866, kie = new THREE.Mesh(obla(R0 * .78, Hs * .4, .05, .3, .3), zmat(tka(jasniej(kolor, .05), true))); kie.position.set(0, Hs * .35, F + .012); g.add(kie);   // kieszeń z zamkiem
+  g.add(walec(V(-R0 * .3, Hs * .47, F + .037), V(R0 * .3, Hs * .47, F + .037), .0035, .0035, metal, 6)); const suw = new THREE.Mesh(new THREE.CapsuleGeometry(.004, .016, 4, 8), akc); suw.position.set(R0 * .24, Hs * .435, F + .041); g.add(suw);
+  for (const s of [-1, 1]) { const kl = new THREE.Mesh(obla(.026, .038, .012, .3), toon('#17191b')); kl.position.set(s * R0 * .32, Hs - .012, F + .008); g.add(kl);   // klamry wieka
+    const u = new THREE.Mesh(new THREE.TorusGeometry(.045, .007, 8, 18, Math.PI), tasma); u.position.set(s * R0 * .98, Hs * .7, 0); u.rotation.y = Math.PI / 2; g.add(u); const k = new THREE.Mesh(new THREE.TorusGeometry(.013, .003, 6, 14), metal); k.position.set(s * R0 * .99, Hs * .84, 0); g.add(k); }
+  const kr = new THREE.CatmullRomCurve3([V(-R0 * .99, Hs * .82, 0), V(-R0 * 1.2, Hs * .35, .07), V(-R0 * .4, .012, R0 * 1.35), V(R0 * .7, .012, R0 * 1.3), V(R0 * 1.22, Hs * .3, .08), V(R0 * .99, Hs * .82, 0)]), pas = new THREE.Mesh(new THREE.TubeGeometry(kr, 48, .009, 8), tasma); g.add(pas);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.userData = { wys: Hs + .055, kolysz: [], kolizja: [] };
-  return g;
+  g.userData = { wys: Hs + .055, kolysz: [], kolizja: [] }; return g;
 }
 // ---------- ŚWIDER DO LODU (ręczny, ok. 130 mm) ----------
 // Pionowo (y w górę): głowica z dwoma nożami w czerwonej osłonie, malowana spirala ok. 60 cm (skok ok. 9 cm), rura, na górze korba
 // (wysięgnik z dwiema gumowymi rączkami: górna gałka i boczny uchwyt). Długość ok. 1,4 m. lezy=true – położony na lodzie (wzdłuż +x).
 export function swider({ kolor = '#2f6fb3', lezy = true } = {}) {
-  const g = new THREE.Group(), stal = toon('#c3ccd3'), farba = toon(kolor, { side: THREE.DoubleSide }), guma = toon('#232323'), oslona = toon('#d8352a');
+  const g = new THREE.Group(), stal = zmat(tMetal('#c3ccd3')), farba = toon(kolor, { side: THREE.DoubleSide }), guma = zmat(tGuma(9)), oslona = toon('#d8352a');
   const RS = .011, Y0 = .06, Y1 = .66, RR = .065, SKOK = .09;
   g.add(walec(V(0, .02, 0), V(0, 1.18, 0), RS, RS, stal, 10));   // rura
   // spirala: helikoida (wstęga od rury do promienia RR), z grubością przez DoubleSide
   { const N = Math.round((Y1 - Y0) / SKOK * 40), pos = [], idx = [];
     for (let i = 0; i <= N; i++) { const t = i / N, a = t * (Y1 - Y0) / SKOK * Math.PI * 2, y = Y0 + t * (Y1 - Y0);
-      for (const r of [RS, RR]) pos.push(Math.cos(a) * r, y + (r > RS ? -.004 : 0), Math.sin(a) * r); }
+      for (const r of [RS, RR]) pos.push(Math.cos(a) * r, y + (r > RS ? -.012 : 0), Math.sin(a) * r); }
     for (let i = 0; i < N; i++) { const a0 = i * 2; idx.push(a0, a0 + 1, a0 + 2, a0 + 1, a0 + 3, a0 + 2); }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); g.add(new THREE.Mesh(geo, farba));
-    const kraw = []; for (let i = 0; i <= N; i++) { const t = i / N, a = t * (Y1 - Y0) / SKOK * Math.PI * 2; kraw.push(V(Math.cos(a) * RR, Y0 + t * (Y1 - Y0) - .004, Math.sin(a) * RR)); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); { const sp = new THREE.Mesh(geo, farba); sp.userData.otoczka = true; g.add(sp); }   /* cienka wstęga: bez otoczki (czerniała od spodu), kontur daje stalowa krawędź */
+    const kraw = []; for (let i = 0; i <= N; i++) { const t = i / N, a = t * (Y1 - Y0) / SKOK * Math.PI * 2; kraw.push(V(Math.cos(a) * RR, Y0 + t * (Y1 - Y0) - .012, Math.sin(a) * RR)); }
     g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(kraw), N, .003, 4), stal)); }   // krawędź spirali
   // głowica z nożami w osłonie (transport)
-  const gl = new THREE.Mesh(new THREE.CylinderGeometry(RR * 1.08, RR * 1.08, .07, 20), oslona); gl.position.y = .025; g.add(gl);
+  g.add(tocz([[0, -.012], [RR * .9, -.01], [RR * 1.08, 0], [RR * 1.1, .05], [RR * 1.04, .06], [RR * .98, .056]], toon('#d8352a', { side: THREE.DoubleSide }), 28)); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5; g.add(walec(V(Math.cos(a) * RR * 1.09, .004, Math.sin(a) * RR * 1.09), V(Math.cos(a) * RR * 1.1, .034, Math.sin(a) * RR * 1.1), .003, .003, toon('#a32018'), 5)); }
   const pas = new THREE.Mesh(new THREE.TorusGeometry(RR * 1.08, .004, 4, 24), guma); pas.rotation.x = Math.PI / 2; pas.position.y = .045; g.add(pas);
+  g.add(tocz([[RS, .76], [.017, .765], [.018, .83], [RS, .835]], zmat(tMetal('#343a43')))); { const sr = new THREE.Mesh(new THREE.TorusGeometry(.012, .0035, 6, 14), toon('#e2622a')); sr.position.set(.027, .8, 0); g.add(sr, walec(V(.01, .8, 0), V(.022, .8, 0), .005, .005, stal, 8)); }   // złącze składanej rury ze śrubą motylkową
+  for (const p of [V(0, 1.18, 0), V(.17, 1.24, 0), V(.17, 1.44, 0)]) { const k = new THREE.Mesh(new THREE.SphereGeometry(RS * 1.02, 12, 10), stal); k.position.copy(p); g.add(k); }   // gładkie kolana
   // korba: kolano u góry rury, wysięgnik w bok, uchwyt boczny i gałka na końcu
   const P1 = V(0, 1.18, 0), P2 = V(.17, 1.24, 0), P3 = V(.17, 1.44, 0), P4 = V(0, 1.5, 0);
   g.add(walec(P1, P2, RS, RS, stal, 8)); g.add(walec(P2, P3, RS, RS, stal, 8)); g.add(walec(P3, P4, RS, RS, stal, 8));
-  g.add(walec(V(.17, 1.27, 0), V(.17, 1.41, 0), .019, .019, guma, 12));   // boczny uchwyt (guma)
-  const gal = new THREE.Mesh(new THREE.SphereGeometry(.026, 12, 8), guma); gal.scale.set(1, 1.3, 1); gal.position.copy(P4).add(V(0, .03, 0)); g.add(gal);   // górna gałka
+  { const u = tocz([[RS, 0], [.021, .004], [.0195, .07], [.021, .136], [RS, .14]], guma); u.position.set(.17, 1.27, 0); g.add(u); }   // boczny uchwyt (guma)
+  const gal = tocz([[RS, -.012], [.02, -.004], [.031, .024], [.03, .042], [.017, .058], [0, .061]], toon('#2a2d32')); gal.position.copy(P4); g.add(gal);   // górna gałka
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   if (lezy) { const w = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.y = RR * 1.08; w.add(g); w.userData = { kolysz: [], kolizja: [] }; return w; }   // leży na boku (oparty na głowicy i spirali)
   g.userData = { kolysz: [], kolizja: [] }; return g;
@@ -624,15 +639,14 @@ export function swider({ kolor = '#2f6fb3', lezy = true } = {}) {
 // ======================================================= SPRZĘT BEZPIECZEŃSTWA NA LODZIE ==========================================
 // pierzchnia: stalowy pręt ok. 1,4 m z płaskim dłutem na dole, u góry gumowy uchwyt i pętla na nadgarstek (oś +Y, dłuto w y = 0)
 export function pierzchnia({ dl = 1.4, lezy = false } = {}) {
-  const g = new THREE.Group(), stal = toon('#c3ccd3'), farba = toon('#3a4a5c'), guma = toon('#222222'), petla = toon('#e8622a');
+  const g = new THREE.Group(), stal = zmat(tMetal('#cfd6dc')), farba = zmat(tMetal('#3f5d80')), guma = zmat(tGuma(11)), petla = toon('#e8622a');
   const nz = new THREE.Shape(); nz.moveTo(-.022, 0); nz.lineTo(.022, 0); nz.lineTo(.016, .13); nz.lineTo(-.016, .13); nz.closePath();   // dłuto: klin z ostrzem na dole
   const ost = new THREE.ExtrudeGeometry(nz, { depth: .006, bevelEnabled: true, bevelThickness: .004, bevelSize: .002, bevelSegments: 1 }); ost.translate(0, 0, -.003);
   { const pp = ost.attributes.position; for (let i = 0; i < pp.count; i++) { const y = pp.getY(i); pp.setZ(i, pp.getZ(i) * (.25 + .75 * Math.min(1, y / .08))); } ost.computeVertexNormals(); }   // ostrze zbiega się do krawędzi
   g.add(new THREE.Mesh(ost, stal));
   g.add(walec(V(0, .12, 0), V(0, .17, 0), .016, .013, stal, 10));   // tuleja
   g.add(walec(V(0, .17, 0), V(0, dl - .16, 0), .013, .013, farba, 10));   // pręt
-  g.add(walec(V(0, dl - .17, 0), V(0, dl, 0), .02, .02, guma, 12));   // uchwyt
-  for (let i = 0; i < 5; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.0205, .0025, 5, 16), guma); t.rotation.x = Math.PI / 2; t.position.y = dl - .15 + i * .03; g.add(t); }
+  { const u = tocz([[.013, -.17], [.026, -.166], [.0205, -.155], [.0205, -.02], [.027, -.008], [.024, .002], [0, .004]], guma); u.position.y = dl; g.add(u); g.add(tocz([[.013, 0], [.0165, .004], [.0165, .03], [.013, .034]].map(([a, y]) => [a, y + dl * .5]), petla)); }   // uchwyt z kołnierzami, odblaskowy pierścień
   const pt = new THREE.Mesh(new THREE.TorusGeometry(.07, .005, 6, 24), petla); pt.position.set(0, dl + .06, 0); pt.scale.set(.6, 1, 1); g.add(pt);   // pętla na nadgarstek
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = { kolysz: [], kolizja: [], dlon: V(0, dl - .08, 0), grot: V(0, 0, 0) };
@@ -706,6 +720,31 @@ export function gwizdek({ kolor = '#ff7a1a' } = {}) {
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = { kolysz: [], kolizja: [] }; return g;
 }
+// ---------- silnik zaburtowy v2: opływowa pokrywa z malowaniem i żaluzjami, uchwyt linki rozrusznika, kolumna w kształcie łzy, opływowa stopa
+// z płytą antykawitacyjną, płetwą i trójłopatową śrubą, imadło z pokrętłami, rumpel z manetką gazu i czerwoną zrywką (userData.sruba – obrót) ----------
+export function silnikZaburtowy() {
+  const g = new THREE.Group(), jasny = zmat(tMetal('#aab4bd')), szary = zmat(tMetal('#7c8791')), cie = zmat(tMetal('#343a43')), D = (o, x, y, z) => { o.position.set(x, y, z); g.add(o); return o; };
+  const mal = spt('pokrywa', 512, 384, (c, w, h) => { c.fillStyle = grd(c, 0, 0, 0, h, [[0, '#4b5a6b'], [.3, '#2f3b48'], [1, '#1c242d']]); c.fillRect(0, 0, w, h);
+    c.fillStyle = '#ef6a1f'; c.beginPath(); c.moveTo(0, h * .7); c.bezierCurveTo(w * .35, h * .72, w * .6, h * .6, w, h * .36); c.lineTo(w, h * .52); c.bezierCurveTo(w * .62, h * .74, w * .35, h * .84, 0, h * .82); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.moveTo(0, h * .87); c.bezierCurveTo(w * .35, h * .89, w * .64, h * .79, w, h * .58); c.stroke();
+    c.strokeStyle = 'rgba(10,14,18,.85)'; c.lineWidth = 8; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(w * (.13 + i * .05), h * .3); c.lineTo(w * (.17 + i * .05), h * .47); c.stroke(); } c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.ellipse(w * .55, h * .17, w * .27, h * .035, -.03, 0, 7); c.fill(); });   // malowanie: fala, żaluzje wlotu powietrza, połysk
+  D(new THREE.Mesh(obla(.4, .27, .25, .5, .5, (x, y, z) => { const u = (x + .2) / .4, k = 1 - .1 * Math.max(0, y) / .135; return [x, y > 0 ? y * (1 - .24 * u * u) : y, z * k * (1 - .2 * u * u)]; }), zmat(mal)), -.05, .43, 0);   // pokrywa: opada ku przodowi
+  D(new THREE.Mesh(obla(.372, .03, .226, .5, .6), toon('#12161a')), -.05, .306, 0); D(new THREE.Mesh(obla(.35, .1, .205, .5, .55, (x, y, z) => [x * (1 + 1.6 * y), y, z * (1 + 1.6 * y)]), szary), -.045, .262, 0);   // uszczelka i misa
+  const rc = new THREE.Mesh(new THREE.CapsuleGeometry(.011, .05, 4, 10), toon('#12161a')); rc.rotation.x = Math.PI / 2; D(rc, .16, .43, 0); D(tocz([[.018, 0], [.016, .012], [0, .014]], szary), .148, .43, 0).rotation.z = -Math.PI / 2;   // rączka rozrusznika
+  // kolumna: przekrój łzy, zwęża się ku dołowi; dalej płyta i stopa – jedna gładka linia
+  const lza = (x0, x1, sz) => (f, a) => { const c = Math.cos(a), s = Math.sin(a), xs = (x0 + x1) / 2 + c * (x1 - x0) / 2; return [xs, Math.sign(s) * Math.pow(Math.abs(s), 1.1) * sz * (.55 + .45 * c)]; };
+  const przek = (T, m) => { const NA = 26, poz = [], uv = [], idx = []; T.forEach(([y, x0, x1, sz], i) => { for (let j = 0; j <= NA; j++) { const [x, z] = lza(x0, x1, sz)(0, j / NA * Math.PI * 2); poz.push(x, y, z); uv.push(j / NA, i / (T.length - 1)); } }); for (let i = 0; i < T.length - 1; i++) for (let j = 0; j < NA; j++) { const a = i * (NA + 1) + j, b = a + NA + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); q.setIndex(idx); q.computeVertexNormals(); const o = new THREE.Mesh(q, m); o.material.side = THREE.DoubleSide; g.add(o); return o; };
+  przek([[.24, -.13, .06, .058], [.15, -.115, .05, .047], [0, -.105, .04, .037], [-.13, -.1, .04, .032], [-.2, -.12, .045, .03]], jasny); przek([[-.19, -.115, .04, .03], [-.25, -.1, .045, .026], [-.29, -.09, .05, .022]], jasny);
+  { const sh = new THREE.Shape(); sh.moveTo(-.2, 0); sh.quadraticCurveTo(-.2, .075, -.1, .072); sh.quadraticCurveTo(.02, .06, .07, 0); sh.quadraticCurveTo(.02, -.06, -.1, -.072); sh.quadraticCurveTo(-.2, -.075, -.2, 0); const q = new THREE.ExtrudeGeometry(sh, { depth: .008, bevelEnabled: true, bevelSize: .004, bevelThickness: .003, bevelSegments: 2, curveSegments: 14 }); q.rotateX(Math.PI / 2); D(new THREE.Mesh(q, szary), 0, -.192, 0); }   // płyta antykawitacyjna
+  const gon = tocz([[0, .115], [.017, .105], [.032, .08], [.041, .04], [.043, -.02], [.038, -.09], [.031, -.13], [.028, -.135]].reverse(), jasny, 26); gon.rotation.z = -Math.PI / 2; D(gon, -.035, -.29, 0);   // gondola: zaokrąglony nos z przodu
+  { const sh = new THREE.Shape(); sh.moveTo(-.09, 0); sh.lineTo(.045, 0); sh.quadraticCurveTo(.02, -.055, -.035, -.115); sh.quadraticCurveTo(-.06, -.125, -.075, -.1); sh.closePath(); const q = new THREE.ExtrudeGeometry(sh, { depth: .012, bevelEnabled: true, bevelSize: .003, bevelThickness: .003, bevelSegments: 2 }); q.translate(0, 0, -.006); D(new THREE.Mesh(q, jasny), -.02, -.32, 0); }   // płetwa
+  const sruba = new THREE.Group(); D(sruba, -.2, -.29, 0); const pia = tocz([[0, .055], [.012, .05], [.024, .025], [.028, 0], [.028, -.035], [0, -.036]].reverse(), cie); pia.rotation.z = Math.PI / 2; sruba.add(pia);
+  for (let i = 0; i < 3; i++) { const N = 10, M2 = 8, poz = [], idx = []; for (let a = 0; a <= N; a++) for (let b = 0; b <= M2; b++) { const f = a / N, h = b / M2 - .5, rr = .022 + .085 * f, sz = .078 * Math.pow(Math.sin(Math.PI * (.2 + .76 * f)), .8), sk = .95 - .5 * f, w = h * sz + .012 * f; poz.push(-Math.sin(sk) * w - .05 * h * h * .3, rr * Math.cos(w * 3), rr * Math.sin(w * 3) + Math.cos(sk) * w * .8); }
+    for (let a = 0; a < N; a++) for (let b = 0; b < M2; b++) { const q = a * (M2 + 1) + b, w = q + M2 + 1; idx.push(q, w, q + 1, w, w + 1, q + 1); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(poz, 3)); q.setIndex(idx); q.computeVertexNormals(); const l = new THREE.Mesh(q, toon('#4a5561', { side: THREE.DoubleSide })); const o = new THREE.Group(); o.rotation.x = i * 2.0944; o.add(l); sruba.add(o); }   // łopaty skręcone jak w prawdziwej śrubie
+  D(new THREE.Mesh(obla(.075, .17, .13, .3, .3), szary), .075, .18, 0); for (const z of [-.045, .045]) { g.add(walec(V(.07, .14, z), V(.165, .14, z), .008, .008, cie, 10), walec(V(.168, .14, z - .024), V(.168, .14, z + .024), .0055, .0055, cie, 8)); for (const s of [-1, 1]) { const k = new THREE.Mesh(new THREE.SphereGeometry(.0085, 10, 8), cie); k.position.set(.168, .14, z + s * .024); g.add(k); } }   // imadło z pokrętłami w kształcie T
+  const P0 = V(.1, .285, 0), P1 = V(.34, .34, 0), P2 = V(.5, .377, 0), d = P2.clone().sub(P1).normalize(); g.add(walec(P0, P1, .021, .017, cie, 14)); const man = tocz([[.016, 0], [.027, .005], [.0225, .02], [.0235, .1], [.0225, .15], [.026, .163], [.02, .17], [0, .172]], zmat(tGuma(11)), 18); man.position.copy(P1); man.quaternion.setFromUnitVectors(V(0, 1, 0), d); g.add(man);   // rumpel i manetka gazu
+  const zr = tocz([[.012, 0], [.0135, .008], [.011, .013], [0, .014]], toon('#d8352a')); zr.position.set(.24, .335, .002); g.add(zr); { const sp = []; for (let i = 0; i <= 60; i++) { const f = i / 60, a = f * 26; sp.push(V(.24 + .015 * f + .009 * Math.cos(a), .33 - .13 * f, .03 + .009 * Math.sin(a))); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp), 150, .0026, 5), toon('#d8352a'))); }   // zrywka: czerwony guzik i sprężynka
+  g.userData.sruba = sruba; return g;
+}
 // kładka (most pieszy) nad strumieniem: deski, dwie poręcze, słupki wbite w brzegi; oś x = długość
 export function kladka({ dl = 7, szer = 1.1, wys = .9, wysPor = .9 } = {}) {
   const g = new THREE.Group(), deska = toon('#8a5a34'), deska2 = toon('#7b4f2d'), pal = toon('#5e3d22'), snieg = toon('#f2f6fa');
@@ -717,7 +756,7 @@ export function kladka({ dl = 7, szer = 1.1, wys = .9, wysPor = .9 } = {}) {
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = { kolysz: [], kolizja: [] }; return g;
 }
-export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka, swider, pierzchnia, kolce, rzutka, miarka, telefonWoreczek, gwizdek, kladka };
+export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdestnica, rogatek, palka, trzcina, wazka, mewa, lodz, wedkaUchwyt, podbierak3d, czerpak, skrzynka, swider, pierzchnia, kolce, rzutka, miarka, telefonWoreczek, gwizdek, kladka, silnikZaburtowy };
 
 // ======================================================= PODBIERAK 3D ==========================================
 // obręcz (stal) z workiem z gumowanej siatki: oczka w romby (dwie rodziny linii śrubowych) + lekko przezroczyste wypełnienie worka.
@@ -725,7 +764,7 @@ export const REKWIZYTY = { kamien, rumosz, kloda, grzybien, grazel, rdest, rdest
 export function podbierak3d({ r = .38, gl = .5, dlS = 1.75 } = {}) {
   // ustaw(srodek, dlon, { worek, kolys }): worek – głębokość worka (1 = pusty i luźny, >1 – obciążony rybą, <1 – złożony na dnie łodzi);
   // kolys = [kx, kz] – wychylenie worka (rad) po wyjęciu z wody; sztyca biegnie od obręczy przez punkt dlon (dłoń wędkarza)
-  const g = new THREE.Group(), kosz = new THREE.Group(), worek = new THREE.Group(), stal = toon('#3b3f48'), siatkaM = toon('#24282c');
+  const g = new THREE.Group(), kosz = new THREE.Group(), worek = new THREE.Group(), stal = zmat(tMetal('#4a525d')), siatkaM = toon('#2f7a56');
   const obr = new THREE.Mesh(new THREE.TorusGeometry(r, .016, 8, 40), stal); obr.rotation.x = Math.PI / 2; kosz.add(obr, worek);
   const rho = s => r * Math.pow(Math.cos(s * Math.PI / 2), .8), yy = s => -gl * Math.sin(s * Math.PI / 2);   // profil worka: s = 0 obręcz, 1 dno
   const NK = 14;
@@ -734,7 +773,9 @@ export function podbierak3d({ r = .38, gl = .5, dlS = 1.75 } = {}) {
     worek.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, .0045, 4, false), siatkaM)); }
   { const pts = []; for (let i = 0; i <= 12; i++) { const s = i / 12; pts.push(new THREE.Vector2(rho(s) * .995, yy(s))); }
     const w = new THREE.Mesh(new THREE.LatheGeometry(pts.reverse(), 28), new THREE.MeshBasicMaterial({ color: '#2f3b3a', transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false })); w.renderOrder = 3; worek.add(w); }
-  const sztyca = new THREE.Mesh(new THREE.CylinderGeometry(.017, .02, dlS, 10), stal); const uchwyt = new THREE.Mesh(new THREE.CylinderGeometry(.024, .024, .34, 10), toon('#1d1f22')); uchwyt.position.y = dlS / 2 - .2; sztyca.add(uchwyt);
+  for (let k = 0; k < 28; k++) { const a = k / 28 * Math.PI * 2, t = new THREE.Mesh(new THREE.TorusGeometry(.0185, .0035, 5, 10), siatkaM); t.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); t.rotation.y = -a; kosz.add(t); }   // siatka obszyta wokół obręczy
+  const sztyca = new THREE.Mesh(new THREE.CylinderGeometry(.018, .0145, dlS, 14), stal), hS = dlS / 2;   // teleskop: węższy segment przy obręczy, złączka z zaciskiem, piankowa rękojeść z korkiem
+  { const zl = tocz([[.014, -.02], [.026, -.016], [.028, .012], [.019, .03]], toon('#2a2d32')); zl.position.y = -hS + .005; const zc = tocz([[.017, -.045], [.025, -.04], [.0235, .035], [.018, .045]], toon('#ef6a1f')); zc.position.y = -dlS * .08; const pi = tocz([[.018, -.19], [.027, -.182], [.0255, -.09], [.0275, 0], [.0255, .09], [.027, .17], [.03, .185], [.022, .198], [0, .2]], zmat(tGuma(16))); pi.position.y = hS - .19; sztyca.add(zl, zc, pi); }
   g.add(kosz, sztyca);
   const d = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   g.userData = { kosz, worek, r, gl, ustaw(srodek, dlon, o = {}) { kosz.position.copy(srodek); const wk = o.worek ?? 1, [kx, kz] = o.kolys || [0, 0];
