@@ -56,7 +56,10 @@ if (TX && !audio) {
 // 4. strona: three z CDN (ta sama wersja co lokalnie), ustawienia podglądu, odtwarzacz
 const wer = JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/three/package.json'), 'utf8')).version;
 const tytul = (html0.match(/<title>([^<]*)<\/title>/) || [, film])[1].replace(/\s*\(.*\)\s*$/, '');
-const P = { skala: SKALA, dl, audio, napisy, tytul, wersja: new Date().toISOString().slice(0, 16) };
+// nazwy scen do listy w odtwarzaczu: pole „nazwa” sceny albo początek jej tekstu (z --tekst lub data/nauka/<g>.json, gdzie g = film bez „_film”)
+const TS = TX || `data/nauka/${film.replace(/_film$/, '')}.json`, pTS = path.resolve(ROOT, TS);
+const sceny = fs.existsSync(pTS) ? JSON.parse(fs.readFileSync(pTS, 'utf8')).sceny.map(s => s.nazwa || (s.lektor || '').split(/\s+/).slice(0, 6).join(' ').replace(/[.,:;]$/, '') + '…') : null;
+const P = { skala: SKALA, dl, audio, napisy, sceny, tytul, wersja: new Date().toISOString().slice(0, 16) };
 let html = html0.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script>window.PODGLAD = ${JSON.stringify(P).replace(/</g, '\\u003c')}; try { if (localStorage.getItem('podglad_hd') === '1') PODGLAD.skala = 1; } catch (e) {} if (window.__SKALA) PODGLAD.skala = window.__SKALA;</script>\n<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@${wer}/build/three.module.js" } }</script>`)
   .replace(/<title>[^<]*<\/title>/, `<title>Podgląd: ${tytul.replace(/[<&]/g, '')}</title>`)
   .replaceAll('/atlas3d/', '');

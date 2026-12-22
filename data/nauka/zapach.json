@@ -38,7 +38,8 @@
    "lektor": "Twoje ręce pachną zagrożeniem. Ta ryba wyczuje je nawet w proporcji jeden do osiemdziesięciu miliardów.",
    "zrodla": [
     "frb1954"
-   ]
+   ],
+   "nazwa": "Hook: ręce pachną zagrożeniem"
   },
   {
    "typ": "losos",
@@ -46,7 +47,8 @@
    "zrodla": [
     "frb1956",
     "frb1954"
-   ]
+   ],
+   "nazwa": "Łosoś i przepławka"
   },
   {
    "typ": "ile",
@@ -54,7 +56,8 @@
    "zrodla": [
     "frb1954",
     "wiki_basen"
-   ]
+   ],
+   "nazwa": "Jedna kropla na 1,5 basenu"
   },
   {
    "typ": "seryna",
@@ -62,7 +65,8 @@
    "zrodla": [
     "frb1956",
     "idler1956"
-   ]
+   ],
+   "nazwa": "Co płoszy łososia: seryna"
   },
   {
    "typ": "nos",
@@ -70,7 +74,8 @@
    "zrodla": [
     "kermen2013",
     "olivares2019"
-   ]
+   ],
+   "nazwa": "Jak ryba wącha"
   },
   {
    "typ": "czulosc",
@@ -79,7 +84,8 @@
     "bilberg2011",
     "kermen2013",
     "olivares2019"
-   ]
+   ],
+   "nazwa": "Karaś i okoń: zapach jedzenia"
   },
   {
    "typ": "smak",
@@ -87,7 +93,8 @@
    "zrodla": [
     "wiki_barbel",
     "wiki_zmysly"
-   ]
+   ],
+   "nazwa": "Smak: karp i sum"
   },
   {
    "typ": "sum",
@@ -95,14 +102,16 @@
    "zrodla": [
     "pohlmann2001",
     "pohlmann2004"
-   ]
+   ],
+   "nazwa": "Sum w ciemności"
   },
   {
    "typ": "gust",
    "lektor": "Wróćmy do smaku, bo każdy gatunek ma swój gust. Młode leszcze zjadały ponad połowę granulek z alaniną, a tych bez dodatku mniej niż jedną dziesiątą. Karaś brał prawie wszystko, ale granulki z kwaskiem cytrynowym najczęściej wypluwał. A karp i lin? Im ten kwasek akurat smakuje.",
    "zrodla": [
     "kasumyan2023"
-   ]
+   ],
+   "nazwa": "Każdy ma swój gust"
   },
   {
    "typ": "seryna_pl",
@@ -110,33 +119,38 @@
    "zrodla": [
     "kasumyan2023",
     "frb1956"
-   ]
+   ],
+   "nazwa": "Seryna w smaku"
   },
   {
    "typ": "drapieznik",
    "lektor": "Za to zapach drapieżnika niektóre nasze ryby potrafią rozpoznać. Gdy do wody trafiał zapach suma, płocie zbijały się w ciaśniejsze stado i częściej chowały w kryjówkach. Wzdręgi odwrotnie, korzystały z kryjówek rzadziej. A okonie? One nie zmieniły zachowania wcale.",
    "zrodla": [
     "smejkal2018"
-   ]
+   ],
+   "nazwa": "Zapach drapieżnika"
   },
   {
    "typ": "polskie",
    "lektor": "To czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znaleźliśmy. Wiemy tylko, co zauważono u łososi: każde kolejne płukanie tej samej dłoni płoszyło je słabiej.",
    "zrodla": [
     "frb1956"
-   ]
+   ],
+   "nazwa": "Płoć, karp, okoń: brak badań"
   },
   {
    "typ": "rady",
    "lektor": "Co z tego wynika dla nas? Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. Nie zaszkodzi, a może pomóc.",
    "zrodla": [
     "frb1956"
-   ]
+   ],
+   "nazwa": "Opłucz dłonie"
   },
   {
    "typ": "cta",
    "lektor": "Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.",
-   "zrodla": []
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
   }
  ]
 }

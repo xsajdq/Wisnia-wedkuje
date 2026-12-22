@@ -115,13 +115,23 @@ const tor1 = (() => { let O = null; return g => { if (!O) { O = []; const dt = .
           let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); if (uc && Math.abs(d) > 1.2) d = Math.abs(d); om += (Math.max(-3.6, Math.min(3.6, 5 * d)) - om) * Math.min(1, 9 * dt); th += om * dt; v += (vc - v) * Math.min(1, 5 * dt); x += Math.cos(th) * v * dt; z += Math.sin(th) * v * dt; }
         O.push([x, z, th]); } }
   const i = Math.max(0, Math.min(O.length - 2, g / .02)), k = Math.floor(i), f = i - k; return [lerp(O[k][0], O[k + 1][0], f), lerp(O[k][1], O[k + 1][1], f), O[k][2]]; }; })();
+// przynęta w dłoniach (sc. 1, 14): leży na otwartej lewej dłoni, prawa trzyma ją za główkę kciukiem i palcem wskazującym (układ łódki);
+// sc. 1: zamach w bok i w dół, wyrzut do przodu z wypuszczeniem w RZUT
+const TRZYM = [SIEDZ[0] - .05, 1.08, .4];
+const ODS = [.03, .004, .018];   // oczko przynęty tuż przed opuszkami palców (główka widoczna, nie schowana w dłoni)
+const RZ = (g, n) => n !== 1 ? [0, 0, 0] : [sm((g - 1.3) / .35), sm((g - 1.66) / .44), sm((g - 2.15) / .7)];   // zamach, wyrzut, powrót
+const CHWYT_P = (g, n) => { const [a, b, c] = RZ(g, n), q = a * (1 - b), k = b * (1 - c); return [TRZYM[0] - .13 * q - .02 * k, TRZYM[1] - .12 * q + .16 * k - .1 * c, TRZYM[2] - .03 * q + .2 * k - .04 * c + .004 * Math.sin(1.7 * g)]; };
+// sc. 14: prawa dłoń sięga do dolnej kieszeni kamizelki, wyjmuje przynętę i kładzie ją na otwartej lewej
+const KIESZ = [SIEDZ[0] - .15, .93, .3], WYJ = g => { const u = g - S0[13]; return [sm((u - .05) / .6), sm((u - .75) / .75)]; };
+const CHWYT_14 = g => { const [, b] = WYJ(g), c = CHWYT_P(g, 14); return c.map((v, i) => lerp(KIESZ[i], v, b) + (i === 2 ? .1 * Math.sin(Math.PI * b) : 0)); };
+const DLON_L = (g, n) => { const [a] = RZ(g, n); return [TRZYM[0] + .2 + .05 * a, TRZYM[1] - .066 - .12 * a, TRZYM[2] - .075]; };
 function hook() {
   const t1 = PRZYNETY.twister({ dl: .16 }); add(t1, 0, 0, 0);
-  const poz = g => { const A = zLodzi(Math.min(g, RZUT), [SIEDZ[0] + .02, .66, .42]); if (g <= RZUT) return A; if (g < WPAD) { const u = (g - RZUT) / (WPAD - RZUT); return V3(lerp(A.x, G1[0], u), lerp(A.y, 0, u) + 1.1 * u * (1 - u), lerp(A.z, G1[2], u)); }
+  const nosW = t1.userData.przyneta.nos.clone().applyEuler(new THREE.Euler(0, -Math.PI / 2, .1)), poz = g => { const gg = Math.min(g, RZUT), A = zLodzi(gg, CHWYT_P(gg, 1).map((v, i) => v + ODS[i])).sub(nosW); if (g <= RZUT) return A; if (g < WPAD) { const u = (g - RZUT) / (WPAD - RZUT); return V3(lerp(A.x, G1[0], u), lerp(A.y, 0, u) + 1.1 * u * (1 - u), lerp(A.z, G1[2], u)); }
     const u = g - WPAD; return V3(G1[0] + .02 * Math.sin(3 * u), G1[1] * (1 - Math.exp(-1.7 * u)), G1[2]); };
   const lin = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(), V3(), V3()]), new THREE.LineBasicMaterial({ color: '#f4f7fa', transparent: true, opacity: .8 })); lin.frustumCulled = false; lin.layers.set(NOINK); add(lin, 0, 0, 0);
-  anim.push(g => { const p = poz(g), w = sm((g - RZUT) / .4); t1.position.copy(p); t1.rotation.set(0, lerp(Math.PI / 2, .85, w), .15 + .25 * w * Math.sin(5 * g) * Math.exp(-.8 * Math.max(0, g - WPAD)));
-    t1.updateMatrixWorld(true); const n0 = t1.localToWorld((t1.userData.przyneta.nos.clone())), h = zLodzi(g, [SIEDZ[0] - .07, .68, .45]), a = lin.geometry.attributes.position; lin.visible = g > RZUT;
+  anim.push(g => { const p = poz(g), w = sm((g - RZUT) / .4); t1.position.copy(p); t1.rotation.set(0, lerp(-Math.PI / 2, .85, w), .1 + .05 * w + .25 * w * Math.sin(5 * g) * Math.exp(-.8 * Math.max(0, g - WPAD)));
+    t1.updateMatrixWorld(true); const n0 = t1.localToWorld((t1.userData.przyneta.nos.clone())), h = zLodzi(g, CHWYT_P(g, 1)), a = lin.geometry.attributes.position; lin.visible = g > RZUT;
     a.setXYZ(0, n0.x, n0.y, n0.z); a.setXYZ(1, (n0.x + h.x) / 2, (n0.y + h.y) / 2 - .05, (n0.z + h.z) / 2); a.setXYZ(2, h.x, h.y, h.z); a.needsUpdate = true; });
   chmura(110, (g, i, r) => { const t0 = WPAD + 2.6 * r[3], u = g - t0; if (u < 0) return null; const p = poz(t0), a = r[0] * 6.28, s = .05 + .2 * u; return [p.x + Math.cos(a) * s * r[1] + .1 * u, Math.min(-.04, p.y + (r[2] - .5) * .5 * s + .03 * u), p.z + Math.sin(a) * s * r[1] - .12 * u, Math.min(1, u * 4) * Math.max(0, 1 - u / 5)]; }, { r: .012, op: .8 });
   const l = postaw(losos3d(.28), G1[0] + 2, -.8, G1[2] - 2); l.userData.ruch = g => { const [x, z, th] = tor1(g); return { x, y: Math.max(TEREN(x, z) + .3, G1[1] - .02), z, patrzNa: [x + 3 * Math.cos(th), z + 3 * Math.sin(th)] }; };
@@ -255,12 +265,15 @@ function UJECIE(n) {
   const plF = g => n === 13 ? PLF(g) : 0;   // sc. 9: przesuwa się na kolanach ku burcie
   w.userData.ruch = g => ({ x: SIEDZ[0], y: SIEDZ[1] - .1 * plF(g), z: SIEDZ[2] + .26 * plF(g) });
   // przynęta w dłoniach (sc. 1, 10) – twister trzymany przed piersią
-  const tw = PRZYNETY.twister({ dl: .16 }); lb.add(tw); tw.position.set(SIEDZ[0] + .02, .66, .42); tw.rotation.set(0, 0, .15);
+  const tw = PRZYNETY.twister({ dl: .16 }); lb.add(tw); tw.rotation.set(0, Math.PI, .1); const nosT = tw.userData.przyneta.nos.clone().applyEuler(tw.rotation);
   const dlonie = g => {
     const pl = plF(g);   // sc. 9: pochyla się nad burtą
-    st.kleczy = pl; st.schyl = 1.33 * pl; st.zBioder = .72; st.glowaX = -.75 * pl; tw.visible = n === 14;
+    st.kleczy = pl; st.schyl = 1.33 * pl; st.zBioder = .72; st.glowaX = -.75 * pl; tw.visible = false;
     const loc = (x, y, z) => zLodzi(g, [x, y, z]);
-    if (n === 1 || n === 14) { const rz = n === 1 ? sm((g - 1.75) / .25) * (1 - .6 * sm((g - 2.2) / .5)) : 0; st.celL = loc(SIEDZ[0] + .1, .66, .4); st.celP = loc(SIEDZ[0] - .07, .64 + .1 * rz, .38 + .2 * rz); st.wL = st.wP = 1; st.chwytL = .6; st.chwytP = .75; }
+    if (n === 1 || n === 14) { const [a, b, c] = RZ(g, n), pu = sm((g - RZUT + .04) / .16);
+      st.celL = loc(...DLON_L(g, n)); st.celP = loc(...(n === 14 ? CHWYT_14(g) : CHWYT_P(g, n))); const [wp, wl] = n === 14 ? WYJ(g) : [1, 1]; st.wL = st.ulozWL = wl; st.wP = st.ulozWP = wp; st.ulozL = 'zew'; st.ulozP = 'gw'; st.chwytKP = true; st.zgiecieP = .25;
+      st.chwytL = lerp(.35, .05, wl); st.chwytP = n === 1 ? lerp(.62, .2, pu) : .62; st.glowaX = (.2 * (1 - a) - .05 * b) * wl;
+      if (n === 14) { tw.visible = wp > .97; const p = CHWYT_14(g); tw.position.set(...p.map((v, i) => v + ODS[i])).sub(nosT); } }
     else if (n === 13) { // płukanie: dłonie w wodzie za burtą, ruch tam i z powrotem (3 razy); między płukaniami dłonie unoszą się nad wodę
       const u = g - T_PLUK(), fazy = PLUK.map(t0 => sm((u - t0) / .25) * (1 - sm((u - t0 - .8) / .25))), f = Math.max(...fazy), k = Math.sin(u * 9) * .09 * f;
       const yd = lerp(-.06, -.26, f);
@@ -271,8 +284,8 @@ function UJECIE(n) {
   if (n === 1) hook();
 
   // zapach rąk (sc. 1): żółte cząstki unoszą się od dłoni i przynęty; sc. 10 – słabiej
-  if (n === 1 || n === 14) chmura(n === 1 ? 70 : 30, (g, i, r) => { const u = ((g * .25 + r[0]) % 1), c = zLodzi(g, [SIEDZ[0] + .02, .66, .42]);
-    const a = r[1] * 6.28; return [c.x + Math.cos(a) * (.06 + .22 * u), c.y + .02 + .35 * u * r[2] - .05, c.z + Math.sin(a) * (.06 + .22 * u), Math.sin(Math.PI * u) * (n === 1 ? 1 : .6)]; });
+  if (n === 1 || n === 14) chmura(n === 1 ? 70 : 30, (g, i, r) => { const u = ((g * .25 + r[0]) % 1), c = zLodzi(g, [TRZYM[0] + .06, TRZYM[1], TRZYM[2]]);
+    const a = r[1] * 6.28; return [c.x + Math.cos(a) * (.06 + .22 * u), c.y + .02 + .35 * u * r[2] - .05, c.z + Math.sin(a) * (.06 + .22 * u), Math.sin(Math.PI * u) * (n === 1 ? 1 : .6 * WYJ(g)[1])]; });
   // płukanie (sc. 9): każda kolejna smuga zapachu w wodzie słabsza (mniej cząstek) – kręgi na wodzie przy dłoniach
   if (n === 13) { PLUK.forEach((t0, j) => { const ile = [60, 32, 14][j];
       chmura(ile, (g, i, r) => { const u = g - T_PLUK() - t0 - .1 - .7 * r[3]; if (u < 0 || u > 5) return null; const c = zLodzi(g, [SIEDZ[0] + (i % 2 ? .16 : -.16), 0, .72]);   // spływa z obu dłoni, rozchodzi się na boki i w dół

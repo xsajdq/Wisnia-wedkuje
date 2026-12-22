@@ -208,6 +208,10 @@ QA po każdej zmianie:
   rośliny nie rosną przez pomost/łódkę (`bezRoslin`, `pomost()` robi to sam); kamera pod wodą nigdy pod dnem (`TEREN` + zapas 0,45);
   oznaczenia skali w wodzie (pasy głębokości) przez całą szerokość kadru; napisy i grafiki nie zasłaniają bohatera.
   Ryba z `userData.ruch` patrzy w punkt tylko, gdy `patrzNa` zwraca sama funkcja `ruch()` (ustawienie `ryba.patrzNa` obok jest nadpisywane); po makiecie sprawdź, czy ryba patrzy tam, gdzie mówi lektor.
+- **Przynęta w dłoniach (RN05, decyzja użytkownika):** łokcie zgięte, dłonie przed piersią; prawa trzyma główkę kciukiem i palcem wskazującym (`st.chwytKP`, `ulozP: 'gw'`),
+  guma leży na otwartej lewej (`ulozL: 'zew'`, `chwytL` ≈ .05), główka widoczna przed opuszkami; nigdy zaciśnięte pięści przy biodrach. Płynne wejście ułożenia: `st.ulozWL`/`st.ulozWP` 0..1.
+  Wyjęcie z kieszeni kamizelki i rzut: wzór `CHWYT_14`, `CHWYT_P`, `DLON_L` w `atlas3d/zapach_film.js`.
+- **Podgląd z wyborem scen:** nazwy scen w polu `nazwa` w `data/nauka/<g>.json`; po zmianie `odtwarzacz.js` przetestuj skoki także w czasie odtwarzania.
 - **Przedmioty skądś się biorą.** Nic nie pojawia się nagle w rękach ani w kadrze. Rekwizyt (szczypce, mata, podbierak, wędka, ryba)
   leży wcześniej w widocznym miejscu, także w poprzednich scenach tego miejsca. Postać po niego sięga, chwyta go, a po użyciu odkłada.
   Na cięciu między scenami obiekty nie znikają i nie pojawiają się.

@@ -1832,7 +1832,7 @@ export function stworzWedkarza3D({ wys = 1.9, zima = false, siedzi = false, dlWe
       const zz = c.addScaledVector(F, -c.dot(F)), dlz = zz.length(), wU = Math.min(1, Math.max(0, (dlz - .15) / .3));   // gdy przedramię prawie równoległe do kierunku palców (zwisająca ręka) – ułożenie wygasa (bez migotania)
       if (wU <= 0) { R.dl.rotation.set(0, Math.PI, 0); return; }
       const y = F.clone().negate(), z = zz.normalize(), x = new THREE.Vector3().crossVectors(y, z);
-      R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z))), wU)); };
+      R.dl.quaternion.copy(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0)).slerp(qn.invert().multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z))), wU * ((R === L ? st.ulozWL : st.ulozWP) ?? 1))); };   // st.ulozWL / st.ulozWP 0..1: płynne wejście ułożenia
     if (st.ulozL) ulozenie(L, st.ulozL); if (st.ulozP) ulozenie(Pr, st.ulozP);
     if (!st.podRyba) for (const [R, d] of [[L, st.ulozL ? 'x' : st.kciukL], [Pr, st.ulozP ? 'x' : st.osP ? null : st.kciukP]]) { if (d === 'x') continue; if (R === Pr && st.osP && wPs > 1e-4) continue; if (!d) { if (R === L && kw > 1e-4 && !st.wzdluzL) continue; R.dl.rotation.set(0, Math.PI, 0); continue; }   // pełne wyzerowanie (po chwycie „pod rybą” zostawał przechył dłoni)
       R.nadg.updateMatrixWorld(true); const dl2 = d.clone().applyQuaternion(R.nadg.getWorldQuaternion(new THREE.Quaternion()).invert()); R.dl.rotation.set(0, Math.atan2(dl2.x, dl2.z) - R.kciuk, 0); }
