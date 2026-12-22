@@ -184,14 +184,17 @@ function przygasWoda(mt) { if (mt.userData.przygas) return; mt.userData.przygas 
 // pływanie w 3D (window.RYBY_SWIAT = true w filmie): ryba zwrócona DOKŁADNIE tam, dokąd płynie (nie bokiem do kamery), częstość i zamach ogona z prędkości
 // w długościach ciała, faza całkowana po czasie (zmiana prędkości nie przestawia ogona), tułów wygięty w stronę skrętu. Wszystko liczone z toru ruch(t) – bez historii klatek.
 function plywanie3d(u, t) {
-  const Lb = u.ryba.anat?.Lb ?? u.ryba.dl, R0 = u.ruch(0), dt = .1, F = u.ryba.fazy ??= [0];
+  const Lb = u.ryba.anat?.Lb ?? u.ryba.dl, R0 = u.ruch(0), dt = .1, 
+    // każda ryba ma własną fazę, tempo i siłę machnięć (z miejsca startu toru – takie same w każdej scenie ciągłego ujęcia)
+    os = u.ryba.osobnik ??= (() => { const h = k => { const q = Math.sin(((R0.x ?? 0) * 12.9898 + (R0.z ?? 0) * 78.233 + (R0.y ?? 0) * 37.719 + k) * 1.37) * 43758.5453; return q - Math.floor(q); }; return { faza: 2 * Math.PI * h(1), tempo: .84 + .32 * h(2), amp: .85 + .3 * h(3), fm: .5 + .4 * h(4) }; })(),
+    F = u.ryba.fazy ??= [os.faza];
   const v = q => { const a = u.ruch(Math.max(0, q - .06)), b = u.ruch(q + .06); return Math.hypot(b.x - a.x, (b.y ?? 0) - (a.y ?? 0), (b.z ?? 0) - (a.z ?? 0)) / (Math.min(q, .06) + .06); };
-  const rytm = q => 5.2 + 7.5 * Math.min(1.7, v(q) / Lb);   // rad/s: w miejscu pod prąd ok. 0,8 Hz, 1 długość/s ok. 2 Hz
+  const rytm = q => (5.2 + 7.5 * Math.min(1.7, v(q) / Lb)) * os.tempo * (1 + .14 * Math.sin(os.fm * q + os.faza));   // rad/s: w miejscu pod prąd ok. 0,8 Hz, 1 długość/s ok. 2 Hz
   const i = Math.floor(Math.max(0, t) / dt); while (F.length <= i + 1) F.push(F[F.length - 1] + dt * rytm((F.length - .5) * dt));
   const fz = F[i] + (F[i + 1] - F[i]) * (Math.max(0, t) / dt - i);
   const kier = q => { const a = u.ruch(q); return a.patrzNa ? Math.atan2(a.patrzNa[1] - (a.z ?? 0), a.patrzNa[0] - a.x) : 0; };
   const h = .14, d = kier(t + h) - kier(Math.max(0, t - h)), om = Math.atan2(Math.sin(d), Math.cos(d)) / (h + Math.min(t, h) || 1); void R0;
-  return { th: kier(t), st: { fz, amp: .5 + .5 * Math.min(1, v(t) / Lb / 1.2), skret: .5 * Math.tanh(om * .42) }, om };
+  return { th: kier(t), st: { fz, amp: (.5 + .5 * Math.min(1, v(t) / Lb / 1.2)) * os.amp * (1 + .15 * Math.sin(os.fm * .8 * t + 2 * os.faza)), skret: .5 * Math.tanh(om * .42) }, om };
 }
 function owin(grp, kier = 1) { grp.traverse(o => { if (o.isMesh && o.material && !o.userData.otoczka) przygasWoda(o.material); }); const b = new THREE.Group(); grp.rotation.y = kier < 0 ? Math.PI : 0; b.add(grp); b.userData.wnetrze = grp; b.userData.pion = true; return b; }
 const okon = (wys, o = {}) => { const g = stworzOkonia({ wys, mina: o.mina }); const b = owin(g, o.lewo ? -1 : 1), s = wys / 560;

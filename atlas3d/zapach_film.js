@@ -81,19 +81,21 @@ const torZapachu = (s, los) => {
 // łososie w przepławce i przed nią: płyną w górę (−z), zapach dociera → zawracają (zwrot łukiem) i spływają niżej, potem wracają
 // stan liczony krokiem 0,02 s od początku filmu (kierunek całkowany – nigdy nagły przeskok)
 const LOSOSIE = [   // [x0, z0, opóźnienie reakcji, prędkość ucieczki, głębokość]
-  [XL - .15, ZB(2) + .3, 0, 1.0, .35], [XL + .25, ZB(1) - .35, .3, 1.15, .4], [XL - .22, ZB(1) + .45, .55, 1.25, .45], [XL - .9, ZB0 + 1.6, .8, 1.1, .75], [XL - .2, ZB0 + 2.6, 1.0, 1.0, .7]];
+  [XL - .15, ZB(2) + .3, 0, 1.0, .35], [XL + .25, ZB(1) - .35, .3, 1.15, .4], [XL - .22, ZB(1) + .45, .55, 1.25, .45], [XL - .9, ZB0 + 1.6, .8, 1.1, .75], [XL - .2, ZB0 + 2.6, 1.0, 1.0, .5]];
+// osobne zwyczaje każdego łososia: kiedy wraca, jak szybko, gdzie staje, jak się buja (żaden nie powtarza ruchu drugiego)
+const ZW_L = [{ w: 0, vp: .42, zc: 1.0, a: .2, f: .52, h: .28 }, { w: 2.3, vp: .3, zc: 2.1, a: .11, f: .83, h: .25 }, { w: .9, vp: .36, zc: 1.9, a: .26, f: .39, h: .305 }, { w: 3.6, vp: .46, zc: 1.7, a: .15, f: .67, h: .265 }, { w: 1.7, vp: .4, zc: 1.4, a: .22, f: .46, h: .29 }];
 const TOR_L = [];
 function torLososi() {
   if (TOR_L.length) return;
   const dt = .02, tKon = S0[5] + 1;
   LOSOSIE.forEach(([x0, z0, op, vU, gl], k) => {
-    const tr = T(2, 7.6) + op, tPowrot = T(3, 4) + 1.2 * k, out = [];
+    const tr = T(2, 7.6) + op, Z = ZW_L[k], tPowrot = T(3, 3.2) + Z.w, out = [], buj = t => Z.a * (.65 * Math.sin(t * Z.f + 2.4 * k) + .35 * Math.sin(t * Z.f * 2.3 + 1.1 * k)), nurt = t => .07 * (1 + .9 * Math.sin(t * Z.f * .7 + 1.9 * k));
     let x = x0, z = z0, th = -Math.PI / 2, v = 0, om = 0; const kuX = (xk, zn) => Math.atan2(zn, Math.max(-.6, Math.min(.6, (xk - x) * .7)));   // th: kierunek w płaszczyźnie xz (atan2(dz, dx)); −π/2 = w górę rzeki
     for (let t = 0; t <= tKon; t += dt) {
       let cel, vc;
-      if (t < tr) { cel = -Math.PI / 2 + .25 * Math.sin(t * .6 + k); vc = 0; }                   // stoi pod prąd w basenie, lekko faluje
-      else if (t < tPowrot) { const zc = ZB0 + 3.5 + 1.2 * k; cel = z < zc ? kuX(z < ZB0 ? x0 : XL - .8 - .35 * k, 1) + .12 * Math.sin(t * .8 + k) : -Math.PI / 2; vc = z < zc ? vU : .08; }   // ucieka w dół (+z)
-      else { const zc = ZB0 + 1.2 + .6 * k; cel = z > zc ? kuX(XL - .5 - .3 * k, -1) + .1 * Math.sin(t * .5 + k) : -Math.PI / 2 + .1 * Math.sin(t * .5 + k); vc = z > zc ? .35 : .08; }                  // po kilku minutach wraca (skrót filmowy)
+      if (t < tr) { cel = -Math.PI / 2 + 1.2 * buj(t); vc = 0; }                   // stoi pod prąd w basenie, lekko faluje
+      else if (t < tPowrot) { const zc = ZB0 + 3.5 + 1.2 * k; cel = z < zc ? kuX(z < ZB0 ? x0 : XL - .8 - .35 * k, 1) + .6 * buj(t) : -Math.PI / 2 + buj(t); vc = z < zc ? vU : nurt(t); }   // ucieka w dół (+z)
+      else { const zc = ZB0 + Z.zc; cel = z > zc ? kuX(XL - .4 - .2 * k, -1) + .8 * buj(t) : -Math.PI / 2 + buj(t); vc = z > zc ? Z.vp * (1 + .25 * Math.sin(t * Z.f * 1.6 + k)) : nurt(t); }                  // po kilku minutach wraca (skrót filmowy)
       let d = cel - th; d = Math.atan2(Math.sin(d), Math.cos(d)); om += (Math.max(-2.6, Math.min(2.6, 4 * d)) - om) * Math.min(1, 9 * dt); th += om * dt;   // zwrot łukiem (ok. 150°/s)
       v += (vc - v) * Math.min(1, 2.2 * dt); x += Math.cos(th) * v * dt * (z < ZB0 ? .35 : 1); z += Math.sin(th) * v * dt;
       const wR = sm((z - ZB0 + .3) / 1.2); x = Math.max(XL - lerp(SZB / 2 - .25, 2.4, wR), Math.min(XL + lerp(SZB / 2 - .25, .3, wR), x));   // granice płynnie (bez skoku x na wejściu)
@@ -104,9 +106,12 @@ const LOS = (k, g) => { torLososi(); const { out, dt, gl } = TOR_L[k], i = Math.
   const x = lerp(a[0], b[0], f), z = lerp(a[1], b[1], f), th = a[2] + f * Math.atan2(Math.sin(b[2] - a[2]), Math.cos(b[2] - a[2]));
   // poziom w przepławce płynnie: przy progu ryba podnosi się do wyższego basenu (bez skoku y); za wejściem płynnie schodzi w nurt
   const fP = Math.max(0, (ZB0 - z) / LBA), iP = Math.min(NB - 1, Math.floor(fP)), yW = YW(iP) + .3 * sm((fP - iP - .8) / .2) * (iP < NB - 1 ? 1 : 0);
-  const yP = yW - Math.min(gl, Math.max(.1, yW - .1)), yR = Math.max(TEREN(x, z) + .25, -gl), y = lerp(yP, yR, sm((z - ZB0 + .2) / 1.4));   // w basenie nad poziomem rzeki (tafla rzeki zasłoniłaby rybę)
+  const yP = yW - Math.min(gl, Math.max(.1, yW - .1)), yR = Math.max(TEREN(x, z) + .25, -gl), y = lerp(yP, yR, sm((z - ZB0 + .2) / 1.4)) + .035 * Math.sin(g * ZW_L[k].f * 1.3 + 2.1 * k);   // w basenie nad poziomem rzeki (tafla rzeki zasłoniłaby rybę)
   return [x, y, z, th]; };
-const RYBA_5 = 4, RYBY_L = [];   // łosoś do zbliżenia głowy (sc. 5) – stoi w rzece przed przepławką
+// kleń do zbliżenia głowy (sc. 5, „nasza” ryba): wpływa z dołu rzeki przy „z naszych wód”, staje pod prąd i lekko faluje
+const KLEN5 = {}, P5 = [XL - 1.9, ZB0 + 4.1];
+const KLEN = g => { const t0 = T(4, 11.3), u = Math.max(0, g - t0), dr = 3.4 * Math.exp(-u / 1.15), th = q => -Math.PI / 2 + .1 * Math.sin(.55 * q) + .05 * Math.sin(1.27 * q + 1);
+  const x = P5[0] + .05 * Math.sin(.55 * g + .6), z = P5[1] + dr + .05 * Math.sin(.4 * g); return [x, Math.max(TEREN(x, z) + .32, -.62) + .015 * Math.sin(.9 * g), z, th(g)]; };
 
 // ---------- hook (sc. 1): przynęta z zapachem rąk wpada do wody, ryba podpływa i gwałtownie zawraca ----------
 const RZUT = 1.95, WPAD = 2.45, G1 = [LB[0] + 1.75, -.78, LB[1] + .75];
@@ -228,7 +233,7 @@ function kluczeJezioro() {
   ];
 }
 function kluczeRzeka() {
-  const glowa = (g, o, c) => { const [x0, y, z0, th] = LOS(RYBA_5, g), x = x0 + .25 * Math.cos(th), z = z0 + .25 * Math.sin(th); return [g, NAD([x + o[0], y + o[1], z + o[2]], .3), [x + c[0], y + c[1], z + c[2]]]; };
+  const glowa = (g, o, c) => { const [x0, y, z0] = KLEN(Math.max(g, T(5, .4))), x = x0, z = z0 - .25; return [g, NAD([x + o[0], y + o[1], z + o[2]], .3), [x + c[0], y + c[1], z + c[2]]]; };
   return [
     [T(2, 0), [XL - 6.6, 2.0, ZB0 + 5.8], [XL + .4, .7, ZB(2)]],            // 2: przepławka z daleka – „To łosoś”, badacz na kładce
     [T(2, 3.0), [XL - 5.0, 1.7, ZB0 + 3.4], [XL + .6, 1.0, ZB(2.5)]],         //   badacz wlewa wodę
@@ -238,10 +243,11 @@ function kluczeRzeka() {
     [T(3, 5), [XL - 2.6, -.75, ZB0 + 6.0], [XL - .5, -.62, ZB0 + 3.7]],          // 3: pod wodą – chmura zapachu rozlewa się w dół nurtu
     [T(3, D[2]), [XL - 2.4, -.75, ZB0 + 5.2], [XL - .5, -.62, ZB0 + 2.9]],
     [T(4, 6), [XL - 2.3, -.75, ZB0 + 4.6], [XL - .75, -.5, ZB0 + 2.4]],          // 4: łososie wracają pod przepławkę
-    [T(4, D[3]), ...glowa(T(4, D[3]), [-1.5, .15, .7], [.1, -.25, .1]).slice(1)],
-    glowa(T(5, 2.0), [-.85, .02, .05], [.0, -.16, 0]),                           // 5: zbliżenie głowy łososia – jamki nosowe
-    glowa(T(5, 8), [-.8, .0, .1], [.0, -.15, .1]),
-    glowa(T(5, D[4]), [-.88, .04, .16], [.0, -.16, .2]),
+    [T(4, 11), [XL - 2.5, -.72, ZB0 + 4.6], [XL - .75, -.52, ZB0 + 2.7]],
+    [T(4, D[3]), ...glowa(T(4, D[3]), [-1.5, .15, .7], [.1, -.14, .1]).slice(1)],
+    glowa(T(5, 2.0), [-.85, .02, .05], [.0, -.12, 0]),                           // 5: zbliżenie głowy łososia – jamki nosowe
+    glowa(T(5, 8), [-.8, .0, .1], [.0, -.11, .1]),
+    glowa(T(5, D[4]), [-.88, .04, .16], [.0, -.12, .2]),
     glowa(T(6, 4), [-1.25, .1, .7], [.1, -.24, .15]),                               // 6: odjazd – łososie w rzece
     glowa(T(6, D[5]), [-1.6, .15, 1.1], [.1, -.36, .15]),
   ];
@@ -387,9 +393,9 @@ function UJECIE_RZEKA(n) {
       const f = (g - (T_WLEW() + .35 + r[3] * 1.3)) / .25; if (f < 0 || f > 1) return null; return [BAD[0] - .75 + .05 * r[0], BAD[1] + 1.0 - 1.0 * f, ZW + .05 * r[2]]; }
     const p = torZapachu(s, r), u = s - DL_PRZ; return [...p, u > 0 ? Math.max(0, 1 - u / 9) * 1.2 : 1]; });
   // łososie
-  LOSOSIE.forEach((_, k) => { const r = postaw(losos3d(.28), ...LOS(k, S0[n - 1]).slice(0, 3)); r.userData.bezKolizji = true; RYBY_L[k] = r;
+  LOSOSIE.forEach((_, k) => { const r = postaw(losos3d(ZW_L[k].h), ...LOS(k, S0[n - 1]).slice(0, 3)); r.userData.bezKolizji = true;
     r.userData.ruch = g => { const [x, y, z, th] = LOS(k, g); return { x, y, z, patrzNa: [x + 3 * Math.cos(th), z + 3 * Math.sin(th)] }; }; });
-  if (n === 5) { const A = null; void A; }
+  { const r = postaw(klen3d(.26), ...KLEN(S0[n - 1]).slice(0, 3)); KLEN5.r = r; r.userData.ruch = g => { const [x, y, z, th] = KLEN(g); return { x, y, z, patrzNa: [x + 3 * Math.cos(th), z + 3 * Math.sin(th)] }; }; }
   // inne ryby rzeki (tło): kleń i ukleje w nurcie
   for (let i = 0; i < 5; i++) { const r = postaw(ukleja3d(.075), XL - 3, -.4, ZB0 + 6); r.userData.ruch = g => { const x = XL - 3.2 + .5 * Math.sin(.2 * g + i), z = ZB0 + 6.5 + 1.2 * Math.sin(.12 * g + i * .8); return { x, y: -.35 - .04 * (i % 3), z, patrzNa: [x + .3 * Math.cos(.2 * g + i), z - 3] }; }; }
   { const r = postaw(klen3d(.17), XL - 3.5, -1, ZB0 + 8); r.userData.ruch = g => { const x = XL - 3.8 + .4 * Math.sin(.1 * g), z = ZB0 + 8.5; return { x, y: Math.max(TEREN(x, z) + .3, -1.1), z, patrzNa: [x, z - 3] }; }; }
@@ -401,9 +407,9 @@ function UJECIE_RZEKA(n) {
 function naRybie(r, fx, fy) { const o = new THREE.Object3D(), A = r.userData.ryba.anat;
   const f = () => { r.updateMatrixWorld(true); o.position.copy(r.userData.wnetrze.localToWorld(V3(A.pysk[0] + fx * A.Lb, A.pysk[1] + fy * A.Lb, 0))); }; anim.push(f); return o; }
 function naNozdrzu(r) { const o = new THREE.Object3D(); anim.push(() => { r.updateMatrixWorld(true); const A = r.userData.ryba.anat.nozdrza, P = A.map(a => r.userData.wnetrze.localToWorld(V3(...a))); o.position.copy(P[0].distanceTo(camera.position) < P[1].distanceTo(camera.position) ? P[0] : P[1]); }); return o; }
-function jamki() {   // wskaźnik przypięty do głowy łososia (nozdrza tuż przed okiem, nad pyskiem)
-  const r = RYBY_L[RYBA_5], A = r.userData.ryba.anat;
-  void A; wskaz('jamka nosowa', 0, 0, 0, -60, -170, 'z', 2.2, 12.6); przypnij(naNozdrzu(r), [0, .012, 0]);
+function jamki() {   // wskaźnik przypięty do głowy klenia (nozdrza tuż przed okiem, nad pyskiem)
+  const r = KLEN5.r;
+  wskaz('jamka nosowa', 0, 0, 0, -60, -170, 'z', 2.2, 12.6); przypnij(naNozdrzu(r), [0, .012, 0]);
 }
 
 // ---------- napisy (bez emoji: własne ikony SVG z atlas3d/ikony) ----------
@@ -490,11 +496,11 @@ const SC = {
   4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1">Co tak<br><span>płoszy łososia?</span></h1>
       <div class="kafle2 trzy" style="top:1120px">
         <div class="zle" data-od="1.6">${I('dlon')}<span>Woda z rąk</span><b>silnie</b><small>w niej seryna z potu</small></div>
-        <div class="sred" data-od="5.3">${I('kropla')}<span>Seryna</span><b>słabiej</b><small>sama też płoszy</small></div>
+        <div class="sred" data-od="5.3">${I('kropla_wody')}<span>Seryna</span><b>słabiej</b><small>sama też płoszy</small></div>
         <div class="zle" data-od="8.5">${I('foka')}<span>Foka</span><b>też płoszy</b><small>i lew morski</small></div></div>
       <div class="uwaga" style="top:540px" data-od="13.9">a co z rybami z naszych wód?</div>
       ${zr('FRB Canada, Progress Reports 1955–56 · Idler, Fagerlund, Mayoh 1956, J. Gen. Physiol. 39: 889')}`; },
-  5: () => { UJECIE(5); jamki(); animNosa(); return `${NOS_SVG(940)}${zr('Fish anatomy · Olfaction (Wikipedia) · Kermen i in. 2013, Front. Neural Circuits 7: 62')}`; },
+  5: () => { UJECIE(5); jamki(); animNosa(); return `<div class="chip" style="top:250px" data-od=".6">na przykład kleń</div>${NOS_SVG(940)}${zr('Fish anatomy · Olfaction (Wikipedia) · Kermen i in. 2013, Front. Neural Circuits 7: 62')}`; },
   6: () => { UJECIE(6); return `<h1 style="top:250px" data-od="6.4">Zapach<br><span>jedzenia</span></h1>
       <div class="chip" style="top:250px" data-od="3.6" data-do="6.3">nos reaguje na alaninę (aminokwas)</div>
       <div class="kafle2 trzy" style="top:1130px">
@@ -535,7 +541,7 @@ const SC = {
         <div data-od="12.1"><span>Okoń</span><b>nic</b><small>bez zmiany zachowania</small></div></div>
       ${zr('Šmejkal i in. 2018, Ecology and Evolution 8: 4544–4551')}`; },
   12: () => { UJECIE(12); return `<div class="chip" style="top:250px" data-od=".5">PŁOĆ · KARP · OKOŃ?</div>
-      <div class="uwaga" style="top:360px" data-od="3.2">nie znaleźliśmy takiego badania</div>
+      <div class="uwaga" style="top:360px" data-od="3.2">nie znalazłem takiego badania</div>
       <div class="chip" style="top:1040px;left:230px" data-od="6.2">łososie:</div>
       <div class="kafle2 trzy" style="top:1130px">
         <div class="zle" data-od="7.5">${I('dlon')}<span>1. płukanie</span><b>płoszy</b><small>silna reakcja</small></div>

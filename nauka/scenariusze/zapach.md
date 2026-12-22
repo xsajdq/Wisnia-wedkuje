@@ -25,11 +25,11 @@ Film: `atlas3d/zapach_film.js` (do zbudowania po akceptacji tekstu). Lektor: `da
    Źródła: kasumyan2023, frb1956
 11. (drapieznik) Za to zapach drapieżnika niektóre nasze ryby potrafią rozpoznać. Gdy do wody trafiał zapach suma, płocie zbijały się w ciaśniejsze stado i częściej chowały w kryjówkach. Wzdręgi odwrotnie, korzystały z kryjówek rzadziej. A okonie? One nie zmieniły zachowania wcale.
    Źródła: smejkal2018
-12. (polskie) To czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znaleźliśmy. Wiemy tylko, co zauważono u łososi: każde kolejne płukanie tej samej dłoni płoszyło je słabiej.
+12. (polskie) To czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znalazłem. Wiadomo tylko, co zauważono u łososi: każde kolejne płukanie tej samej dłoni płoszyło je słabiej.
    Źródła: frb1956
 13. (rady) Co z tego wynika dla nas? Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. Nie zaszkodzi, a może pomóc.
    Źródła: frb1956 (wniosek – patrz niżej)
-14. (cta) Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzimy w następnym odcinku. Obserwuj, żeby go nie przegapić.
+14. (cta) Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzę w następnym odcinku. Obserwuj, żeby go nie przegapić.
 
 Ok. 492 słów → szacunkowo ok. 3 min (179 s w podglądzie). Po uwadze użytkownika „w kontekście ryb polskich dużo powiedz” sceny 6–12 są o naszych gatunkach: karaś, okoń, karp, sum, leszcz, lin, kleń, płoć, wzdręga. Pętla: hook „Twoje ręce pachną” ↔ CTA „zapach twoich rąk”. Zapowiedź: RN06.
 
@@ -92,5 +92,5 @@ Ok. 492 słów → szacunkowo ok. 3 min (179 s w podglądzie). Po uwadze użytko
 - Brett i MacKinnon 1954 (J. Fish. Res. Board Can. 11: 310–318) – pełnego tekstu nie udało się odczytać; szczegóły (łapy niedźwiedzia, inne ssaki) pominięte.
 - Seryna jako najczęstszy wolny aminokwas potu (Harker i Harding 2013) – źródła nie odczytano, w lektorze tylko „aminokwas z potu”.
 - Liczba kubków smakowych suma („175 tys.”) – liczby rozbieżne, dane o sumikach amerykańskich.
-- Reakcja karpia, płoci i okonia na zapach rąk – brak badań (mówimy wprost w sc. 12: „takiego badania nie znaleźliśmy”).
+- Reakcja karpia, płoci i okonia na zapach rąk – brak badań (mówię wprost w sc. 12: „takiego badania nie znalazłem”).
 - Chemiczny alarm (Schreckstoff) – osobny odcinek (RN13).
