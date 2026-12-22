@@ -1282,7 +1282,7 @@ window.zdarzeniaAudio = () => {
     if (el.querySelector('[data-licz]')) z.push({ t: t + .05, typ: 'licznik' });
   }
   for (const k of karty) if (k.userData.wejscie) z.push({ t: k.userData.wejscie[0] + .3, typ: 'plusk' });
-  for (const d of dzwieki) z.push({ ...d, t: d.t + T0 - (REAL ? GOFF : 0) });   // ujęcie ciągłe: dźwięki akcji (np. atak) zapisane w czasie ruchu → czas sceny
+  for (const d of dzwieki) z.push({ ...d, t: REAL ? naProjekt(d.t - GOFF) : d.t + T0 });   // REAL: czas akcji jest już rzeczywisty (niżej naRzecz go odtwarza)   // ujęcie ciągłe: dźwięki akcji (np. atak) zapisane w czasie ruchu → czas sceny
   // pop przy wejściu napisów: kilka napisów w krótkim odstępie = jeden pop (seria popów brzmiała jak bulgotanie)
   z.sort((a, b) => a.t - b.t); let ostPop = -9; const z2 = z.filter(e => { if (e.typ !== 'pop') return true; if (e.t - ostPop < .35) return false; ostPop = e.t; return true; });
   return z2.map(e => ({ ...e, t: naRzecz(e.t) }));

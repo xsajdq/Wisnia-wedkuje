@@ -38,7 +38,7 @@ for (const f of pliki) { const d = path.join(OUT, f); fs.mkdirSync(path.dirname(
 
 // 3. lektor (mp3, mniejszy niż wav)
 let audio = null; const L = opt('--lektor');
-if (L) { execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.resolve(ROOT, L), '-c:a', 'libmp3lame', '-b:a', '96k', path.join(OUT, 'lektor.mp3')]); audio = 'lektor.mp3'; pliki.add('lektor.mp3'); }
+if (L) { execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.resolve(ROOT, L), '-af', 'loudnorm=I=-15:TP=-1.5:LRA=7', '-ar', '48000', '-c:a', 'libmp3lame', '-b:a', '96k', path.join(OUT, 'lektor.mp3')]); audio = 'lektor.mp3'; pliki.add('lektor.mp3'); }
 
 // 3b. przed nagraniem lektora (--tekst data/nauka/<g>.json): szacowane napisy lektora w podglądzie – poprawki scenariusza bez kredytów ElevenLabs.
 //     Tempo dopasowane do lektora RN02–RN04 (×1,1): słowo = 0,04 s + 0,115 s na sylabę (samogłoskę), +0,35 s po zdaniu, +0,1 s po przecinku;
