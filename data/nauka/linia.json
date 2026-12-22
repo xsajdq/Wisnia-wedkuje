@@ -1,0 +1,124 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 9,
+ "tytul": "Jak ryba trafia w przynętę po ciemku?",
+ "zrodla": {
+  "pohlmann2001": "Pohlmann, Grasso i Breithaupt 2001, PNAS 98: 7371 „Tracking wakes: the nocturnal predatory strategy of piscivorous catfish” (sum europejski)",
+  "pohlmann2004": "Pohlmann, Atema i Breithaupt 2004, J. Exp. Biol. 207: 2971 „The importance of the lateral line in nocturnal predation of piscivorous catfish”",
+  "webb2023": "Webb 2023, J. Acoust. Soc. Am. „Structural and functional evolution of the mechanosensory lateral line system of fishes” (kanaliki, łuski z rurką, 0–200 Hz)",
+  "pnas2026": "PNAS 2026 „Functional significance of morphological variation in the mechanosensory lateral line system” (galaretka – kopułka – i jej wyginanie)",
+  "beckmann2010": "Beckmann, Erős, Schmitz i Bleckmann 2010, Int. Rev. Hydrobiol. 95: 273 (12 gatunków europejskich)",
+  "new2001": "New, Fewkes i Khan 2001, J. Exp. Biol. 204: 1207 (szczupak amerykański, muskellunge)",
+  "pitcher1976": "Pitcher, Partridge i Wardle 1976, Science 194: 963 „A blind fish can school” (czarniaki)",
+  "schwalbe2016": "Schwalbe i Webb 2016, J. Exp. Biol. 219: 1050 (zasięg: kilka długości ciała)"
+ },
+ "linki": {
+  "pohlmann2001": "https://doi.org/10.1073/pnas.121026298",
+  "pohlmann2004": "https://doi.org/10.1242/jeb.01129",
+  "webb2023": "https://doi.org/10.1121/10.0022565",
+  "pnas2026": "https://doi.org/10.1073/pnas.2508669123",
+  "beckmann2010": "https://doi.org/10.1002/iroh.200911185",
+  "new2001": "https://doi.org/10.1242/jeb.204.6.1207",
+  "pitcher1976": "https://doi.org/10.1126/science.982056",
+  "schwalbe2016": "https://doi.org/10.1242/jeb.136150"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Ciemność nikogo przed nią nie ukryje. Ta ryba płynie za zdobyczą po śladzie w wodzie. Nawet sprzed dziesięciu sekund.",
+   "zrodla": [
+    "pohlmann2001"
+   ],
+   "nazwa": "Hook: ślad w ciemności"
+  },
+  {
+   "typ": "sum",
+   "lektor": "To sum. Oczy ma malutkie, a poluje głównie nocą. Naukowcy wpuścili więc suma i małe rybki do wody bez światła. I patrzyli, jak je znajdzie.",
+   "zrodla": [
+    "pohlmann2001"
+   ],
+   "nazwa": "To sum"
+  },
+  {
+   "typ": "slad",
+   "lektor": "Wcale nie szukał na oślep. Każda płynąca ryba zostawia za sobą smugę zawirowań. Sum trafiał na tę smugę i płynął po niej, zakręt w zakręt, aż do ogona ofiary. Nawet pięćdziesiąt pięć długości małej rybki.",
+   "zrodla": [
+    "pohlmann2001"
+   ],
+   "nazwa": "Zakręt w zakręt"
+  },
+  {
+   "typ": "linia",
+   "lektor": "Tylko czym on to czuje? Linią boczną. U klenia widać ją gołym okiem, to ten rząd kreseczek na boku. W każdej takiej łusce jest rurka. Razem tworzą kanalik, który biegnie przez całą rybę.",
+   "zrodla": [
+    "webb2023"
+   ],
+   "nazwa": "Linia boczna"
+  },
+  {
+   "typ": "czujnik",
+   "lektor": "A w kanaliku siedzą czujniki. Każdy to kępka komórek z włoskami, przykryta miękką galaretką. Kiedy woda drgnie, galaretka się wygina, a włoski razem z nią. I sygnał leci do mózgu.",
+   "zrodla": [
+    "webb2023",
+    "pnas2026"
+   ],
+   "nazwa": "Czujnik z galaretki"
+  },
+  {
+   "typ": "skora",
+   "lektor": "Zresztą to nie wszystko, bo część czujników siedzi wprost na skórze. Policzono je u dwunastu europejskich ryb. Wśród nich były płoć, lin, kleń i brzana. Rekordzistka, certa, ma ich ponad dwieście na każdy centymetr ciała.",
+   "zrodla": [
+    "beckmann2010"
+   ],
+   "nazwa": "Czujniki na skórze"
+  },
+  {
+   "typ": "dowod",
+   "lektor": "No dobrze, a skąd wiadomo, że sum nie idzie za smakiem? Sprawdzono to. Sumy bez działającej linii bocznej atakowały dużo rzadziej i dużo później. A te bez smaku na skórze dalej płynęły po śladzie.",
+   "zrodla": [
+    "pohlmann2004"
+   ],
+   "nazwa": "Dowód"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "A szczupak? Jego amerykański kuzyn bez wzroku już się nie podkradał. Ale kiedy rybka podpłynęła blisko, i tak atakował. Czyli z daleka prowadzą go oczy, a z bliska pomaga linia boczna.",
+   "zrodla": [
+    "new2001"
+   ],
+   "nazwa": "A szczupak"
+  },
+  {
+   "typ": "lawica",
+   "lektor": "Ten sam zmysł przydaje się też ofiarom. W doświadczeniu morska ryba z zasłoniętymi oczami dalej płynęła razem z ławicą. A gdy przecięto jej linię boczną, gubiła stado.",
+   "zrodla": [
+    "pitcher1976"
+   ],
+   "nazwa": "Ławica"
+  },
+  {
+   "typ": "zasieg",
+   "lektor": "Brzmi jak supermoc, ale ten radar ma krótki zasięg. Zwykle to kilka długości ciała ryby. I odbiera tylko wolne drgania, do około dwustu na sekundę. Resztę robią uszy, nos i oczy.",
+   "zrodla": [
+    "schwalbe2016",
+    "webb2023"
+   ],
+   "nazwa": "Radar na krótki dystans"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? Nocą i w mętnej wodzie weź przynętę, która mocno miesza wodę, na przykład obrotówkę. Prowadź ją równo, żeby ryba nadążyła za śladem. I obławiaj wodę gęsto, bo radar nie sięga daleko. To mój wniosek, badania na przynętach nie znalazłem.",
+   "zrodla": [
+    "pohlmann2001",
+    "schwalbe2016"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A kiedy drapieżnik jest już blisko, zostaje ostatni ruch. Jak szybki jest atak szczupaka? W następnym odcinku zwolnię czas i to zobaczysz. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
