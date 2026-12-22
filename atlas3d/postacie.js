@@ -1621,6 +1621,11 @@ Object.assign(GATUNKI_KARP, {
     pysk: 'koncowy', pyskDl: .115, szer: .46, luska: 4.6, luskiN: 120, luskiT: 55, luskaA: .7, grzbiet: '#3a5144', bok: '#c23a40', brzuch: '#a08a84', polysk: 'rgba(255,200,200,.18)',
     teczowka: '#c9b27a', pletwy: ['#4a4a3c', '#6a5a4a'], czerwone: ['#7a3a34', '#5a3a30'], kolPiers: ['#8a5a4a', '#6a4a3c'], kolOgon: ['#3c4434', '#5a4e40', '#2c3a2c'], linia: .5, glowa: .765,
     grzbietowa: [.46, .59, .13], odbytowa: [.14, .24, .1], brzuszne: .5, piersiowa: .76, oko: [.905, .36, .021], ogon: 'pstrag', ogonWys: .32, ogonDl: .2, tluszczowa: .107, wzor: 'losos' },
+  // miętus (Lota lota): walec z przodu, bocznie ścieśniony ogon, szeroka płaska głowa; proporcje z 4 zdjęć (assets/ryby/mietus_*.png) i opisu gatunku
+  mietus: { dlWys: 3.3, szer: .5, szerU: [[0, .36], [.25, .55], [.5, .82], [.72, 1.02], [.84, 1.24], [.93, 1.4], [1, 1.35]], glowa: .8, tepy: 1, nG: 2.3, obrysZ: 'mietus_lod+mietus_muzeum+mietus_skrzynka (ryby lekko wygięte: proporcje, nie kontur)',
+    obrys: [[.024, .028, .033, .038, .043, .048, .053, .058, .062, .066, .069, .072, .074, .075, .075, .073, .069, .062, .051, .043, .031, .019, .004], [-.024, -.029, -.035, -.042, -.049, -.056, -.062, -.067, -.071, -.074, -.076, -.077, -.077, -.076, -.074, -.071, -.066, -.059, -.05, -.043, -.032, -.022, -.007]],
+    pysk: 'szeroki', luska: 0, grzbiet: '#4a3a1c', bok: '#8a6a30', brzuch: '#e6d8b4', polysk: 'rgba(255,255,255,.12)', teczowka: '#c8b070', pletwy: ['#5a4622', '#3c2f18'], czerwone: ['#7a6030', '#4a3a1e'], kolPiers: ['#8a6c36', '#5a4524'], kolOgon: ['#6a5228', '#46361c', '#382b16'],
+    linia: .5, grzbietowa: [.02, .53, .05], odbytowa: [.02, .5, .045], brzuszne: .82, piersiowa: .77, ogon: 'okragly', oko: [.915, .27, .0145], wzor: 'mietus', kolWasy: '#a88a50', wasy: [[.962, 1, .05, .0036, 1.75, .5, 0]] },
   sum: { dlWys: 3.4, szer: .5, glowaSzer: .75, pletwyZ: { T: [[-0.0067,0.0533],[-0.0184,0.0517],[-0.0302,0.05],[-0.042,0.0483],[-0.0544,0.0483],[-0.0662,0.0467],[-0.078,0.0483],[-0.0898,0.0467],[-0.1015,0.045],[-0.1126,0.0417],[-0.1226,0.0357],[-0.1283,0.0256],[-0.1317,0.0146],[-0.135,0.0035],[-0.1367,-0.0083],[-0.1333,-0.0194],[-0.1283,-0.0298],[-0.1182,-0.0351],[-0.1065,-0.0365],[-0.0957,-0.0324],[-0.0842,-0.03],[-0.0725,-0.0317],[-0.061,-0.034],[-0.0503,-0.0383],[-0.0394,-0.0422],[-0.0292,-0.0475],[-0.0184,-0.0516],[-0.0067,-0.0533]] },
     obrysZ: '064+106+117+132+sum_kamienie+sum_trawa+sum_trawa_ciemny+sum_zwir+sum_przyneta', obrys: [[0.049,0.059,0.067,0.076,0.085,0.093,0.101,0.107,0.112,0.115,0.118,0.119,0.119,0.118,0.115,0.11,0.102,0.087,0.076,0.067,0.052,0.034,0.007], [-0.049,-0.059,-0.063,-0.066,-0.068,-0.068,-0.065,-0.061,-0.056,-0.053,-0.053,-0.057,-0.063,-0.07,-0.075,-0.076,-0.069,-0.061,-0.056,-0.049,-0.037,-0.024,-0.007]],
     pysk: 'szeroki', luska: 0, grzbiet: '#26281f', bok: '#56563f', brzuch: '#d6d1bb', polysk: 'rgba(255,255,255,0)', teczowka: '#b8a870',
@@ -1841,12 +1846,17 @@ function teksturaRysunkowa(c, przekroj, gat) {
   if (wz === 'sandacz') { g.filter = `blur(${5 * K}px)`; for (let i = 0; i < 9; i++) pas(.075 + i * .072, .07 + i * .072 + .006 * Math.sin(i * 2.1), .013 + .004 * Math.sin(i * 2.3), .52 + .07 * Math.sin(i * 1.7), .55); g.filter = 'none'; }
   if (wz === 'szczupak') for (let r = 0, v = .13; v < .62; v += .068, r++) for (let u = .02 + (r % 2) * .02; u < gl - .015; u += .04) { const m = (v < .2 ? .7 : 1) * (.85 + .3 * los()) * (.75 + .25 * Math.min(1, u / .3)), a = 34 * K * m, b = 15 * K * m;   // jasne, owalne plamki w rzędach
     g.fillStyle = `rgba(238,230,150,${.92 - .35 * Math.max(0, v - .42) / .2})`; g.beginPath(); g.ellipse(X(u + (los() - .5) * .008), Y(v + (los() - .5) * .012), a, b, (los() - .5) * .3, 0, 7); g.fill(); }
+  if (wz === 'mietus') {   // marmurek: ciemne, nieregularne plamy i jasne żyłki na grzbiecie i bokach, gęściej u góry (głowa też)
+    for (let i = 0; i < 330; i++) { const v = .03 + .62 * Math.pow(los(), .85), u = los() * .93, n = 3 + Math.floor(los() * 3), a = (.62 - .55 * Math.max(0, v - .34) / .3) * (.75 + .25 * los()); g.fillStyle = `rgba(48,34,14,${Math.max(.1, a)})`; let x = X(u), y = Y(v), k = los() * 6; g.beginPath();
+      for (let j = 0; j < n; j++) { const rx = (20 + 30 * los()) * K, ry = (10 + 15 * los()) * K; g.moveTo(x + rx, y); g.ellipse(x, y, rx, ry, k, 0, 7); x += Math.cos(k) * rx * 1.15; y += Math.sin(k) * ry * 1.3; k += (los() - .5) * 1.8; } g.fill(); }
+    g.lineCap = 'round'; for (let i = 0; i < 90; i++) { let x = X(los() * .8), y = Y(.06 + .46 * los()), k = los() * 6; g.strokeStyle = 'rgba(232,204,130,.42)'; g.lineWidth = (4 + 4 * los()) * K; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 3; j++) { k += (los() - .5) * 2; x += Math.cos(k) * 26 * K; y += Math.sin(k) * 20 * K; g.lineTo(x, y); } g.stroke(); } g.lineCap = 'butt'; }
   if (c.liniaQ !== null && wz !== 'szczupak') { g.setLineDash([20 * K, 15 * K]); g.strokeStyle = 'rgba(30,40,45,.45)'; g.lineWidth = 5 * K; const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(PQ(.012 + t * (gl - .03), .03 + (c.liniaQ ?? -.14) * Math.sin(Math.PI * t) + (c.liniaG ?? .3) * Math.pow(t, 3.2))); } kreska(pts); g.stroke(); g.setLineDash([]); }
   const kO = (c.kolOgon || [c.barwy[3][1]])[0]; g.fillStyle = lg(g, 0, 0, X(.12), 0, [0, .35, .6, 1].map((t, i) => [t, `rgba(${kolRGB(kO).join(',')},${[.68, .6, .22, 0][i]})`])); g.fillRect(0, 0, X(.12), H);   // trzon przechodzi w barwę ogona
   // głowa: bez łusek, delikatnie cieplejsza; jedna wyraźna linia pokrywy i jedna lekka przedpokrywy
   const OP = [[.13, .86], [.045, .55], [.0, .15], [.005, -.25], [.06, -.62], [.17, -.92]].map(([s, q]) => PQ(sG(s), q));
   g.save(); kreska(OP); g.lineTo(OP[5][0] + 20 * K, H); g.lineTo(W, H); g.lineTo(W, 0); g.lineTo(OP[0][0], 0); g.closePath(); g.clip(); g.fillStyle = lg(g, 0, 0, 0, H, c.barwy.map(([v, k]) => [v, mieszKol(k, c.glowaTon || c.barwy[Math.min(3, c.barwy.length - 1)][1], .16)])); g.fillRect(0, 0, W, H);
   g.fillStyle = lg(g, 0, Y(.3), 0, Y(.66), [[0, 'rgba(255,255,255,0)'], [.5, 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, Y(.3), W, Y(.36));
+  if (wz === 'mietus') for (let i = 0; i < 46; i++) { g.fillStyle = `rgba(48,34,14,${.25 + .3 * los()})`; g.beginPath(); g.ellipse(...PQ(sG(.05 + .85 * los()), .15 + .8 * los()), (8 + 14 * los()) * K, (6 + 8 * los()) * K, los() * 3, 0, 7); g.fill(); }
   if (wz === 'szczupak') for (const [s, q, d] of [[.1, .1, 30], [.17, -.18, 34], [.27, .22, 28], [.3, -.12, 30], [.4, .05, 24]]) { g.fillStyle = 'rgba(238,230,150,.7)'; g.beginPath(); g.ellipse(...PQ(sG(s), q), d * K, 8 * K, -.1, 0, 7); g.fill(); }
   g.restore(); g.lineCap = 'round'; const lin = (P, kol, w) => { kreska(P.map(([s, q]) => PQ(sG(s), q))); g.strokeStyle = kol; g.lineWidth = w * K; g.stroke(); };
   kreska(OP); g.strokeStyle = INK; g.lineWidth = 11 * K; g.stroke();
@@ -1874,6 +1884,13 @@ const RYBY_V3 = {   // żywe kolory z dawnych modeli; oko o ok. 1/5 większe ni�
     kolGrzb: ['#93903e', '#c08a3c'], czerwone: ['#eab050', '#d88a38'], kolPiers: ['#f6c060', '#e09a40'], kolOgon: ['#8f9240', '#b48c3c', '#c4783a'],
     G: [[.29, 0], [.262, .045], [.225, .088], [.185, .112], [.15, .108], [.128, .075], [.12, .035], [.13, 0]], O: [[.262, 0], [.238, .04], [.205, .076], [.168, .096], [.138, .09], [.12, .058], [.114, .025], [.125, 0]], B: [[.475, 0], [.452, .032], [.415, .056], [.382, .054], [.378, .03], [.4, .01], [.43, 0]],
     P: { L: .1, kat: .5, sz: 1.3, q: -.72 }, T: [[-.0067, .03], [-.055, .062], [-.115, .104], [-.17, .132], [-.198, .128], [-.182, .08], [-.145, .032], [-.128, 0], [-.145, -.032], [-.182, -.08], [-.198, -.128], [-.17, -.132], [-.115, -.104], [-.055, -.062], [-.0067, -.03]] },
+  mietus: { v2: true, wachlarz: true, barwy: [[0, '#3f3419'], [.16, '#53441d'], [.36, '#7c6228'], [.56, '#a08036'], [.7, '#c0a255'], [.84, '#e2d09c'], [1, '#f0e6c8']], glowaTon: '#8a6a2c', oko: [.912, .27, .0165], teczowka: '#e8cc7a', liniaQ: .16, liniaG: .12, polysk: 'rgba(255,240,200,.16)', ogonZlacz: .03, cetkiPl: 34,
+    kolGrzb: ['#7a5e2a', '#4e3c1c'], czerwone: ['#b08c48', '#6e5526'], kolPiers: ['#b08a42', '#6e5426'], kolOgon: ['#6e5626', '#5a4620', '#46361a'],
+    G1: [[.655, 0], [.645, .024], [.628, .037], [.606, .039], [.588, .03], [.58, .014], [.583, 0]],
+    G: [[.565, 0], [.552, .022], [.53, .034], [.48, .04], [.42, .043], [.34, .045], [.26, .046], [.18, .046], [.11, .045], [.05, .043], [.018, .037], [.004, .022], [.012, 0]],
+    O: [[.5, 0], [.485, .02], [.46, .031], [.4, .036], [.32, .038], [.24, .039], [.16, .039], [.09, .038], [.04, .035], [.016, .028], [.006, .014], [.014, 0]],
+    B: [[.845, 0], [.828, .02], [.79, .045], [.752, .064], [.742, .06], [.765, .036], [.8, .012], [.822, 0]], P: { L: .115, kat: .38, sz: 1.35, q: -.35 },
+    T: [[-.0067, .024], [-.03, .037], [-.06, .046], [-.092, .046], [-.12, .036], [-.138, .018], [-.143, 0], [-.138, -.018], [-.12, -.036], [-.092, -.046], [-.06, -.046], [-.03, -.037], [-.0067, -.024]] },
   sandacz: { v2: true, wachlarz: true, barwy: [[0, '#3f5a4a'], [.16, '#5f7c66'], [.36, '#a8b8a0'], [.52, '#dde2d0'], [.7, '#f4f4ea'], [1, '#fdfdf8']], kolPas: '38,56,44', oko: [.9, .318, .0265], teczowka: '#f2f0d8', luskiN: 88, luskiT: 30, luskaR: .55, liniaQ: .2, liniaG: .12, pysk: 'koncowy', pyskDl: .1, polysk: 'rgba(255,255,255,.25)', nasadaOg: undefined, kolGrzb: ['#a8b6a4', '#d2dac8'], pletwy: ['#c4cdbc', '#a8b4a0'], kolOgon: ['#a8b6a2', '#c8d0bc', '#b4c0aa'], czerwone: ['#fff0cc', '#ecdcae'], kolPiers: ['#ffeec4', '#eed8a4'] },
 };
 for (const [gat, d] of Object.entries(RYBY_V3)) {
@@ -2009,7 +2026,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
   const zapieczone = [];
   const zPola = (P, kol, typ) => { const [m, uc, vc] = pletwaZ(P, kol, typ); m.position.set(x0 + uc * Lb, vc * Lb, 0); grupa.add(m);
     m.updateMatrix(); m.geometry.applyMatrix4(m.matrix); m.position.set(0, 0, 0); m.userData.b0 = m.geometry.attributes.position.array.slice(); zapieczone.push(m); };
-  if (PZ.G1) {   // pierwsza grzbietowa kolczasta (sandacz): kolce wystają ponad błonę, błona wcięta między kolcami, rzędy ciemnych plamek
+  if (PZ.G1 && !c.kolce) zPola(PZ.G1, c.kolGrzb, 'G'); else if (PZ.G1) {   // pierwsza grzbietowa kolczasta (sandacz): kolce wystają ponad błonę, błona wcięta między kolcami, rzędy ciemnych plamek
     const P = PZ.G1, us = P.map(q => q[0]), vs = P.map(q => q[1]), u0 = Math.min(...us) - .012, u1 = Math.max(...us) + .012, v1 = Math.max(...vs) + .014, v0 = Math.min(...vs) - .035, w = (u1 - u0) * 1000, h = (v1 - v0) * 1000, X = q => [(q[0] - u0) * 1000, (v1 - q[1]) * 1000];
     const B = P.map(X), dl = [0]; for (let i = 1; i < B.length; i++) dl.push(dl[i - 1] + Math.hypot(B[i][0] - B[i - 1][0], B[i][1] - B[i - 1][1]));
     const na = f => { const L = f * dl[dl.length - 1]; let j = 1; while (j < dl.length - 1 && dl[j] < L) j++; const t = (L - dl[j - 1]) / (dl[j] - dl[j - 1]); return [B[j - 1][0] + (B[j][0] - B[j - 1][0]) * t, B[j - 1][1] + (B[j][1] - B[j - 1][1]) * t]; };
@@ -2115,5 +2132,5 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);
 export const stworzUkleje3D = o => stworzKarpiowata3D('ukleja', o);
 // kolejne gatunki: stworzRybe3D('leszcz' | 'karp' | 'lin' | 'karas' | 'klen' | 'wzdrega' | 'bolen' | 'brzana' | 'pstrag' | 'sum', { wys })
-export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak'];
+export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus'];
 export const stworzRybe3D = (gat, o) => stworzKarpiowata3D(gat, o);

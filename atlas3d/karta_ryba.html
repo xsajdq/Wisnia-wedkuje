@@ -22,7 +22,7 @@
 import * as THREE from 'three';
 import { stworzRybe3D, stworzSandacza3D, stworzOkonia3D, stworzSzczupaka } from './postacie.js';
 const NAZWY = { leszcz: ['Leszcz', 'Abramis brama'], karp: ['Karp', 'Cyprinus carpio'], lin: ['Lin', 'Tinca tinca'], karas: ['Karaś pospolity', 'Carassius carassius'], klen: ['Kleń', 'Squalius cephalus'],
-  wzdrega: ['Wzdręga', 'Scardinius erythrophthalmus'], bolen: ['Boleń', 'Leuciscus aspius'], brzana: ['Brzana', 'Barbus barbus'], pstrag: ['Pstrąg potokowy', 'Salmo trutta'], sum: ['Sum', 'Silurus glanis'], ploc: ['Płoć', 'Rutilus rutilus'], ukleja: ['Ukleja', 'Alburnus alburnus'], sandacz: ['Sandacz', 'Sander lucioperca'], szczupak: ['Szczupak', 'Esox lucius'], okon: ['Okoń', 'Perca fluviatilis'], losos: ['Łosoś coho', 'Oncorhynchus kisutch'] };
+  wzdrega: ['Wzdręga', 'Scardinius erythrophthalmus'], bolen: ['Boleń', 'Leuciscus aspius'], brzana: ['Brzana', 'Barbus barbus'], pstrag: ['Pstrąg potokowy', 'Salmo trutta'], sum: ['Sum', 'Silurus glanis'], mietus: ['Miętus', 'Lota lota'], ploc: ['Płoć', 'Rutilus rutilus'], ukleja: ['Ukleja', 'Alburnus alburnus'], sandacz: ['Sandacz', 'Sander lucioperca'], szczupak: ['Szczupak', 'Esox lucius'], okon: ['Okoń', 'Perca fluviatilis'], losos: ['Łosoś coho', 'Oncorhynchus kisutch'] };
 window.losuj = () => .3;   // stała faza ruchu: karty dwóch wersji modelu można porównać piksel w piksel
 const gat = new URLSearchParams(location.search).get('gat') || 'leszcz';
 document.getElementById('h').innerHTML = `${NAZWY[gat][0]} <small>${NAZWY[gat][1]}</small>`;

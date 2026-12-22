@@ -1,0 +1,128 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 8,
+ "tytul": "Która ryba ma gody pod lodem?",
+ "zrodla": {
+  "cott2014": "Cott i in. 2014, J. Great Lakes Res. „Song of the burbot: under-ice acoustic signaling by a freshwater gadoid fish”",
+  "grabowski2019": "Grabowski, Young i Cott 2019, Freshwater Biology „Looking for love under the ice: using passive acoustics to detect burbot spawning activity”",
+  "soundscape2015": "Martin i Cott 2015, J. Great Lakes Res. 42: 248 „The under-ice soundscape in Great Slave Lake” (głosy godowe miętusów od końca stycznia)",
+  "robinson2023": "Robinson i in. 2023, N. Am. J. Fish. Manage. 44: 492 „Quantifying seasonal variations in space use within the home range of burbot” (32 ryby, Minnesota)",
+  "odra2011": "Nagel, Hölker i Wolter 2011, J. Appl. Ichthyol. 27: 1236 (dolna Odra, 1683 miętusy, V–X 2003)",
+  "hofmann2002": "Hofmann i Fischer 2002, Trans. Am. Fish. Soc. 131: 1164 (preferowana temperatura: 11,4 °C u ryb 10–20 cm, 14,2 °C u ryb 20–30 cm)",
+  "ikra2026": "„Temperature determines early-life success of burbot Lota lota eggs”, Journal of Fish Biology 2026 (2, 4, 6, 8, 10 °C)",
+  "fishbase": "FishBase: Lota lota (kula tarłowa: do 20 ryb, ok. 60 cm średnicy)",
+  "wiki": "Wikipedia (en): Burbot",
+  "rozp2023": "Rozporządzenie MRiRW, Dz.U. 2023 poz. 1373"
+ },
+ "linki": {
+  "cott2014": "https://doi.org/10.1016/j.jglr.2014.02.017",
+  "grabowski2019": "https://doi.org/10.1111/fwb.13314",
+  "soundscape2015": "https://doi.org/10.1016/j.jglr.2015.09.012",
+  "robinson2023": "https://doi.org/10.1002/nafm.10980",
+  "odra2011": "https://doi.org/10.1111/j.1439-0426.2011.01797.x",
+  "hofmann2002": "https://doi.org/10.1577/1548-8659(2002)131<1164:TPACTL>2.0.CO;2",
+  "ikra2026": "https://doi.org/10.1111/jfb.70508",
+  "fishbase": "https://www.fishbase.se/summary/Lota-lota",
+  "wiki": "https://en.wikipedia.org/wiki/Burbot"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie każda ryba zimą zwalnia. Ta właśnie teraz ma gody. Po ciemku, pod lodem, nawet dwadzieścia ryb w jednej kuli.",
+   "zrodla": [
+    "fishbase",
+    "wiki"
+   ],
+   "nazwa": "Hook: gody pod lodem"
+  },
+  {
+   "typ": "mietus",
+   "lektor": "To miętus, krewny dorsza. Jedyna ryba z rzędu dorszokształtnych, która mieszka w słodkiej wodzie. Poznasz go po jednym wąsie na środku brody. Tylko co on robi zimą, kiedy inne ryby zwalniają?",
+   "zrodla": [
+    "wiki"
+   ],
+   "nazwa": "To miętus"
+  },
+  {
+   "typ": "ruch",
+   "lektor": "Rusza w drogę. W jednym z jezior w Minnesocie trzydzieści dwa miętusy dostały nadajniki. Kiedy jezioro zamarzło, zaczęły krążyć po coraz większym terenie. Największy miały w połowie marca, a w kwietniu już najmniejszy.",
+   "zrodla": [
+    "robinson2023"
+   ],
+   "nazwa": "Zimą rusza w drogę"
+  },
+  {
+   "typ": "odra",
+   "lektor": "I przy okazji nieźle je. W dolnej Odrze zbadano prawie tysiąc siedemset miętusów, od maja do października. Im cieplejsza woda, tym pustsze miały żołądki. A najpełniejsze były w październiku, gdy woda miała niecałe pięć stopni.",
+   "zrodla": [
+    "odra2011"
+   ],
+   "nazwa": "Pełny żołądek w dolnej Odrze"
+  },
+  {
+   "typ": "lato",
+   "lektor": "To co z latem? Latem miętus zaciska pasa. W ciepłej Odrze jadł dużo mniej i zużywał zapasy z wątroby. Dopiero gdy woda stygła, wątroba znowu rosła. Czyli odwrotnie niż karaś, który odkłada na zimę.",
+   "zrodla": [
+    "odra2011"
+   ],
+   "nazwa": "Lato na zapasach"
+  },
+  {
+   "typ": "temperatura",
+   "lektor": "Czy to znaczy, że miętus kocha lodowatą wodę? Nie do końca. W laboratorium młode miętusy same wybierały wodę, która miała od jedenastu do czternastu stopni. Zimno mu po prostu mniej przeszkadza niż innym.",
+   "zrodla": [
+    "hofmann2002"
+   ],
+   "nazwa": "Czy lubi lodowatą wodę"
+  },
+  {
+   "typ": "ikra",
+   "lektor": "Ale jego ikra to już inna sprawa. W doświadczeniu najwięcej larw wykluło się w czterech i sześciu stopniach. W ośmiu i dziesięciu było dużo gorzej. W dwóch zresztą też. Dlatego na gody zima jest w sam raz.",
+   "zrodla": [
+    "ikra2026"
+   ],
+   "nazwa": "Ikra potrzebuje chłodu"
+  },
+  {
+   "typ": "glos",
+   "lektor": "Tylko jak tu znaleźć partnera po ciemku? Może po głosie. Miętus ma przy pęcherzu pławnym mięśnie, którymi bębni. Pod lodem nagrano jego wolne stuknięcia i szybkie brzęczenie. Do czego dokładnie służą, jeszcze nie wiadomo na pewno.",
+   "zrodla": [
+    "cott2014",
+    "grabowski2019"
+   ],
+   "nazwa": "Głos pod lodem"
+  },
+  {
+   "typ": "kula",
+   "lektor": "A kiedy już się znajdą, robi się tłok. Nawet dwadzieścia miętusów splata się w kulę, która toczy się po dnie. Jedna samica potrafi złożyć ponad trzy miliony ziaren ikry.",
+   "zrodla": [
+    "fishbase",
+    "wiki"
+   ],
+   "nazwa": "Kula na dnie"
+  },
+  {
+   "typ": "przepisy",
+   "lektor": "I właśnie wtedy mamy dać mu spokój. Od pierwszego grudnia do końca lutego miętus ma okres ochronny. Wyjątek to dolna Odra, od ujścia Warty. Wymiar to dwadzieścia pięć centymetrów, a tam trzydzieści. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "rozp2023"
+   ],
+   "nazwa": "Okres ochronny"
+  },
+  {
+   "typ": "rady",
+   "lektor": "To kiedy go szukać? Późną jesienią, zanim zacznie się okres ochronny. Woda ma wtedy kilka stopni, a miętus ma apetyt. Idź po zmroku i kładź przynętę na samym dnie. Latem raczej szkoda na niego nocy.",
+   "zrodla": [
+    "odra2011",
+    "fishbase"
+   ],
+   "nazwa": "Kiedy go szukać"
+  },
+  {
+   "typ": "cta",
+   "lektor": "No dobrze, ale skoro poluje w ciemności, to skąd wie, gdzie płynie jego kolacja? Ryby czują ruch wody całym bokiem. Jak to działa, pokażę w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}

@@ -207,6 +207,7 @@ const STYLE_RYB = {
   sandacz: { tempo: .8, amp: .9, fala: 6.3, obw: OBW, zryw: .12, okres: 4.4, piers: [.7, 2.2], nos: -.03, skret: .95, buja: .003 },   // cichy patrol przy dnie: długie równe ruchy
   szczupak: { tempo: .62, amp: .5, fala: 6.4, obw: [.006, -.055, .149], zryw: .75, okres: 5, piers: [2, 7.4], nos: 0, skret: .65, buja: .004 },   // wisi jak kłoda, wachluje piersiowymi, ledwie rusza ogonem
   sum: { tempo: .52, amp: 1.25, fala: 8.2, obw: CALE, zryw: 0, okres: 6, piers: [1, 1.7], nos: -.02, skret: 1.5, buja: .004 },   // długi ogon: powolna fala przez całe ciało, węgorzowato
+  mietus: { tempo: .62, amp: 1.2, fala: 8, obw: CALE, zryw: .1, okres: 5, piers: [1.2, 2.2], nos: -.03, skret: 1.4, buja: .003 },   // przydenny: wije się całym ciałem, ogon węgorzowaty
   pstrag: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // stoi pod prąd w stałym rytmie
   losos: { tempo: 1, amp: 1, fala: 6, obw: OBW, zryw: .08, okres: 3.4, piers: [.4, 2.6], nos: .03, skret: 1, buja: .002 },   // wytrwały: mocny równy rytm
 };
@@ -255,7 +256,7 @@ const ryba3d = (gat, wys, o = {}) => { const g = stworzRybe3D(gat, { wys }); con
     pysk: () => { b.updateMatrixWorld(true); return g.localToWorld(new THREE.Vector3(A.pysk[0], A.pysk[1], 0)); } }; return b; };
 const gat3d = gat => (wys, o) => ryba3d(gat, wys, o);
 const leszcz3d = gat3d('leszcz'), karp3d = gat3d('karp'), lin3d = gat3d('lin'), karas3d = gat3d('karas'), klen3d = gat3d('klen'),
-  wzdrega3d = gat3d('wzdrega'), bolen3d = gat3d('bolen'), brzana3d = gat3d('brzana'), pstrag3d = gat3d('pstrag'), sum3d = gat3d('sum'), losos3d = gat3d('losos');
+  wzdrega3d = gat3d('wzdrega'), bolen3d = gat3d('bolen'), brzana3d = gat3d('brzana'), pstrag3d = gat3d('pstrag'), sum3d = gat3d('sum'), losos3d = gat3d('losos'), mietus3d = gat3d('mietus');
 const wedkarz = (wys, o = {}) => { const g = stworzWedkarza({ wys, zima: o.zima, siedzi: o.siedzi }); const b = owin(g, 1);
   b.userData.postac = { anim: g.userData.wedkarz.anim, czubek: g.userData.wedkarz.czubek, dlon: g.userData.wedkarz.dlon, st: o.st || {} }; return b; };
 // wędkarz 3D (bryła) – to samo API co wedkarz()
@@ -930,7 +931,7 @@ function zylka(postac, cel, splawik = true, przyneta = null, opc = {}) {   // op
     if (opc.smukly) { a.geometry = new THREE.LatheGeometry([[.001, -.085], [.008, -.075], [.022, -.03], [.027, 0], [.02, .03], [.007, .055], [.001, .058]].map(q => new THREE.Vector2(...q)), 16); a.position.y = -.01; b.geometry = new THREE.CylinderGeometry(.005, .005, .1); b.position.y = .09; const c = new THREE.Mesh(new THREE.CylinderGeometry(.0065, .0065, .035), toon('#ffd400')); c.position.y = .14; sp.add(c); otoczka(sp, .004); }   /* smukły spławik w prawdziwych proporcjach (ok. 15 cm z antenką) */
     scene.add(sp); }
   else if (przyneta) { sp = PRZYNETY[przyneta.typ]({ dl: przyneta.dl ?? .45, ...przyneta }); scene.add(sp); }
-  else { sp = new THREE.Mesh(new THREE.SphereGeometry(.045, 10, 8), toon('#d9a43a')); scene.add(sp); }
+  else { sp = new THREE.Mesh(new THREE.SphereGeometry(opc.kulka ?? .045, 10, 8), toon(opc.kolKulki ?? '#d9a43a')); scene.add(sp); }
   if (przyneta?.branie) przyneta.branie.ryba.userData.ryba.branieOd = przyneta.branie.od;   // atak: ryba otwiera paszczę (ustawiane przed animacją ryby, w tej samej klatce)
   const pionowo = przyneta?.pionowo || ['mormyszka', 'blaszka', 'diabelek', 'poziomka', 'balanser', 'splawik'].includes(przyneta?.typ);   // przynęty podlodowe: żyłka z przerębli pionowo w dół
   const nos = new THREE.Vector3(), kier = new THREE.Vector3(), c1 = new THREE.Vector3(), c2 = new THREE.Vector3(), p = new THREE.Vector3();
@@ -1371,7 +1372,7 @@ export function uruchom(cfg) {
 }
 
 export { bezRoslin };
-export { plywanie3d, STYLE_RYB, przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, losos3d, wedkarz, wedkarz3d,
+export { plywanie3d, STYLE_RYB, przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, losos3d, mietus3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, drobiazgiDna, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };
