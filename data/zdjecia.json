@@ -3199,22 +3199,6 @@
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/368086120"
  },
- "bel_skala": {
-  "plik": "ryby/bel_skala.jpg",
-  "wycinek": "ryby/bel_skala.png",
-  "oryginal": "photos/bel_skala.jpg",
-  "w": 2048,
-  "h": 1094,
-  "bbox": [
-   92,
-   531,
-   1970,
-   706
-  ],
-  "autor": "Yurij Ivancea",
-  "licencja": "CC BY-NC",
-  "zrodlo": "https://www.inaturalist.org/observations/183961010"
- },
  "bel_noc": {
   "plik": "ryby/bel_noc.jpg",
   "wycinek": "ryby/bel_noc.png",
@@ -3230,54 +3214,6 @@
   "autor": "Frédéric Andre",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/169951114"
- },
- "bel_ton": {
-  "plik": "ryby/bel_ton.jpg",
-  "wycinek": "ryby/bel_ton.png",
-  "oryginal": "photos/bel_ton.jpg",
-  "w": 1000,
-  "h": 536,
-  "bbox": [
-   86,
-   285,
-   799,
-   396
-  ],
-  "autor": "eduardmarques",
-  "licencja": "CC BY-NC",
-  "zrodlo": "https://www.inaturalist.org/observations/140626833"
- },
- "bel_blysk": {
-  "plik": "ryby/bel_blysk.jpg",
-  "wycinek": "ryby/bel_blysk.png",
-  "oryginal": "photos/bel_blysk.jpg",
-  "w": 2048,
-  "h": 1545,
-  "bbox": [
-   185,
-   405,
-   1750,
-   799
-  ],
-  "autor": "Philippe Geniez",
-  "licencja": "CC BY-NC",
-  "zrodlo": "https://www.inaturalist.org/observations/251061520"
- },
- "bel_mrok": {
-  "plik": "ryby/bel_mrok.jpg",
-  "wycinek": "ryby/bel_mrok.png",
-  "oryginal": "photos/bel_mrok.jpg",
-  "w": 2048,
-  "h": 1193,
-  "bbox": [
-   335,
-   626,
-   1439,
-   804
-  ],
-  "autor": "Bernat Espigulé",
-  "licencja": "CC BY-NC",
-  "zrodlo": "https://www.inaturalist.org/observations/131212266"
  },
  "sle_jasny": {
   "plik": "ryby/sle_jasny.jpg",
@@ -3342,5 +3278,53 @@
   "autor": "William Dulac",
   "licencja": "prawo cytatu",
   "zrodlo": "https://www.inaturalist.org/observations/129358376"
+ },
+ "bel_zloto": {
+  "plik": "ryby/bel_zloto.jpg",
+  "wycinek": "ryby/bel_zloto.png",
+  "oryginal": "photos/bel_zloto.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   488,
+   843,
+   1984,
+   1001
+  ],
+  "autor": "underwater_dora",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/245069773"
+ },
+ "bel_srebro": {
+  "plik": "ryby/bel_srebro.jpg",
+  "wycinek": "ryby/bel_srebro.png",
+  "oryginal": "photos/bel_srebro.jpg",
+  "w": 2420,
+  "h": 500,
+  "bbox": [
+   97,
+   83,
+   2382,
+   313
+  ],
+  "autor": "olli-d_1969",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/277015598"
+ },
+ "bel_prosta": {
+  "plik": "ryby/bel_prosta.jpg",
+  "wycinek": "ryby/bel_prosta.png",
+  "oryginal": "photos/bel_prosta.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   254,
+   834,
+   1741,
+   977
+  ],
+  "autor": "Mark Schwalm",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/413264869"
  }
 }

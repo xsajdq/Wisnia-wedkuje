@@ -28,6 +28,6 @@ Zawsze sprawdź swoje zezwolenie ✅
 🔖 Zapisz serię – następna ryba Bałtyku: śledź.
 
 📚 Źródła: Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816) · FishBase · Wikipedia · National Geographic Polska
-📷 Zdjęcia: Dawid Wojtachnio, Yurij Ivancea, Frédéric Andre, eduardmarques, Philippe Geniez, Bernat Espigulé (iNaturalist). Zdjęcia zostały przycięte i częściowo rozmyte.
+📷 Zdjęcia: Frédéric Andre, Dawid Wojtachnio, olli-d_1969, Mark Schwalm, underwater_dora (iNaturalist). Zdjęcia zostały przycięte i częściowo rozmyte.
 
 #belona #bałtyk #wędkarstwomorskie #rybypolski #ciekawostki

@@ -25,8 +25,8 @@
   {
    "tekst": "Długi dziób z ostrymi zębami",
    "px": [
-    260,
-    594
+    2139,
+    236
    ],
    "zrodla": [
     "wiki_pl"
@@ -36,8 +36,8 @@
   {
    "tekst": "Płetwy przesunięte do ogona",
    "px": [
-    1600,
-    650
+    674,
+    270
    ],
    "zrodla": [
     "wiki_pl"
@@ -47,8 +47,8 @@
   {
    "tekst": "Linia boczna nisko, przy brzuchu",
    "px": [
-    800,
-    700
+    1000,
+    265
    ],
    "zrodla": [
     "wiki_pl"
@@ -58,8 +58,8 @@
   {
    "tekst": "Grzbiet niebieskozielony, brzuch srebrny",
    "px": [
-    1200,
-    570
+    1450,
+    125
    ],
    "zrodla": [
     "wiki_en"
@@ -180,19 +180,22 @@
    "nazwa": "bel_plaza"
   },
   "rozpoznanie": {
-   "nazwa": "bel_skala"
+   "nazwa": "bel_srebro",
+   "wycinek": true
   },
   "rozmiary": {
-   "nazwa": "bel_ton"
+   "nazwa": "bel_prosta",
+   "wycinek": true
   },
   "tlo": {
    "nazwa": "bel_noc"
   },
   "ciekawostka": {
-   "nazwa": "bel_blysk"
+   "nazwa": "bel_zloto"
   },
   "rekord": {
-   "nazwa": "bel_mrok"
+   "nazwa": "bel_srebro",
+   "wycinek": true
   },
   "cta": {
    "nazwa": "bel_plaza"

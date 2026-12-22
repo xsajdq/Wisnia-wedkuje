@@ -285,11 +285,10 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 
 ## Belona (Belone belone)
 - bel_plaza – Dawid Wojtachnio, CC BY-NC – https://www.inaturalist.org/observations/368086120
-- bel_skala – Yurij Ivancea, CC BY-NC – https://www.inaturalist.org/observations/183961010
 - bel_noc – Frédéric Andre, CC BY-NC – https://www.inaturalist.org/observations/169951114
-- bel_ton – eduardmarques, CC BY-NC – https://www.inaturalist.org/observations/140626833
-- bel_blysk – Philippe Geniez, CC BY-NC – https://www.inaturalist.org/observations/251061520
-- bel_mrok – Bernat Espigulé, CC BY-NC – https://www.inaturalist.org/observations/131212266
+- bel_srebro – olli-d_1969, CC BY-NC – https://www.inaturalist.org/observations/277015598
+- bel_prosta – Mark Schwalm, © (prawo cytatu) – https://www.inaturalist.org/observations/413264869
+- bel_zloto – underwater_dora, © (prawo cytatu) – https://www.inaturalist.org/observations/245069773
 
 ## Śledź (Clupea harengus)
 - sle_jasny – Jean-François Rousseau, CC BY-NC – https://www.inaturalist.org/observations/159835930
