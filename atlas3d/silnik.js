@@ -1022,8 +1022,8 @@ function kam(p0, cel, o = {}) {
 
 // ---------- kolizje ryb: nad dnem i kamieniami na całej długości, pod taflą / lodem ----------
 function dnoPod(x, z) {
-  let y = TEREN(x, z);
-  for (const k of kamienie) { const d = Math.hypot(x - k.x, z - k.z); if (d < k.r) y = Math.max(y, k.top - (d / k.r) * .3); }
+  const y0 = TEREN(x, z); let y = y0;
+  for (const k of kamienie) { const d = Math.hypot(x - k.x, z - k.z); if (d < k.r) y = Math.max(y, k.top - (d / k.r) * .3); else if (d < k.r + .55 && k.top - .3 > y0) { const f = 1 - (d - k.r) / .55; y = Math.max(y, y0 + (k.top - .3 - y0) * f * f * (3 - 2 * f)); } }   // łagodne podejście: ryba unosi się nad kamień płynnie, bez skoku na jego brzegu
   return y;
 }
 function trzymajRybe(m, sufit) {
