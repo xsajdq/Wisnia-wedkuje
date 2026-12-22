@@ -18,7 +18,8 @@ if (process.argv.includes('--animacja')) {   // 4 s ruchu w 30 kl./s – kontrol
   const { spawn } = await import('node:child_process');
   const mp4 = out.replace('.png', '.mp4');
   const ff = spawn('ffmpeg', ['-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', mp4], { stdio: ['pipe', 'ignore', 'ignore'] });
-  for (let i = 0; i < 120; i++) { await page.evaluate(t => window.klatka(t), i / 30); ff.stdin.write(await zrzut('jpeg', 90)); }
+  const SEK = process.argv.includes('--sek') ? Number(process.argv[process.argv.indexOf('--sek') + 1]) : 4;   // --sek N: długość filmu
+  for (let i = 0; i < 30 * SEK; i++) { await page.evaluate(t => window.klatka(t), i / 30); ff.stdin.write(await zrzut('jpeg', 90)); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log(mp4);
 }
 await browser.close(); srv.close();

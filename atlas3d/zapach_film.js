@@ -357,11 +357,11 @@ function RYBY_JEZIORA(n, plyw) {
   const krp9 = gosc(() => karp3d(.23), T(9, 12.3), T(10, .3), { x: -.12, y: .72, z: -.25 }), lin9 = gosc(() => lin3d(.2), T(9, 12.8), T(10, .1), { x: .12, y: .3, z: .1, kier: -1 }); if (lin9) lin9.userData.kierG = -1;
   granulka(krp9, T(9, 13.7), '#ffe14a'); granulka(lin9, T(9, 14.2), '#ffe14a');
   // 10: leszcz, karaś, kleń – granulki z seryną
-  const G10 = [[() => leszcz3d(.19), 2.6, -.1, .77, -.25, 1], [() => karas3d(.22), 3.0, .16, .56, -.05, -1], [() => klen3d(.17), 3.7, -.08, .42, .2, 1]].map(([mk, t, x, y, z, kier], i) => { const r = gosc(mk, T(10, t), T(11, .4) + .2 * i, { x, y, z, kier, f: i }); if (r) r.userData.kierG = kier; granulka(r, T(10, 6.0 + .5 * i), '#f0b429'); return r; }); void G10;
+  const G10 = [[() => leszcz3d(.19), 2.6, -.1, .77, -.25, 1], [() => karas3d(.22), 3.0, .16, .56, -.05, -1], [() => klen3d(.17), 3.7, -.08, .42, .2, 1]].map(([mk, t, x, y, z, kier], i) => { const r = gosc(mk, T(10, t), T(11, 1.7) + .25 * i, { x, y, z, kier, f: i }); if (r) r.userData.kierG = kier; granulka(r, T(10, 6.0 + .5 * i), '#f0b429'); return r; }); void G10;
   // 11–12: ławica płoci – zapach suma: zbija się i chowa w roślinach; wzdręgi wypływają z roślin; okoń bez zmian
   const ROSL = [.95, -.75];
   if (n >= 6 && n <= 12) for (const [dx, dz] of [[.6, -.95], [1.0, -.55], [1.35, -.9], [.95, -1.25], [1.5, -.45]]) rdestnice(Q2[0] + dx, Q2[2] + dz, 1.15);
-  if (n === 11 || n === 12) { const od = T(11, 2.2), sc = T(11, 5.9), kr = T(11, 7.6), wy = T(12, .2);
+  if (n === 11 || n === 12) { const od = T(11, 1.4), sc = T(11, 5.9), kr = T(11, 7.6), wy = T(12, .2);
     const baza = g => { const a = 1 - Math.pow(1 - Math.max(0, Math.min(1, (g - od) / 2.8)), 2.2), h = sm((g - kr) / 2.2), w = sm((g - wy) / 2.6); return [Q2[0] - 3.1 + 2.8 * a + .03 * (g - od) + .95 * h - .9 * w - .07 * Math.max(0, g - wy), Q2[1] + .62 - .12 * h + .26 * w, Q2[2] + .1 - .85 * h + .5 * w]; };
     for (const [dx, dy, dz, f] of [[0, 0, 0, 0], [.42, .2, -.2, 1.1], [-.4, -.14, .12, 2.3], [.3, -.26, .1, .7], [-.34, .28, -.3, 3.1], [-.75, .06, -.1, 4]]) {
       const poz = g => { const b = baza(g), k = 1 - .48 * sm((g - sc) / 1.3); return [b[0] + dx * k + .02 * Math.sin(g + f), b[1] + dy * k + .015 * Math.sin(1.3 * g + f), b[2] + dz * k]; };

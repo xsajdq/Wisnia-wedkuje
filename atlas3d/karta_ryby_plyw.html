@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Karta: jak pływa każdy gatunek</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@700&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:linear-gradient(#5fb8bd,#2f7f8c);color:#fff}canvas{position:absolute;inset:0}
+.p{position:absolute;width:480px;height:270px;border:1px solid rgba(255,255,255,.22);padding:10px 16px}.p b{font:400 34px Anton;text-transform:uppercase;text-shadow:0 3px 0 #241726}.p i{display:block;font:700 20px Inter;text-shadow:0 1px 4px #123}</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script></head><body><div id="scena"></div>
+<script type="module">
+// node atlas3d/render_karta.mjs karta_ryby_plyw --animacja --sek 8 – ten sam ruch co w filmie (plywanie3d), kamera płynie razem z rybą (&v = prędkość w długościach ciała/s)
+import * as THREE from 'three';
+import { stworzRybe3D } from './postacie.js';
+import { plywanie3d } from './silnik.js';
+let z = 7; window.losuj = () => (z = (z * 16807) % 2147483647) / 2147483647;
+const G = [['szczupak', 'Szczupak', 'wisi i wachluje płetwami'], ['okon', 'Okoń', 'zryw – stop'], ['sandacz', 'Sandacz', 'cichy, równy patrol'], ['sum', 'Sum', 'fala przez całe ciało'],
+  ['karp', 'Karp', 'mocne pchnięcie i szybowanie'], ['lin', 'Lin', 'powoli, miękko'], ['karas', 'Karaś', 'przystanki, wiosłuje'], ['leszcz', 'Leszcz', 'dostojnie, szeroko'],
+  ['ploc', 'Płoć', 'krótkie serie'], ['wzdrega', 'Wzdręga', 'głową ku powierzchni'], ['ukleja', 'Ukleja', 'szybkie, drobne ruchy'], ['klen', 'Kleń', 'pewnie, równo'],
+  ['bolen', 'Boleń', 'sprinter: pracuje ogon'], ['brzana', 'Brzana', 'faluje przy dnie'], ['pstrag', 'Pstrąg', 'stały rytm pod prąd'], ['losos', 'Łosoś', 'mocny, wytrwały']];
+const V = +(new URLSearchParams(location.search).get('v') || .35), r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(1920, 1080); r.outputColorSpace = THREE.SRGBColorSpace; r.autoClear = false; r.setClearColor(0, 0); r.setScissorTest(true); document.body.append(r.domElement);
+const R = G.map(([g, n, o], i) => { const x = i % 4 * 480, y = Math.floor(i / 4) * 270, d = document.createElement('div'); d.className = 'p'; d.style.cssText = `left:${x}px;top:${y}px`; d.innerHTML = `<b>${n}</b><i>${o}</i>`; document.body.append(d);
+  const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#dcecff', '#a08a68', 1.15)); const s = new THREE.DirectionalLight('#fff3e0', 2.8); s.position.set(.3, 1.45, 1.6); sc.add(s);
+  const m = stworzRybe3D(g, { wys: 1 }), b = new THREE.Group(); b.add(m); sc.add(b); const A = m.userData.anat, bb = new THREE.Box3().setFromObject(m), cx = (bb.max.x + bb.min.x) / 2, L = bb.max.x - bb.min.x;
+  const c = new THREE.PerspectiveCamera(20, 480 / 270, .01, 100); c.position.set(cx - L * .55, L * .95, L * 1.75); c.lookAt(cx, L * .085, 0); c.layers.enableAll();
+  const u = { wnetrze: m, ryba: { anat: A, dl: A.dl }, ruch: t => ({ x: i * 3.7 + V * A.Lb * t, y: 0, z: i, patrzNa: [i * 3.7 + V * A.Lb * t + 3, i] }) };
+  return { x, y, sc, b, m, c, u }; });
+window.klatka = t => { r.setScissor(0, 0, 1920, 1080); r.setViewport(0, 0, 1920, 1080); r.clear();
+  for (const { x, y, sc, b, m, c, u } of R) { const P = plywanie3d(u, t); m.userData.okon.anim(t, P.st); b.position.set(P.dx, P.dy, P.dz); b.rotation.z = P.nos; r.setViewport(x, 810 - y, 480, 270); r.setScissor(x, 810 - y, 480, 270); r.render(sc, c); } };
+window.klatka(1); window.gotowe = true;
+</script></body></html>

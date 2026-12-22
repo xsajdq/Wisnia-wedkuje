@@ -2073,7 +2073,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
     const es = st.esowanie ?? 0, lk = st.luk ?? 0, zw = st.zwis ?? 0;   // esowanie: S-start szczupaka przed zrywem; luk: ryba wygięta na bok (siatka, mata); zwis: ogon opada (ryba w rękach)
     const opad = u => zw ? -zw * Lb * .1 * Math.pow(Math.max(0, .55 - u) / .55, 2) : 0;
     const fala0 = st.fz === undefined ? u => A * Math.pow(Math.max(0, 1 - u / .72), 2) * Math.sin(w * t + ph - (1 - u) * 2.6 * (c.fala ?? 1))
-      : u => { const x = 1 - u; return A3 * Math.max(.004, .02 - .0825 * x + .1625 * x * x) * Math.sin(FZ + ph - x * 6.0) + B3 * (u - .55) * (u - .55); };   // obwiednia ruchu ciała z pomiarów (Videler 1993): 2% przy pysku, minimum za głową, 10% na ogonie; + łuk ciała w skręcie
+      : u => { const x = 1 - u, [a0, a1, a2] = st.obw ?? [.02, -.0825, .1625]; return A3 * Math.max(.004, a0 + a1 * x + a2 * x * x) * Math.sin(FZ + ph - x * (st.fala ?? 6)) + B3 * (u - .55) * (u - .55); };   // obwiednia ruchu ciała z pomiarów (Videler 1993): 2% przy pysku, minimum za głową, 10% na ogonie; + łuk ciała w skręcie
     const fala = es || lk ? u => fala0(u) * (1 - .7 * es) + (es > 0 && u < .86 ? es * Lb * .07 * Math.sin(2 * Math.PI * (.86 - u) / .86) * Math.sqrt((.86 - u) / .86) : 0) + lk * Lb * .1 * (1 - Math.pow((u - .5) / .5, 2)) : fala0;
     const Pp = geo.attributes.position.array;
     for (let i = 0; i <= NU; i++) { const dz = fala(i / NU), dy = opad(i / NU); for (let j = 0; j <= NT; j++) { const k = (i * (NT + 1) + j) * 3; Pp[k + 1] = b0[k + 1] + dy; Pp[k + 2] = b0[k + 2] + dz; } }
@@ -2086,7 +2086,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
     const kat = Math.atan2(fala(.02) - fala(0), .02 * Lb);
     ogonPiw.position.z = fala(0); ogonPiw.rotation.y = st.fz === undefined ? kat * 1.6 + .22 * Math.sin(w * t + ph - 3) * (st.ogon ?? 1) : -kat * 1.15; ogonPiw.position.y = (ogonPiw.userData.y0 ??= ogonPiw.position.y) + opad(0); ogonPiw.rotation.z = zw ? -Math.atan2(opad(.03) - opad(0), .03 * Lb) * -.8 : 0;
     for (const m of zapieczone) { const a = m.geometry.attributes.position.array, z0 = m.userData.b0, kf = m.userData.kolczasta && st.kolce !== undefined ? .55 + .45 * st.kolce : 1; for (let k = 0; k < a.length; k += 3) { const u = Math.max(0, uZ(z0[k])); a[k + 2] = z0[k + 2] + fala(u); if (zw || kf !== 1) a[k + 1] = z0[k + 1] + opad(u); if (kf !== 1) { const y = gora(Math.min(1, u)); if (z0[k + 1] > y) a[k + 1] = y + (z0[k + 1] - y) * kf; } } m.geometry.attributes.position.needsUpdate = true; }
-    piers.forEach((p, i) => { p.rotation.y = (p.userData.wychyl ?? .35) * (st.fz === undefined ? 1 : .7) * Math.sin(FZ * .5 + ph + i * 1.5); if (st.fz !== undefined || es || lk) p.position.z = (p.userData.z0 ??= p.position.z) + fala(uZ(p.position.x)); });
+    piers.forEach((p, i) => { p.rotation.y = st.piersF !== undefined ? (Math.sign(p.children[0]?.rotation.y) || 1) * (p.userData.wychyl ?? .35) * 1.5 * st.piersA * (.7 + Math.sin(st.piersF + ph + i * 1.5)) : (p.userData.wychyl ?? .35) * (st.fz === undefined ? 1 : .7) * Math.sin(FZ * .5 + ph + i * 1.5); if (st.fz !== undefined || es || lk) p.position.z = (p.userData.z0 ??= p.position.z) + fala(uZ(p.position.x)); });
     brzuch.forEach((p, i) => { p.rotation.y = .2 * (st.fz === undefined ? 1 : .5) * Math.sin(FZ * .45 + ph + i); if (st.fz !== undefined || es || lk) p.position.z = (p.userData.z0 ??= p.position.z) + fala(uZ(p.position.x)); });
     wasy.forEach((p, i) => { p.rotation.z = .06 * Math.sin(w * .3 * t + ph + i); p.rotation.y = .05 * Math.sin(w * .25 * t + ph + i * 2); });
     const ex = st.patrz ? st.patrz[0] : 4 * Math.sin(t * .6 + ph), ey = st.patrz ? st.patrz[1] : 0;
@@ -2097,7 +2097,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
   grupa.userData.anat = { pysk: [x0 + Lb * (c.pysk === 'dolny' ? .975 : 1), (ycP + (c.pysk === 'dolny' ? -hP * .7 : c.pysk === 'gorny' ? hP * .3 : 0)) * Lb], dl: Lb + (PZ.T ? -Math.min(...PZ.T.map(q => q[0])) * Lb : 220 * S * (c.ogonDl ? c.ogonDl / .22 : c.ogonSx ?? 1) * .85), Lb, nozdrza, przyGlowie, oko: [naPow(uO, thO).x, naPow(uO, thO).y], oczy,
     naBoku: (u, y, wys = 0) => { const [h, , yc, n] = przekroj(u), q = Math.max(-1, Math.min(1, (y - yc) / h)); return naPow(u, Math.acos(Math.sign(q) * Math.pow(Math.abs(q), n / 2)), wys); } };
   if (c.v2) grupa.traverse(o => { if (o.isMesh && o.material.map && o.material.userData.jasnosc === .5) o.material.userData.jasnosc = c.jasno ?? (c.barwy ? .66 : .58); });   // jaśniej pod wodą (na karcie bez zmian)
-  grupa.userData.okon = { wys, anim };
+  grupa.userData.okon = { wys, anim }; grupa.userData.gat = gat;
   return grupa;
 }
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);

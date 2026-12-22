@@ -185,18 +185,47 @@ function przygasWoda(mt) { if (mt.userData.przygas) return; mt.userData.przygas 
   mt.customProgramCacheKey = () => 'przygasWoda' + kluczW; }
 // pływanie w 3D (window.RYBY_SWIAT = true w filmie): ryba zwrócona DOKŁADNIE tam, dokąd płynie (nie bokiem do kamery), częstość i zamach ogona z prędkości
 // w długościach ciała, faza całkowana po czasie (zmiana prędkości nie przestawia ogona), tułów wygięty w stronę skrętu. Wszystko liczone z toru ruch(t) – bez historii klatek.
+// STYL PŁYWANIA GATUNKU (decyzja użytkownika: każda ryba porusza się po swojemu). tempo: częstość machnięć; amp: wychylenie ogona; fala: liczba fal na ciele (rad: 6 = ok. 1 fala, 8 = węgorzowato);
+// obw: obwiednia wychylenia od pyska do ogona [a, b, c] → a + b·x + c·x²; zryw 0..1: machnięcia seriami i szybowanie (0 = stały rytm), okres serii (s); piers: praca piersiowych [zamach, rad/s]; nos: pochylenie głowy (rad, − = w dół); skret: wygięcie w zakręcie; buja: kołysanie góra–dół (Lb)
+const OBW = [.02, -.0825, .1625], SZTYWNA = [.012, -.075, .155], CALE = [.028, .012, .082];
+const STYLE_RYB = {
+  leszcz: { tempo: .68, amp: .92, fala: 5.2, obw: SZTYWNA, zryw: .3, okres: 4.6, piers: [1.3, 2.6], nos: -.05, skret: .8, buja: .012 },   // wysoki i płaski: dostojnie, powolne szerokie machnięcia
+  karas: { tempo: .82, amp: .85, fala: 5.4, obw: OBW, zryw: .6, okres: 3.1, piers: [1.7, 4.6], nos: -.03, skret: 1, buja: .014 },   // krótki: parę machnięć, przystanek, wiosłuje piersiowymi
+  karp: { tempo: .66, amp: 1.02, fala: 5.8, obw: OBW, zryw: .45, okres: 4.2, piers: [1.5, 2.9], nos: -.1, skret: 1, buja: .008 },   // ciężki: mocne powolne pchnięcie i szybowanie, głowa ku dnu
+  lin: { tempo: .58, amp: .95, fala: 6.6, obw: CALE, zryw: .15, okres: 5.4, piers: [1.6, 2.1], nos: -.12, skret: 1.15, buja: .006 },   // najspokojniejszy: miękko faluje przy dnie
+  brzana: { tempo: .98, amp: .9, fala: 7, obw: CALE, zryw: .08, okres: 3.6, piers: [.7, 2.4], nos: -.08, skret: 1.1, buja: .003 },   // ryba nurtu: równy rytm całym ciałem, przy dnie
+  klen: { tempo: .98, amp: 1, fala: 6, obw: OBW, zryw: .25, okres: 3.3, piers: [.7, 3], nos: 0, skret: 1, buja: .005 },   // silny pływak nurtu: równo i pewnie
+  ploc: { tempo: 1.18, amp: .86, fala: 5.8, obw: OBW, zryw: .55, okres: 1.9, piers: [1.1, 5], nos: 0, skret: 1, buja: .01 },   // stadna: krótkie serie, szybowanie
+  wzdrega: { tempo: 1.08, amp: .9, fala: 5.5, obw: OBW, zryw: .65, okres: 2.4, piers: [1.3, 4.4], nos: .07, skret: 1, buja: .012 },   // głową lekko ku powierzchni, z przystankami
+  ukleja: { tempo: 1.6, amp: .72, fala: 5.6, obw: SZTYWNA, zryw: .5, okres: 1.15, piers: [.8, 7], nos: .04, skret: .9, buja: .012 },   // drobna i nerwowa: szybkie drobne machnięcia
+  bolen: { tempo: 1.3, amp: .82, fala: 5.2, obw: SZTYWNA, zryw: .35, okres: 2.2, piers: [.4, 2.6], nos: .02, skret: .8, buja: .003 },   // sprinter: ciało sztywne, pracuje sam ogon
+  okon: { tempo: 1.05, amp: .9, fala: 5.4, obw: OBW, zryw: .85, okres: 2.3, piers: [2.1, 6.2], nos: 0, skret: 1.05, buja: .007 },   // zryw – stop: hamuje i wisi na piersiowych
+  sandacz: { tempo: .8, amp: .9, fala: 6.3, obw: OBW, zryw: .12, okres: 4.4, piers: [.7, 2.2], nos: -.03, skret: .95, buja: .003 },   // cichy patrol przy dnie: długie równe ruchy
+  szczupak: { tempo: .62, amp: .5, fala: 6.4, obw: [.006, -.055, .149], zryw: .75, okres: 5, piers: [2, 7.4], nos: 0, skret: .65, buja: .004 },   // wisi jak kłoda, wachluje piersiowymi, ledwie rusza ogonem
+  sum: { tempo: .52, amp: 1.25, fala: 8.2, obw: CALE, zryw: 0, okres: 6, piers: [1, 1.7], nos: -.02, skret: 1.5, buja: .004 },   // długi ogon: powolna fala przez całe ciało, węgorzowato
+  pstrag: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // stoi pod prąd w stałym rytmie
+  losos: { tempo: 1, amp: 1, fala: 6, obw: OBW, zryw: .08, okres: 3.4, piers: [.4, 2.6], nos: .03, skret: 1, buja: .002 },   // wytrwały: mocny równy rytm
+};
+const STYL0 = { tempo: 1, amp: 1, fala: 6, obw: OBW, zryw: 0, okres: 3, piers: [.7, 3], nos: 0, skret: 1, buja: 0 };
 function plywanie3d(u, t) {
+  const S = STYLE_RYB[u.wnetrze?.userData.gat] || STYL0;
   const Lb = u.ryba.anat?.Lb ?? u.ryba.dl, R0 = u.ruch(0), dt = .1, 
     // każda ryba ma własną fazę, tempo i siłę machnięć (z miejsca startu toru – takie same w każdej scenie ciągłego ujęcia)
-    os = u.ryba.osobnik ??= (() => { const h = k => { const q = Math.sin(((R0.x ?? 0) * 12.9898 + (R0.z ?? 0) * 78.233 + (R0.y ?? 0) * 37.719 + k) * 1.37) * 43758.5453; return q - Math.floor(q); }; return { faza: 2 * Math.PI * h(1), tempo: .84 + .32 * h(2), amp: .85 + .3 * h(3), fm: .5 + .4 * h(4) }; })(),
+    os = u.ryba.osobnik ??= (() => { const h = k => { const q = Math.sin(((R0.x ?? 0) * 12.9898 + (R0.z ?? 0) * 78.233 + (R0.y ?? 0) * 37.719 + k) * 1.37) * 43758.5453; return q - Math.floor(q); }; return { faza: 2 * Math.PI * h(1), tempo: .84 + .32 * h(2), amp: .85 + .3 * h(3), fm: .5 + .4 * h(4), ok: .82 + .4 * h(5), fs: 2 * Math.PI * h(6) }; })(),
     F = u.ryba.fazy ??= [os.faza];
   const v = q => { const a = u.ruch(Math.max(0, q - .06)), b = u.ruch(q + .06); return Math.hypot(b.x - a.x, (b.y ?? 0) - (a.y ?? 0), (b.z ?? 0) - (a.z ?? 0)) / (Math.min(q, .06) + .06); };
-  const rytm = q => (5.2 + 7.5 * Math.min(1.7, v(q) / Lb)) * os.tempo * (1 + .14 * Math.sin(os.fm * q + os.faza));   // rad/s: w miejscu pod prąd ok. 0,8 Hz, 1 długość/s ok. 2 Hz
+  // seria machnięć i szybowanie: b = 1 seria, 0 szybowanie; przy szybkim płynięciu ryba macha bez przerw
+  const wS = 2 * Math.PI / (S.okres * os.ok), seria = (q, vq) => { const a = .5 + .5 * Math.sin(wS * q + os.fs + .5 * Math.sin(wS * q + os.fs)); return Math.max(a * a * (3 - 2 * a), sm((vq / Lb - .5) / .7)); };
+  const rytm = q => { const vq = v(q); return (5.2 + 7.5 * Math.min(1.7, vq / Lb)) * S.tempo * os.tempo * (1 + .08 * Math.sin(os.fm * q + os.faza)) * (1 - .45 * S.zryw * (1 - seria(q, vq))); };   // rad/s: w miejscu pod prąd ok. 0,8 Hz, 1 długość/s ok. 2 Hz
   const i = Math.floor(Math.max(0, t) / dt); while (F.length <= i + 1) F.push(F[F.length - 1] + dt * rytm((F.length - .5) * dt));
   const fz = F[i] + (F[i + 1] - F[i]) * (Math.max(0, t) / dt - i);
   const kier = q => { const a = u.ruch(q); return a.patrzNa ? Math.atan2(a.patrzNa[1] - (a.z ?? 0), a.patrzNa[0] - a.x) : 0; };
   const h = .14, d = kier(t + h) - kier(Math.max(0, t - h)), om = Math.atan2(Math.sin(d), Math.cos(d)) / (h + Math.min(t, h) || 1); void R0;
-  return { th: kier(t), st: { fz, amp: (.5 + .5 * Math.min(1, v(t) / Lb / 1.2)) * os.amp * (1 + .15 * Math.sin(os.fm * .8 * t + 2 * os.faza)), skret: .5 * Math.tanh(om * .42) }, om };
+  const vt = v(t), b = seria(t, vt), th = kier(t), stoi = 1 - sm(vt / Lb / 1.1);
+  // pchnięcie w czasie serii: przesunięcie wzdłuż głowy, zawsze mniejsze niż droga ryby (nie cofa się)
+  const pcha = -Math.min(.07 * S.zryw * Lb, .6 * vt / wS) * Math.cos(wS * t + os.fs) * stoi;
+  return { th, om, nos: S.nos * (.6 + .4 * stoi), dx: pcha * Math.cos(th), dz: pcha * Math.sin(th), dy: S.buja * Lb * Math.sin(1.1 * os.fm * t + os.faza) * stoi,
+    st: { fz, amp: (.5 + .5 * Math.min(1, vt / Lb / 1.2)) * S.amp * os.amp * (1 - .82 * S.zryw * (1 - b)) * (1 + .1 * Math.sin(os.fm * .8 * t + 2 * os.faza)), skret: .5 * S.skret * Math.tanh(om * .42), fala: S.fala, obw: S.obw, piersA: S.piers[0] * (.35 + .65 * stoi) * (.75 + .25 * (1 - b)), piersF: S.piers[1] * os.tempo * t + os.faza } };
 }
 function owin(grp, kier = 1) { grp.traverse(o => { if (o.isMesh && o.material && !o.userData.otoczka) przygasWoda(o.material); }); const b = new THREE.Group(); grp.rotation.y = kier < 0 ? Math.PI : 0; b.add(grp); b.userData.wnetrze = grp; b.userData.pion = true; return b; }
 const okon = (wys, o = {}) => { const g = stworzOkonia({ wys, mina: o.mina }); const b = owin(g, o.lewo ? -1 : 1), s = wys / 560;
@@ -1146,7 +1175,7 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
         const [px, pz] = u.ryba.patrzNa, dx = px - m.position.x, dz = pz - m.position.z; tmpV.set(1, 0, 0).applyQuaternion(camera.quaternion); const aR = dx * tmpV.x + dz * tmpV.z;
         tmpV.set(0, 0, 1).applyQuaternion(camera.quaternion); const aC = dx * tmpV.x + dz * tmpV.z, g2 = 1.05, sk = Math.max(-g2, Math.min(g2, Math.atan2(-aC, Math.abs(aR) + 1e-3)));
         u.ryba.strona = aR >= 0 ? 1 : -1; u.ryba.ostTh = aR >= 0 ? sk : Math.PI - sk; }
-      const P3 = window.RYBY_SWIAT && u.ruch && u.ryba.patrzNa ? plywanie3d(u, t) : null; if (P3) { m.rotation.set(0, 0, 0); u.ryba.ostTh = -P3.th; }
+      const P3 = window.RYBY_SWIAT && u.ruch && u.ryba.patrzNa ? plywanie3d(u, t) : null; if (P3) { m.rotation.set(0, 0, 0); u.ryba.ostTh = -P3.th; if (!u.bezKolizji && u.ryba.atakTs === undefined && u.ryba.branieOd === undefined) { m.position.x += P3.dx; m.position.y += P3.dy; m.position.z += P3.dz; } }
       const thCel = u.ryba.ostTh ?? (u.ryba.kier < 0 ? Math.PI : 0);
       // obrót płynny: najwyżej ok. 200°/s (pełny zwrot ok. 0,9 s); przy przeskoku czasu (makieta, nowa scena) od razu na cel
       const dtK = u.ryba.tPrev === undefined ? 1 : t - u.ryba.tPrev; u.ryba.tPrev = t;
@@ -1163,7 +1192,7 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
       const wal = (u.ryba.walka ? u.ryba.walka(t) : 0) * (1 - .5 * Math.min(1, zwrot / .8));   // walka w holu: gwałtowne potrząsanie łbem, przechyły, szybka praca ogona
       const pCel = Math.max(-.4, Math.min(.4, .8 * Math.atan2(vy, Math.max(Math.hypot(vR, vC), .3)))) * (1 - wal);   // pochylenie: nos w górę przy wznoszeniu, w dół przy opadaniu
       u.ryba.pochyl = dtK <= 0 || dtK > .2 ? pCel : (u.ryba.pochyl ?? pCel) + (pCel - (u.ryba.pochyl ?? pCel)) * Math.min(1, dtK * 5);
-      if (P3) u.wnetrze.rotation.z = u.ryba.pochyl; else if (!u.ryba.spokoj) m.rotateZ(.035 * Math.sin(t * 1.3 + u.p0.x) + u.ryba.pochyl * Math.cos(th) + wal * (.22 * Math.sin(t * 13) + .1 * Math.sin(t * 7.7)));   // spokoj: ryba leży nieruchomo (np. na macie) – bez kołysania i pochylania
+      if (P3) u.wnetrze.rotation.z = u.ryba.pochyl + P3.nos; else if (!u.ryba.spokoj) m.rotateZ(.035 * Math.sin(t * 1.3 + u.p0.x) + u.ryba.pochyl * Math.cos(th) + wal * (.22 * Math.sin(t * 13) + .1 * Math.sin(t * 7.7)));   // spokoj: ryba leży nieruchomo (np. na macie) – bez kołysania i pochylania
       u.wnetrze.rotation.order = 'YXZ';   // przechył walki wokół osi ciała ryby (po zwrocie), a nie osi kamery – inaczej przy zawracaniu ryba stawała pionowo
       if (wal) { u.wnetrze.rotation.x = .35 * Math.sin(t * 9.5); u.ryba.anim(t, { tempo: 3.2, ...u.ryba.st, kolce: 1.05 }); } else u.wnetrze.rotation.x = P3 ? .22 * Math.tanh(P3.om * .4) : u.ryba.przechyl ?? 0;   // przechyl: ryba leżąca na boku (np. na macie)
     }
@@ -1346,7 +1375,7 @@ export function uruchom(cfg) {
 }
 
 export { bezRoslin };
-export { przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, losos3d, wedkarz, wedkarz3d,
+export { plywanie3d, STYLE_RYB, przekrojGl, otoczka, THREE, W, H, NOINK, NAKLADKA, POSTACIE, INK, lerp, sm, rnd, C, toon, karta, strzalka, ikra, owin, okon, okon3d, szczupak, sandacz, plotka, ukleja, plotka3d, ukleja3d, ryba3d, leszcz3d, karp3d, lin3d, karas3d, klen3d, wzdrega3d, bolen3d, brzana3d, pstrag3d, sum3d, losos3d, wedkarz, wedkarz3d,
   scene, camera, TEREN, kamienie, anim, linka, nowaScena, add, cien, szum, lad, wzgorza, jezioroH, rzekaX, ZATOKA, rzekaH, teren, las,
   trzciny, palki, kamien, rumosz, laka, mewy, roslinaWodna, rdestnice, rogatki, grazele, rdestPlat, wstaw, nurtLinia, wskaz, brzegX, element, grzybienie, konar, zatopioneDrzewo, pomost, chmura, slonce, postaw, etykieta, plyw,
   LATO, ZIMA, ZLOTA, JESIEN, NOC, lodJeziora, przekrojLodu, detrytus, DESZCZ, ksiezyc, deszcz, swiatJezioro, swiatRzeka, glowka, most, sciezka, pokaz, trawa, babelki, mul, promienie, kregi, wazka, snieg, zylka, atak, przedplan, kam, karty, etykiety, PRZYNETY, przypnij, wToni, dzwiek };
