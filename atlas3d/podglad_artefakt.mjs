@@ -14,6 +14,7 @@ const SKALA = Number(opt('--skala') || .5);
 //    Gdy filmu nie da się tak odczytać – pomiar w przeglądarce (zbuduj(n) zwraca długość sceny, tak jak w renderze).
 const kodFilmu = fs.readFileSync(path.join(A3, `${film}.js`), 'utf8'), mD = kodFilmu.match(/^const D = \[([\d.,\s]+)\]/m);
 let dl = mD ? mD[1].split(',').map(Number).filter(x => x > 0) : null;
+const mL = kodFilmu.match(/liczba: (\d+)/); if (dl && mL && +mL[1] !== dl.length) { console.error(`BŁĄD: tablica D ma ${dl.length} scen, a uruchom({ liczba }) = ${mL[1]} – ostatnie sceny by zniknęły`); process.exit(1); }
 if (!dl) {
   const srv = serwer(), { przegladarka: b } = await przegladarka();
   const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });

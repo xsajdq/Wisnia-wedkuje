@@ -1,0 +1,122 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 40,
+ "tytul": "Czy ryba widzi żyłkę?",
+ "zrodla": {
+  "bass1979": "1979, Proceedings of the Oklahoma Academy of Science 59:34–40 – bassy uczą się rozróżniać żyłki (pełny tekst)",
+  "rybka2003": "2003, Journal of Comparative Physiology A – ostrość wzroku złotej rybki (streszczenie)",
+  "wzrok": "Wikipedia: Visual acuity – prawidłowy wzrok człowieka to jedna minuta kątowa",
+  "zylka": "Wikipedia: Fishing line; Polyvinylidene fluoride – fluorocarbon a nylon",
+  "sieci2001": "2001, Turkish Journal of Fisheries and Aquatic Sciences 1:29–32 – osiem kolorów sieci z żyłki (pełny tekst)",
+  "kontrast2011": "2011, Fisheries and Aquatic Sciences 14:130–137 – kontrast sieci w świetle i po ciemku (streszczenie)"
+ },
+ "linki": {
+  "bass1979": "https://ojs.library.okstate.edu/osu/index.php/OAS/article/view/5133/4802",
+  "rybka2003": "https://doi.org/10.1007/s00359-003-0457-4",
+  "wzrok": "https://en.wikipedia.org/wiki/Visual_acuity",
+  "zylka": "https://en.wikipedia.org/wiki/Fishing_line",
+  "sieci2001": "https://trjfas.org/pdf.php?id=146",
+  "kontrast2011": "https://doi.org/10.5657/FAS.2011.0130"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Czy ryba widzi twoją żyłkę? W tysiąc dziewięćset siedemdziesiątym dziewiątym roku zapytano o to osiemnaście bassów.",
+   "zrodla": [
+    "bass1979"
+   ],
+   "nazwa": "Hook: zapytano ryby"
+  },
+  {
+   "typ": "pytanie",
+   "lektor": "Bo na szpulkach piszą: niewidzialna pod wodą. A w Oklahomie sprawdzono to na rybach. Do akwariów trafiły bassy, czyli drapieżniki z Ameryki, i pięć różnych żyłek.",
+   "zrodla": [
+    "bass1979"
+   ],
+   "nazwa": "Pięć różnych żyłek"
+  },
+  {
+   "typ": "test",
+   "lektor": "A test był sprytny. Przed rybą wisiały dwie żyłki, a robak był zawsze tylko na jednej z nich. Potem robaka zabrali i bass musiał wskazać właściwą żyłkę samym wzrokiem.",
+   "zrodla": [
+    "bass1979"
+   ],
+   "nazwa": "Jak wyglądał test"
+  },
+  {
+   "typ": "wynik",
+   "lektor": "No i większość ryb się tego nauczyła. Zaliczały test, gdy trafiły co najmniej pięć razy na sześć prób. Także wtedy, gdy wisiała już tylko pojedyncza, cienka żyłka.",
+   "zrodla": [
+    "bass1979"
+   ],
+   "nazwa": "Pięć trafień na sześć prób"
+  },
+  {
+   "typ": "zolta",
+   "lektor": "Najłatwiej szło im z żółtą, fluorescencyjną. Tylko że dwa bassy podpływały do niej wyraźnie wolniej, nawet gdy wisiał na niej robak.",
+   "zrodla": [
+    "bass1979"
+   ],
+   "nazwa": "Żółta fluorescencyjna"
+  },
+  {
+   "typ": "biala",
+   "lektor": "A która para była najtrudniejsza? Przezroczysta i fluorescencyjna biała. Pojedynczych żyłek z tej pary nie rozróżnił żaden z trzech bassów.",
+   "zrodla": [
+    "bass1979"
+   ],
+   "nazwa": "Najtrudniejsza para"
+  },
+  {
+   "typ": "ostrosc",
+   "lektor": "Czyli ryba widzi żyłkę. Tylko czy tak ostro jak ty? Złota rybka, bliska krewna karasia, rozróżnia dopiero szczegóły piętnaście razy większe niż człowiek z dobrym wzrokiem.",
+   "zrodla": [
+    "rybka2003",
+    "wzrok"
+   ],
+   "nazwa": "Jak ostro widzi ryba"
+  },
+  {
+   "typ": "swiatlo",
+   "lektor": "Dlatego ważniejsze jest to, jak bardzo żyłka odcina się od wody. Nylon załamuje światło wyraźnie inaczej niż woda. Fluorocarbon jest pod tym względem bliżej wody, więc odcina się słabiej.",
+   "zrodla": [
+    "zylka"
+   ],
+   "nazwa": "Nylon i fluorocarbon"
+  },
+  {
+   "typ": "brania",
+   "lektor": "Tyle fizyka. A czy na fluorocarbon jest więcej brań? Niezależnego badania na naszych rybach nie znalazłem.",
+   "zrodla": [],
+   "nazwa": "Czy jest więcej brań"
+  },
+  {
+   "typ": "sieci",
+   "lektor": "Znalazłem za to badanie o sieciach z żyłki. W tureckim jeziorze porównano osiem kolorów. Złowiono ponad dwa i pół tysiąca ryb: liny, karpie, sandacze i klenie. I różnice między kolorami okazały się nieistotne statystycznie.",
+   "zrodla": [
+    "sieci2001"
+   ],
+   "nazwa": "Osiem kolorów sieci"
+  },
+  {
+   "typ": "noc",
+   "lektor": "Do tego dochodzi światło. W teście na młodych rybach morskich kontrast sieci miał znaczenie w jasnym świetle i w półmroku. A po ciemku już nie.",
+   "zrodla": [
+    "kontrast2011"
+   ],
+   "nazwa": "Dzień i noc"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego nad wodą? W czystej wodzie i w słońcu daję cienki, przezroczysty przypon. W zamulonej wodzie i po zmroku stawiam na mocniejszą żyłkę. A jaskrawą plecionkę kończę przezroczystym przyponem. To moja praktyka, a nie wynik badania.",
+   "zrodla": [],
+   "nazwa": "Co zakładam na kołowrotek"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A w następnym odcinku inne pytanie. Szczupak dopiero co zjadł płotkę. Weźmie twoją przynętę czy nie? Obserwuj, to się dowiesz.",
+   "zrodla": [],
+   "nazwa": "Co dalej: najedzona ryba"
+  }
+ ]
+}

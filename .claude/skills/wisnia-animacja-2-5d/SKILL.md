@@ -347,3 +347,4 @@ QA po każdej zmianie:
 - **Hooki Rybiej Nauki inne niż w Atlasie (decyzja użytkownika)**: bez „ta ryba” w hooku i bez odsłony „To <gatunek>” w scenie 2. Gatunek nazywaj od razu
   („Trzynaście setnych sekundy. Tyle trwa atak szczupaka.”), a scena 2 od razu idzie dalej z treścią. Początki kolejnych odcinków mają się różnić: pytanie do widza, sama liczba,
   mit do obalenia, sytuacja nad wodą, pojedynek dwóch gatunków; nie każdy od „Nie…” / „Przestań…”. Przed podglądem przeczytaj hooki 3–4 sąsiednich odcinków.
+- **Liczba scen = liczba czasów `D` (błąd RN39)**: nowy film kopiowany z innego musi mieć w `uruchom({ liczba })` tyle scen, ile jest wpisów w `D`; inaczej ostatnia scena znika. `podglad_artefakt.mjs` zatrzymuje się teraz przy niezgodności. Etykiety `podpis` trzymaj w strefie bezpiecznej (prawa krawędź najwyżej 850 px).
