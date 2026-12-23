@@ -57,6 +57,7 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 43 | podgląd gotowy | Co szczupak robi cały dzień? (nadajniki, 80% bez ruchu) | 43 | – | – | – |
 | 44 | podgląd gotowy | Kto zjada Twoją zanętę? (tona zanęty, 28 karpi, 616 leszczy) | 44 | – | – | – |
 | 45 | podgląd gotowy | Czy ryba potrafi Cię rozpoznać? (karpie koi i ręka, nurkowie, twarze) | 45 | – | – | – |
+| 46 | podgląd gotowy | Czy karp odróżni bluesa od Bacha? (karpie koi, głośnik i guzik) | 46 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |

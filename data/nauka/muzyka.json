@@ -1,0 +1,109 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 46,
+ "tytul": "Czy karp odróżni bluesa od Bacha?",
+ "zrodla": {
+  "chase2001": "2001, Animal Learning & Behavior – trzy karpie koi, blues i muzyka klasyczna (pełny tekst)",
+  "zlota2013": "2013, Behavioural Processes – złote rybki, muzyka i szum (streszczenie)"
+ },
+ "linki": {
+  "chase2001": "https://doi.org/10.3758/bf03192900",
+  "zlota2013": "https://doi.org/10.1016/j.beproc.2013.06.009"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Pod wodą gra Bach. A trzy karpie już wiedzą, że przy tym kawałku jedzenia nie będzie.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Hook: Bach pod wodą"
+  },
+  {
+   "typ": "guzik",
+   "lektor": "To eksperyment z Ameryki. Karpie koi miały w akwarium podwodny głośnik i guzik. Gdy leciał blues, za wciśnięcie pyskiem dostawały granulkę. Przy muzyce klasycznej nic.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Głośnik i guzik"
+  },
+  {
+   "typ": "trudno",
+   "lektor": "Na początku szło słabo. Po sześciu próbach dwa karpie nie robiły żadnych postępów. Więc badaczka ułatwiła im zadanie i zostawiła po jednym utworze z każdej płyty.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Trudny początek"
+  },
+  {
+   "typ": "sprawdzian",
+   "lektor": "No i zaskoczyło. A potem przyszedł prawdziwy sprawdzian. Dziewięć razy puściła im całkiem nowe płyty. Innych bluesmanów, Mozarta, Beethovena, a nawet Schuberta.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Sprawdzian: nowe płyty"
+  },
+  {
+   "typ": "wynik",
+   "lektor": "I wszystkie trzy dały radę. Karp Oro przy bluesie wciskał guzik w trzech fragmentach na cztery. A przy klasyce mniej więcej w jednym na cztery.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Wynik trzech karpi"
+  },
+  {
+   "typ": "vivaldi",
+   "lektor": "Raz się jednak pogubiły, przy koncertach gitarowych Vivaldiego. Może dlatego, że w bluesie też gra gitara. Pomogło dopiero odcięcie najniższych dźwięków.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Vivaldi na gitarze"
+  },
+  {
+   "typ": "odwrotnie",
+   "lektor": "Potem badaczka odwróciła zasady. Teraz jedzenie było przy klasyce. Karpie najpierw się myliły, ale w końcu się przestawiły. A dwa z nich przy każdej kolejnej zmianie uczyły się szybciej.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Odwrócone zasady"
+  },
+  {
+   "typ": "pamiec",
+   "lektor": "I pamiętały to długo. Przez dziesięć miesięcy nie było ani muzyki, ani guzika. A po przerwie od razu odróżniały bluesa od Bacha.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Dziesięć miesięcy przerwy"
+  },
+  {
+   "typ": "ucho",
+   "lektor": "Skąd karp ma taki słuch? Pęcherz pławny łapie drgania, a drobne kosteczki niosą je do ucha. Tylko wysokich tonów nie słyszy. Muzyka brzmi dla niego mniej więcej jak przez telefon.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Jak przez telefon"
+  },
+  {
+   "typ": "lubi",
+   "lektor": "Ale odróżniać to nie znaczy lubić. Złote rybki mogły same wybrać, po której stronie akwarium posłuchają. Do muzyki ich nie ciągnęło. A od szumu uciekały.",
+   "zrodla": [
+    "zlota2013"
+   ],
+   "nazwa": "Czy ryby lubią muzykę?"
+  },
+  {
+   "typ": "rady",
+   "lektor": "No to czy grać karpiom nad wodą? Takiego badania nie znalazłem. Karpie szły za bluesem, bo blues oznaczał jedzenie. Więc to mój wniosek: liczy się stały sygnał i nagroda, a nie melodia. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "chase2001"
+   ],
+   "nazwa": "Co z tego nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A po co karp wyskakuje z wody? Jedni mówią, że żeruje, inni, że się bawi. Sprawdzę, co na to badania. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: skok karpia"
+  }
+ ]
+}
