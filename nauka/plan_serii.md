@@ -43,7 +43,8 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 29 | podgląd gotowy | Połknął głęboko: wyciągać czy ciąć? | 29 | ⚠️ (polskie gatunki, przepisy o wypychaczu) | Haczyk w gardle, dwie opcje, jedna dużo lepsza | Czy ryby czują ból? |
 | 30 | podgląd gotowy | Czy ryby czują ból? Naukowcy się kłócą | 30 | ⚠️ (Key 2016, Rose 2014 – pełne teksty) | Wbijasz haczyk w wargę. Czy ryba coś czuje? | – |
 | 31 | podgląd gotowy | Czy księżyc wpływa na brania? | 31 | ✅ (Vinson i Angradi 2014 – pełny tekst) | Przestań planować ryby według księżyca. | – |
-| 32 | w przygotowaniu | Czym gryzie karp? (zęby gardłowe) | 32 | – | – | – |
+| 32 | podgląd gotowy | Czym gryzie karp? (zęby gardłowe) | 32 | ✅ (Sibbing 1984 – pełny tekst) | Twoją kukurydzę miażdży dziesięć zębów, których nigdy nie widziałeś. | – |
+| 33 | w przygotowaniu | Czy najedzony szczupak też weźmie przynętę? | 33 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |

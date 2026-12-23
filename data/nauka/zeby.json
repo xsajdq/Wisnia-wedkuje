@@ -1,0 +1,122 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 32,
+ "tytul": "Czym gryzie karp?",
+ "zrodla": {
+  "sibbing1984": "Sibbing 1984, „Food handling and mastication in the carp”, rozprawa, Wageningen (pełny tekst; zawiera artykuły z J. Morphology 1982)",
+  "pasco2010": "Pasco-Viel i in. 2010, PLoS ONE „Evolutionary Trends of the Pharyngeal Dentition in Cypriniformes” (pełny tekst)",
+  "tucker1996": "Tucker i in. 1996, J. Freshwater Ecology 11(3) „Predation on zebra mussels by common carp” (streszczenie USGS)"
+ },
+ "linki": {
+  "sibbing1984": "https://edepot.wur.nl/203139",
+  "pasco2010": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2892034/",
+  "tucker1996": "https://www.umesc.usgs.gov/documents/reports/1997/97r020.txt"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Twoją kukurydzę miażdży dziesięć zębów, których nigdy nie widziałeś. Karp trzyma je w gardle.",
+   "zrodla": [
+    "pasco2010",
+    "sibbing1984"
+   ],
+   "nazwa": "Hook: dziesięć zębów"
+  },
+  {
+   "typ": "pysk",
+   "lektor": "Bo w samym pysku nie ma ani jednego. Są tylko wargi, które wysuwają się jak rurka i zasysają jedzenie z dna.",
+   "zrodla": [
+    "pasco2010",
+    "sibbing1984"
+   ],
+   "nazwa": "Pysk bez zębów"
+  },
+  {
+   "typ": "gdzie",
+   "lektor": "Zęby siedzą dopiero za skrzelami, na dwóch kościach. Po pięć z każdej strony, w większości szerokie jak nasze trzonowce.",
+   "zrodla": [
+    "pasco2010",
+    "sibbing1984"
+   ],
+   "nazwa": "Zęby za skrzelami"
+  },
+  {
+   "typ": "poduszka",
+   "lektor": "I nie gryzą o siebie nawzajem. Dociskają jedzenie do twardej poduszki pod czaszką. Najpierw miażdżą, potem rozcierają.",
+   "zrodla": [
+    "sibbing1984"
+   ],
+   "nazwa": "Twarda poduszka"
+  },
+  {
+   "typ": "sila",
+   "lektor": "A skąd taka siła? Karp żuje razem z mięśniami tułowia. Przy każdym kęsie unosi głowę, a jeden ruch trwa mniej niż sekundę.",
+   "zrodla": [
+    "sibbing1984"
+   ],
+   "nazwa": "Żuje całym ciałem"
+  },
+  {
+   "typ": "chrup",
+   "lektor": "W laboratorium karpie dostały twardą kukurydzę. Miażdżyły ją tak mocno, że chrupanie było słychać obok akwarium.",
+   "zrodla": [
+    "sibbing1984"
+   ],
+   "nazwa": "Słychać chrupanie"
+  },
+  {
+   "typ": "malze",
+   "lektor": "Muszle to też dla nich żaden problem. W Missisipi zbadano trzydzieści jeden karpi. Racicznice znaleziono u ponad ośmiu na dziesięć, średnio około sześćdziesięciu na rybę.",
+   "zrodla": [
+    "tucker1996"
+   ],
+   "nazwa": "Małże w brzuchu"
+  },
+  {
+   "typ": "smak",
+   "lektor": "Zanim jednak coś trafi na zęby, karp to sprawdza. Podniebieniem przytrzymuje jedzenie, a muł wypłukuje przez skrzela.",
+   "zrodla": [
+    "sibbing1984"
+   ],
+   "nazwa": "Najpierw sortuje"
+  },
+  {
+   "typ": "wypluwa",
+   "lektor": "A co mu nie pasuje, to wypluwa. Dlatego przynętę też może wypluć, zanim zobaczysz branie.",
+   "zrodla": [
+    "sibbing1984"
+   ],
+   "nazwa": "I wypluwa"
+  },
+  {
+   "typ": "rozmiar",
+   "lektor": "Te zęby mają też swój limit. Karp, który bez ogona mierzy pół metra, zmieli kąsek do półtora centymetra. Większy zmieści w pysku, ale nie między zębami.",
+   "zrodla": [
+    "sibbing1984"
+   ],
+   "nazwa": "Limit: 1,5 cm"
+  },
+  {
+   "typ": "inne",
+   "lektor": "Zresztą różne karpiowate mają różne zęby. Wzdręga ma zęby jak piła. Lin i karaś mają je spłaszczone, a leszcz po pięć w jednym rzędzie.",
+   "zrodla": [
+    "pasco2010"
+   ],
+   "nazwa": "Wzdręga, lin, karaś, leszcz"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego na karpia zakładam przynętę na jeden kęs. I szukam go tam, gdzie na dnie leżą małże. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "sibbing1984"
+   ],
+   "nazwa": "Co z tego dla mnie"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy najedzony szczupak też weźmie przynętę? Sprawdzę to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: najedzony szczupak"
+  }
+ ]
+}
