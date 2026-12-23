@@ -50,6 +50,7 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 36 | podgląd gotowy | Czy zarybianie działa? Oznakowane ryby w niemieckich jeziorach | 36 | – | – | – |
 | 37 | podgląd gotowy | Samiec czy samica? (lin, wysypka tarłowa) | 37 | – | – | – |
 | 38 | podgląd gotowy | Czy ryba pije wodę? (osmoza, węgorz, okoń) | 38 | – | – | – |
+| 39 | podgląd gotowy | Dlaczego ryba ma ciemny grzbiet i jasny brzuch? (kamuflaż) | 39 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |

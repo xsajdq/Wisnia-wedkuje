@@ -1,0 +1,126 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 39,
+ "tytul": "Dlaczego ryba ma ciemny grzbiet i jasny brzuch?",
+ "zrodla": {
+  "kontrast2020": "2020, Proceedings of the Royal Society B 287 – tęczanki szukają na ekranie ofiar z ciemnym i bez ciemnego grzbietu (streszczenie)",
+  "teczanki2015": "2015, Biological Journal of the Linnean Society – ubarwienie dzikich tęczanek a tło (streszczenie)",
+  "przechyl2017": "2017, Scientific Reports 7 – kiedy kamuflaż przestaje działać: przechył (pełny tekst)",
+  "lustro2012": "2012, praca o odbiciu światła od skóry ryb (PMC3496938, pełny tekst)",
+  "koi2014": "2014, Journal of the American Chemical Society – kryształki guaniny w łuskach karpia koi (streszczenie)",
+  "okon2010": "2010, Biological Journal of the Linnean Society – kolory okoni w czterech jeziorach (streszczenie)",
+  "pstrag1984": "1984, Journal of Endocrinology – pstrągi tęczowe na czarnym i białym tle (streszczenie)",
+  "sumik2007": "2007, Journal of Experimental Biology 210 – sumik pływający brzuchem do góry (streszczenie)"
+ },
+ "linki": {
+  "kontrast2020": "https://doi.org/10.1098/rspb.2020.0477",
+  "teczanki2015": "https://doi.org/10.1111/bij.12451",
+  "przechyl2017": "https://doi.org/10.1038/s41598-017-13914-y",
+  "lustro2012": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3496938/",
+  "koi2014": "https://doi.org/10.1021/ja509340c",
+  "okon2010": "https://doi.org/10.1111/j.1095-8312.2009.01339.x",
+  "pstrag1984": "https://doi.org/10.1677/joe.0.1010277",
+  "sumik2007": "https://doi.org/10.1242/jeb.006437"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Stoisz na pomoście i nie widzisz ani jednej ryby. A płoć może pływać tuż pod tobą.",
+   "zrodla": [],
+   "nazwa": "Hook: płoć pod pomostem"
+  },
+  {
+   "typ": "gora",
+   "lektor": "Bo z góry patrzysz na jej ciemny grzbiet. A pod nią jest ciemne dno, więc jedno zlewa się z drugim.",
+   "zrodla": [
+    "teczanki2015"
+   ],
+   "nazwa": "Widok z góry"
+  },
+  {
+   "typ": "dol",
+   "lektor": "Teraz spójrz od dołu, tak jak drapieżnik. Nad płocią jest jasna tafla, a ona ma jasny brzuch. I znowu trudniej ją wypatrzyć.",
+   "zrodla": [
+    "teczanki2015"
+   ],
+   "nazwa": "Widok od dołu"
+  },
+  {
+   "typ": "slonce",
+   "lektor": "Tylko że to nie wszystko. Światło pada z góry. Ryba w jednym kolorze miałaby jasny grzbiet i brzuch w cieniu, więc mocno odcinałaby się od wody. Ciemny grzbiet i jasny brzuch to wyrównują.",
+   "zrodla": [
+    "kontrast2020"
+   ],
+   "nazwa": "Światło i cień"
+  },
+  {
+   "typ": "badanie",
+   "lektor": "I to sprawdzono na żywych rybach. Tęczankom pokazywano na ekranie sztuczne ofiary. Te w jednym kolorze zauważały bez trudu. A te z ciemnym grzbietem i jasnym brzuchem znacznie trudniej.",
+   "zrodla": [
+    "kontrast2020"
+   ],
+   "nazwa": "Test na ekranie"
+  },
+  {
+   "typ": "przechyl",
+   "lektor": "Ale ten kamuflaż ma słaby punkt. Działa, dopóki ciało jest ustawione prosto. W teście z ludźmi wystarczył przechył większy niż piętnaście stopni i cel dawał się znaleźć dużo łatwiej.",
+   "zrodla": [
+    "przechyl2017"
+   ],
+   "nazwa": "Piętnaście stopni"
+  },
+  {
+   "typ": "lustro",
+   "lektor": "No dobrze, a boki? Boki srebrnej ryby działają jak lustro. W skórze ma cieniutkie kryształki guaniny, które odbijają wodę dookoła. Dlatego z boku ukleja wygląda jak kawałek wody.",
+   "zrodla": [
+    "lustro2012",
+    "koi2014"
+   ],
+   "nazwa": "Boki jak lustro"
+  },
+  {
+   "typ": "blysk",
+   "lektor": "Dopóki płynie prosto. Kiedy się przechyli, lustro łapie światło z góry i widzisz błysk. Taki sam błysk daje wahadłówka.",
+   "zrodla": [
+    "lustro2012"
+   ],
+   "nazwa": "Skąd ten błysk"
+  },
+  {
+   "typ": "okon",
+   "lektor": "A czy każdy okoń wygląda tak samo? Nie. Okonie z otwartej wody miały w badaniu mniej barwne ciało niż te spod brzegu. Najlepiej było to widać w najczystszym z czterech jezior.",
+   "zrodla": [
+    "okon2010"
+   ],
+   "nazwa": "Okoń przy brzegu i na środku"
+  },
+  {
+   "typ": "pstrag",
+   "lektor": "Za to pstrąg tęczowy na nowym tle zmienia odcień szybko. A gdy zostanie na czarnym tydzień albo dłużej, przybywa mu w skórze ciemnych komórek.",
+   "zrodla": [
+    "pstrag1984"
+   ],
+   "nazwa": "Pstrąg na czarnym tle"
+  },
+  {
+   "typ": "sumik",
+   "lektor": "I na koniec mój ulubiony wyjątek. Afrykański sumik pływa do góry brzuchem. I on ma wszystko na odwrót: brzuch ciemny, a grzbiet jasny.",
+   "zrodla": [
+    "sumik2007"
+   ],
+   "nazwa": "Sumik na odwrót"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego nad wodą? Nie szukam całej ryby. Szukam ruchu, cienia na dnie i błysku boku. A woblery też mają ciemny grzbiet i jasny brzuch. Czy przez to łowią lepiej? Takiego badania nie znalazłem.",
+   "zrodla": [],
+   "nazwa": "Czego szukać z pomostu"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A w następnym odcinku żyłka. Skoro ryba tak dobrze widzi, to czy widzi też żyłkę? Obserwuj, to się dowiesz.",
+   "zrodla": [],
+   "nazwa": "Co dalej: czy ryba widzi żyłkę"
+  }
+ ]
+}
