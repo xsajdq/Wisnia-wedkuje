@@ -1,0 +1,136 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 30,
+ "tytul": "Czy ryba czuje ból?",
+ "zrodla": {
+  "sneddon2003": "Sneddon, Braithwaite i Gentle 2003, Proceedings of the Royal Society B „Do fishes have nociceptors?” (streszczenie)",
+  "eckroth2014": "Eckroth i in. 2014, PLoS ONE „Physiological and Behavioural Responses to Noxious Stimuli in the Atlantic Cod” (pełny tekst; także omówienie badań na pstrągu i karpiu)",
+  "key2016": "Key 2016, Animal Sentience „Why fish do not feel pain” (streszczenie)",
+  "rose2014": "Rose i in. 2014, Fish and Fisheries „Can fish really feel pain?” (streszczenie)",
+  "sneddon2019": "Sneddon 2019, Phil. Trans. R. Soc. B „Evolution of nociception and pain: evidence from fish models” (streszczenie)",
+  "mason2022": "Mason i Lavery 2022, Frontiers in Veterinary Science „What Is It Like to Be a Bass?” (pełny tekst)",
+  "diggles2023": "Diggles i in. 2023, Reviews in Fisheries Science & Aquaculture „Reasons to Be Skeptical about Sentience and Pain in Fishes…” (streszczenie)"
+ },
+ "linki": {
+  "sneddon2003": "https://doi.org/10.1098/rspb.2003.2349",
+  "eckroth2014": "https://doi.org/10.1371/journal.pone.0100150",
+  "key2016": "https://doi.org/10.51291/2377-7478.1011",
+  "rose2014": "https://doi.org/10.1111/faf.12010",
+  "sneddon2019": "https://doi.org/10.1098/rstb.2019.0290",
+  "mason2022": "https://doi.org/10.3389/fvets.2022.788289",
+  "diggles2023": "https://doi.org/10.1080/23308249.2023.2257802"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie mów, że ryba nie czuje bólu. Nikt tego nie udowodnił. Tylko że nikt nie udowodnił też, że czuje.",
+   "zrodla": [
+    "mason2022"
+   ],
+   "nazwa": "Hook: nikt nie udowodnił"
+  },
+  {
+   "typ": "dwie",
+   "lektor": "Bo to są dwie różne rzeczy. Można wykryć uszkodzenie, tak jak czujnik wykrywa dym. A można odczuwać ból, czyli cierpieć.",
+   "zrodla": [
+    "sneddon2003",
+    "mason2022"
+   ],
+   "nazwa": "Czujnik a uczucie"
+  },
+  {
+   "typ": "czujniki",
+   "lektor": "Czujniki ryba na pewno ma. W dwa tysiące trzecim roku opisano je na głowie pstrąga tęczowego. Reagowały na ucisk, na gorąco i na kwas.",
+   "zrodla": [
+    "sneddon2003"
+   ],
+   "nazwa": "Czujniki na głowie pstrąga"
+  },
+  {
+   "typ": "kwas",
+   "lektor": "Potem wstrzyknięto pstrągom kwas w wargi. Szybciej oddychały i dłużej nie jadły. Kołysały się na boki i ocierały pyskiem o żwir.",
+   "zrodla": [
+    "sneddon2003",
+    "eckroth2014"
+   ],
+   "nazwa": "Pstrąg po kwasie"
+  },
+  {
+   "typ": "lek",
+   "lektor": "A po leku przeciwbólowym te objawy słabły. To mocny argument, że to coś więcej niż odruch, prawda?",
+   "zrodla": [
+    "eckroth2014"
+   ],
+   "nazwa": "Lek przeciwbólowy"
+  },
+  {
+   "typ": "karp",
+   "lektor": "Tylko że karp zareagował inaczej. Dostał dużo mocniejszy kwas i też dziwnie się zachowywał, ale nie oddychał szybciej.",
+   "zrodla": [
+    "eckroth2014"
+   ],
+   "nazwa": "Karp reaguje inaczej"
+  },
+  {
+   "typ": "hak",
+   "lektor": "No dobrze, ale kwas to nie hak. Hak sprawdzono na dorszu, krewnym miętusa. I ryba tylko chwilami potrząsała głową.",
+   "zrodla": [
+    "eckroth2014"
+   ],
+   "nazwa": "Hak w wardze dorsza"
+  },
+  {
+   "typ": "dlaczego",
+   "lektor": "Czemu tak mało? Dorsz zjada małże i kraby, więc jego pysk może być po prostu odporny. Piszą to sami badacze.",
+   "zrodla": [
+    "eckroth2014"
+   ],
+   "nazwa": "Odporny pysk"
+  },
+  {
+   "typ": "sceptycy",
+   "lektor": "Dlatego sceptycy mówią: to nie jest ból. U człowieka czuje go kora mózgu, a ryba takiej kory nie ma.",
+   "zrodla": [
+    "key2016",
+    "rose2014"
+   ],
+   "nazwa": "Sceptycy: brak kory"
+  },
+  {
+   "typ": "zwolennicy",
+   "lektor": "A druga strona odpowiada: ryba ma podobne czujniki jak ssaki i podobnie zmienia zachowanie. Więc bardzo prawdopodobne, że ból czuje.",
+   "zrodla": [
+    "sneddon2019"
+   ],
+   "nazwa": "Druga strona"
+  },
+  {
+   "typ": "remis",
+   "lektor": "Kto ma rację? Dziś nie wiadomo. Nawet słabnięcie po leku to za mało, bo u mimozy znieczulenie też osłabia reakcję. A mimoza to roślina.",
+   "zrodla": [
+    "mason2022"
+   ],
+   "nazwa": "Mimoza też reaguje"
+  },
+  {
+   "typ": "ostroznie",
+   "lektor": "Dlatego w tej samej pracy radzą ostrożność. Skoro nie masz pewności, traktuj rybę tak, jakby czuła.",
+   "zrodla": [
+    "mason2022"
+   ],
+   "nazwa": "Zasada ostrożności"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Ja robię tak. Krótki hol, mokre dłonie i szybkie odhaczanie, najlepiej w wodzie. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [],
+   "nazwa": "Co robię nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy księżyc wpływa na brania? Kalendarze mówią, że tak. Sprawdzę to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: księżyc"
+  }
+ ]
+}
