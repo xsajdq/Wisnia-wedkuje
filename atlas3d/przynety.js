@@ -244,6 +244,15 @@ export function stworzZestawSplawikowy({ dl = .12, ochotka = 3, kolor = '#ff5a2a
   const L = ochotka ? ochotki(s, h, [.022, -.096], ochotka, .0085, .14) : [];
   return gotowe(g, dl, NOS, (t, st = {}) => { d.rotation.z = .035 * sin(1.7 * t + f0); d.rotation.x = .03 * sin(1.3 * t); h.rotation.z = .12 * sin(1.7 * t + f0 - .9); wijOchotki(L, t); });
 }
+// KUKURYDZA NA HACZYKU (zestaw z badań nad karpiem): oczko u góry, trzonek pionowo, na łuku ziarna kukurydzy; `haczyk: false` = ten sam zestaw bez grota (pętelka)
+export function stworzKukurydze({ dl = .1, ziaren = 2, haczyk = true, luzem = false } = {}) {
+  const s = dl, NOS = [0, .5], g = new THREE.Group(), [os, w] = przegub(g, NOS, s), f0 = faza();
+  if (!luzem) w.add(stal(s, scal([torus(s, .045, .016, [0, .46, 0]), haczyk ? drut(s, [[0, .42, 0], [0, .1, 0], [.02, -.18, 0], [.14, -.34, 0], [.3, -.28, 0], [.36, -.08, 0], [.34, .06, 0]], .018, true) : drut(s, [[0, .42, 0], [0, .1, 0], [0, -.2, 0]], .012)]), TUSZ * 1.6));
+  const tk = tekstura((q, W, H) => { wypelnijCala(q, W, H, [[0, '#ffe680'], [.45, '#ffcf33'], [1, '#e09a14']]); q.fillStyle = 'rgba(255,255,255,.8)'; for (const x of [.28, .74]) { q.beginPath(); q.ellipse(W * x, H * .28, W * .06, H * .06, 0, 0, 7); q.fill(); } }, 128, 64);
+  const M = haczyk ? [[.01, -.02, .3], [.09, -.27, -.5], [.27, -.3, .5]] : [[0, -.16, .2], [.02, -.34, -.3], [0, -.5, .1]];
+  for (let i = 0; i < ziaren; i++) { const z = cialo(s, tab([[0, .15, 0, .07, .07, .07], [.35, .05, 0, .14, .14, .11], [.75, -.08, 0, .15, .15, .12], [1, -.15, 0, .1, .1, .09]]), tk, { NU: 18, NV: 16, gr: TUSZ * 2.4, kap: [.3, .3] }); z.position.set(M[i][0] * s, M[i][1] * s, 0); z.rotation.z = M[i][2] + 1.2; w.add(z); }
+  return gotowe(g, dl, NOS, (t, st = {}) => { const A = .3 + zamach(st); os.rotation.z = .05 * A * sin(1.3 * t + f0); os.rotation.x = .04 * A * sin(1.1 * t + f0); os.rotation.y = .22 * sin(.5 * t + f0); });
+}
 // DIABEŁEK: wrzeciono ostrzem w dół, wlutowana kotwiczka z koralikami; drży i drobno obraca się wokół osi (fasetki błyskają)
 export function stworzDiabelka({ dl = .03, kolor = '#2b2b30', koraliki = ['#e2452a', '#5bd06a', '#e2452a'] } = {}) {
   const s = dl, NOS = [0, .354], g = new THREE.Group(), [os, w] = przegub(g, NOS, s), f0 = faza();
@@ -270,4 +279,4 @@ export function stworzBlaszkePodlodowa({ dl = .045, metal: mt = 'srebro', kropla
     mocBlysku(b, 1.1 * A * op * Math.pow(Math.max(0, cos(w.rotation.y - .3)), 12)); });
 }
 export const PRZYNETY = { twister: stworzTwister, tanta: stworzTante, ripper: stworzRipper, wahadlowka: stworzWahadlowke, obrotowka: stworzObrotowke, wobler: stworzWoblera, jerk: stworzJerka, jaskolka: stworzJaskolke, popper: stworzPoppera, zaba: stworzZabe, kopyto: stworzRipper, mormyszka: stworzMormyszke,
-  splawik: stworzZestawSplawikowy, diabelek: stworzDiabelka, poziomka: stworzPoziomke, balanser: stworzPoziomke, blaszka: stworzBlaszkePodlodowa };
+  splawik: stworzZestawSplawikowy, kukurydza: stworzKukurydze, diabelek: stworzDiabelka, poziomka: stworzPoziomke, balanser: stworzPoziomke, blaszka: stworzBlaszkePodlodowa };

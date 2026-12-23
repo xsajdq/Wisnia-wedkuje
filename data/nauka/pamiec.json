@@ -1,0 +1,113 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 19,
+ "tytul": "Karp, który pamięta Twój haczyk",
+ "zrodla": {
+  "wal2020": "Lovén Wallerius i in. 2020, Transactions of the American Fisheries Society",
+  "czapla2023": "Czapla i in. 2023, Fisheries Research",
+  "monk2017": "Monk i Arlinghaus 2017, PLOS ONE",
+  "klefoth2013": "Klefoth i in. 2013, Fisheries Management and Ecology (za: Lovén Wallerius i in. 2020)"
+ },
+ "linki": {
+  "wal2020": "https://doi.org/10.1002/tafs.10246",
+  "czapla2023": "https://doi.org/10.1016/j.fishres.2022.106573",
+  "monk2017": "https://doi.org/10.1371/journal.pone.0173989",
+  "klefoth2013": "https://doi.org/10.1111/j.1365-2400.2012.00865.x"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie zarzucaj dwa razy tak samo. Wystarczy jeden haczyk i ta ryba bierze o ponad sześćdziesiąt procent słabiej. Nawet po kilku dniach.",
+   "zrodla": [
+    "wal2020"
+   ],
+   "nazwa": "Hook: nie zarzucaj dwa razy tak samo"
+  },
+  {
+   "typ": "kto",
+   "lektor": "To karp. Naukowcy z Berlina podali młodym karpiom kukurydzę na haczyku, a te, które się złapały, od razu wypuścili.",
+   "zrodla": [
+    "wal2020"
+   ],
+   "nazwa": "Karp i kukurydza"
+  },
+  {
+   "typ": "dwiegodziny",
+   "lektor": "Po dwóch godzinach znów dostały kukurydzę, już bez haczyka. Te po złapaniu brały o pięćdziesiąt siedem procent słabiej niż karpie, które haczyka nie znały.",
+   "zrodla": [
+    "wal2020"
+   ],
+   "nazwa": "Test po dwóch godzinach"
+  },
+  {
+   "typ": "swiadek",
+   "lektor": "A teraz najlepsze. Obok pływał drugi karp, który tylko na to patrzył. I on też brał słabiej, prawie tak samo jak ten złapany.",
+   "zrodla": [
+    "wal2020"
+   ],
+   "nazwa": "Ryba, która tylko patrzyła"
+  },
+  {
+   "typ": "tydzien",
+   "lektor": "Tylko że widz szybciej odpuszcza. Po pięciu do siedmiu dniach najostrożniejszy był dalej ten, który poczuł haczyk.",
+   "zrodla": [
+    "wal2020"
+   ],
+   "nazwa": "Po kilku dniach"
+  },
+  {
+   "typ": "czego",
+   "lektor": "To czego się boi, kukurydzy? Nie. Luźne ziarno brał szybciej niż to samo ziarno przy zestawie. Podejrzany był zestaw.",
+   "zrodla": [
+    "wal2020"
+   ],
+   "nazwa": "Kukurydza czy zestaw"
+  },
+  {
+   "typ": "rok",
+   "lektor": "A jak długo to pamięta? Stare badanie mówiło, że nawet rok. Nowsze sprawdziło karpie po siedmiu miesiącach.",
+   "zrodla": [
+    "czapla2023"
+   ],
+   "nazwa": "Czy pamięta rok"
+  },
+  {
+   "typ": "miesiace",
+   "lektor": "Karpie, które kiedyś się złapały, zwlekały prawie pięć minut. Pozostałe dwie i pół. Ale w końcu większość jednych i drugich i tak wzięła.",
+   "zrodla": [
+    "czapla2023"
+   ],
+   "nazwa": "Siedem miesięcy później"
+  },
+  {
+   "typ": "jezioro",
+   "lektor": "To było laboratorium. W jeziorze wyszło podobnie: na początku karpie brały dobrze, a potem brania szybko zgasły. U lina takiego spadku nie było.",
+   "zrodla": [
+    "monk2017"
+   ],
+   "nazwa": "W prawdziwym jeziorze"
+  },
+  {
+   "typ": "wypluwa",
+   "lektor": "A one wcale nie odpłynęły. W stawie takie karpie podpływały ostrożnie i potrafiły wypluć kukurydzę razem z haczykiem.",
+   "zrodla": [
+    "klefoth2013"
+   ],
+   "nazwa": "Karp wypluwa haczyk"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego gdy brania gasną, najpierw zmieniam zestaw, a dopiero potem przynętę. Daję też miejscu parę dni spokoju. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "wal2020"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "Skoro karp pamięta miesiącami, to skąd się wzięły te słynne trzy sekundy? Sprawdzę to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
