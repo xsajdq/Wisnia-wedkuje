@@ -1,0 +1,119 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 22,
+ "tytul": "Zdjęcie z rybą: ile masz czasu?",
+ "zrodla": {
+  "ferguson1992": "Ferguson i Tufts 1992, Canadian Journal of Fisheries and Aquatic Sciences (streszczenie)",
+  "brownscombe2022": "Brownscombe i in. 2022, Conservation Physiology",
+  "arlinghaus2009": "Arlinghaus i in. 2009, Fisheries Research",
+  "rapp2014": "Rapp i in. 2014, North American Journal of Fisheries Management (streszczenie)",
+  "arlinghaus2007": "Arlinghaus i Hallermann 2007, Fisheries Management and Ecology (streszczenie)",
+  "gingerich2007": "Gingerich i in. 2007, Fisheries Research",
+  "lamansky2016": "Lamansky i Meyer 2016, North American Journal of Fisheries Management (streszczenie)"
+ },
+ "linki": {
+  "ferguson1992": "https://doi.org/10.1139/f92-129",
+  "brownscombe2022": "https://doi.org/10.1093/conphys/coac070",
+  "arlinghaus2009": "https://doi.org/10.1016/j.fishres.2009.02.005",
+  "rapp2014": "https://doi.org/10.1080/02755947.2013.855279",
+  "arlinghaus2007": "https://doi.org/10.1111/j.1365-2400.2007.00536.x",
+  "gingerich2007": "https://doi.org/10.1016/j.fishres.2007.06.002",
+  "lamansky2016": "https://doi.org/10.1080/02755947.2016.1184200"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Twoje zdjęcie może zabić tę rybę w sześćdziesiąt sekund. Wystarczy, że za długo jest na powietrzu.",
+   "zrodla": [
+    "ferguson1992"
+   ],
+   "nazwa": "Hook: minuta na powietrzu"
+  },
+  {
+   "typ": "teczowy",
+   "lektor": "To pstrąg tęczowy. W laboratorium najpierw go zmęczono, jak przy długim holu, a potem wyjęto z wody.",
+   "zrodla": [
+    "ferguson1992"
+   ],
+   "nazwa": "Pstrąg tęczowy w laboratorium"
+  },
+  {
+   "typ": "liczby",
+   "lektor": "Z samych zmęczonych po dwunastu godzinach żyło osiemdziesiąt osiem na sto. Po pół minuty na powietrzu sześćdziesiąt dwa. A po minucie już tylko dwadzieścia osiem.",
+   "zrodla": [
+    "ferguson1992"
+   ],
+   "nazwa": "88, 62 i 28 na sto"
+  },
+  {
+   "typ": "krew",
+   "lektor": "Bo na powietrzu ryba się dusi. W tę jedną minutę tlen w jej krwi spadł o ponad osiemdziesiąt procent.",
+   "zrodla": [
+    "ferguson1992"
+   ],
+   "nazwa": "Tlen we krwi"
+  },
+  {
+   "typ": "zrodlany",
+   "lektor": "A pstrąg źródlany? Większe sztuki, od trzydziestu trzech centymetrów, częściej traciły równowagę już powyżej dziesięciu sekund. Czyli akurat te, z którymi chcemy zdjęcie.",
+   "zrodla": [
+    "brownscombe2022"
+   ],
+   "nazwa": "Pstrąg źródlany: 10 sekund"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "Za to szczupak jest twardszy. Nawet po pięciu minutach na powietrzu żaden nie padł przez trzy tygodnie. Ale przez pierwszą godzinę mniej pływał, a więcej odpoczywał.",
+   "zrodla": [
+    "arlinghaus2009"
+   ],
+   "nazwa": "Szczupak: 5 minut"
+  },
+  {
+   "typ": "karp",
+   "lektor": "Karp wytrzymał nawet dziesięć minut i przez dwa miesiące też żaden nie padł. Tylko do dwunastu godzin pływał mniej niż zwykle.",
+   "zrodla": [
+    "rapp2014"
+   ],
+   "nazwa": "Karp: 10 minut"
+  },
+  {
+   "typ": "sandacz",
+   "lektor": "No a sandacz? Tu pewnej odpowiedzi nie ma, bo różnice były za małe. Ale najmniej padło tych, których wcale nie wyjęto z wody.",
+   "zrodla": [
+    "arlinghaus2007"
+   ],
+   "nazwa": "Sandacz"
+  },
+  {
+   "typ": "ciepla",
+   "lektor": "Najgorsza jest ciepła woda. Amerykańskie bassy trzymano na powietrzu cztery minuty. Przy osiemnastu stopniach przeżyły wszystkie, a przy dwudziestu siedmiu padła połowa.",
+   "zrodla": [
+    "gingerich2007"
+   ],
+   "nazwa": "Ciepła woda"
+  },
+  {
+   "typ": "wedkarze",
+   "lektor": "A ile naprawdę trzymamy rybę? Podglądano dwustu osiemdziesięciu wędkarzy na pstrągach. Średnio dwadzieścia sześć sekund, a najdłużej sto sześćdziesiąt.",
+   "zrodla": [
+    "lamansky2016"
+   ],
+   "nazwa": "Ile naprawdę trzymamy"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego najpierw szykuję telefon, a ryba czeka w wodzie. Potem podnoszę, liczę do dziesięciu i wypuszczam. W upał nie wyjmuję jej wcale. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "brownscombe2022"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A dlaczego w upał ryby nie biorą? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}

@@ -210,6 +210,8 @@ const STYLE_RYB = {
   sum: { tempo: .52, amp: 1.25, fala: 8.2, obw: CALE, zryw: 0, okres: 6, piers: [1, 1.7], nos: -.02, skret: 1.5, buja: .004 },   // długi ogon: powolna fala przez całe ciało, węgorzowato
   mietus: { tempo: .62, amp: 1.2, fala: 8, obw: CALE, zryw: .1, okres: 5, piers: [1.2, 2.2], nos: -.03, skret: 1.4, buja: .003 },   // przydenny: wije się całym ciałem, ogon węgorzowaty
   pstrag: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // stoi pod prąd w stałym rytmie
+  teczowy: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // jak pstrąg potokowy
+  zrodlany: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // jak pstrąg potokowy
   losos: { tempo: 1, amp: 1, fala: 6, obw: OBW, zryw: .08, okres: 3.4, piers: [.4, 2.6], nos: .03, skret: 1, buja: .002 },   // wytrwały: mocny równy rytm
 };
 const STYL0 = { tempo: 1, amp: 1, fala: 6, obw: OBW, zryw: 0, okres: 3, piers: [.7, 3], nos: 0, skret: 1, buja: 0 };
