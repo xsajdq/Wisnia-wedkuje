@@ -51,3 +51,18 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | Czy ryba widzi Twoją żyłkę? | Pytanie, które zadaje każdy wędkarz; fluorocarbon a nylon (współczynnik załamania) | prace o widzialności żyłek – sporo materiałów marketingowych, tylko recenzowane źródła |
 | Jak daleko ryba czuje zanętę? | Węch i smak w praktyce (aminokwasy, zasięg zapachu w wodzie) | progi węchowe karpiowatych (J. Fish Biol., Chem. Senses) |
 | Po co ryby pływają w ławicy? | Efekt „zamieszania” drapieżnika, oszczędność energii; piękna scena 3D ze szczupakiem | Pitcher, Magurran; Wikipedia „Shoaling and schooling” |
+
+## Pomysły z grudnia 2026 (do researchu, żaden fakt nie jest jeszcze sprawdzony)
+| Temat | Hook (kierunek) | Dlaczego |
+|---|---|---|
+| Dlaczego ryba bierze przynętę, choć nie jest głodna? | Najedzona, a i tak atakuje | odruch, konkurencja, obrona terenu; sprzedaje przynęty i prowadzenie |
+| Skąd ryba wie, że idzie burza? | (mit czy fakt) | naturalna kontynuacja RN02 |
+| Czy księżyc wpływa na brania? | Kalendarz brań kontra badania | temat, o który wszyscy się kłócą |
+| Dzień z życia szczupaka | 24 godziny kamerą za jedną rybą | jedno ciągłe ujęcie 3D |
+| Test przynęt oczami ryby | Ta sama guma z góry, z boku i od dołu | kamera z pyska drapieżnika |
+| Co się dzieje pod łódką, gdy wypływasz | Echosonda, silnik, cień | widok spod wody |
+| Skąd się wzięły ryby w stawie, którego nikt nie zarybiał? | Ptaki, powódź, ludzie | zagadka |
+| Najdziwniejsze zęby w polskich wodach | Karp gryzie gardłem | zęby gardłowe karpiowatych, świetny przekrój 3D |
+| Jak rozpoznać samca i samicę? | Dwie ryby, jedna różnica | lin (płetwy brzuszne), wysypka tarłowa |
+| Mit czy fakt (krótka seria 20–30 s) | Jedno zdanie, jeden werdykt | szybkie, łatwe do udostępnienia |
+

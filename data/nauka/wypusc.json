@@ -1,0 +1,113 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 21,
+ "tytul": "Ile ryb przeżywa złów i wypuść?",
+ "zrodla": {
+  "akca2025": "Akça i in. 2025, COMU Journal of Marine Sciences and Fisheries",
+  "arlinghaus2008": "Arlinghaus i in. 2008, North American Journal of Fisheries Management",
+  "rieble2026": "Rieble i in. 2026, Canadian Journal of Fisheries and Aquatic Sciences (streszczenie)",
+  "bartholomew2005": "Bartholomew i Bohnsack 2005, Reviews in Fish Biology and Fisheries (przegląd)"
+ },
+ "linki": {
+  "akca2025": "https://doi.org/10.46384/jmsf.1750358",
+  "arlinghaus2008": "https://doi.org/10.1577/M06-263.1",
+  "rieble2026": "https://doi.org/10.1139/cjfas-2025-0348",
+  "bartholomew2005": "https://doi.org/10.1007/s11160-005-2175-1"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie myśl, że każda wypuszczona ryba przeżyje. Z tych, które połknęły hak, prawie dziewięć na dziesięć padło.",
+   "zrodla": [
+    "akca2025"
+   ],
+   "nazwa": "Hook: nie każda wypuszczona przeżyje"
+  },
+  {
+   "typ": "sandacz",
+   "lektor": "To sandacz. W Turcji złowiono ich pięćdziesiąt sześć. Te, które przeżyły złowienie, obserwowano w akwarium przez trzy doby.",
+   "zrodla": [
+    "akca2025"
+   ],
+   "nazwa": "56 sandaczy"
+  },
+  {
+   "typ": "gleboko",
+   "lektor": "I wszystko zależało od tego, gdzie siedział hak. Z dwudziestu pięciu ryb, które połknęły go głęboko, padły dwadzieścia dwie.",
+   "zrodla": [
+    "akca2025"
+   ],
+   "nazwa": "Hak głęboko: 22 z 25"
+  },
+  {
+   "typ": "plytko",
+   "lektor": "A z trzydziestu jeden zaciętych płytko, w pysku, padło tylko pięć.",
+   "zrodla": [
+    "akca2025"
+   ],
+   "nazwa": "Hak płytko: 5 z 31"
+  },
+  {
+   "typ": "ciepla",
+   "lektor": "Tylko że woda miała tam od dwudziestu jeden do trzydziestu dwóch stopni. To bardzo ciepło, więc w chłodniejszej wynik może być inny.",
+   "zrodla": [
+    "akca2025"
+   ],
+   "nazwa": "Ciepła woda"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "No dobrze, a szczupak? W innym badaniu zaraz po złowieniu padały średnio dwa na sto.",
+   "zrodla": [
+    "arlinghaus2008"
+   ],
+   "nazwa": "Szczupak: 2 na 100"
+  },
+  {
+   "typ": "przynety",
+   "lektor": "Za to na gumę, wahadłówkę i naturalną przynętę częściej miał hak w skrzelach albo w przełyku niż na obrotówkę i woblera.",
+   "zrodla": [
+    "arlinghaus2008"
+   ],
+   "nazwa": "Na co połyka głębiej"
+  },
+  {
+   "typ": "okonkarp",
+   "lektor": "A okoń i karp? W naturalnym jeziorze złowione ryby nie ginęły częściej niż niezłowione. Ale okonie wracały do siebie średnio siedem dni.",
+   "zrodla": [
+    "rieble2026"
+   ],
+   "nazwa": "Okoń i karp"
+  },
+  {
+   "typ": "przeglad",
+   "lektor": "Zresztą różnice są ogromne. W przeglądzie ponad dwustu siedemdziesięciu wyników ginęło od zera do dziewięćdziesięciu pięciu procent ryb. Środkowy wynik to jedenaście.",
+   "zrodla": [
+    "bartholomew2005"
+   ],
+   "nazwa": "274 wyniki"
+  },
+  {
+   "typ": "czynniki",
+   "lektor": "Najbardziej liczyło się miejsce haka. Szkodziło też wyjmowanie go z głębi, ciepła woda, długi hol i trzymanie w ręku.",
+   "zrodla": [
+    "bartholomew2005"
+   ],
+   "nazwa": "Co szkodzi najbardziej"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego zacinam od razu i nie czekam, aż połknie. A jak połknie, przecinam żyłkę tuż przy pysku. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "bartholomew2005"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A ile czasu masz na zdjęcie z rybą? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
