@@ -147,9 +147,9 @@ const tab = (nag, top, od, tresc) => `<div class="tablica" style="top:${top}px" 
 const UJECIE = n => n === 4 ? JESIENNY(n) : n === 5 ? LETNI(n) : n === 11 ? POMOST(n) : ZIMOWY(n);
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".05" data-do="7.4">Gody<br><span>pod lodem</span></h1>
-      <div class="kafle2" style="top:1180px"><div class="sred" data-od="5.0"><span>W jednej kuli</span><b>nawet 20 ryb</b><small>po ciemku, na dnie</small></div></div>
+      <div class="kafle2" style="top:1180px"><div class="sred" data-od="3.7"><span>W jednej kuli</span><b>nawet 20 ryb</b><small>po ciemku, na dnie</small></div></div>
       ${zr('FishBase: Lota lota · Wikipedia (en): Burbot')}`; },
-  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".1" data-do="7.6">To miętus<br><span>krewny dorsza</span></h1><h1 style="top:250px" data-od="7.8">Co robi<br><span>zimą?</span></h1>
+  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".1" data-do="7.6">Miętus<br><span>krewny dorsza</span></h1><h1 style="top:250px" data-od="7.8">Co robi<br><span>zimą?</span></h1>
       <div class="kafle2" style="top:1180px"><div class="ok" data-od="1.8" data-do="10.9"><span>Jedyny taki</span><b>w słodkiej wodzie</b><small>z rzędu dorszokształtnych</small></div></div>
       ${zr('Wikipedia (en): Burbot')}`; },
   3: () => { UJECIE(3); animT3(); return `<h1 style="top:250px" data-od=".1">Rusza<br><span>w drogę</span></h1>${tab('32 miętusy z nadajnikami', 850, 1.6, T3())}

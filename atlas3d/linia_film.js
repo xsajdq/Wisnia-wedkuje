@@ -124,10 +124,10 @@ const tab = (nag, top, od, tresc) => `<div class="tablica" style="top:${top}px" 
 const UJECIE = n => n === 11 ? POMOST(n) : [1, 2, 3, 7, 10].includes(n) ? NOCNY(n) : DZIENNY(n);
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".05" data-do="7.1">Ślad<br><span>w ciemności</span></h1>
-      <div class="kafle2" style="top:1180px"><div class="ok" data-od="4.4"><span>Płynie po śladzie</span><b>sprzed 10 sekund</b><small>w zupełnej ciemności</small></div></div>
+      <div class="kafle2" style="top:1180px"><div class="ok" data-od="2.75"><span>Płynie po śladzie</span><b>sprzed 10 sekund</b><small>w zupełnej ciemności</small></div></div>
       ${zr('Pohlmann i in. 2001, PNAS 98: 7371')}`; },
-  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".1">To sum<br><span>nocny łowca</span></h1>
-      <div class="chip" style="top:1190px;left:230px" data-od="3.5">doświadczenie bez światła</div>
+  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".1">Sum<br><span>nocny łowca</span></h1>
+      <div class="chip" style="top:1190px;left:230px" data-od="2.75">doświadczenie bez światła</div>
       ${zr('Pohlmann i in. 2001, PNAS 98: 7371')}`; },
   3: () => { UJECIE(3); return `<h1 style="top:250px" data-od=".1">Zakręt<br><span>w zakręt</span></h1>
       <div class="chip" style="top:1150px;left:230px" data-od="3.4" data-do="9.4">smuga zawirowań za rybką</div><div class="kafle2" style="top:1130px"><div class="ok" data-od="9.9"><span>Po śladzie nawet</span><b>55 długości rybki</b></div></div>

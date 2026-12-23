@@ -3,7 +3,7 @@
 Tekst lektora: `data/nauka/plochliwe.json`. Film: `atlas3d/plochliwe_film.js`. Stan: podgląd z tekstem, bez lektora i bez MP4.
 
 ## Hook
-Wybrany: „Przestań winić przynętę. Dwadzieścia dni łowienia, a prawie połowa tych ryb nie wzięła ani razu.”
+Wybrany: „Dwadzieścia dni łowienia, a prawie połowa karpi nie wzięła ani razu. Może to wcale nie przynęta.”
 Inne warianty (ocena wersji angielskiej): „Zabierasz ryby, które biorą pierwsze? Hodujesz ostrożne” (85,6, ale obiecuje więcej, niż pokazano dla polskich ryb – odrzucony), „94 ryby, 20 dni łowienia. Czemu 45 nigdy nie wzięło?” (61,3), „Łowisz 20 dni w jednym stawie…” (59,8).
 
 ## Fakty (źródła)
@@ -25,3 +25,7 @@ Inne warianty (ocena wersji angielskiej): „Zabierasz ryby, które biorą pierw
 - Nazwa jeziora i liczba szczupaków z PNAS: nie udało mi się pobrać pełnego tekstu, więc podaję tylko to, co jest w streszczeniu.
 - Odziedziczalność 0,146 – liczba niezrozumiała bez dłuższego wyjaśnienia.
 - „Wymiar ochronny nie pomaga” – wynik symulacji, w skrócie brzmiałby jak zachęta do łamania przepisów.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Dwadzieścia dni łowienia, a prawie połowa karpi nie wzięła ani razu. Może to wcale nie przynęta.
+- Sc. 2: W trzech stawach pływały dziewięćdziesiąt cztery młode karpie. Naukowcy łowili je na kukurydzę i każdego od razu wypuszczali.

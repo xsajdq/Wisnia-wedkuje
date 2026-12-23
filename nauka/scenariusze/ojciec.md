@@ -22,3 +22,7 @@ Tekst lektora i źródła do scen: `data/nauka/ojciec.json`. Film: `atlas3d/ojci
 
 ## Hook
 Wersje angielskie: 94 („Stop pulling this father off his nest. You could kill 200,000 eggs.”), 61, 51. W filmie pierwsza; „dwieście tysięcy” = samica ok. 1 kg.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Spłosz sandacza przy gnieździe, a może przepaść cała ikra. Nawet dwieście tysięcy jaj.
+- Sc. 2: Bo u sandacza ikry nie pilnuje matka, tylko ojciec.

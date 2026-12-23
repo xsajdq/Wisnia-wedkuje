@@ -1,0 +1,121 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 37,
+ "tytul": "Samiec czy samica?",
+ "zrodla": {
+  "lin2021": "Fernández i in. 2021, Animals 11: 621 – rozwój szkieletu lina (pełny tekst)",
+  "wiki": "Wikipedia (EN) „Tench” i FishBase, Tinca tinca",
+  "harris2011": "Harris i in. 2011, Environmental Health Perspectives 119 – tarło płoci (pełny tekst)",
+  "kortet2004": "Kortet i in. 2004, Diseases of Aquatic Organisms 60 – wysypka tarłowa płoci (streszczenie)",
+  "casselman1974": "Casselman 1974, Transactions of the American Fisheries Society 103 – płeć szczupaka po wyglądzie (streszczenie)",
+  "perca2024": "BMC Biology 2024, 22 – płeć i wzrost u Perca i Sander (pełny tekst)",
+  "wegorz": "Journal of Fish Biology, 10.1111/jfb.70361 – USG węgorza europejskiego (pełny tekst)"
+ },
+ "linki": {
+  "lin2021": "https://doi.org/10.3390/ani11030621",
+  "wiki": "https://en.wikipedia.org/wiki/Tench",
+  "harris2011": "https://doi.org/10.1289/ehp.1002555",
+  "kortet2004": "https://doi.org/10.3354/dao060189",
+  "casselman1974": "https://doi.org/10.1577/1548-8659(1974)103<343:ESDONP>2.0.CO;2",
+  "perca2024": "https://doi.org/10.1186/s12915-024-01935-9",
+  "wegorz": "https://doi.org/10.1111/jfb.70361"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Złowiłeś lina? Spójrz na płetwy pod brzuchem. Od razu wiesz, czy to on, czy ona.",
+   "zrodla": [
+    "lin2021"
+   ],
+   "nazwa": "Hook: lin, on czy ona"
+  },
+  {
+   "typ": "lin",
+   "lektor": "Chodzi o parę płetw brzusznych. U samca wyglądają inaczej niż u samicy, i to na dwa sposoby.",
+   "zrodla": [
+    "lin2021",
+    "wiki"
+   ],
+   "nazwa": "Płetwy brzuszne"
+  },
+  {
+   "typ": "dlugosc",
+   "lektor": "Po pierwsze, u samca są dłuższe i sięgają aż za odbyt. U samicy kończą się wcześniej.",
+   "zrodla": [
+    "lin2021"
+   ],
+   "nazwa": "Dłuższe u samca"
+  },
+  {
+   "typ": "promien",
+   "lektor": "Po drugie, liczy się pierwszy promień tej płetwy. U samca jest bardzo gruby i spłaszczony.",
+   "zrodla": [
+    "wiki"
+   ],
+   "nazwa": "Gruby pierwszy promień"
+  },
+  {
+   "typ": "ploc",
+   "lektor": "Tylko że u innych ryb nie jest już tak łatwo. U płoci trzeba poczekać do tarła. Wtedy samiec dostaje wysypki, czyli białych guzków na głowie i bokach.",
+   "zrodla": [
+    "kortet2004",
+    "harris2011"
+   ],
+   "nazwa": "Płoć: wysypka na tarło"
+  },
+  {
+   "typ": "potomstwo",
+   "lektor": "Po co mu ta wysypka? W brytyjskim badaniu samce, które miały ją wyraźniejszą, zostawiały więcej potomstwa.",
+   "zrodla": [
+    "harris2011"
+   ],
+   "nazwa": "Po co płoci wysypka"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "A szczupak? Sam kształt ciała nie wystarczy. Kanadyjski badacz oglądał z bliska okolicę otworu płciowego, tuż przed płetwą odbytową.",
+   "zrodla": [
+    "casselman1974"
+   ],
+   "nazwa": "Szczupak: gdzie patrzeć"
+  },
+  {
+   "typ": "trafienia",
+   "lektor": "I to się sprawdziło o każdej porze roku. Trafnie rozpoznał dziewięćdziesiąt jeden procent samców i dziewięćdziesiąt cztery procent samic.",
+   "zrodla": [
+    "casselman1974"
+   ],
+   "nazwa": "Jak często trafiał"
+  },
+  {
+   "typ": "okon",
+   "lektor": "U okonia i sandacza podpowiada rozmiar. Samice rosną tam szybciej od samców. Więc największy okoń w stadzie to raczej ona, choć pewności nie ma.",
+   "zrodla": [
+    "perca2024"
+   ],
+   "nazwa": "Okoń i sandacz: rozmiar"
+  },
+  {
+   "typ": "wegorz",
+   "lektor": "A u węgorza rozmiar mówi jeszcze więcej. Powyżej pięćdziesięciu centymetrów to zwykle samica. Poniżej czterdziestu zwykle samiec. A pomiędzy trudno zgadnąć.",
+   "zrodla": [
+    "wegorz"
+   ],
+   "nazwa": "Węgorz: liczą się centymetry"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego ja zaczynam od lina. Zerkam na płetwy, gdy go odhaczam, i od razu puszczam. Nie naciskam mu brzucha, żeby sprawdzić. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "lin2021"
+   ],
+   "nazwa": "Co robię nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A teraz zagadka na koniec. Ryba całe życie siedzi w wodzie. Tylko czy ona tę wodę pije? Odpowiem w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: czy ryba pije wodę"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 Film: `atlas3d/karas_film.js`, dane i lektor: `data/nauka/karas.json` (12 scen, ok. 155 s przed nagraniem). Status: podgląd z tekstem, bez lektora.
 
 ## Hook – warianty (ocena wersji angielskiej, `hookscore.py`)
-1. 47,8 – „Zero tlenu pod lodem. A ta ryba wytrzyma tak sto czterdzieści dni. Dzięki alkoholowi, który robi sama.” ← wybrany (konkret + liczba, zgodny ze źródłem, bez nazwy gatunku)
+1. 47,8 – „Karaś wytrzyma sto czterdzieści dni bez tlenu. Pomaga mu alkohol, który robi sam.” ← wybrany (konkret + liczba, zgodny ze źródłem, bez nazwy gatunku)
 2. 48,9 – „Nie każda ryba ginie, gdy w stawie skończy się tlen. Ta robi alkohol i żyje cztery miesiące.”
 3. 38,9 – „Karp bez tlenu ginie w kilka godzin. Ta ryba wytrzymuje sto czterdzieści dni.”
 4. 33,0 – „Pod tym lodem nie ma już tlenu. A ta ryba wytrzyma tak ponad cztery miesiące.”
@@ -46,3 +46,7 @@ Program punktuje głównie długość i zwrot do widza; żaden wariant nie przek
 - „Czy karaś jest pijany”: badania zachowania pod wpływem własnego etanolu nie znalazłem i mówię to w filmie.
 - Granice przeżycia bez tlenu dla lina, płoci i szczupaka: brak porównywalnego źródła.
 - Ratowanie ryb przy przydusze (przeręble, napowietrzanie): osobny temat.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Karaś wytrzyma sto czterdzieści dni bez tlenu. Pomaga mu alkohol, który robi sam.
+- Sc. 2: A jego bliski krewny, karp? Bez tlenu ginie w ciągu kilku godzin. Karaś pospolity w laboratorium wytrzymał ponad cztery miesiące. Jak on to robi?

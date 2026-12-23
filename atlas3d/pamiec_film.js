@@ -73,8 +73,8 @@ const T8 = () => RAMKA(`${TLO}${PAS(1.6, 66, 287.3 * 1.75 | 0, '#f08a5a', 'kiedy
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { POMOST(1); return `<div data-od=".05" data-do="2.2">${H('Nie zarzucaj', 'dwa razy tak samo', .05, 'top:1290px')}</div><div data-od="2.3">${H('Jeden haczyk', 'i bierze 60% słabiej', 2.3, 'top:1290px')}</div>`; },
-  2: () => { WODA(2); return `${H('To karp', 'i kukurydza', .1)}${K2(['sred', 3, 'Kukurydza', 'na haczyku'], ['ok', 5.2, 'Po złapaniu', 'od razu do wody'])}${zr('Lovén Wallerius i in. 2020 (120 młodych karpi)')}`; },
+  1: () => { POMOST(1); return `<div data-od=".05" data-do="1.85">${H('Czy karp', 'pamięta haczyk?', .05, 'top:1290px')}</div><div data-od="1.95">${H('Po jednym razie', 'brał 60% słabiej', 1.95, 'top:1290px')}</div>`; },
+  2: () => { WODA(2); return `${H('Karp', 'i kukurydza', .1)}${K2(['sred', 1.8, 'Kukurydza', 'na haczyku'], ['ok', 4.2, 'Po złapaniu', 'od razu do wody'])}${zr('Lovén Wallerius i in. 2020 (120 młodych karpi)')}`; },
   3: () => { WODA(3); return `${H('Dwie godziny', 'później', .3)}${K2(['zle', 3.2, 'Karp po złapaniu', '57% słabiej'], ['ok', 6.0, 'Karp bez przygody', 'brał normalnie'])}${zr('Lovén Wallerius i in. 2020')}`; },
   4: () => { WODA(4); return `${H('Drugi karp', 'tylko patrzył', 1.5)}${K2(['zle', 4.4, 'Też brał', '54% słabiej'])}${zr('Lovén Wallerius i in. 2020')}`; },
   5: () => { WODA(5); return `${H('Widz szybciej', 'odpuszcza', .4)}${tab('O ile słabiej brały', 960, .5, T5())}${zr('Lovén Wallerius i in. 2020, tab. 3 i 4')}`; },

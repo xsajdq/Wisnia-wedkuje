@@ -268,11 +268,11 @@ const noc = () => anim.push(g => { const e = document.getElementById('noc'); if 
 const SC = {
   1: () => { UJECIE(1); return `<div class="chip" style="top:250px" data-od=".1" data-do="1.6">${I('termometr')}nad lodem −20 °C</div>
       <h1 style="top:250px" data-od="2.0">Pod lodem<br><span>o 24° cieplej?</span></h1>${zr('Yang i in. 2021, Geophys. Res. Lett. 48 · Properties of water (Wikipedia)')}`; },
-  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".15" data-do="1.9">To<br><span>okoń</span></h1>
-      <div class="chip" style="top:250px" data-od="2.2" data-do="8.2">im głębiej, tym cieplej</div>
+  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".15" data-do="2.2">Pod lodem<br><span>około zera</span></h1>
+      <div class="chip" style="top:250px" data-od="2.75" data-do="7.3">im głębiej, tym cieplej</div>
       <div class="kafle2" style="top:1130px">
-        <div class="sred" data-od="8.4"><span>Zimą</span><b>ciepło na dole</b><small>pod lodem ok. 0 °C</small></div>
-        <div data-od="9.3"><span>Latem</span><b>ciepło u góry</b><small>na dole najchłodniej</small></div></div>
+        <div class="sred" data-od="7.3"><span>Zimą</span><b>ciepło na dole</b><small>pod lodem ok. 0 °C</small></div>
+        <div data-od="8.2"><span>Latem</span><b>ciepło u góry</b><small>na dole najchłodniej</small></div></div>
       ${zr('Yang i in. 2021 · Shi i in. 2026, PNAS 123(47) · Aquatic Sciences 2024 (jez. Massawippi); wartości pośrednie – przykład')}`; },
   3: () => { UJECIE(3); animTablicy3(); return `<h1 style="top:250px" data-od=".2" data-do="14.9">Woda ma<br><span>dziwny zwyczaj</span></h1>
       <div class="tablica" style="top:900px" data-od=".8"><div class="nag">Ile waży litr wody?</div><div class="pany">${WYKRES()}${WAGA}</div></div>

@@ -24,3 +24,7 @@ Tak, ale pokazano to w jednym miejscu, we Francji, gdzie sum jest gatunkiem obcy
 ## Celowo pominięte
 - „Jedyna ryba, która…” – inne ryby też łapią ptaki; brak źródła na „jedyna”.
 - Polska: nie znalazłem badania ani nagrania takiego polowania u nas, dlatego nic o tym nie twierdzę.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Gołąb pije wodę, a przy brzegu krąży już sum. Cały atak trwa najwyżej cztery sekundy.
+- Sc. 2: Naukowcy nagrali to w rzece Tarn, w samym środku francuskiego miasta Albi.

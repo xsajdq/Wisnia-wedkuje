@@ -1,6 +1,6 @@
 # RN22 – Zdjęcie z rybą: ile masz czasu?
 
-Hook: „Twoje zdjęcie może zabić tę rybę w sześćdziesiąt sekund. Wystarczy, że za długo jest na powietrzu.” (EN 78 pkt, STRONG). Tekst: `data/nauka/zdjecie.json`.
+Hook: „Ile trzymasz rybę do zdjęcia? Z bardzo zmęczonych pstrągów po minucie na powietrzu padło siedem na dziesięć.” (EN 78 pkt, STRONG). Tekst: `data/nauka/zdjecie.json`.
 
 ## Fakty
 - **Pstrąg tęczowy** (Ferguson i Tufts 1992, streszczenie): ryby zmęczone do wyczerpania; po 12 h żyło 88% samych zmęczonych, 62% po 30 s na powietrzu, 28% po 60 s. W czasie 60 s na powietrzu ciśnienie tlenu i wysycenie hemoglobiny spadły o ponad 80%.
@@ -23,3 +23,7 @@ Hook: „Twoje zdjęcie może zabić tę rybę w sześćdziesiąt sekund. Wystar
 ## Modele
 - Nowe gatunki w `atlas3d/postacie.js`: `teczowy` (pstrąg tęczowy) i `zrodlany` (pstrąg źródlany), wzór ze zdjęć `assets/ryby/pstrt_*` i `pstrz_*`.
 - Ryba na obu dłoniach: `st.podRyba`, `st.celL/celP` pod rybą w 0,3 i 0,7 długości, poza ustawiona przed pierwszą klatką (pętla w `POMOST`).
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Ile trzymasz rybę do zdjęcia? Z bardzo zmęczonych pstrągów po minucie na powietrzu padło siedem na dziesięć.
+- Sc. 2: W laboratorium pstrąga tęczowego najpierw zmęczono, jak przy długim holu, a potem wyjęto z wody.

@@ -36,7 +36,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nad lodem minus dwadzieścia. A ta ryba pływa w wodzie cieplejszej o prawie dwadzieścia cztery stopnie.",
+   "lektor": "Nad lodem minus dwadzieścia. A okoń pływa w wodzie cieplejszej o prawie dwadzieścia cztery stopnie.",
    "zrodla": [
     "wiki_woda",
     "yang2021"
@@ -45,7 +45,7 @@
   },
   {
    "typ": "okon",
-   "lektor": "To okoń. Tuż pod lodem woda ma około zera. Ale im głębiej, tym cieplej, a przy samym dnie głębszego jeziora bywa blisko czterech stopni. Czyli odwrotnie niż latem. Skąd to się bierze?",
+   "lektor": "Tuż pod lodem woda ma około zera. Ale im głębiej, tym cieplej, a przy samym dnie głębszego jeziora bywa blisko czterech stopni. Czyli odwrotnie niż latem. Skąd to się bierze?",
    "zrodla": [
     "yang2021",
     "shi2026",

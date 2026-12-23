@@ -89,8 +89,8 @@ const T9 = () => RAMKA(`<rect width="810" height="400" fill="#cfe6b4"/><path d="
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { ZIMA(1); return `<div data-od=".05" data-do="2.8">${H('Zimą nie szukaj', 'jak latem', .05)}</div><div data-od="2.9">${H('Może być', '9 metrów głębiej', 2.9)}</div>${zr('Ros i in. 2026 (Jezioro Bodeńskie)')}`; },
-  2: () => { WODA(2); return `${H('To', 'sum', .1)}${K2(['sred', 1.3, 'Jezioro', 'Bodeńskie'], ['ok', 4.3, 'Zapis', 'głębokości'])}${zr('Ros i in. 2026 (dane z 13 sumów)')}`; },
+  1: () => { ZIMA(1); return `<div data-od=".05" data-do="1.55">${H('Gdzie zimą', 'szukać suma?', .05)}</div><div data-od="1.65">${H('Może być', '9 metrów głębiej', 1.65)}</div>${zr('Ros i in. 2026 (Jezioro Bodeńskie)')}`; },
+  2: () => { WODA(2); return `${H('Sumy', 'z rejestratorem', .1)}${K2(['sred', .3, 'Jezioro', 'Bodeńskie'], ['ok', 2.7, 'Zapis', 'głębokości'])}${zr('Ros i in. 2026 (dane z 13 sumów)')}`; },
   3: () => { WODA(3); return `${H('Latem płytko,', 'zimą głęboko', .1)}${tab('Jak głęboko pływał sum', 940, .3, T3())}${zr('Ros i in. 2026 (średnie: 4,1 m i 13,1 m)')}`; },
   4: () => { WODA(4); return `${H('Im chłodniej,', 'tym głębiej', .6)}${K2(['sred', 2.8, '1 stopień', 'chłodniej'], ['ok', 4.9, '65 cm', 'głębiej'])}${zr('Ros i in. 2026')}`; },
   5: () => { ZIMA(5); return `<div data-od=".1" data-do="6.7">${H('Zimą każdy sum', 'osobno?', .1)}</div><div data-od="6.8">${H('Zimą sumy', 'zbierają się', 6.8)}</div>${K2(['sred', 3.4, 'Nadajniki', '47 sumów'], ['zle', 5.9, 'Woda', 'poniżej 9°C'])}${zr('Westrelin i in. 2023 (jezioro we Francji)')}`; },

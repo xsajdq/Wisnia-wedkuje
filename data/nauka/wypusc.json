@@ -17,7 +17,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie myśl, że każda wypuszczona ryba przeżyje. Z tych, które połknęły hak, prawie dziewięć na dziesięć padło.",
+   "lektor": "Sandacz odpłynął, więc przeżyje? Z tych, które połknęły hak, prawie dziewięć na dziesięć padło.",
    "zrodla": [
     "akca2025"
    ],
@@ -25,7 +25,7 @@
   },
   {
    "typ": "sandacz",
-   "lektor": "To sandacz. W Turcji złowiono ich pięćdziesiąt sześć. Te, które przeżyły złowienie, obserwowano w akwarium przez trzy doby.",
+   "lektor": "Zbadano to w Turcji na pięćdziesięciu sześciu sandaczach. Te, które przeżyły złowienie, obserwowano w akwarium przez trzy doby.",
    "zrodla": [
     "akca2025"
    ],

@@ -25,3 +25,7 @@ Tekst lektora i źródła do scen: `data/nauka/atak.json`. Film: `atlas3d/atak_f
 
 ## Hook
 Angielskie wersje: 69 (wybrana: „0.13 seconds. Your hand can't react that fast”), 48, 34.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Trzynaście setnych sekundy. Tyle trwa atak szczupaka. Twoja ręka nie zdąży nawet drgnąć.
+- Sc. 2: Kanadyjscy naukowcy wszyli szczupakom pod skórę malutkie czujniki. I nagrali atak bardzo szybką kamerą. Ryby były nieduże, miały średnio trzydzieści osiem centymetrów.

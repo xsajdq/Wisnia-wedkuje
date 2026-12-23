@@ -17,7 +17,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Przestań winić przynętę. Dwadzieścia dni łowienia, a prawie połowa tych ryb nie wzięła ani razu.",
+   "lektor": "Dwadzieścia dni łowienia, a prawie połowa karpi nie wzięła ani razu. Może to wcale nie przynęta.",
    "zrodla": [
     "klefoth2017"
    ],
@@ -25,7 +25,7 @@
   },
   {
    "typ": "karp",
-   "lektor": "To młode karpie, dziewięćdziesiąt cztery sztuki w trzech stawach. Naukowcy łowili je na kukurydzę i każdego od razu wypuszczali.",
+   "lektor": "W trzech stawach pływały dziewięćdziesiąt cztery młode karpie. Naukowcy łowili je na kukurydzę i każdego od razu wypuszczali.",
    "zrodla": [
     "klefoth2017"
    ],

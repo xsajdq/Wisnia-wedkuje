@@ -6,8 +6,8 @@ import { THREE, NOINK, NAKLADKA, scene, kam, postaw, wedkarz3d, ryba3d, okon3d, 
 import { zegar, herm, naRybie, podpis, goscie, zr, R } from './pomoc_film.js';
 
 // ---------- czasy scen (s): przed lektorem szacowane z tekstu (narzedzia/odcinek_nauka.py) ----------
-const D = [6.0, 10.4, 12.2, 8.2, 10.9, 11.7, 8.8, 12.4, 10.3, 9.4, 15.4, 8.5];
-const DP = [6.0, 10.4, 12.2, 8.2, 10.9, 11.7, 8.8, 12.4, 10.3, 9.4, 15.4, 8.5];
+const D = [6.6, 10.4, 12.2, 8.2, 10.9, 11.7, 8.8, 12.4, 10.3, 9.4, 15.4, 8.5];
+const DP = [6.6, 10.4, 12.2, 8.2, 10.9, 11.7, 8.8, 12.4, 10.3, 9.4, 15.4, 8.5];
 const KOTW = null;
 const { S0, T } = zegar(D, DP, KOTW);
 let KL = null; const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 50];
@@ -104,8 +104,8 @@ const T8 = () => RAMKA(`<rect width="810" height="300" fill="#fff"/>${[['przejrz
 const UJECIE = n => n === 1 || n === 12 ? POMOST(n) : WODA(n), JOK = 'Jokela-Määttä i in. 2019, J. Fish Biol. 95: 200';
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const SC = {
-  1: () => { UJECIE(1); return `${H('Nie zwijaj wędek', 'o zmierzchu', .05, 'top:1060px')}<div class="kafle2" style="top:1290px"><div class="ok" data-od="3.8"><span>Wzrok czulszy</span><b>co najmniej 2 razy</b></div></div>${zr(JOK)}`; },
-  2: () => { UJECIE(2); return `${H('To sandacz', 'i trzy inne ryby')}<div class="kafle2" style="top:1200px"><div class="ok" data-od="6.4"><span>Jezioro 1</span><b>przejrzyste</b></div><div class="sred" data-od="7.8"><span>Jezioro 2</span><b>brudne</b></div></div>${zr(JOK + ' (Finlandia)')}`; },
+  1: () => { UJECIE(1); return `${H('Kto lepiej widzi', 'o zmierzchu?', .05, 'top:1060px')}<div class="kafle2" style="top:1290px"><div class="ok" data-od="3.95"><span>Wzrok czulszy</span><b>co najmniej 2 razy</b></div></div>${zr(JOK)}`; },
+  2: () => { UJECIE(2); return `${H('Wygrywa', 'sandacz')}<div class="kafle2" style="top:1200px"><div class="ok" data-od="6.4"><span>Jezioro 1</span><b>przejrzyste</b></div><div class="sred" data-od="7.8"><span>Jezioro 2</span><b>brudne</b></div></div>${zr(JOK + ' (Finlandia)')}`; },
   3: () => { UJECIE(3); animT3(); return `${H('Lusterko', 'w oku')}${tab('Oko sandacza w przekroju', 850, 1.6, T3())}${zr(JOK + ' · Tapetum lucidum (Wikipedia); schemat: rysunek')}`; },
   4: () => { UJECIE(4); return `${H('Oczy', 'jak u kota')}<div class="kafle2" style="top:1150px"><div class="ok" data-od="2.0"><span>Zysk</span><b>więcej światła</b></div><div class="sred" data-od="6.0"><span>Cena</span><b>mniej ostro</b></div></div>${zr('Tapetum lucidum (Wikipedia)')}`; },
   5: () => { UJECIE(5); return `${H('Kto wygrywa', 'po ciemku?')}${tab('Dwa oczy', 850, .9, T5())}<div class="kafle2" style="top:1230px"><div class="ok" data-od="5.2"><span>Sandacz: wzrok czulszy</span><b>co najmniej 2 razy</b></div></div>${zr(JOK + ' (szacunek; ryby podobnej wielkości, rysunek oczu bez skali)')}`; },

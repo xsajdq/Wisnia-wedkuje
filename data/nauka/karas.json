@@ -30,7 +30,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Zero tlenu pod lodem. A ta ryba wytrzyma tak sto czterdzieści dni. Dzięki alkoholowi, który robi sama.",
+   "lektor": "Karaś wytrzyma sto czterdzieści dni bez tlenu. Pomaga mu alkohol, który robi sam.",
    "zrodla": [
     "holopainen1986",
     "fagernes2017"
@@ -39,7 +39,7 @@
   },
   {
    "typ": "karas",
-   "lektor": "To karaś pospolity. Karp, jego bliski krewny, bez tlenu ginie w ciągu kilku godzin. A karaś w laboratorium wytrzymał ponad cztery miesiące. Jak on to robi?",
+   "lektor": "A jego bliski krewny, karp? Bez tlenu ginie w ciągu kilku godzin. Karaś pospolity w laboratorium wytrzymał ponad cztery miesiące. Jak on to robi?",
    "zrodla": [
     "fagernes2017",
     "holopainen1986"

@@ -68,7 +68,7 @@ const T7 = () => RAMKA(`<rect width="810" height="400" fill="#fff8e6"/><g data-o
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { POMOST(1); return `<div data-od=".05" data-do="2.9">${H('Nie przenoś', 'tej ryby', .05, 'top:1290px')}</div><div data-od="3">${H('Jedna samica', '90 tys. jaj', 3, 'top:1290px')}</div>`; },
+  1: () => { POMOST(1); return `<div data-od=".05" data-do="2.15">${H('Karaś srebrzysty', 'robi swoje kopie', .05, 'top:1290px')}</div><div data-od="2.25">${H('Jedna samica', '90 tys. jaj', 2.25, 'top:1290px')}</div>`; },
   2: () => { WODA(2); return `${H('Japończyk', 'czyli srebrzysty', .4)}<div class="kafle2" style="top:1190px"><div class="sred" data-od="2"><span>Karaś srebrzysty</span><b>srebrne boki</b></div><div class="ok" data-od="3.2"><span>Nasz pospolity</span><b>złote boki</b></div></div>${zr('Wikipedia: Karaś srebrzysty')}`; },
   3: () => { WODA(3); return `${H('Zwykle geny', 'są pół na pół')}${tab('Matka i ojciec', 960, .5, T3())}${zr('Fuad i in. 2021 (przegląd)')}`; },
   4: () => { WODA(4); return `${H('Tu geny ojca', 'idą na bok', 4.1)}${tab('Gynogeneza', 960, .5, T4())}${zr('Zhang i in. 2015, Scientific Reports')}`; },

@@ -85,8 +85,8 @@ const STOPER = (kroki, top) => kroki.map(([od, dod, s]) => `<div style="position
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { POMOST(1); return `<div data-od=".05" data-do="3.5">${H('Twoje zdjęcie', 'może ją zabić', .05, 'top:1210px')}</div><div data-od="3.6">${H('Minuta', 'na powietrzu', 3.6, 'top:1210px')}</div>${STOPER([[.05, .5, 0], [.5, 1, 10], [1, 1.5, 20], [1.5, 2, 30], [2, 2.5, 40], [2.5, 3, 50], [3, 0, 60]], 250)}`; },
-  2: () => { WODA(2); return `${H('To pstrąg', 'tęczowy', .1)}${K2(['sred', 2.5, 'Najpierw', 'zmęczony'], ['zle', 4.3, 'Potem', 'na powietrzu'])}${zr('Ferguson i Tufts 1992')}`; },
+  1: () => { POMOST(1); return `<div data-od=".05" data-do="3.05">${H('Ile trzymasz', 'rybę do zdjęcia?', .05, 'top:1210px')}</div><div data-od="3.15">${H('Minuta', 'na powietrzu', 3.15, 'top:1210px')}</div>${STOPER([[.05, .5, 0], [.5, 1, 10], [1, 1.5, 20], [1.5, 2, 30], [2, 2.5, 40], [2.5, 3, 50], [3, 0, 60]], 250)}`; },
+  2: () => { WODA(2); return `${H('Pstrąg', 'tęczowy', .1)}${K2(['sred', 1.5, 'Najpierw', 'zmęczony'], ['zle', 3.6, 'Potem', 'na powietrzu'])}${zr('Ferguson i Tufts 1992')}`; },
   3: () => { WODA(3); return `${H('Ile ryb żyło', 'po 12 godzinach?', .1)}${tab('Ile na sto', 960, 1.7, T3())}${zr('Ferguson i Tufts 1992 (ryby zmęczone jak przy holu)')}`; },
   4: () => { WODA(4); return `${H('Na powietrzu', 'ryba się dusi', .1)}${tab('Tlen we krwi', 960, .6, T4())}${zr('Ferguson i Tufts 1992')}`; },
   5: () => { WODA(5); return `${H('Pstrąg źródlany:', 'ważne 10 sekund', .3)}<div class="chip" style="position:absolute;left:230px;top:1025px;font:800 32px Inter;background:#241726;color:#ffd400;border-radius:40px;padding:10px 26px" data-od="3.2">traci równowagę (ryby od 33 cm)</div>${K2(['ok', 4.1, 'Do 10 sekund', 'rzadko'], ['zle', 4.5, 'Dłużej', 'częściej'])}${zr('Brownscombe i in. 2022')}`; },

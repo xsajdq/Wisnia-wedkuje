@@ -22,8 +22,11 @@
   („nie”, „je”, „w”), jeśli to samo słowo pada wcześniej w scenie; przy powtórzonych liczbach bierz słowo, które się nie powtarza.
 - **Napisy w hooku (`hook.napisy_od`)**: pierwsze słowo zdania lektora, które NIE stoi na ekranie jako duży tekst hooka
   (zwykle pierwsze słowo 2. zdania). Za późne `napisy_od` = lektor mówi bez napisów; `kontrola_przy.py` to sprawdza.
-- **Nazwa gatunku pada dopiero w scenie 2 („To <gatunek>”)**. W hooku (scena 1) mów „ta ryba”, nigdy nazwy gatunku
+- **Tylko Atlas Ryb (nie Rybia Nauka!): nazwa gatunku pada dopiero w scenie 2 („To <gatunek>”)**. W hooku (scena 1) mów „ta ryba”, nigdy nazwy gatunku
   ani jej odmiany (np. „sumy”, „leszcz”), żeby odsłonięcie nazwy miało sens.
+- **Hooki Rybiej Nauki inne niż w Atlasie (decyzja użytkownika)**: bez „ta ryba” w hooku i bez odsłony „To <gatunek>” w scenie 2. Gatunek nazywaj od razu
+  („Trzynaście setnych sekundy. Tyle trwa atak szczupaka.”), a scena 2 od razu idzie dalej z treścią. Początki kolejnych odcinków mają się różnić: pytanie do widza, sama liczba,
+  mit do obalenia, sytuacja nad wodą, pojedynek dwóch gatunków; nie każdy od „Nie…” / „Przestań…”. Przed podglądem przeczytaj hooki 3–4 sąsiednich odcinków.
 - **Rodzaj gatunku**: w `data/gatunki/<g>.json` pole `rodzaj` (`"z"` dla ryby żeńskiej, np. sieja, troć, płoć; `"m"` dla męskiej).
   Szablon dobiera z niego tytuł sceny 3 („Jak ją rozpoznać?” / „Jak go rozpoznać?”). Każdy napis i lektor w formie zgodnej z rodzajem ryby.
 - **Liczby w scenie rozmiarów zawsze w jednej linii** (szablon zmniejsza zakresy typu „30–50”); etykieta „średnio” dla średniej długości.
@@ -75,7 +78,7 @@
 - **Hook (decyzja użytkownika)**: przygotuj 3–5 wariantów (różne formuły z `ig-reel/hooks.json`), przetłumacz każdy na angielski
   i oceń ANGIELSKĄ wersję: `python3 .claude/skills/ig-reel/hookscore.py hooki_en.txt`. Pokaż użytkownikowi ranking razem z makietą.
   Cel: STRONG (≥70); poniżej 50 – szukaj innego hooka. Wynik to wskazówka (konkret, liczba, stawka, zwrot do widza),
-  ale fakty i zasada „ta ryba” bez nazwy gatunku mają pierwszeństwo nad punktami.
+  ale fakty (a w Atlasie Ryb także zasada „ta ryba” bez nazwy gatunku) mają pierwszeństwo nad punktami.
 - **Lektor**: przed makietą sprawdź tempo `python3 .claude/skills/ig-reel/beats.py <tekst_en.txt> --target 75` (wersja angielska)
   i przepuść tekst przez zasady `ig-human` (bez „AI-owych” zwrotów, krótkie zdania mówione).
 - **Opis posta**: zasady `ig-caption` (pierwsza linia przed „… więcej” niesie hook, jedno wezwanie do działania),

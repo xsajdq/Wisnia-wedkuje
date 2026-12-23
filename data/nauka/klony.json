@@ -21,7 +21,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie przenoś tej ryby z wody do wody. Jedna samica może złożyć ponad dziewięćdziesiąt tysięcy jaj. A z nich wyjdą jej kopie.",
+   "lektor": "Karaś srebrzysty potrafi robić własne kopie. Jedna samica może złożyć ponad dziewięćdziesiąt tysięcy takich jaj.",
    "zrodla": [
     "wiki_pl",
     "przybyl2019"
@@ -30,7 +30,7 @@
   },
   {
    "typ": "kto",
-   "lektor": "To karaś srebrzysty, czyli japończyk. Boki ma srebrne, a nasz karaś pospolity jest złoty.",
+   "lektor": "Nazywamy go japończykiem. Boki ma srebrne, a nasz karaś pospolity jest złoty.",
    "zrodla": [
     "wiki_pl"
    ],

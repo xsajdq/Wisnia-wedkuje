@@ -96,9 +96,9 @@ const T9 = () => { const kol = (i, od, r, x, nap) => `<g data-od="${od}"><clipPa
 const UJECIE = n => [1, 3, 11].includes(n) ? POMOST(n) : WODA(n);
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".05">Szybsza<br><span>niż Twoja ręka</span></h1>
-      <div class="kafle2" style="top:1130px"><div class="ok" data-od="1.7"><span>Cały atak</span><b>0,13 sekundy</b></div></div>${zr('Harper i Blake 1991, J. Exp. Biol. 155: 175 (średnio 0,133 s)')}`; },
-  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".1">To szczupak<br><span>pod lupą</span></h1>
-      <div class="kafle2" style="top:1130px"><div class="ok" data-od="3.2"><span>Czujniki i szybka kamera</span><b>mierzą każdy atak</b></div></div><div class="chip" style="top:1320px;left:230px" data-od="6.3">szczupaki: średnio 38 cm</div>${zr('Harper i Blake 1991, J. Exp. Biol. 155: 175')}`; },
+      <div class="kafle2" style="top:1130px"><div class="ok" data-od=".3"><span>Cały atak</span><b>0,13 sekundy</b></div></div>${zr('Harper i Blake 1991, J. Exp. Biol. 155: 175 (średnio 0,133 s)')}`; },
+  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".1">Szczupak<br><span>pod lupą</span></h1>
+      <div class="kafle2" style="top:1130px"><div class="ok" data-od="2.1"><span>Czujniki i szybka kamera</span><b>mierzą każdy atak</b></div></div><div class="chip" style="top:1320px;left:230px" data-od="4.9">szczupaki: średnio 38 cm</div>${zr('Harper i Blake 1991, J. Exp. Biol. 155: 175')}`; },
   3: () => { UJECIE(3); animT3(); return `${tab('Atak i czas reakcji (s)', 880, 1.0, T3())}<div class="chip" style="top:1290px;left:230px" data-od="9.6">jest już po wszystkim</div>
       ${zr('Harper i Blake 1991 · Woods i in. 2015, Front. Hum. Neurosci. 9: 131 (231 ms)')}`; },
   4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1" data-do="1.6">Teraz<br><span>zwalniam czas</span></h1><h1 style="top:250px" data-od="1.8" data-do="4.6">Najpierw<br><span>litera S</span></h1><h1 style="top:250px" data-od="4.8">Potem<br><span>zryw</span></h1>

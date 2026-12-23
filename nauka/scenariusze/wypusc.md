@@ -1,6 +1,6 @@
 # RN21 – Ile ryb przeżywa złów i wypuść?
 
-Hook: „Nie myśl, że każda wypuszczona ryba przeżyje. Z tych, które połknęły hak, prawie dziewięć na dziesięć padło.” (EN 80 pkt, STRONG). Tekst: `data/nauka/wypusc.json`.
+Hook: „Sandacz odpłynął, więc przeżyje? Z tych, które połknęły hak, prawie dziewięć na dziesięć padło.” (EN 80 pkt, STRONG). Tekst: `data/nauka/wypusc.json`.
 
 ## Fakty
 - **Sandacz** (Akça i in. 2025, jezioro zaporowe Seyhan, Turcja; pełny tekst, tab. 1): 56 ryb 21–60 cm, przynęta naturalna, woda 21–32°C, obserwacja 72 h w akwariach; przy głębokim zacięciu żyłkę ucinano. Hak zwykły: głęboko 10 z 12, płytko 1 z 15; okrągły: głęboko 12 z 13, płytko 4 z 16.
@@ -16,3 +16,7 @@ Hook: „Nie myśl, że każda wypuszczona ryba przeżyje. Z tych, które połkn
 
 ## Celowo pominięte
 - Haki okrągłe (różnica nieistotna), głębokość i barotrauma (RN02).
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Sandacz odpłynął, więc przeżyje? Z tych, które połknęły hak, prawie dziewięć na dziesięć padło.
+- Sc. 2: Zbadano to w Turcji na pięćdziesięciu sześciu sandaczach. Te, które przeżyły złowienie, obserwowano w akwarium przez trzy doby.

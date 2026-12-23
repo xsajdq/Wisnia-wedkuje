@@ -6,8 +6,8 @@ Film: `atlas3d/zima_film.html`, dane: `data/nauka/zima.json`.
 ## Lektor (sceny)
 | # | scena | lektor |
 |---|---|---|
-| 1 | Hook: minus dwadzieścia nad lodem | Nad lodem minus dwadzieścia. A ta ryba pływa w wodzie cieplejszej o prawie dwadzieścia cztery stopnie. |
-| 2 | Okoń i termometr pod lodem | To okoń. Tuż pod lodem woda ma około zera. Ale im głębiej, tym cieplej, a przy samym dnie głębszego jeziora bywa blisko czterech stopni. Czyli odwrotnie niż latem. Skąd to się bierze? |
+| 1 | Hook: minus dwadzieścia nad lodem | Nad lodem minus dwadzieścia. A okoń pływa w wodzie cieplejszej o prawie dwadzieścia cztery stopnie. |
+| 2 | Okoń i termometr pod lodem | Tuż pod lodem woda ma około zera. Ale im głębiej, tym cieplej, a przy samym dnie głębszego jeziora bywa blisko czterech stopni. Czyli odwrotnie niż latem. Skąd to się bierze? |
 | 3 | Woda najcięższa w 4 °C | Bo woda ma dziwny zwyczaj. Gdy stygnie, robi się coraz cięższa, ale tylko do czterech stopni. Potem, im zimniejsza, tym lżejsza. Litr wody w czterech stopniach waży o trzynaście setnych grama więcej niż w zerze. Niby nic, a wystarczy, żeby ułożyć całe jezioro. |
 | 4 | Jesień: jezioro się miesza | Popatrz na jesień. Woda przy powierzchni stygnie, robi się cięższa i opada, a wiatr miesza ją aż do dna. Trwa to, dopóki całe jezioro nie ostygnie do czterech stopni. Od tej chwili zimniejsza woda jest już lżejsza, więc zostaje na górze. I tam zamarza. |
 | 5 | Lód jak pokrywa | A lód działa jak pokrywa. Odcina wodę od wiatru, więc wiatr już jej nie miesza. Do tego dno oddaje ciepło, które zebrało przez lato. Dlatego ta cieplejsza woda leży na dole przez całą zimę. |
@@ -62,3 +62,7 @@ W filmie jest wersja 2 (konkretna liczba, bez niesprawdzonego „nigdy nie zamar
 - Zachowanie leszcza i płoci pod lodem: brak liczb z polskich jezior.
 - Pstrąg jeziorowy z badania Shi 2026 (wybierał 2,6 ± 0,6 °C): gatunek północnoamerykański, tylko w źródłach.
 - Letnia przyducha i tarło: osobny temat.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Nad lodem minus dwadzieścia. A okoń pływa w wodzie cieplejszej o prawie dwadzieścia cztery stopnie.
+- Sc. 2: Tuż pod lodem woda ma około zera. Ale im głębiej, tym cieplej, a przy samym dnie głębszego jeziora bywa blisko czterech stopni. Czyli odwrotnie niż latem. Skąd to się bierze?

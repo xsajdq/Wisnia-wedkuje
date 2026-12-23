@@ -133,8 +133,8 @@ const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const ZC = zr('Cucherousset i in. 2012, PLoS ONE (rzeka Tarn, Francja)'), ZV = zr('Vejřík i in. 2017, Scientific Reports (jeziora Most i Milada)');
 const SC = {
-  1: () => { BRZEG(1); return `<div data-od=".05" data-do="2.55">${H('Ryby polują', 'tylko w wodzie?', .05)}</div><div data-od="2.6">${H('Ta łapie', 'gołębie na brzegu', 2.6)}</div>${ZC}`; },
-  2: () => { WODA(2); return `${H('To', 'sum', .1)}${K2(['sred', 2.1, 'Rzeka Tarn', 'Francja'], ['sred', 4.2, 'Środek miasta', 'Albi'])}${ZC}`; },
+  1: () => { BRZEG(1); return `<div data-od=".05" data-do="3.05">${H('Gołąb pije,', 'a sum krąży', .05)}</div><div data-od="3.15">${H('Cały atak', 'do 4 sekund', 3.15)}</div>${ZC}`; },
+  2: () => { WODA(2); return `${H('Sum poluje', 'na lądzie', .1)}${K2(['sred', 1.2, 'Rzeka Tarn', 'Francja'], ['sred', 2.4, 'Środek miasta', 'Albi'])}${ZC}`; },
   3: () => { BRZEG(3); return `${H('Gołębie u góry,', 'sumy na dole', 1.8)}${ZC}`; },
   4: () => { BRZEG(4); return `${H('54 ataki,', '15 udanych', .7)}${tab('Każdy gołąb to jeden atak', 860, .3, T4())}${ZC}`; },
   5: () => { BRZEG(5); return `${H('Ponad pół ryby', 'poza wodą', 5.4)}${K2(['sred', .6, 'Cały atak', 'do 4 sekund'], ['zle', 4.1, 'W 4 na 10', 'ponad pół'])}${ZC}`; },

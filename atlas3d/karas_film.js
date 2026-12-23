@@ -146,10 +146,10 @@ function animT8() { let faza = 0, pop = null; anim.push(g => { const e = documen
 
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".05" data-do="6.6">Zero tlenu<br><span>pod lodem</span></h1>
-      <div class="kafle2" style="top:1130px"><div class="ok" data-od="3.0"><span>Ta ryba wytrzyma</span><b>140 dni</b><small>dzięki alkoholowi, który robi sama</small></div></div>
+      <div class="kafle2" style="top:1130px"><div class="ok" data-od="1.0"><span>Karaś wytrzyma</span><b>140 dni</b><small>dzięki alkoholowi, który robi sam</small></div></div>
       ${zr('Comp. Biochem. Physiol. A 1986 (karaś, do 140 dni bez tlenu) · Fagernes i in. 2017, Sci. Rep. 7: 7884')}`; },
-  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".2" data-do="2.6">To karaś<br><span>pospolity</span></h1><h1 style="top:250px" data-od="2.8">Ile wytrzyma<br><span>bez tlenu?</span></h1>
-      <div class="kafle2" style="top:1130px"><div class="zle" data-od="3.2"><span>Karp</span><b>kilka godzin</b><small>bez tlenu ginie</small></div><div class="ok" data-od="5.9"><span>Karaś</span><b>140 dni</b><small>w laboratorium, w zimnej wodzie</small></div></div>
+  2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".2">Ile wytrzyma<br><span>bez tlenu?</span></h1>
+      <div class="kafle2" style="top:1130px"><div class="zle" data-od="2.45"><span>Karp</span><b>kilka godzin</b><small>bez tlenu ginie</small></div><div class="ok" data-od="5.5"><span>Karaś</span><b>140 dni</b><small>w laboratorium, w zimnej wodzie</small></div></div>
       ${zr('Fagernes i in. 2017, Sci. Rep. 7: 7884 · Comp. Biochem. Physiol. A 1986')}`; },
   3: () => { UJECIE(3); animT3(); return `<h1 style="top:250px" data-od=".3">Co zabija<br><span>inne ryby?</span></h1>${tab('Ryba bez tlenu', 850, 2.0, T3())}
       ${zr('Fagernes i in. 2017, Sci. Rep. 7: 7884 (karp: nagromadzenie kwasu mlekowego)')}`; },

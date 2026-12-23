@@ -19,7 +19,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie zwijaj wędek o zmierzchu. Ta ryba ma wzrok co najmniej dwa razy czulszy niż szczupak.",
+   "lektor": "Kto lepiej widzi o zmierzchu, szczupak czy sandacz? Jeden z nich ma wzrok co najmniej dwa razy czulszy.",
    "zrodla": [
     "jokela2019"
    ],
@@ -27,7 +27,7 @@
   },
   {
    "typ": "sandacz",
-   "lektor": "To sandacz. Badacze z Finlandii porównali oczy czterech gatunków: sandacza, szczupaka, okonia i płoci. Wzięli ryby z dwóch jezior, jednego z przejrzystą wodą i drugiego z brudną.",
+   "lektor": "Wygrywa sandacz. Badacze z Finlandii porównali oczy czterech gatunków: sandacza, szczupaka, okonia i płoci. Wzięli ryby z dwóch jezior, jednego z przejrzystą wodą i drugiego z brudną.",
    "zrodla": [
     "jokela2019"
    ],

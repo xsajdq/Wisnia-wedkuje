@@ -91,8 +91,8 @@ const T10 = () => RAMKA(`${TLO}<path d="${OTO(1)}" fill="#efe2bf" stroke="#24172
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { JEZIORO(1); return `<div data-od=".05">${H('Ta ryba ma', 'około 70 lat', .05)}</div>${zr('Bergström i in. 2022, Scientific Reports')}`; },
-  2: () => { JEZIORO(2); return `${H('To', 'sum', .1)}${K2(['sred', 1.6, 'Długość', '195 cm'], ['sred', 2.4, 'Wiek (50–112)', 'ok. 70 lat'])}${zr('Bergström i in. 2022')}`; },
+  1: () => { JEZIORO(1); return `<div data-od=".05">${H('Skąd wiadomo,', 'że ma 70 lat?', .05)}</div>${zr('Bergström i in. 2022, Scientific Reports')}`; },
+  2: () => { JEZIORO(2); return `${H('Sum', 'ze Szwecji', .1)}${K2(['sred', 1.6, 'Długość', '195 cm'], ['sred', 2.4, 'Wiek (50–112)', 'ok. 70 lat'])}${zr('Bergström i in. 2022')}`; },
   3: () => { JEZIORO(3); return `${H('Wiek zapisany', 'na łusce', 1.4)}${tab('Łuska rośnie razem z rybą', 850, .5, T3())}${zr('FAO, Manual of Fisheries Science')}`; },
   4: () => { JEZIORO(4); return `${H('Lato + zima', '= jeden rok', 5.6)}${tab('Linie na łusce', 850, .1, T4())}${zr('Biology Methods and Protocols 2024, bpae018')}`; },
   5: () => { JEZIORO(5); return `${H('Leeuwenhoek', 'i łuska okonia', 1.0)}${tab('List o wieku ryb', 850, 2.9, T5())}${zr('Leeuwenhoek, list z 27.09.1696')}`; },

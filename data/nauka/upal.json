@@ -23,7 +23,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "W upał zero brań? Polujesz na niewłaściwą rybę. Ta bierze wtedy ponad dwa razy rzadziej.",
+   "lektor": "W upał zero brań na szczupaka? To nie twoja wina. On bierze wtedy ponad dwa razy rzadziej.",
    "zrodla": [
     "kuparinen2010"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "typ": "szczupak",
-   "lektor": "To szczupak. Na jeziorze na północ od Berlina naukowcy łowili go na wędkę i codziennie mierzyli wodę. Miała od piętnastu do dwudziestu czterech stopni.",
+   "lektor": "Na jeziorze na północ od Berlina naukowcy łowili szczupaki na wędkę i codziennie mierzyli wodę. Miała od piętnastu do dwudziestu czterech stopni.",
    "zrodla": [
     "kuparinen2010"
    ],

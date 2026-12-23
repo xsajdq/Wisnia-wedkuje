@@ -21,7 +21,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie czekaj na tę rybę w nocy. Ona wtedy odpoczywa, nawet dziesięć godzin.",
+   "lektor": "Mówią, że ryby nie śpią. A okoń odpoczywa co noc, nawet dziesięć godzin.",
    "zrodla": [
     "ct1984"
    ],
@@ -29,7 +29,7 @@
   },
   {
    "typ": "okon",
-   "lektor": "To okoń. Dziesięć okoni obserwowano w akwarium o różnych porach roku. Cały odpoczynek wypadał im w nocy, od pięciu do dziesięciu godzin.",
+   "lektor": "Dziesięć okoni obserwowano w akwarium o różnych porach roku. Cały odpoczynek wypadał im w nocy, od pięciu do dziesięciu godzin.",
    "zrodla": [
     "ct1984"
    ],

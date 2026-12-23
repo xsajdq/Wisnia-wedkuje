@@ -3,7 +3,7 @@
 Tekst lektora: `data/nauka/wegorz.json`. Film: `atlas3d/wegorz_film.js`. Stan: podgląd z tekstem, bez lektora i bez MP4.
 
 ## Hook
-Wybrany: „Tarła tej ryby nikt jeszcze nie widział. Mimo stu lat szukania nie znaleziono nawet jednego jajka.” (ocena wersji angielskiej 86,8).
+Wybrany: „Skąd się biorą węgorze? Po stu latach szukania nikt nie znalazł w morzu ani jednego jajka.” (ocena wersji angielskiej 86,8).
 Inne: „Ta ryba może być starsza niż Twoja wędka, a trze się raz” (79,3), „Sto lat szukania…” (61,2), „Raz wypływa z Twojego jeziora i nie wraca” (59,4). Zgodnie z zasadą nazwa gatunku pada dopiero w sc. 2.
 
 ## Fakty (źródła)
@@ -30,3 +30,7 @@ Inne: „Ta ryba może być starsza niż Twoja wędka, a trze się raz” (79,3)
 - Tarło w innym miejscu niż Morze Sargassowe (hipoteza Grzbietu Śródatlantyckiego, Chang i in. 2020) – hipoteza, wymaga osobnego wyjaśnienia.
 - Węgorz japoński: jego ikrę znaleziono (Tsukamoto i in. 2011), ale to inny gatunek.
 - Zakaz połowów na morzu (przepisy UE) – dotyczy innych wód niż odcinek.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Skąd się biorą węgorze? Po stu latach szukania nikt nie znalazł w morzu ani jednego jajka.
+- Sc. 2: W jeziorach i rzekach węgorz żyje zwykle od pięciu do dwudziestu pięciu lat. A potem którejś jesieni rusza w drogę.

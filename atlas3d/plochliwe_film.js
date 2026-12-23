@@ -84,8 +84,8 @@ const T7 = () => RAMKA(`${TLO}${[[0, 170, 28], [1, 390, 52], [2, 610, 80]].map((
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { WODA(1); return `<div data-od=".05" data-do="1.3">${H('Przestań winić', 'przynętę', .05)}</div><div data-od="1.4">${H('20 dni łowienia,', 'a one nie biorą', 1.4)}</div>${zr('Klefoth i in. 2017 (doświadczenie w 3 stawach)')}`; },
-  2: () => { WODA(2); return `${H('Młode', 'karpie', .3)}${K2(['sred', 1.0, 'W trzech stawach', '94 karpie'], ['ok', 4.7, 'Po złowieniu', 'do wody'])}${zr('Klefoth i in. 2017')}`; },
+  1: () => { WODA(1); return `<div data-od=".05" data-do="3.65">${H('20 dni łowienia,', 'a one nie biorą', .05)}</div><div data-od="3.75">${H('Może to nie', 'przynęta?', 3.75)}</div>${zr('Klefoth i in. 2017 (doświadczenie w 3 stawach)')}`; },
+  2: () => { WODA(2); return `${H('Młode', 'karpie', .3)}${K2(['sred', 1.0, 'W trzech stawach', '94 karpie'], ['ok', 4.55, 'Po złowieniu', 'do wody'])}${zr('Klefoth i in. 2017')}`; },
   3: () => { WODA(3); return `${H('Prawie połowa', 'nie wzięła ani razu', 5.3)}${tab('94 karpie, 20 dni łowienia', 940, 1.2, T3())}${zr('Klefoth i in. 2017')}`; },
   4: () => { WODA(4); return `${H('Wpadają', 'te śmielsze', .9)}${K2(['zle', 3.5, 'Śmiałe', '5 wizyt na godz.'], ['ok', 5.3, 'Ostrożne', '4 wizyty na godz.'])}${zr('Klefoth i in. 2017, tab. 3 (wizyty przy karmie)')}`; },
   5: () => { WODA(5); return `${H('Złowione', 'rosły szybciej', .4)}${tab('Przyrost w 58 dni', 980, .9, T5())}${zr('Klefoth i in. 2017, tab. 3')}`; },

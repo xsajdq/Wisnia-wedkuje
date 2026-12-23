@@ -81,8 +81,8 @@ const T10 = () => RAMKA(`${TLO}<g data-od="5.6">${Txt(36, 56, 'budzone światłe
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { POMOST(1); return `<div data-od=".05" data-do="2.6">${H('Nie czekaj', 'na nią w nocy', .05, 'top:1290px')}</div><div data-od="2.7">${H('Ona wtedy śpi', 'nawet 10 godzin', 2.7, 'top:1290px')}</div>`; },
-  2: () => { WODA(2); return `${H('Okoń odpoczywa', 'tylko w nocy', .1)}${K2(['sred', 1.1, 'W akwarium', '10 okoni'], ['ok', 5.8, 'Na dobę', '5–10 godzin'])}${zr('Siegmund, za: Campbell i Tobler 1984')}`; },
+  1: () => { POMOST(1); return `<div data-od=".05" data-do="1.85">${H('Ryby', 'nie śpią?', .05, 'top:1290px')}</div><div data-od="1.95">${H('Okoń odpoczywa', 'nawet 10 godzin', 1.95, 'top:1290px')}</div>`; },
+  2: () => { WODA(2); return `${H('Okoń odpoczywa', 'tylko w nocy', .1)}${K2(['sred', .3, 'W akwarium', '10 okoni'], ['ok', 4.85, 'Na dobę', '5–10 godzin'])}${zr('Siegmund, za: Campbell i Tobler 1984')}`; },
   3: () => { WODA(3); return `${H('Skąd wiadomo,', 'że śpi?', .1)}${zr('Wikipedia: Sleep in fish')}`; },
   4: () => { WODA(4); return `${H('Po czym poznać', 'sen ryby', .1)}<div class="lista" style="top:1000px">${R('stopa', 'Nieruchomieje', 'o swojej porze', 1.7)}${R('miejsce', 'Swoje miejsce', 'albo swoja pozycja', 3.2)}${R('dymek', 'Słabiej reaguje', 'na otoczenie', 4.1)}${R('ok', 'Szybko się budzi', 'to nie odrętwienie', 5.9)}</div>${zr('Norman i in. 2024; Campbell i Tobler 1984')}`; },
   5: () => { WODA(5); return `${H('Lin robi', 'odwrotnie', .1)}${tab('Kiedy lin odpoczywa', 960, 2.45, T5())}${zr('Peyrethon, za: Campbell i Tobler 1984')}`; },

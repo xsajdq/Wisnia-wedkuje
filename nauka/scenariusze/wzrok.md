@@ -26,3 +26,7 @@ Tekst lektora i źródła do scen: `data/nauka/wzrok.json`. Film: `atlas3d/wzrok
 Wersje angielskie: 66 (wybrana: „Stop packing up at dusk…”), 36, 20.
 
 - Nazwy wody (decyzja użytkownika): „brudna” = w badaniach ciemna od substancji humusowych (ang. brown), „zamulona” = z gliną i glonami (ang. turbid).
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Kto lepiej widzi o zmierzchu, szczupak czy sandacz? Jeden z nich ma wzrok co najmniej dwa razy czulszy.
+- Sc. 2: Wygrywa sandacz. Badacze z Finlandii porównali oczy czterech gatunków: sandacza, szczupaka, okonia i płoci. Wzięli ryby z dwóch jezior, jednego z przejrzystą wodą i drugiego z brudną.

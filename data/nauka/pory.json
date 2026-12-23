@@ -20,7 +20,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie szukaj zimą tej ryby tam, gdzie latem. Może być dziewięć metrów głębiej.",
+   "lektor": "Gdzie zimą szukać suma? Może być dziewięć metrów głębiej niż latem.",
    "zrodla": [
     "ros2026"
    ],
@@ -28,7 +28,7 @@
   },
   {
    "typ": "sum",
-   "lektor": "To sum. W Jeziorze Bodeńskim naukowcy wszyli takim rybom małe rejestratory, które zapisywały głębokość i temperaturę.",
+   "lektor": "W Jeziorze Bodeńskim naukowcy wszyli sumom małe rejestratory, które zapisywały głębokość i temperaturę.",
    "zrodla": [
     "ros2026"
    ],

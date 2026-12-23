@@ -23,7 +23,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Ta ryba ma około siedemdziesięciu lat. Skąd to wiadomo? Dowodu osobistego przecież nie nosi.",
+   "lektor": "Skąd wiadomo, że ten sum ma około siedemdziesięciu lat? Dowodu osobistego przecież nie nosi.",
    "zrodla": [
     "bergstrom2022"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "typ": "sum",
-   "lektor": "To sum ze Szwecji, długi na prawie dwa metry. Jeszcze do niego wrócę, bo z nim był kłopot.",
+   "lektor": "Złowiono go w Szwecji i miał prawie dwa metry. Jeszcze do niego wrócę, bo z nim był kłopot.",
    "zrodla": [
     "bergstrom2022"
    ],

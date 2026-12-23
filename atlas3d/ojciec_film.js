@@ -72,8 +72,8 @@ const T9 = () => RAMKA(`<rect width="810" height="330" fill="#fff8e6"/><g data-o
 
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const SC = {
-  1: () => { WODA(1); return `${H('Zostaw ojca', 'przy gnieździe', .05)}<div class="kafle2" style="top:1225px"><div class="zle" data-od="2.3"><span>Bez ojca</span><b>ginie ikra</b></div><div class="zle" data-od="3.5"><span>W gnieździe nawet</span><b>200 tys. jaj</b></div></div>`; },
-  2: () => { WODA(2); return `${H('Sandacz', 'pilnuje ojciec', 2.6)}${zr('Polishchuk i Simón 2023 (przegląd)')}`; },
+  1: () => { WODA(1); return `${H('Nie płosz ojca', 'przy gnieździe', .05)}<div class="kafle2" style="top:1225px"><div class="zle" data-od="1.8"><span>Bez ojca</span><b>ginie ikra</b></div><div class="zle" data-od="3.05"><span>W gnieździe nawet</span><b>200 tys. jaj</b></div></div>`; },
+  2: () => { WODA(2); return `${H('Sandacz', 'pilnuje ojciec', .1)}${zr('Polishchuk i Simón 2023 (przegląd)')}`; },
   3: () => { WODA(3); return `${H('Szykuje', 'gniazdo')}${tab('Gniazdo w przekroju', 960, 1.4, T3())}${zr('Polishchuk i Simón 2023')}`; },
   4: () => { WODA(4); return `${H('Teraz', 'wybiera ona', .3)}<div class="kafle2" style="top:1225px"><div class="ok" data-od="2.6"><span>Większy samiec wygrał</span><b>w 77%</b></div><div class="ok" data-od="4.7"><span>Wybrani samce</span><b>czystsze gniazdo</b></div></div>${zr('Malinovskyi i in. 2024')}`; },
   5: () => { WODA(5); return `${H('Ile jaj', 'w gnieździe?')}<div class="kafle2" style="top:1225px"><div class="sred" data-od="1.4"><span>Na kilogram samicy</span><b>150–200 tys.</b></div></div>${zr('Wikipedia (DE, FR): Zander, Sandre')}`; },

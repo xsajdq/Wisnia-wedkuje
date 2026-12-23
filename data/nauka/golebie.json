@@ -13,7 +13,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Myślisz, że ryby polują tylko w wodzie? Ta łapie gołębie na brzegu. Wystarczą jej cztery sekundy.",
+   "lektor": "Gołąb pije wodę, a przy brzegu krąży już sum. Cały atak trwa najwyżej cztery sekundy.",
    "zrodla": [
     "cucherousset2012"
    ],
@@ -21,7 +21,7 @@
   },
   {
    "typ": "sum",
-   "lektor": "To sum. Naukowcy nagrali go w rzece Tarn, w samym środku francuskiego miasta Albi.",
+   "lektor": "Naukowcy nagrali to w rzece Tarn, w samym środku francuskiego miasta Albi.",
    "zrodla": [
     "cucherousset2012"
    ],

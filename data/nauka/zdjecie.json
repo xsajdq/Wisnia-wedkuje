@@ -23,7 +23,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Twoje zdjęcie może zabić tę rybę w sześćdziesiąt sekund. Wystarczy, że za długo jest na powietrzu.",
+   "lektor": "Ile trzymasz rybę do zdjęcia? Z bardzo zmęczonych pstrągów po minucie na powietrzu padło siedem na dziesięć.",
    "zrodla": [
     "ferguson1992"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "typ": "teczowy",
-   "lektor": "To pstrąg tęczowy. W laboratorium najpierw go zmęczono, jak przy długim holu, a potem wyjęto z wody.",
+   "lektor": "W laboratorium pstrąga tęczowego najpierw zmęczono, jak przy długim holu, a potem wyjęto z wody.",
    "zrodla": [
     "ferguson1992"
    ],

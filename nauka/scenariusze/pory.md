@@ -33,3 +33,7 @@ Pokazują to nadajniki i rejestratory wszczepione rybom. Hook EN: „Stop fishin
 - Łowienie w zimowiskach: nie zachęcam, stado w jednym punkcie łatwo przełowić; sum ma u nas okres ochronny 1.01–31.05.
 - Szczupak w Minnesocie (Pierce i in. 2013): wyniki zależne od jeziora i wielkości ryb.
 - Polskie dane z nadajników zimą: nie znalazłem w tym przeglądzie.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Gdzie zimą szukać suma? Może być dziewięć metrów głębiej niż latem.
+- Sc. 2: W Jeziorze Bodeńskim naukowcy wszyli sumom małe rejestratory, które zapisywały głębokość i temperaturę.

@@ -25,7 +25,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Ciemność nikogo przed nią nie ukryje. Ta ryba płynie za zdobyczą po śladzie w wodzie. Nawet sprzed dziesięciu sekund.",
+   "lektor": "Zgaś światło, a sum i tak znajdzie rybkę. Płynie po śladzie w wodzie. Nawet sprzed dziesięciu sekund.",
    "zrodla": [
     "pohlmann2001"
    ],
@@ -33,7 +33,7 @@
   },
   {
    "typ": "sum",
-   "lektor": "To sum. Oczy ma malutkie, a poluje głównie nocą. Naukowcy wpuścili więc suma i małe rybki do wody bez światła. I patrzyli, jak je znajdzie.",
+   "lektor": "Oczy ma malutkie, a poluje głównie nocą. Naukowcy wpuścili więc suma i małe rybki do wody bez światła. I patrzyli, jak je znajdzie.",
    "zrodla": [
     "pohlmann2001"
    ],

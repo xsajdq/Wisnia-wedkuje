@@ -24,3 +24,7 @@ Bryła karasia pospolitego obniżona do ok. 0,39 długości, długa płetwa grzb
 
 ## Hook
 Wersje angielskie: 78 („Stop moving this fish between lakes…”), 47, 29. W filmie pierwsza.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Karaś srebrzysty potrafi robić własne kopie. Jedna samica może złożyć ponad dziewięćdziesiąt tysięcy takich jaj.
+- Sc. 2: Nazywamy go japończykiem. Boki ma srebrne, a nasz karaś pospolity jest złoty.

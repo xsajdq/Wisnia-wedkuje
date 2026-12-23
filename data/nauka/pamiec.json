@@ -17,7 +17,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie zarzucaj dwa razy tak samo. Wystarczy jeden haczyk i ta ryba bierze o ponad sześćdziesiąt procent słabiej. Nawet po kilku dniach.",
+   "lektor": "Czy karp pamięta twój haczyk? Po jednym złowieniu brał o ponad sześćdziesiąt procent słabiej. Nawet po kilku dniach.",
    "zrodla": [
     "wal2020"
    ],
@@ -25,7 +25,7 @@
   },
   {
    "typ": "kto",
-   "lektor": "To karp. Naukowcy z Berlina podali młodym karpiom kukurydzę na haczyku, a te, które się złapały, od razu wypuścili.",
+   "lektor": "Naukowcy z Berlina podali młodym karpiom kukurydzę na haczyku, a te, które się złapały, od razu wypuścili.",
    "zrodla": [
     "wal2020"
    ],

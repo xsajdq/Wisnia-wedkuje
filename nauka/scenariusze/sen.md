@@ -1,6 +1,6 @@
 # RN20 – Ryby nie śpią i pamiętają trzy sekundy? Dwa mity
 
-Hook: „Nie czekaj na tę rybę w nocy. Ona wtedy odpoczywa, nawet dziesięć godzin.” (EN 79 pkt, STRONG). Tekst: `data/nauka/sen.json`.
+Hook: „Mówią, że ryby nie śpią. A okoń odpoczywa co noc, nawet dziesięć godzin.” (EN 79 pkt, STRONG). Tekst: `data/nauka/sen.json`.
 
 ## Fakty
 - **Okoń** (Siegmund, za: Campbell i Tobler 1984, s. 274): 10 okoni w akwariach przy naturalnym świetle, zapisy 10 dni – 1 miesiąc o różnych porach roku; odpoczynek 5–10 h, cały w nocy.
@@ -19,3 +19,7 @@ Hook: „Nie czekaj na tę rybę w nocy. Ona wtedy odpoczywa, nawet dziesięć g
 
 ## Celowo pominięte
 - Skąd wziął się mit „trzech sekund”: brak pewnego źródła. Sen karpia, szczupaka i sandacza: nie znalazłem badania.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Mówią, że ryby nie śpią. A okoń odpoczywa co noc, nawet dziesięć godzin.
+- Sc. 2: Dziesięć okoni obserwowano w akwarium o różnych porach roku. Cały odpoczynek wypadał im w nocy, od pięciu do dziesięciu godzin.

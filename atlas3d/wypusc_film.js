@@ -74,8 +74,8 @@ const X9 = p => 55 + 7 * p, T9 = () => RAMKA(`${TLO}<rect x="55" y="96" width="7
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { POMOST(1); return `<div data-od=".05" data-do="2.6">${H('Wypuszczasz.', 'Przeżyje?', .05, 'top:1290px')}</div><div data-od="2.7">${H('Połknęła hak?', '9 na 10 padło', 2.7, 'top:1290px')}</div>`; },
-  2: () => { WODA(2); return `${H('To sandacz,', 'a właściwie 56', .1)}${K2(['sred', 1.4, 'Złowiono', '56 sandaczy'], ['ok', 5.3, 'Obserwacja', '3 doby'])}${zr('Akça i in. 2025 (Turcja)')}`; },
+  1: () => { POMOST(1); return `<div data-od=".05" data-do="1.55">${H('Odpłynął.', 'Przeżyje?', .05, 'top:1290px')}</div><div data-od="1.65">${H('Połknął hak?', '9 na 10 padło', 1.65, 'top:1290px')}</div>`; },
+  2: () => { WODA(2); return `${H('Badanie', 'z Turcji', .1)}${K2(['sred', 1.5, 'Złowiono', '56 sandaczy'], ['ok', 4.85, 'Obserwacja', '3 doby'])}${zr('Akça i in. 2025 (Turcja)')}`; },
   3: () => { WODA(3); return `${H('Połknęła hak', 'głęboko', .4)}${tab('25 sandaczy', 960, 2.9, T3())}${zr('Akça i in. 2025 (haki zwykłe i okrągłe razem)')}`; },
   4: () => { WODA(4); return `${H('Zacięta', 'w pysku', .1)}${tab('31 sandaczy', 960, .1, T4())}${zr('Akça i in. 2025 (haki zwykłe i okrągłe razem)')}`; },
   5: () => { WODA(5); return `${H('Ale to była', 'bardzo ciepła woda', .1)}${K2(['zle', 1.6, 'Woda w badaniu', '21–32°C'])}${zr('Akça i in. 2025')}`; },

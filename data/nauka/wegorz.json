@@ -23,7 +23,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Tarła tej ryby nikt jeszcze nie widział. Mimo stu lat szukania nie znaleziono nawet jednego jajka.",
+   "lektor": "Skąd się biorą węgorze? Po stu latach szukania nikt nie znalazł w morzu ani jednego jajka.",
    "zrodla": [
     "wright2022"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "typ": "wegorz",
-   "lektor": "To węgorz. W jeziorach i rzekach żyje zwykle od pięciu do dwudziestu pięciu lat. A potem którejś jesieni rusza w drogę.",
+   "lektor": "W jeziorach i rzekach węgorz żyje zwykle od pięciu do dwudziestu pięciu lat. A potem którejś jesieni rusza w drogę.",
    "zrodla": [
     "cresci2020",
     "righton2016"

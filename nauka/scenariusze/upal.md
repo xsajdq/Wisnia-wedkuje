@@ -22,3 +22,7 @@ Teza: to zależy od gatunku. Szczupak i pstrąg tracą na upale, a karp, sum i o
 ## Celowo pominięte
 - Tlen w wodzie i przyducha – to RN14. Wpływ Księżyca z badania Kuparinen – temat na osobny odcinek.
 - Brak wpływu temperatury na CPUE w małych jeziorach fińskich (Turunen i in. 2026, streszczenie) – inny zakres i metoda, warto wspomnieć w komentarzu.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: W upał zero brań na szczupaka? To nie twoja wina. On bierze wtedy ponad dwa razy rzadziej.
+- Sc. 2: Na jeziorze na północ od Berlina naukowcy łowili szczupaki na wędkę i codziennie mierzyli wodę. Miała od piętnastu do dwudziestu czterech stopni.

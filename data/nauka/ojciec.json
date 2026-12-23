@@ -25,7 +25,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie odciągaj tego ojca od gniazda. Może przepaść cała ikra, nawet dwieście tysięcy jaj.",
+   "lektor": "Spłosz sandacza przy gnieździe, a może przepaść cała ikra. Nawet dwieście tysięcy jaj.",
    "zrodla": [
     "wiki",
     "lipno2025"
@@ -34,7 +34,7 @@
   },
   {
    "typ": "on",
-   "lektor": "To sandacz. U niego ikry nie pilnuje matka, tylko ojciec.",
+   "lektor": "Bo u sandacza ikry nie pilnuje matka, tylko ojciec.",
    "zrodla": [
     "polishchuk2023"
    ],

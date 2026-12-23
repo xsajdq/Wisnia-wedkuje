@@ -19,3 +19,7 @@ Tekst lektora i źródła do scen: `data/nauka/pamiec.json`. Film: `atlas3d/pami
 
 ## Hook
 Wersje angielskie: 66, 66, 66, 44. W filmie „Don't cast the same corn twice…”.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Czy karp pamięta twój haczyk? Po jednym złowieniu brał o ponad sześćdziesiąt procent słabiej. Nawet po kilku dniach.
+- Sc. 2: Naukowcy z Berlina podali młodym karpiom kukurydzę na haczyku, a te, które się złapały, od razu wypuścili.

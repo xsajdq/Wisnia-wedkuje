@@ -3,7 +3,7 @@
 Tekst lektora: `data/nauka/wiek.json`. Film: `atlas3d/wiek_film.js`. Stan: podgląd z tekstem, bez lektora i bez MP4.
 
 ## Hook
-Wybrany: „Ta ryba ma około siedemdziesięciu lat. Skąd to wiadomo? Dowodu osobistego przecież nie nosi.” (ocena wersji angielskiej 65,8).
+Wybrany: „Skąd wiadomo, że ten sum ma około siedemdziesięciu lat? Dowodu osobistego przecież nie nosi.” (ocena wersji angielskiej 65,8).
 Inne: „Policz linie na łusce…” (51,4), „…starsza niż Twoi rodzice” (49,4), „Odpowiedź jest na jednej łusce” (39,2).
 
 ## Fakty (źródła)
@@ -25,3 +25,7 @@ Inne: „Policz linie na łusce…” (51,4), „…starsza niż Twoi rodzice”
 - Szczupak cesarza Fryderyka „267 lat” – legenda.
 - Bawół wielkogębowy 148 lat (ten sam artykuł Lackmanna) – gatunek obcy, dobry na osobny odcinek.
 - Fałszywe pierścienie po tarle – temat na dłużej.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Skąd wiadomo, że ten sum ma około siedemdziesięciu lat? Dowodu osobistego przecież nie nosi.
+- Sc. 2: Złowiono go w Szwecji i miał prawie dwa metry. Jeszcze do niego wrócę, bo z nim był kłopot.

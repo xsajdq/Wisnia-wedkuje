@@ -110,8 +110,8 @@ const T11 = () => RAMKA(`${TLO}${PASEK(.1, 58, 25, '#a9bcc6', 'nie dotarły do z
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { JEZIORO(1); return `<div data-od=".05" data-do="2.5">${H('Tarła tej ryby', 'nikt nie widział', .05)}</div><div data-od="2.6">${H('100 lat szukania:', 'zero jajek', 2.6)}</div>${zr('Wright i in. 2022, Scientific Reports')}`; },
-  2: () => { JEZIORO(2); return `${H('To', 'węgorz', .1)}${K2(['ok', 2.6, 'W jeziorze', '5–25 lat'], ['sred', 5.3, 'Jesienią', 'rusza w drogę'])}${zr('Cresci 2020; Righton i in. 2016')}`; },
+  1: () => { JEZIORO(1); return `<div data-od=".05" data-do="1.55">${H('Skąd się biorą', 'węgorze?', .05)}</div><div data-od="1.65">${H('100 lat szukania:', 'zero jajek', 1.65)}</div>${zr('Wright i in. 2022, Scientific Reports')}`; },
+  2: () => { JEZIORO(2); return `${H('Węgorz', 'najpierw jezioro', .1)}${K2(['ok', 2.4, 'W jeziorze', '5–25 lat'], ['sred', 5.15, 'Jesienią', 'rusza w drogę'])}${zr('Cresci 2020; Righton i in. 2016')}`; },
   3: () => { OCEAN(3); return `${H('5–10 tysięcy', 'kilometrów', 1.4)}${tab('Trasa węgorza (schemat)', 850, .2, M3())}${zr('Righton i in. 2016, Science Advances')}`; },
   4: () => { OCEAN(4); return `${H('Po drodze', 'nic nie je', 1.0)}${K2(['sred', 3.2, 'Paliwo', 'zapas tłuszczu'])}${zr('Pelster 2015')}`; },
   5: () => { OCEAN(5); return `${H('Na dzień', 'w ciemność', 1.6)}${K2(['ok', .5, 'Nocą płycej', 'ok. 200 m'], ['sred', 3.4, 'W dzień głębiej', 'do 1000 m'])}${zr('Righton i in. 2016')}`; },

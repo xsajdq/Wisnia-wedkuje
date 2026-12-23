@@ -23,3 +23,7 @@ Tekst lektora i źródła do scen: `data/nauka/linia.json`. Film: `atlas3d/linia
 
 ## Hook
 Ocena angielskich wersji: „Stop thinking muddy water hides your lure…” 59 (OK); wybrany wariant ma tę samą treść: ciemność nikogo nie ukryje, ślad sprzed 10 sekund.
+
+## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
+- Sc. 1: Zgaś światło, a sum i tak znajdzie rybkę. Płynie po śladzie w wodzie. Nawet sprzed dziesięciu sekund.
+- Sc. 2: Oczy ma malutkie, a poluje głównie nocą. Naukowcy wpuścili więc suma i małe rybki do wody bez światła. I patrzyli, jak je znajdzie.

@@ -28,7 +28,7 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Nie każda ryba zimą zwalnia. Ta właśnie teraz ma gody. Po ciemku, pod lodem, nawet dwadzieścia ryb w jednej kuli.",
+   "lektor": "Zima, noc, wszystko pod lodem. A miętusy mają właśnie gody. Nawet dwadzieścia ryb w jednej kuli.",
    "zrodla": [
     "fishbase",
     "wiki"
@@ -37,7 +37,7 @@
   },
   {
    "typ": "mietus",
-   "lektor": "To miętus, krewny dorsza. Jedyna ryba z rzędu dorszokształtnych, która mieszka w słodkiej wodzie. Poznasz go po jednym wąsie na środku brody. Tylko co on robi zimą, kiedy inne ryby zwalniają?",
+   "lektor": "Miętus to krewny dorsza. Jedyna ryba z rzędu dorszokształtnych, która mieszka w słodkiej wodzie. Poznasz go po jednym wąsie na środku brody. Tylko co on robi zimą, kiedy inne ryby zwalniają?",
    "zrodla": [
     "wiki"
    ],
