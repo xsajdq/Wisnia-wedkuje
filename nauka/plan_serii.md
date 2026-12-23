@@ -47,7 +47,8 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 33 | podgląd gotowy | Ile szczupaków płynie za przynętą i nie bierze? | 33 | – | – | – |
 | 34 | podgląd gotowy | Skąd ryby w stawie, którego nikt nie zarybiał? | 34 | – | – | – |
 | 35 | podgląd gotowy | Ile ryb mieszka pod jednym zatopionym drzewem? | 35 | – | – | – |
-| 36 | w przygotowaniu | Czy zarybianie działa? Oznakowane ryby w niemieckich jeziorach | 36 | – | – | – |
+| 36 | podgląd gotowy | Czy zarybianie działa? Oznakowane ryby w niemieckich jeziorach | 36 | – | – | – |
+| 37 | w przygotowaniu | Samiec czy samica? (lin, wysypka tarłowa) | 37 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |

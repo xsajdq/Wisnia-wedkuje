@@ -1,0 +1,122 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 36,
+ "tytul": "Czy zarybianie działa?",
+ "zrodla": {
+  "igb2023": "Arlinghaus i in. 2023, IGB Bericht 32/2023 „Biodiversität, Angeln und Gesellschaft”, rozdz. 8.5–8.6 (pełny tekst)",
+  "matern2024": "Matern i in. 2024, Fisheries Management and Ecology „Replicated whole-lake experiment reveals the ineffectiveness of stocking five example fish species in small lakes” (streszczenie)",
+  "radinger2023": "Radinger i in. 2023, Science 379 „Ecosystem-based management outperforms species-focused stocking for enhancing fish populations” (streszczenie)"
+ },
+ "linki": {
+  "igb2023": "https://www.igb-berlin.de/sites/default/files/media-files/download-files/IGB_Bericht_Baggersee_2023.pdf",
+  "matern2024": "https://doi.org/10.1111/fme.12701",
+  "radinger2023": "https://doi.org/10.1126/science.adf0895"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Trzydzieści sześć tysięcy ryb ze znacznikiem trafiło do czterech jezior. Potem złowiono z nich czterdzieści jeden. Czy zarybianie w ogóle działa?",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Hook: 36 tysięcy i 41"
+  },
+  {
+   "typ": "znacznik",
+   "lektor": "Znacznik jest krótszy niż zapałka. Siedzi w brzuchu ryby i ma własny numer. Dlatego wiadomo, która ryba jest z zarybienia.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Znacznik w brzuchu"
+  },
+  {
+   "typ": "gatunki",
+   "lektor": "Wpuszczano ryby, którymi kluby wędkarskie zarybiają na co dzień. Płoć, leszcza, lina, szczupaka i sandacza. Dwa razy w ciągu trzech lat.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Pięć gatunków"
+  },
+  {
+   "typ": "wynik",
+   "lektor": "Z tych czterdziestu jeden osiemnaście to były szczupaki, a dwadzieścia trzy liny. Oznakowanej płoci, leszcza ani sandacza nie złowiono ani razu.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Kto wrócił"
+  },
+  {
+   "typ": "porownanie",
+   "lektor": "To nie znaczy, że reszta zginęła, bo wszystkich ryb nie da się złapać. Dlatego porównano te jeziora z czterema bez zarybiania. Ryb nie przybyło w żadnym z pięciu gatunków.",
+   "zrodla": [
+    "igb2023",
+    "matern2024"
+   ],
+   "nazwa": "Porównanie jezior"
+  },
+  {
+   "typ": "staw",
+   "lektor": "Może to wina znacznika? Sprawdzono to osobno, w stawach. Czterem gatunkom nie szkodził. Tylko płocie mogły ginąć po nim częściej.",
+   "zrodla": [
+    "igb2023",
+    "matern2024"
+   ],
+   "nazwa": "Czy zawinił znacznik"
+  },
+  {
+   "typ": "dostawa",
+   "lektor": "Więcej zależało od dostawy. W stawach z pierwszej nie przeżył żaden sandacz. Z drugiej padł jeden na siedemdziesiąt sześć.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Dwie dostawy sandacza"
+  },
+  {
+   "typ": "kormoran",
+   "lektor": "Do tego doszły kormorany. Nad jednym z jezior, tam gdzie odpoczywają, znaleziono znaczniki mniej więcej co dziesiątej wpuszczonej ryby.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Kormorany"
+  },
+  {
+   "typ": "miejsce",
+   "lektor": "Ale najważniejsze jest miejsce. Jezioro wyżywi tylko tyle ryb, na ile ma jedzenia i kryjówek. Jeśli szczupak sam się tu rozmnaża, dokładanie małych niewiele zmieni.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Ile zmieści jezioro"
+  },
+  {
+   "typ": "dziala",
+   "lektor": "Czyli zarybianie nigdy nie działa? Działa, gdy ryb nie było wcale. Albo gdy same się nie rozmnażają, a woda im pasuje. Tak bywa z karpiem.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Kiedy zarybianie działa"
+  },
+  {
+   "typ": "plycizny",
+   "lektor": "A w tym samym badaniu coś zadziałało lepiej. Zrobiono płycizny przy brzegu. I tam ryb przybyło, najbardziej młodych.",
+   "zrodla": [
+    "radinger2023",
+    "igb2023"
+   ],
+   "nazwa": "Płycizny zamiast zarybiania"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego dbam o trzciny i płytkie zatoki, bo tam rosną następne ryby. A sam niczego nie wpuszczam, bo o tym decyduje gospodarz wody. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Co z tego dla mnie"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy umiesz odróżnić samca od samicy? U lina wystarczy spojrzeć na jedną płetwę. Pokażę ci to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: samiec czy samica"
+  }
+ ]
+}
