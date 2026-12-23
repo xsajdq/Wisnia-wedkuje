@@ -85,7 +85,7 @@ const SC = {
   2: () => { WODA(2); return `${H('Okoń odpoczywa', 'tylko w nocy', .1)}${K2(['sred', 1.1, 'W akwarium', '10 okoni'], ['ok', 5.8, 'Na dobę', '5–10 godzin'])}${zr('Siegmund, za: Campbell i Tobler 1984')}`; },
   3: () => { WODA(3); return `${H('Skąd wiadomo,', 'że śpi?', .1)}${zr('Wikipedia: Sleep in fish')}`; },
   4: () => { WODA(4); return `${H('Po czym poznać', 'sen ryby', .1)}<div class="lista" style="top:1000px">${R('stopa', 'Nieruchomieje', 'o swojej porze', 1.7)}${R('miejsce', 'Swoje miejsce', 'albo swoja pozycja', 3.2)}${R('dymek', 'Słabiej reaguje', 'na otoczenie', 4.1)}${R('ok', 'Szybko się budzi', 'to nie odrętwienie', 5.9)}</div>${zr('Norman i in. 2024; Campbell i Tobler 1984')}`; },
-  5: () => { WODA(5); return `${H('Lin robi', 'odwrotnie', .1)}${tab('Kiedy lin odpoczywa', 960, .8, T5())}${zr('Peyrethon, za: Campbell i Tobler 1984')}`; },
+  5: () => { WODA(5); return `${H('Lin robi', 'odwrotnie', .1)}${tab('Kiedy lin odpoczywa', 960, 2.45, T5())}${zr('Peyrethon, za: Campbell i Tobler 1984')}`; },
   6: () => { WODA(6); return `${H('Wzdręga', 'prawie nie śpi', .3)}${tab('Odpoczynek na dobę', 960, .4, T6())}${zr('Campbell i Tobler 1984 (przegląd)')}`; },
   7: () => { WODA(7); return `${H('Są ryby,', 'które nie stają', .1)}${tab('Ciągle w ruchu', 960, 2, T7())}${zr('Norman i in. 2024; Wikipedia')}`; },
   8: () => { WODA(8); return `${H('Trzy sekundy', 'pamięci? Bajka', .8)}${K2(['ok', 3.5, 'Karp ostrożny wobec haczyka', 'po 7 miesiącach'])}${zr('Czapla i in. 2023')}`; },

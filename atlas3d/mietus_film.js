@@ -154,7 +154,7 @@ const SC = {
       ${zr('Wikipedia (en): Burbot')}`; },
   3: () => { UJECIE(3); animT3(); return `<h1 style="top:250px" data-od=".1">Rusza<br><span>w drogę</span></h1>${tab('32 miętusy z nadajnikami', 850, 1.6, T3())}
       ${zr('Robinson i in. 2023, N. Am. J. Fish. Manage. 44: 492 (Minnesota); mapa: schemat')}`; },
-  4: () => { UJECIE(4); animT4(); return `<h1 style="top:250px" data-od=".1">Zimna woda<br><span>pełny żołądek</span></h1>${tab('Dolna Odra, prawie 1700 ryb', 850, 2.0, T4())}
+  4: () => { UJECIE(4); animT4(); return `<h1 style="top:250px" data-od=".1">Zimna woda<br><span>pełny żołądek</span></h1>${tab('Dolna Odra, prawie 1700 ryb', 850, 5.85, T4())}
       ${zr('Nagel i in. 2011, J. Appl. Ichthyol. 27: 1236 (dolna Odra, V–X 2003)')}`; },
   5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".1" data-do="6.7">Latem<br><span>zaciska pasa</span></h1><h1 style="top:250px" data-od="6.9">Jesienią<br><span>odrabia</span></h1>${tab('Zapas w wątrobie', 850, 1.5, T5())}<div class="chip" style="top:1330px;left:230px" data-od="9.4">karaś: odwrotnie, zapas na zimę</div>
       ${zr('Nagel i in. 2011, J. Appl. Ichthyol. 27: 1236; wykres: schemat')}`; },

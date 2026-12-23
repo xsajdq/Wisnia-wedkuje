@@ -117,7 +117,7 @@ const SC = {
   7: () => { JEZIORO(7); return `${H('Małże', 'w brzuchu', .1)}${K2(['ok', 4.7, 'Jadły małże', '26 z 31'], ['sred', 6.8, 'Małży na rybę', 'ok. 59'])}${zr('Tucker i in. 1996')}`; },
   8: () => { JEZIORO(8); return `${H('Najpierw', 'sprawdza', 1.9)}${K2(['ok', 3.5, 'Jedzenie', 'zostaje'], ['zle', 4.4, 'Muł', 'wypłukany'])}${zr('Sibbing 1984')}`; },
   9: () => { JEZIORO(9); return `${H('Nie pasuje?', 'Wypluwa', 1.0)}${K2(['zle', 2.9, 'Twoją przynętę', 'też może wypluć'])}${zr('Sibbing 1984')}`; },
-  10: () => { JEZIORO(10); return `${H('Limit', '1,5 cm', 1.6)}${tab('Karp: 50 cm bez ogona', 880, 2.3, T10())}${zr('Sibbing 1984, przeliczone z 3% i 7,5% długości')}`; },
+  10: () => { JEZIORO(10); return `${H('Limit', '1,5 cm', 1.6)}${tab('Karp: 50 cm bez ogona', 880, 4.25, T10())}${zr('Sibbing 1984, przeliczone z 3% i 7,5% długości')}`; },
   11: () => { JEZIORO(11); return `${H('Różne ryby,', 'różne zęby', .4)}${zr('Pasco-Viel i in. 2010')}`; },
   12: () => { POMOST(12); return `<div class="lista" style="top:984px">${R('miarka', 'Na jeden kęs', 'przynęta do ok. 1,5 cm', 1.3)}${R('miejsce', 'Szukam małży', 'tam karp ma co jeść', 4.1)}${R('ok', 'Zezwolenie', 'zawsze sprawdź swoje', 5.9)}</div>`; },
   13: () => { JEZIORO(13); return `${H('Szczupak', 'za przynętą', .4)}<div class="opis" style="top:560px;max-width:620px" data-od="4.7">Następny odcinek · obserwuj <span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
