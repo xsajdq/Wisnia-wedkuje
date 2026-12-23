@@ -1,0 +1,114 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 16,
+ "tytul": "Największa to zwykle ona",
+ "zrodla": {
+  "kennedy2024": "Kennedy i Rennie 2024 (samice szczupaka większe od samców)",
+  "mosindy1980": "Mosindy 1980, Savanne Lake (samice rosły szybciej)",
+  "ea": "UK Environment Agency: przegląd literatury o szczupaku (10–24 tys. jaj na kg)",
+  "hall2023": "Hall i in. 2023, Frontiers in Marine Science (okoń z Bałtyku)",
+  "tiainen2017": "Tiainen i in. 2017 (4 jeziora w Finlandii, 2006–2013; streszczenie)",
+  "ahrens2020": "Ahrens i in. 2020, Fish and Fisheries (model; streszczenie)",
+  "flink2021": "Flink i in. 2021, Fisheries Research (streszczenie)",
+  "pzw": "Regulaminy okręgów PZW (data/przepisy_pzw.json: karp, Kraków i Radom)"
+ },
+ "linki": {
+  "kennedy2024": "https://doi.org/10.1007/s10682-024-10295-3",
+  "ea": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/770796/Appendix_3c_Review_of_available_literature_-_pike.pdf",
+  "hall2023": "https://doi.org/10.3389/fmars.2023.1175176",
+  "tiainen2017": "https://doi.org/10.60910/ne5s-6mj6",
+  "ahrens2020": "https://doi.org/10.1111/faf.12442",
+  "flink2021": "https://doi.org/10.1016/j.fishres.2021.106068"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie zabieraj największego szczupaka z jeziora. To zwykle samica, a w niej może być ponad sto tysięcy ziaren ikry.",
+   "zrodla": [
+    "ea",
+    "kennedy2024"
+   ],
+   "nazwa": "Hook: największa to ona"
+  },
+  {
+   "typ": "ona",
+   "lektor": "Dlaczego samica? Bo u szczupaka to one szybciej rosną i to one dorastają do większych rozmiarów.",
+   "zrodla": [
+    "kennedy2024",
+    "mosindy1980"
+   ],
+   "nazwa": "Dlaczego ona"
+  },
+  {
+   "typ": "ikra",
+   "lektor": "No to policzmy ikrę. Na kilogram ciała przypada od dziesięciu do dwudziestu czterech tysięcy jaj. Więc samica ośmiokilowa składa ich mniej więcej tyle, co osiem kilowych.",
+   "zrodla": [
+    "ea"
+   ],
+   "nazwa": "Policzmy ikrę"
+  },
+  {
+   "typ": "jakosc",
+   "lektor": "I nie chodzi tylko o ilość. U okonia z Bałtyku ikra większych samic lepiej się wylęgała i lepiej znosiła różne temperatury.",
+   "zrodla": [
+    "hall2023"
+   ],
+   "nazwa": "Nie tylko ilość"
+  },
+  {
+   "typ": "jeziora",
+   "lektor": "A co robi zwykły wymiar ochronny? Chroni małe, a duże wolno zabrać. W Finlandii sprawdzono to w czterech leśnych jeziorach.",
+   "zrodla": [
+    "tiainen2017"
+   ],
+   "nazwa": "Cztery jeziora"
+  },
+  {
+   "typ": "znikly",
+   "lektor": "Tam, gdzie wolno było brać wszystko od czterdziestu centymetrów, szczupaki od sześćdziesięciu pięciu w górę zniknęły w cztery lata.",
+   "zrodla": [
+    "tiainen2017"
+   ],
+   "nazwa": "Duże zniknęły"
+  },
+  {
+   "typ": "widelki",
+   "lektor": "A tam, gdzie te największe trzeba było wypuszczać, zostały. Taki przepis to widełki. Bierzesz średnie, a małe i duże wracają do wody.",
+   "zrodla": [
+    "tiainen2017"
+   ],
+   "nazwa": "Widełki"
+  },
+  {
+   "typ": "ale",
+   "lektor": "Czy to działa zawsze? Nie. Kiedy ryby rosną wolno, a łowi się dużo, mało która dożyje do górnej granicy. A jeśli liczą się same kilogramy, zwykły wymiar często daje więcej.",
+   "zrodla": [
+    "tiainen2017",
+    "ahrens2020"
+   ],
+   "nazwa": "Kiedy nie działa"
+  },
+  {
+   "typ": "cr",
+   "lektor": "Tylko czy wypuszczona samica jeszcze się wytrze? Sprawdzono szczupaki złowione na wędkę przed tarłem. Przypłynęły o czasie, a ich ikra była tak samo dobra.",
+   "zrodla": [
+    "flink2021"
+   ],
+   "nazwa": "Wypuszczona i ikra"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? W części okręgów PZW górny wymiar już jest, na przykład dla karpia. Ja największą rybę mierzę, robię szybkie zdjęcie i puszczam. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "pzw"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "Matka daje ikrę. A kto jej pilnuje? W następnym odcinku ryba, u której gniazda broni ojciec. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}

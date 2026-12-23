@@ -54,7 +54,7 @@ function WODA(n) {
   if (n === 5 || n === 6 || n === 8 || n === 9) stoi(.17, { x: n === 9 ? -.05 : 0, f: n });
   if (n === 6) G(() => ryba3d('pstrag', .14), T(6, 9), T(6, 40), { x: .3, y: .7, z: -.45, kier: -1, dryf: .006 });
   if (n === 9) G(() => szczupak(.23, { mina: 'spokojny' }), T(9, 9.6), T(9, 40), { x: .42, y: .5, z: -.75, kier: -1, f: 3, dryf: .03 });
-  if (n === 7) { const s = stoi(.17, { x: -.26, y: .48, dryf: .012 }), p = G(() => plotka3d(.11), S0[6] - 4, T(7, 9.8), { x: .3, y: .52, z: .1, dryf: .006, stoi: true, f: 2 }); FALE(s, T(7, 2.8)); podpis(p, 'linia boczna', 20, 150, 5.6, 8.8, -.5, .01); }
+  if (n === 7) { const s = stoi(.17, { x: -.26, y: .48, dryf: .012 }), p = G(() => plotka3d(.11), S0[6] - 4, T(7, 9.8), { x: .3, y: .52, z: .1, dryf: .006, stoi: true, f: 2 }); FALE(s, T(7, 2.8)); podpis(p, 'linia boczna', -60, 150, 5.6, 8.1, -.5, .01); }
   if (n === 10) { stoi(.17, { x: -.18, y: .5 }); const m = G(() => plotka3d(.075), T(10, .9), T(10, 40), { x: .27, y: .36, z: .12, kier: -1, dryf: .004, f: 1 }), d = G(() => plotka3d(.2), T(10, .5), T(10, 40), { x: .3, y: .72, z: -.35, kier: -1, dryf: .004, f: 4 }); podpis(m, 'częściej', -10, 130, 1.3, 6.6); podpis(d, 'rzadziej', 60, -150, 2.4, 6.6); }
   if (n === 12) { stoi(.17, { x: -.1, y: .32, z: .2 }); G(() => sandacz(.17, { mina: 'spokojny' }), T(12, 3.6), T(12, 40), { x: .12, y: .66, z: -.55, kier: -1, f: 2, dryf: .006 }); }
 }

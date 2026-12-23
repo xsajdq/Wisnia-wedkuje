@@ -191,7 +191,7 @@ Dwie metaanalizy dają solidne liczby. Bartholomew i Bohnsack (53 badania) podaj
 | Szczupaki uczą się unikać przynęt, sztucznych szybciej niż żywca (Beukema 1970) | [Scilit](https://scilit.com/publications/344235c6bad6eae09feccc166e260f24) | pewne co do wniosku; liczby do sprawdzenia |
 | Śmiałe karpie łowione pierwsze (selekcja po 20 dniach) | [Klefoth 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5680629) | pewne |
 | Podatność na złowienie dziedziczna (bass, odziedziczalność 0,146) | [ScienceDaily](https://www.sciencedaily.com/releases/2009/04/090414153532.htm) | pewne |
-| Widełki dla szczupaka: stado +17%, odłowy +11% (model); płodność rośnie wykładniczo z długością | [Arlinghaus 2010](https://www.agrar.hu-berlin.de/de/institut/departments/dntw/jp_bfm/res_html/arlinghaus-et-al-biolcons-2010) | pewne (model, nie pomiar) |
+| Widełki dla szczupaka: korzystne w modelu. SPROSTOWANIE: 17% i 11% to przeszacowanie stada i odłowu, gdy model pomija wpływ wielkości matki, a NIE zysk z widełek | [Arlinghaus 2010](https://www.agrar.hu-berlin.de/de/institut/departments/dntw/jp_bfm/res_html/arlinghaus-et-al-biolcons-2010) | pewne (model, nie pomiar) |
 | RAPR Gorzów 2026: żywiec tylko wymiarowy, z tej samej wody; zakaz ryby jako przynęty pod lodem | [PZW Gorzów](https://gorzow.pzw.org.pl/brepo/panel_repo/2025/12/31/t2tt4d/regulamin-amatorskiego-polowu-ryb-2026.pdf) | pewne dla Gorzowa; inne okręgi do sprawdzenia |
 
 ---
@@ -366,7 +366,7 @@ Wizualizacja: karp z „dymkiem pamięci”, krzywa łowności spadająca i wrac
 
 **21. „Metrowy szczupak to prawie zawsze ona”** ✅
 Hook: „Zabierasz największą rybę z łowiska jako trofeum. Właśnie wyjąłeś z jeziora tysiące przyszłych ryb.”
-Fakty: duże szczupaki to zwykle samice ([bioRxiv 2023](https://www.biorxiv.org/content/10.1101/2023.03.06.531313.full.pdf)); 10–24 tys. jaj na kg ([UK EA](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/770796/Appendix_3c_Review_of_available_literature_-_pike.pdf)); płodność rośnie wykładniczo z długością, a widełki dają stado +17% w modelu ([Arlinghaus 2010](https://www.agrar.hu-berlin.de/de/institut/departments/dntw/jp_bfm/res_html/arlinghaus-et-al-biolcons-2010)); widełki biją sam wymiar minimalny ([IGB](https://igb-berlin.de/en/node/9521)); polski przykład: sandacz „do 50 i powyżej 85 cm” ([Okręg Katowice](https://kuznia-raciborska.pzw.org.pl/brepo/panel_repo/2025/12/21/ic3h46/2026szczeg-warunki.pdf)).
+Fakty: duże szczupaki to zwykle samice ([bioRxiv 2023](https://www.biorxiv.org/content/10.1101/2023.03.06.531313.full.pdf)); 10–24 tys. jaj na kg ([UK EA](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/770796/Appendix_3c_Review_of_available_literature_-_pike.pdf)); widełki korzystne w modelu (liczby 17% i 11% to błąd modelu bez wpływu matki, nie zysk; pomiar w jeziorach: Tiainen i in. 2017) ([Arlinghaus 2010](https://www.agrar.hu-berlin.de/de/institut/departments/dntw/jp_bfm/res_html/arlinghaus-et-al-biolcons-2010)); widełki biją sam wymiar minimalny ([IGB](https://igb-berlin.de/en/node/9521)); polski przykład: sandacz „do 50 i powyżej 85 cm” ([Okręg Katowice](https://kuznia-raciborska.pzw.org.pl/brepo/panel_repo/2025/12/21/ic3h46/2026szczeg-warunki.pdf)).
 Wizualizacja: wykres płodności względem długości, „widełki” na miarce, sylwetka samicy i samca w skali.
 
 **22. „Łowiąc, hodujemy ostrożniejsze ryby”** ✅
