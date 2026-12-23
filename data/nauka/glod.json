@@ -1,0 +1,122 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 41,
+ "tytul": "Czy najedzony szczupak weźmie przynętę?",
+ "zrodla": {
+  "posilek2004": "2004, Journal of Fish Biology – metabolizm szczupaka po posiłku (streszczenie)",
+  "glodne2023": "2023, Fisheries Management and Ecology – głodne i najedzone szczupaki amerykańskie na wędkę (streszczenie)",
+  "esla2000": "2000, Limnetica 19:1–20 – żołądki 4362 szczupaków z dorzecza Esli (pełny tekst)",
+  "cierniki2005": "2005, Ethology Ecology & Evolution – cierniki sprawdzają głód szczupaka (streszczenie)",
+  "haki2024": "2024, Fisheries Research – miejsce wbicia haka u szczupaków w jeziorze z małą liczbą płoci (streszczenie)",
+  "rozp2023": "Rozporządzenie Dz.U. 2023 poz. 1373 – okres ochronny szczupaka"
+ },
+ "linki": {
+  "posilek2004": "https://doi.org/10.1111/j.1095-8649.2004.00343.x",
+  "glodne2023": "https://doi.org/10.1111/fme.12657",
+  "esla2000": "https://doi.org/10.23818/limn.19.01",
+  "cierniki2005": "https://doi.org/10.1080/08927014.2005.9522595",
+  "haki2024": "https://doi.org/10.1016/j.fishres.2023.106906"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Sobota. Ani jednego brania. A może szczupak wciąż trawi obiad z poniedziałku?",
+   "zrodla": [
+    "posilek2004"
+   ],
+   "nazwa": "Hook: obiad z poniedziałku"
+  },
+  {
+   "typ": "posilek",
+   "lektor": "To wcale nie żart. Po jednym posiłku organizm szczupaka pracował w badaniu na wyższych obrotach jeszcze przez pięć do sześciu dni.",
+   "zrodla": [
+    "posilek2004"
+   ],
+   "nazwa": "Jeden posiłek, pięć dni"
+  },
+  {
+   "typ": "pytanie",
+   "lektor": "Tylko czy najedzona ryba w ogóle nie bierze? Sprawdzono to z wędką w ręku, na szczupaku amerykańskim, bliskim krewnym naszego.",
+   "zrodla": [
+    "glodne2023"
+   ],
+   "nazwa": "Test z wędką"
+  },
+  {
+   "typ": "wynik",
+   "lektor": "Jedne ryby były najedzone, a drugie przegłodzone. I te głodne łowiły się ponad dwa razy częściej.",
+   "zrodla": [
+    "glodne2023"
+   ],
+   "nazwa": "Głodne kontra najedzone"
+  },
+  {
+   "typ": "najedzone",
+   "lektor": "Ale to znaczy też coś jeszcze. Najedzone również dawały się złowić, tylko rzadziej. Więc pełny brzuch nie skreśla ryby.",
+   "zrodla": [
+    "glodne2023"
+   ],
+   "nazwa": "Najedzone też biorą"
+  },
+  {
+   "typ": "chec",
+   "lektor": "A teraz najciekawsze. W laboratorium głodne ryby zachowywały się tak samo jak najedzone. Dlatego badacze uważają, że głodna po prostu chętniej reaguje na przynętę.",
+   "zrodla": [
+    "glodne2023"
+   ],
+   "nazwa": "Głód i reakcja na przynętę"
+  },
+  {
+   "typ": "zoladki",
+   "lektor": "No dobrze, a kiedy szczupak ma pusty brzuch? W Hiszpanii zajrzano do żołądków ponad czterech tysięcy szczupaków. Więcej niż połowa była pusta.",
+   "zrodla": [
+    "esla2000"
+   ],
+   "nazwa": "Cztery tysiące żołądków"
+  },
+  {
+   "typ": "miesiace",
+   "lektor": "I bardzo zależało to od miesiąca. W lutym, przed tarłem, puste żołądki miały osiemdziesiąt cztery szczupaki na sto. A w maju już tylko dwanaście.",
+   "zrodla": [
+    "esla2000"
+   ],
+   "nazwa": "Luty i maj"
+  },
+  {
+   "typ": "okres",
+   "lektor": "Tylko że pusty żołądek to jeszcze nie apetyt. Przed tarłem szczupaki mogą po prostu mniej jeść. A u nas do końca kwietnia i tak mają okres ochronny.",
+   "zrodla": [
+    "rozp2023"
+   ],
+   "nazwa": "Okres ochronny"
+  },
+  {
+   "typ": "ciernik",
+   "lektor": "Zresztą nie tylko ty chcesz wiedzieć, czy szczupak jest głodny. Cierniki podpływały, żeby mu się przyjrzeć. Po spotkaniu z najedzonym szybciej wracały do jedzenia.",
+   "zrodla": [
+    "cierniki2005"
+   ],
+   "nazwa": "Cierniki sprawdzają szczupaka"
+  },
+  {
+   "typ": "haki",
+   "lektor": "A czy głodny szczupak połyka przynętę głębiej? W jeziorze, z którego odłowiono dużo płoci, szczupaki schudły. Ale haki wcale nie siedziały przez to w groźniejszych miejscach.",
+   "zrodla": [
+    "haki2024"
+   ],
+   "nazwa": "Czy głodny połyka głębiej"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego nad wodą? Nie wiem, czy szczupak pode mną jest głodny. Dlatego zmieniam miejsca i szukam tego, który jest. A jeśli któryś odprowadzi przynętę i zawróci, wracam tam następnego dnia. To moja praktyka, a nie wynik badania.",
+   "zrodla": [],
+   "nazwa": "Co robię nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A w następnym odcinku ławica. Po co płociom taki tłok i jak to robią, że na siebie nie wpadają? Obserwuj, to się dowiesz.",
+   "zrodla": [],
+   "nazwa": "Co dalej: ławica"
+  }
+ ]
+}

@@ -52,6 +52,7 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 38 | podgląd gotowy | Czy ryba pije wodę? (osmoza, węgorz, okoń) | 38 | – | – | – |
 | 39 | podgląd gotowy | Dlaczego ryba ma ciemny grzbiet i jasny brzuch? (kamuflaż) | 39 | – | – | – |
 | 40 | podgląd gotowy | Czy ryba widzi żyłkę? (żyłka, fluorocarbon, plecionka) | 40 | – | – | – |
+| 41 | podgląd gotowy | Czy najedzony szczupak weźmie przynętę? (głód i brania) | 41 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |
