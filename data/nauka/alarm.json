@@ -1,0 +1,120 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 13,
+ "tytul": "Zapach, który ostrzega",
+ "zrodla": {
+  "magurran1996": "Magurran, Irving i Henderson 1996, Proceedings of the Royal Society B „Is there a fish alarm pheromone? A wild study and critique” (streszczenie; tu też o odkryciu von Frischa z 1938)",
+  "hamdani2000": "Hamdani i in. 2000, Chemical Senses 25: 103 (karaś, węch i reakcja alarmowa; streszczenie)",
+  "mathis1993": "Mathis i Smith 1993, Journal of Chemical Ecology „Chemical labeling of northern pike…” (streszczenie)",
+  "wisenden2002": "Wisenden i Thiel 2002, Environmental Biology of Fishes „Field verification of predator attraction to minnow alarm substance” (streszczenie)",
+  "bronmark1994": "Brönmark i Pettersson 1994, Oikos „Chemical cues from piscivores induce a change in morphology in crucian carp” (streszczenie)",
+  "olsen2022": "Olsén i Bonow 2022, Ichthyological Research, przegląd o karasiu (streszczenie)",
+  "wallerius2020": "Lovén Wallerius i in. 2020, Transactions of the American Fisheries Society „Hook avoidance induced by private and social learning in common carp” (streszczenie)"
+ },
+ "linki": {
+  "magurran1996": "https://doi.org/10.1098/rspb.1996.0227",
+  "hamdani2000": "https://doi.org/10.1093/chemse/25.1.103",
+  "mathis1993": "https://doi.org/10.1007/bf00983800",
+  "wisenden2002": "https://doi.org/10.1023/a:1017950628284",
+  "bronmark1994": "https://doi.org/10.2307/3545777",
+  "olsen2022": "https://doi.org/10.1007/s10228-022-00892-z",
+  "wallerius2020": "https://doi.org/10.1002/tafs.10246"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Kaleczysz jedną rybę? Całe stado może już o tym wiedzieć. I to bez jednego dźwięku.",
+   "zrodla": [
+    "hamdani2000"
+   ],
+   "nazwa": "Hook: jedna zraniona ryba"
+  },
+  {
+   "typ": "odkrycie",
+   "lektor": "Opisał to Karl von Frisch w tysiąc dziewięćset trzydziestym ósmym roku. Dodał do wody wyciąg ze skóry strzebli. A pozostałe strzeble wpadły w popłoch.",
+   "zrodla": [
+    "magurran1996"
+   ],
+   "nazwa": "Karl von Frisch, 1938"
+  },
+  {
+   "typ": "skora",
+   "lektor": "Bo alarm siedzi w skórze. Karpiowate mają w niej specjalne komórki. Same z siebie niczego nie wypuszczają. Dopiero kiedy skóra zostanie uszkodzona, ich zawartość trafia do wody.",
+   "zrodla": [
+    "wisenden2002"
+   ],
+   "nazwa": "Alarm siedzi w skórze"
+  },
+  {
+   "typ": "karasie",
+   "lektor": "I to działa też na nasze ryby. Karasie, które poczuły taki wyciąg, ruszyły szybko ku dnu, miotały się i zbiły w grupę.",
+   "zrodla": [
+    "hamdani2000"
+   ],
+   "nazwa": "Karasie na dno"
+  },
+  {
+   "typ": "wech",
+   "lektor": "A skąd wiadomo, że to węch? Badacze przecięli karasiom jedną wiązkę nerwów węchowych. Alarm przestał działać, a na zapach jedzenia ryby reagowały dalej.",
+   "zrodla": [
+    "hamdani2000"
+   ],
+   "nazwa": "To węch, nie wzrok"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "Teraz szczupak. On sam potrafi się zdradzić. Małe karpiowate z Ameryki nigdy nie widziały szczupaka. A bały się wody z jego zbiornika, jeśli wcześniej zjadł ryby z komórkami alarmowymi.",
+   "zrodla": [
+    "mathis1993"
+   ],
+   "nazwa": "Szczupak zdradza się sam"
+  },
+  {
+   "typ": "wyzszy",
+   "lektor": "Karaś idzie jeszcze dalej. Kiedy czuje w wodzie szczupaka, z czasem robi się wyższy. A takiego karasia szczupakowi trudniej połknąć.",
+   "zrodla": [
+    "bronmark1994",
+    "olsen2022"
+   ],
+   "nazwa": "Karaś rośnie wyższy"
+  },
+  {
+   "typ": "przynety",
+   "lektor": "Tylko że ten sam zapach czują też drapieżniki. W naturze sprawdzono przynęty z gąbką. Na samą wodę było jedno branie. Na skórę ryby bez komórek alarmowych też jedno. A na skórę karpiowatej siedem.",
+   "zrodla": [
+    "wisenden2002"
+   ],
+   "nazwa": "Drapieżnik też czuje"
+  },
+  {
+   "typ": "natura",
+   "lektor": "Czyli wszystko jasne? No nie. Kiedy ten sam wyciąg dostały dzikie strzeble, ani nie uciekły, ani nie zmieniły zachowania. Dużo zależy od sytuacji.",
+   "zrodla": [
+    "magurran1996"
+   ],
+   "nazwa": "W naturze bywa różnie"
+  },
+  {
+   "typ": "karpie",
+   "lektor": "A co z haczykiem? W laboratorium karpie, które tylko były przy tym, jak łowiono inne, kilka godzin później też unikały haka. Ale czy zdecydował zapach, czy to, co zobaczyły, tego badanie nie mówi.",
+   "zrodla": [
+    "wallerius2020"
+   ],
+   "nazwa": "Karp, który widział hol"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Czy wypuszczona ryba płoszy całe łowisko? Takiego badania dla naszych ryb nie znalazłem. Ale wolę nie ryzykować. Moczę ręce. Kładę rybę na mokrej macie. I wypuszczam ją kawałek dalej. Im mniej uszkodzonej skóry, tym lepiej dla niej.",
+   "zrodla": [
+    "wisenden2002"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A wiesz, że latem rybom może zabraknąć tlenu w jedną noc? I że najgorzej jest tuż przed świtem? Dlaczego, opowiem w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
