@@ -1823,7 +1823,7 @@ const RYBY_V2 = {
     G: [[.285, 0], [.258, .045], [.215, .085], [.17, .1], [.13, .092], [.105, .065], [.1, .03], [.112, 0]], O: [[.245, 0], [.222, .04], [.185, .072], [.145, .08], [.112, .064], [.1, .03], [.11, 0]], B: [[.475, 0], [.455, .025], [.42, .046], [.39, .046], [.385, .025], [.405, .008], [.43, 0]],
     P: { L: .1, kat: .5, sz: 1.2, q: -.78 }, T: [[-.0067, .037], [-.06, .062], [-.12, .094], [-.175, .108], [-.202, .096], [-.196, .06], [-.16, .022], [-.142, 0], [-.16, -.022], [-.196, -.062], [-.202, -.1], [-.175, -.112], [-.12, -.096], [-.06, -.062], [-.0067, -.037]] },
   // sum, pstrąg, łosoś: dotychczasowa tekstura bez różowej plamy i paska za głową, płaskie oko; sum – odbytowa dochodzi do małego zaokrąglonego ogona
-  sum: { oko: [.93, .4, .0125], okoPl: .4, okoWgl: -.001, zrenica: .5, P: { L: .135, kat: .35, sz: 1.5, q: -.7 }, B: [.6, .085], O: [[.565, 0], [.54, .028], [.5, .042], [.42, .046], [.32, .046], [.22, .044], [.12, .042], [.05, .038], [.012, .026], [.004, 0]],
+  sum: { paszcza: { uZ: .925, uK: .945, v: .55, kat: -.62, ciemny: 'vec3(.34, .12, .13)' }, oko: [.93, .4, .0125], okoPl: .4, okoWgl: -.001, zrenica: .5, P: { L: .135, kat: .35, sz: 1.5, q: -.7 }, B: [.6, .085], O: [[.565, 0], [.54, .028], [.5, .042], [.42, .046], [.32, .046], [.22, .044], [.12, .042], [.05, .038], [.012, .026], [.004, 0]],
     T: [[-.0067, .045], [-.045, .052], [-.09, .05], [-.118, .034], [-.128, .006], [-.12, -.026], [-.092, -.046], [-.045, -.052], [-.0067, -.045]] },
   pstrag: {}, losos: {},
 };
@@ -2139,7 +2139,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
     for (const m of zapieczone) { const a = m.geometry.attributes.position.array, z0 = m.userData.b0, kf = m.userData.kolczasta && st.kolce !== undefined ? .55 + .45 * st.kolce : 1; for (let k = 0; k < a.length; k += 3) { const u = Math.max(0, uZ(z0[k])); a[k + 2] = z0[k + 2] + fala(u); if (zw || kf !== 1) a[k + 1] = z0[k + 1] + opad(u); if (kf !== 1) { const y = gora(Math.min(1, u)); if (z0[k + 1] > y) a[k + 1] = y + (z0[k + 1] - y) * kf; } } m.geometry.attributes.position.needsUpdate = true; }
     piers.forEach((p, i) => { p.rotation.y = st.piersF !== undefined ? (Math.sign(p.children[0]?.rotation.y) || 1) * (p.userData.wychyl ?? .35) * 1.5 * st.piersA * (.7 + Math.sin(st.piersF + ph + i * 1.5)) : (p.userData.wychyl ?? .35) * (st.fz === undefined ? 1 : .7) * Math.sin(FZ * .5 + ph + i * 1.5); if (st.fz !== undefined || es || lk) p.position.z = (p.userData.z0 ??= p.position.z) + fala(uZ(p.position.x)); });
     brzuch.forEach((p, i) => { p.rotation.y = .2 * (st.fz === undefined ? 1 : .5) * Math.sin(FZ * .45 + ph + i); if (st.fz !== undefined || es || lk) p.position.z = (p.userData.z0 ??= p.position.z) + fala(uZ(p.position.x)); });
-    wasy.forEach((p, i) => { p.rotation.z = .06 * Math.sin(w * .3 * t + ph + i); p.rotation.y = .05 * Math.sin(w * .25 * t + ph + i * 2); });
+    wasy.forEach((p, i) => { p.rotation.z = .06 * Math.sin(w * .3 * t + ph + i) + (i < 2 ? st.wasyW ?? 0 : 0); p.rotation.y = .05 * Math.sin(w * .25 * t + ph + i * 2); });
     const ex = st.patrz ? st.patrz[0] : 4 * Math.sin(t * .6 + ph), ey = st.patrz ? st.patrz[1] : 0;
     if (st.fz !== undefined || es || lk) for (const m of przyGlowie) m.position.z = m.userData.z0 + fala(uZ(m.position.x));
     oczy.forEach(({ zr, z0, strona }) => { zr.position.set(z0.x + ex * (c.okoPl ? .0006 : .0015) * Lb * strona, z0.y + ey * .0006 * Lb, z0.z); });

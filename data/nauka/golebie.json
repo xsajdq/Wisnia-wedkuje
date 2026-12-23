@@ -1,0 +1,117 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 24,
+ "tytul": "Czy sum poluje na gołębie?",
+ "zrodla": {
+  "cucherousset2012": "Cucherousset i in. 2012, PLoS ONE 7(12): e50840 „«Freshwater Killer Whales»: Beaching Behavior of an Alien Fish to Hunt Land Birds” (pełny tekst)",
+  "vejrik2017": "Vejřík i in. 2017, Scientific Reports 7: 15970 „European catfish (Silurus glanis) as a freshwater apex predator drives ecosystem via its diet adaptability” (pełny tekst)"
+ },
+ "linki": {
+  "cucherousset2012": "https://doi.org/10.1371/journal.pone.0050840",
+  "vejrik2017": "https://doi.org/10.1038/s41598-017-16169-9"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Myślisz, że ryby polują tylko w wodzie? Ta łapie gołębie na brzegu. Wystarczą jej cztery sekundy.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Hook: atak na brzegu"
+  },
+  {
+   "typ": "sum",
+   "lektor": "To sum. Naukowcy nagrali go w rzece Tarn, w samym środku francuskiego miasta Albi.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Sum z miasta Albi"
+  },
+  {
+   "typ": "wyspa",
+   "lektor": "Jest tam żwirowa wysepka. Gołębie przylatują na nią pić i się kąpać. A tuż obok, na płytkiej wodzie, krążą sumy.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Żwirowa wysepka"
+  },
+  {
+   "typ": "liczby",
+   "lektor": "Badacze policzyli pięćdziesiąt cztery ataki. Piętnaście się udało, czyli więcej niż co czwarty.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "54 ataki, 15 udanych"
+  },
+  {
+   "typ": "atak",
+   "lektor": "Sum wyślizguje się na brzeg, łapie i wraca do wody. W około czterdziestu przypadkach na sto ponad pół ryby było na powietrzu.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Pół ryby na powietrzu"
+  },
+  {
+   "typ": "ruch",
+   "lektor": "Skąd wie, gdzie jest gołąb? Atakował tylko ptaki, które się ruszały. Nieruchomych nie tknął, nawet gdy stały tuż obok.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Tylko ptaki w ruchu"
+  },
+  {
+   "typ": "wasy",
+   "lektor": "A przed atakiem podnosił górne wąsy. Dlatego badacze sądzą, że nie szukał gołębia wzrokiem, tylko czuł drgania wody.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Wąsy w górę"
+  },
+  {
+   "typ": "rozne",
+   "lektor": "Ale nie każdy sum z tej rzeki to łowca gołębi. Zbadano tkanki czternastu ryb. U jednych ptaki mogły być większością diety, u innych mogło ich nie być wcale.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Nie każdy sum"
+  },
+  {
+   "typ": "obcy",
+   "lektor": "I ważna rzecz: w tej rzece sum jest obcy. Wpuszczono go w tysiąc dziewięćset osiemdziesiątym trzecim roku. Z miejsc, gdzie żyje od zawsze, badacze takiego polowania nie znali.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Obcy w tej rzece"
+  },
+  {
+   "typ": "czechy",
+   "lektor": "Czyli u nas ptaki mają spokój? Nie do końca. W dwóch czeskich jeziorach w żołądkach sumów były łyska, perkoz, kormoran, a nawet mewa.",
+   "zrodla": [
+    "vejrik2017"
+   ],
+   "nazwa": "Ptaki w czeskich jeziorach"
+  },
+  {
+   "typ": "ryby",
+   "lektor": "Tylko że to dodatek. W jednym z tych jezior w jednym roku osiemdziesiąt osiem procent zdobyczy to była płoć.",
+   "zrodla": [
+    "vejrik2017"
+   ],
+   "nazwa": "Głównie płoć"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego biorę na ryby? Sum poluje też na płyciźnie, tuż przy brzegu. I reaguje na drgania, więc moja przynęta ma pracować. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "cucherousset2012"
+   ],
+   "nazwa": "Co z tego biorę na ryby"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A gdzie ryby stoją latem, a gdzie zimą? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: lato i zima"
+  }
+ ]
+}
