@@ -1,0 +1,121 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 35,
+ "tytul": "Ile ryb mieszka pod jednym zatopionym drzewem?",
+ "zrodla": {
+  "igb2023": "Arlinghaus i in. 2023, IGB Bericht 32/2023 „Biodiversität, Angeln und Gesellschaft”, rozdz. 8.1–8.2 (pełny tekst; badanie mikrosiedlisk: Maday i in. 2023, Hydrobiologia)",
+  "radinger2023": "Radinger i in. 2023, Science 379 „Ecosystem-based management outperforms species-focused stocking for enhancing fish populations” (streszczenie; szczegóły w raporcie IGB)",
+  "newbrey2005": "Newbrey i in. 2005, Can. J. Fish. Aquat. Sci. 62 „Branching complexity and morphological characteristics of coarse woody structure as lacustrine fish habitat” (streszczenie)"
+ },
+ "linki": {
+  "igb2023": "https://www.igb-berlin.de/sites/default/files/media-files/download-files/IGB_Bericht_Baggersee_2023.pdf",
+  "radinger2023": "https://doi.org/10.1126/science.adf0895",
+  "newbrey2005": "https://doi.org/10.1139/f05-125"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Do ośmiu jezior wrzucono osiemset wiązek gałęzi. Okonie się do nich ściągnęły. A ryb w jeziorach i tak nie przybyło.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Hook: 800 wiązek gałęzi"
+  },
+  {
+   "typ": "wiazki",
+   "lektor": "To było duże badanie w niemieckich żwirowniach. Każda wiązka miała trzy metry i ważyła około trzystu kilogramów.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Jak wyglądała wiązka"
+  },
+  {
+   "typ": "liczenie",
+   "lektor": "Potem badacze wracali tam o każdej porze roku, w dzień i w nocy. Łapali ryby prądem, liczyli je i wypuszczali.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Jak liczono ryby"
+  },
+  {
+   "typ": "zima",
+   "lektor": "Zimą w dzień goły brzeg dawał jednego okonia na dwa sprawdzone miejsca. Gałęzie trzy do czterech na każde. Prawie osiem razy więcej.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Zima, dzień"
+  },
+  {
+   "typ": "lato",
+   "lektor": "Ale w letnią noc było odwrotnie. Okonie wychodziły wtedy z kryjówek i najwięcej było ich przy gołym brzegu.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Lato, noc"
+  },
+  {
+   "typ": "inne",
+   "lektor": "A inne ryby? Lina najwięcej było w gałęziach jesienią. Szczupak zimą i latem stał w nich tak samo chętnie jak w trzcinach. A wzdręga i tak wolała trzciny.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Lin, szczupak, wzdręga"
+  },
+  {
+   "typ": "drzewo",
+   "lektor": "Tylko że nie każde drzewo działa tak samo. W amerykańskim jeziorze ryby trzymały się tych z gęstymi, drobnymi gałęziami. Przy gołych pniach bywało ich mniej.",
+   "zrodla": [
+    "newbrey2005"
+   ],
+   "nazwa": "Gałęzie, nie goły pień"
+  },
+  {
+   "typ": "wynik",
+   "lektor": "No to pewnie ryb w jeziorach przybyło? Nie. Badacze liczyli je przez sześć lat i po dołożeniu gałęzi nie znaleźli wyraźnego wzrostu.",
+   "zrodla": [
+    "igb2023",
+    "radinger2023"
+   ],
+   "nazwa": "Czy ryb przybyło?"
+  },
+  {
+   "typ": "sciaga",
+   "lektor": "Czyli drzewo nie robi nowych ryb. Ono ściąga te, które już są.",
+   "zrodla": [
+    "igb2023",
+    "radinger2023"
+   ],
+   "nazwa": "Drzewo ściąga ryby"
+  },
+  {
+   "typ": "ploc",
+   "lektor": "Dla płoci to może być nawet pułapka. Szuka schronienia, a tam czeka okoń. W tych jeziorach płoci zrobiło się mniej.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Pułapka na płoć"
+  },
+  {
+   "typ": "ile",
+   "lektor": "A ile ryb mieszka pod jednym drzewem? Jednej liczby nie znalazłem. Zależy od pory roku, pory dnia i samych gałęzi.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Ile ryb pod drzewem"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego zimą w dzień zaczynam od zatopionych gałęzi, a w letnią noc od czystego brzegu. Sam drzew do wody nie wrzucam, o tym decyduje gospodarz wody. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "igb2023"
+   ],
+   "nazwa": "Co z tego dla mnie"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A co się dzieje z rybami, które wpuszcza się do jeziora? Niemcy je oznaczyli i sprawdzili. Pokażę ci to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: zarybianie"
+  }
+ ]
+}

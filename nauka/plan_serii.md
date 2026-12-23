@@ -46,7 +46,8 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 32 | podgląd gotowy | Czym gryzie karp? (zęby gardłowe) | 32 | ✅ (Sibbing 1984 – pełny tekst) | Twoją kukurydzę miażdży dziesięć zębów, których nigdy nie widziałeś. | – |
 | 33 | podgląd gotowy | Ile szczupaków płynie za przynętą i nie bierze? | 33 | – | – | – |
 | 34 | podgląd gotowy | Skąd ryby w stawie, którego nikt nie zarybiał? | 34 | – | – | – |
-| 35 | w przygotowaniu | Ile ryb mieszka pod jednym zatopionym drzewem? | 35 | – | – | – |
+| 35 | podgląd gotowy | Ile ryb mieszka pod jednym zatopionym drzewem? | 35 | – | – | – |
+| 36 | w przygotowaniu | Czy zarybianie działa? Oznakowane ryby w niemieckich jeziorach | 36 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |
