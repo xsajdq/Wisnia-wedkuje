@@ -1,0 +1,113 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 42,
+ "tytul": "Po co rybom ławica?",
+ "zrodla": {
+  "tlum2004": "2004, Journal of Fish Biology – okoń, sandacz i szczupak polują na płocie, od 1 do 16 sztuk (streszczenie)",
+  "ataki2022": "2022, eLife 11:e76344 – 125 ataków szczupaka na ławicę (pełny tekst)",
+  "ogon2003": "2003, Journal of Fish Biology – płocie z końca ławicy rzadziej machają ogonem (streszczenie)",
+  "przod1993": "1993, Oecologia – płocie i klenie w strumieniu, przód i tył ławicy (streszczenie)",
+  "danio2024": "2024, Journal of Experimental Biology – danio, wzrok i linia boczna w ławicy (streszczenie)"
+ },
+ "linki": {
+  "tlum2004": "https://doi.org/10.1111/j.0022-1112.2004.00455.x",
+  "ataki2022": "https://doi.org/10.7554/eLife.76344",
+  "ogon2003": "https://doi.org/10.1046/j.1095-8649.2003.00068.x",
+  "przod1993": "https://doi.org/10.1007/BF00317878",
+  "danio2024": "https://doi.org/10.1242/jeb.246887"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Okoń wpada w tłum płoci i się gubi. A szczupakowi ten sam tłum w ogóle nie przeszkadza. Dlaczego?",
+   "zrodla": [
+    "tlum2004"
+   ],
+   "nazwa": "Hook: okoń się gubi"
+  },
+  {
+   "typ": "test",
+   "lektor": "Sprawdzono to w basenie. Okoń, sandacz i szczupak polowały tam na płocie. Raz na jedną, a raz na szesnaście naraz.",
+   "zrodla": [
+    "tlum2004"
+   ],
+   "nazwa": "Test w basenie"
+  },
+  {
+   "typ": "okon",
+   "lektor": "I okoń z całej gromady na początku prawie nic nie wyciągał. Im więcej płoci, tym trudniej mu było złapać jedną.",
+   "zrodla": [
+    "tlum2004"
+   ],
+   "nazwa": "Okoń gubi się w tłumie"
+  },
+  {
+   "typ": "sposob",
+   "lektor": "Ale okoń ma na to sposób. Wybiera jedną płoć i atakuje ją raz za razem. I na dłuższą metę to działało bardzo dobrze.",
+   "zrodla": [
+    "tlum2004"
+   ],
+   "nazwa": "Okoń wybiera jedną"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "A sandacz i szczupak? Im tłum nie robił różnicy. Z szesnastką radziły sobie tak samo dobrze jak z jedną.",
+   "zrodla": [
+    "tlum2004"
+   ],
+   "nazwa": "Sandacz i szczupak"
+  },
+  {
+   "typ": "ataki",
+   "lektor": "Jak szczupak to robi? Nagrano sto dwadzieścia pięć jego ataków na ławicę. Podkradał się powoli, a uderzał często już ze środka. Udawało się siedem razy na dziesięć.",
+   "zrodla": [
+    "ataki2022"
+   ],
+   "nazwa": "125 ataków szczupaka"
+  },
+  {
+   "typ": "ktora",
+   "lektor": "I nie trafiało na byle którą. Najczęściej ginęła ryba tuż przed jego pyskiem, która trzymała się dalej od sąsiadów i płynęła trochę inaczej niż reszta.",
+   "zrodla": [
+    "ataki2022"
+   ],
+   "nazwa": "Która płoć ginie"
+  },
+  {
+   "typ": "lzej",
+   "lektor": "To po co płociom taki tłok? No bo choćby okoniowi psuje polowanie. A do tego z tyłu płynie się lżej. Tam płocie machały ogonem nawet o prawie dwanaście procent rzadziej.",
+   "zrodla": [
+    "ogon2003"
+   ],
+   "nazwa": "Z tyłu lżej"
+  },
+  {
+   "typ": "przod",
+   "lektor": "Tylko że z przodu więcej się zje. W strumieniu płocie na czele jadły częściej niż te z tyłu. I to te głodne częściej pchały się na przód.",
+   "zrodla": [
+    "przod1993"
+   ],
+   "nazwa": "Z przodu więcej jedzenia"
+  },
+  {
+   "typ": "zderzenia",
+   "lektor": "No dobrze, a czemu na siebie nie wpadają? Głównie patrzą. Danio, mali krewni płoci, po ciemku nie płynęły już ławicą. Ale bliskiego sąsiada czuły nawet wtedy, linią boczną.",
+   "zrodla": [
+    "danio2024"
+   ],
+   "nazwa": "Czemu się nie zderzają"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego nad wodą? Najczęściej ginie ta, która odstaje. Dlatego prowadzę przynętę obok ławicy albo pod nią, a nie w samym środku. A na okonia rzucam kilka razy w to samo miejsce. To mój wniosek, a nie wynik badania.",
+   "zrodla": [],
+   "nazwa": "Co robię nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A w następnym odcinku cały dzień ze szczupakiem. Czy on naprawdę stoi w jednym miejscu i czeka? Obserwuj, to się dowiesz.",
+   "zrodla": [],
+   "nazwa": "Co dalej: dzień szczupaka"
+  }
+ ]
+}
