@@ -1,0 +1,131 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 15,
+ "tytul": "Termometr godów",
+ "zrodla": {
+  "mietus": "Burbot (Wikipedia)",
+  "szczupak": "Northern pike (Wikipedia)",
+  "szczupak_pl": "Szczupak pospolity (Wikipedia)",
+  "okon": "European perch (Wikipedia)",
+  "okon_pl": "Okoń pospolity (Wikipedia)",
+  "sandacz": "Zander (Wikipedia)",
+  "sandacz_pl": "Sandacz pospolity (Wikipedia)",
+  "leszcz": "Leszcz (Wikipedia)",
+  "ploc": "Płoć (Wikipedia)",
+  "karp": "Common carp (Wikipedia)",
+  "karp_pl": "Karp (Wikipedia)",
+  "lin": "Invasive Species Centre: Tench",
+  "sum": "Sum pospolity (Wikipedia)",
+  "kapusta2016": "Kapusta i Bogacka-Kapusta 2016 (streszczenie)"
+ },
+ "linki": {
+  "mietus": "https://en.wikipedia.org/wiki/Burbot",
+  "szczupak": "https://en.wikipedia.org/wiki/Northern_pike",
+  "szczupak_pl": "https://pl.wikipedia.org/wiki/Szczupak_pospolity",
+  "okon": "https://en.wikipedia.org/wiki/European_perch",
+  "okon_pl": "https://pl.wikipedia.org/wiki/Okoń_pospolity",
+  "sandacz": "https://en.wikipedia.org/wiki/Zander",
+  "sandacz_pl": "https://pl.wikipedia.org/wiki/Sandacz_pospolity",
+  "leszcz": "https://pl.wikipedia.org/wiki/Leszcz",
+  "ploc": "https://pl.wikipedia.org/wiki/Płoć",
+  "karp": "https://en.wikipedia.org/wiki/Common_carp",
+  "karp_pl": "https://pl.wikipedia.org/wiki/Karp",
+  "lin": "https://www.invasivespeciescentre.ca/tench/",
+  "sum": "https://pl.wikipedia.org/wiki/Sum_pospolity",
+  "kapusta2016": "https://doi.org/10.1515/aopf-2016-0012"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Wiosną nie patrz w kalendarz, tylko zmierz wodę. Dziewięć stopni? Jedna z ryb właśnie zaczyna gody.",
+   "zrodla": [
+    "szczupak"
+   ],
+   "nazwa": "Hook: termometr godów"
+  },
+  {
+   "typ": "mietus",
+   "lektor": "Ale najwcześniej zaczyna miętus. Trze się zimą, często pod samym lodem, kiedy woda ma od jednego do pięciu stopni.",
+   "zrodla": [
+    "mietus"
+   ],
+   "nazwa": "Miętus: zima"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "Potem lód znika i rusza szczupak. Kiedy woda dochodzi do dziewięciu stopni, wpływa na zalane łąki i zarośnięte płycizny. Samce czekają tam już wcześniej.",
+   "zrodla": [
+    "szczupak",
+    "szczupak_pl"
+   ],
+   "nazwa": "Szczupak: 9 stopni"
+  },
+  {
+   "typ": "okon",
+   "lektor": "Wczesną wiosną zaczyna też okoń. Jego ikra to biała wstęga, nawet metrowa, zawieszona na gałęziach i roślinach.",
+   "zrodla": [
+    "okon",
+    "okon_pl"
+   ],
+   "nazwa": "Okoń: biała wstęga"
+  },
+  {
+   "typ": "sandacz",
+   "lektor": "Przy około dwunastu stopniach przychodzi pora na sandacza. Samiec pilnuje gniazda i wachluje ikrę płetwami.",
+   "zrodla": [
+    "sandacz",
+    "sandacz_pl"
+   ],
+   "nazwa": "Sandacz: 12 stopni"
+  },
+  {
+   "typ": "tlok",
+   "lektor": "I wtedy robi się tłoczno. Od dwunastu stopni zaczyna leszcz, a przy piętnastu, szesnastu trze się płoć. Jedne i drugie kleją ikrę do roślin.",
+   "zrodla": [
+    "leszcz",
+    "ploc"
+   ],
+   "nazwa": "Leszcz i płoć"
+  },
+  {
+   "typ": "karp",
+   "lektor": "Za to karp woli cieplej. Czeka, aż będzie siedemnaście, osiemnaście stopni, i szuka płytkiej, mocno zarośniętej wody.",
+   "zrodla": [
+    "karp",
+    "karp_pl"
+   ],
+   "nazwa": "Karp: 17–18 stopni"
+  },
+  {
+   "typ": "ciepli",
+   "lektor": "A na końcu zostają ciepłoluby. Lin zaczyna od około osiemnastu stopni i trze się latem kilka razy. Sum czeka na dwadzieścia, a ikry pilnuje samiec.",
+   "zrodla": [
+    "lin",
+    "sum"
+   ],
+   "nazwa": "Lin i sum"
+  },
+  {
+   "typ": "lichen",
+   "lektor": "Że to temperatura, dobrze widać pod Koninem. W podgrzewanym Jeziorze Licheńskim ryby zwykle tarły się dwa, trzy tygodnie wcześniej niż w chłodniejszym Ślesińskim.",
+   "zrodla": [
+    "kapusta2016"
+   ],
+   "nazwa": "Podgrzewane jezioro"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? Wiosną mam przy sobie termometr. Widzę trące się ryby, to odchodzę i nie brodzę po ikrze. A okresy ochronne? Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "szczupak_pl"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "Tylko że nie każda samica daje tyle samo ikry. Dlaczego te największe warto wypuszczać? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}

@@ -66,7 +66,7 @@ function SZCZUPAK(x, b, z) { const tz = T(8, 5.9), g0 = S0[7], s = postaw(szczup
   s.userData.ruch = g => { const xx = x - .34 + .006 * (g - g0) + zryw(g); return { x: xx, y: b + .5 + .01 * Math.sin(1.1 * g), z: z + .1, patrzNa: [xx + 20, z + .1] }; };
   const tor = g => { const w = sm((g - T(8, 3.0)) / 2.9), u = Math.max(0, g - tz + .04); return [x + 1.5 - 1.28 * w + .5 * u * u / (u + .25), b + .52 + .015 * Math.sin(1.7 * g) + .22 * u * u / (u + .5), z + .1 - .5 * u * u / (u + .3)]; };
   // zwrot rybki: płynie w lewo do szczupaka, potem łukiem odwraca się i ucieka w prawo w głąb
-  pl.position.set(...tor(g0)); pl.userData.ruch = g => { const p = tor(g), k = sm((g - tz + .16) / .6), a = Math.PI + (Math.PI - .35) * k; return { x: p[0], y: p[1], z: p[2], patrzNa: [p[0] + 20 * Math.cos(a), p[2] + 20 * Math.sin(a)] }; }; }
+  pl.position.set(...tor(g0)); pl.userData.ruch = g => { const p = tor(g), k = sm((g - tz + .45) / 1.25), a = Math.PI + (Math.PI - .35) * k; return { x: p[0], y: p[1], z: p[2], patrzNa: [p[0] + 20 * Math.cos(a), p[2] + 20 * Math.sin(a)] }; }; }
 // sc. 9: ławica płoci; jedna z zasłoniętymi oczami trzyma się w środku
 function LAWICA(x, b, z) { let pierw = null;
   for (let i = 0; i < 15; i++) { const f = i * 2.4, cx = i ? .46 * Math.cos(f) * (.45 + .55 * ((i * 7) % 15) / 15) : 0, cy = i ? .17 * Math.sin(1.7 * f) : 0, cz = i ? -.32 + .42 * Math.sin(f) : .22;
