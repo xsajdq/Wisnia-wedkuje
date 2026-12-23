@@ -1,0 +1,143 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 28,
+ "tytul": "Ile lat ma ta ryba?",
+ "zrodla": {
+  "bergstrom2022": "Bergström i in. 2022, Scientific Reports „Exceptional longevity in northern peripheral populations of Wels catfish” (pełny tekst)",
+  "fao": "FAO, Manual of Fisheries Science, część 2, rozdz. 4 „Age determinations” (F0752E)",
+  "skale2024": "„A semi-automated spectral approach to analyzing cyclical growth patterns using fish scales” 2024, Biology Methods and Protocols (pełny tekst)",
+  "leeuwenhoek1696": "A. van Leeuwenhoek, list nr 177 [107] z 27.09.1696, Alle de brieven t. 12 (dbnl.org)",
+  "zhiming2017": "Zhiming, Hui-ping, Xie 2017, Turkish J. of Fisheries and Aquatic Sciences „Comparison of Five Calcified Structures… Bream” (streszczenie)",
+  "laine1991": "Laine, Momot, Ryan 1991, North American J. of Fisheries Management „Accuracy of Using Scales and Cleithra for Aging Northern Pike” (streszczenie)",
+  "lackmann2025": "Lackmann i in. 2025, Ecology and Evolution „Within-Ecosystem Comparison of Bigmouth Buffalo and Common Carp” (pełny tekst)"
+ },
+ "linki": {
+  "bergstrom2022": "https://doi.org/10.1038/s41598-022-12165-w",
+  "fao": "https://www.fao.org/4/F0752E/F0752E04.htm",
+  "skale2024": "https://doi.org/10.1093/biomethods/bpae018",
+  "leeuwenhoek1696": "https://dbnl.org/tekst/leeu027alle12_01/leeu027alle12_01_0010.php",
+  "zhiming2017": "https://doi.org/10.4194/1303-2712-v18_7_02",
+  "laine1991": "https://doi.org/10.1577/1548-8675(1991)011%3C0220:AOUSAC%3E2.3.CO;2",
+  "lackmann2025": "https://doi.org/10.1002/ece3.72483"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Ta ryba ma około siedemdziesięciu lat. Skąd to wiadomo? Dowodu osobistego przecież nie nosi.",
+   "zrodla": [
+    "bergstrom2022"
+   ],
+   "nazwa": "Hook: ryba po siedemdziesiątce"
+  },
+  {
+   "typ": "sum",
+   "lektor": "To sum ze Szwecji, długi na prawie dwa metry. Jeszcze do niego wrócę, bo z nim był kłopot.",
+   "zrodla": [
+    "bergstrom2022"
+   ],
+   "nazwa": "To sum"
+  },
+  {
+   "typ": "luska",
+   "lektor": "Bo u większości ryb wiek zapisany jest na łusce. Łuska rośnie razem z rybą i dokłada na brzegu kolejne cienkie linie.",
+   "zrodla": [
+    "fao",
+    "skale2024"
+   ],
+   "nazwa": "Łuska rośnie z rybą"
+  },
+  {
+   "typ": "zima",
+   "lektor": "Latem ryba rośnie szybko i linie są rzadko. Zimą zwalnia i linie się zagęszczają. Lato i zima to jeden rok.",
+   "zrodla": [
+    "skale2024"
+   ],
+   "nazwa": "Lato rzadko, zima gęsto"
+  },
+  {
+   "typ": "mikroskop",
+   "lektor": "Taką łuskę oglądał już Leeuwenhoek, ten od mikroskopów. W tysiąc sześćset dziewięćdziesiątym szóstym roku naliczył u okonia pięć warstw.",
+   "zrodla": [
+    "leeuwenhoek1696"
+   ],
+   "nazwa": "1696: łuska okonia"
+  },
+  {
+   "typ": "licz",
+   "lektor": "To teraz policz ze mną. Raz. Dwa. Trzy. Cztery. Ten leszcz przeżył cztery zimy.",
+   "zrodla": [
+    "skale2024"
+   ],
+   "nazwa": "Policz ze mną"
+  },
+  {
+   "typ": "falsz",
+   "lektor": "Tylko że łuska czasem oszukuje. Kiedy ryba ją zgubi, nowa odrasta szybko i w środku nie ma równych linii. Do liczenia się nie nadaje.",
+   "zrodla": [
+    "fao"
+   ],
+   "nazwa": "Łuska, która odrosła"
+  },
+  {
+   "typ": "stare",
+   "lektor": "U starych ryb jest jeszcze trudniej. Leszczom powyżej jedenastu lat łuska stale odejmuje wiek.",
+   "zrodla": [
+    "zhiming2017"
+   ],
+   "nazwa": "Leszcz po 11 latach"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "U szczupaka podobnie. Po dziesiątym roku dokładniejsza jest płaska kość zza skrzeli.",
+   "zrodla": [
+    "laine1991"
+   ],
+   "nazwa": "Szczupak: kość zza skrzeli"
+  },
+  {
+   "typ": "otolit",
+   "lektor": "A leszczom i karpiom najlepiej zajrzeć do ucha. Jest tam kamyk, otolit, ze słojami jak w drzewie. Tyle że żeby go wyjąć, trzeba rybę zabić.",
+   "zrodla": [
+    "zhiming2017",
+    "lackmann2025"
+   ],
+   "nazwa": "Otolit"
+  },
+  {
+   "typ": "karp",
+   "lektor": "Dzięki otolitom wiadomo, że karp potrafi dożyć sześćdziesięciu czterech lat. Tyle miał rekordzista z Minnesoty.",
+   "zrodla": [
+    "lackmann2025"
+   ],
+   "nazwa": "Karp: 64 lata"
+  },
+  {
+   "typ": "sumy",
+   "lektor": "No dobrze, a sum? On łusek w ogóle nie ma. Dlatego Szwedzi przez piętnaście lat znakowali sumy, wypuszczali je i mierzyli, ile urosły.",
+   "zrodla": [
+    "bergstrom2022"
+   ],
+   "nazwa": "Sum bez łusek"
+  },
+  {
+   "typ": "wolno",
+   "lektor": "Rosły bardzo wolno. Sum na półtora metra miał tam około czterdziestu lat. W cieplejszych wodach metr osiąga nawet w kilka lat.",
+   "zrodla": [
+    "bergstrom2022"
+   ],
+   "nazwa": "Zimna woda, wolny wzrost"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Więc duża ryba może mieć za sobą kilkadziesiąt lat. Warto ją wypuścić. A łuskę, która została na macie, obejrzyj pod lupą. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A co, jeśli ryba połknie haczyk głęboko? Wyciągać czy uciąć żyłkę? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: głęboko połknięty haczyk"
+  }
+ ]
+}
