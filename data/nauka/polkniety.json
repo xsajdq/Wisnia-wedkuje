@@ -1,0 +1,134 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 29,
+ "tytul": "Połknęła hak: wyciągać czy ciąć?",
+ "zrodla": {
+  "butcher2007": "Butcher i in. 2007, Diseases of Aquatic Organisms 74 „Release method and anatomical hook location” (streszczenie)",
+  "fobert2009": "Fobert i in. 2009, Fisheries Research 99 „Cut the line or remove the hook?” (pełny tekst)",
+  "schill1996": "Schill 1996, North American J. of Fisheries Management 16 „Hooking Mortality of Bait-Caught Rainbow Trout” (streszczenie)",
+  "weltersbach2016": "Weltersbach i in. 2016, Biological Conservation „Hook shedding and post-release fate of deep-hooked European eel” (streszczenie)",
+  "vanderwalt2005": "van der Walt i in. 2005, Asian Fisheries Science 18 „Hooking Mortality of Released Silver Perch” (streszczenie)",
+  "pzw": "Regulaminy okręgów PZW (Gorzów 2026, Katowice 2025, Legnica 2024): obowiązek posiadania przyrządu do wyjmowania haczyków"
+ },
+ "linki": {
+  "butcher2007": "https://doi.org/10.3354/dao074017",
+  "fobert2009": "https://doi.org/10.1016/j.fishres.2009.04.006",
+  "schill1996": "https://doi.org/10.1577/1548-8675(1996)016%3C0348:HMOBCR%3E2.3.CO;2",
+  "weltersbach2016": "https://doi.org/10.1016/j.biocon.2016.04.015",
+  "vanderwalt2005": "https://doi.org/10.33997/j.afs.2005.18.3.002",
+  "pzw": "https://gorzow.pzw.org.pl/brepo/panel_repo/2025/12/31/t2tt4d/regulamin-amatorskiego-polowu-ryb-2026.pdf"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie wyciągaj haka z gardła ryby. W jednym z badań padło przez to osiemdziesiąt siedem ryb na sto.",
+   "zrodla": [
+    "butcher2007"
+   ],
+   "nazwa": "Hook: hak w gardle"
+  },
+  {
+   "typ": "wybor",
+   "lektor": "Bo masz dwa wyjścia. Możesz wyjąć hak z przełyku albo przeciąć żyłkę i wypuścić rybę z hakiem w środku. To drugie brzmi gorzej, prawda?",
+   "zrodla": [],
+   "nazwa": "Wyjąć czy przeciąć?"
+  },
+  {
+   "typ": "wynik",
+   "lektor": "A jednak wygrywa. Australijczycy sprawdzili oba sposoby. Po wyjęciu haka padło osiemdziesiąt siedem ryb na sto. Po przecięciu żyłki niecałe dwie.",
+   "zrodla": [
+    "butcher2007"
+   ],
+   "nazwa": "87 na 100 i 2 na 100"
+  },
+  {
+   "typ": "czemu",
+   "lektor": "Skąd taka różnica? Hak wyrywany z głębi rozdziera przełyk i żołądek, a czasem uszkadza też inne narządy.",
+   "zrodla": [
+    "butcher2007"
+   ],
+   "nazwa": "Co robi wyrywany hak"
+  },
+  {
+   "typ": "kanada",
+   "lektor": "W Kanadzie wyszło podobnie. U kuzyna bassa słonecznego po wyjęciu haka padły czterdzieści cztery ryby na sto. Po przecięciu żyłki około trzynaście.",
+   "zrodla": [
+    "fobert2009"
+   ],
+   "nazwa": "Kanada: 44 i 13 na 100"
+  },
+  {
+   "typ": "co_z_hakiem",
+   "lektor": "No dobrze, a co z hakiem, który został? Po dziesięciu dniach siedemdziesiąt jeden procent tych ryb już się go pozbyło.",
+   "zrodla": [
+    "fobert2009"
+   ],
+   "nazwa": "Ryba pozbywa się haka"
+  },
+  {
+   "typ": "pstrag",
+   "lektor": "Pstrąg tęczowy też to potrafi. Po miesiącu haka nie miało już sześćdziesiąt procent dzikich ryb.",
+   "zrodla": [
+    "schill1996"
+   ],
+   "nazwa": "Pstrąg: 60% w miesiąc"
+  },
+  {
+   "typ": "wegorz",
+   "lektor": "Gorzej ma węgorz. Dużego haka przez pięć miesięcy nie pozbył się żaden. I mimo przeciętej żyłki padła od jednej czwartej do połowy ryb.",
+   "zrodla": [
+    "weltersbach2016"
+   ],
+   "nazwa": "Węgorz ma gorzej"
+  },
+  {
+   "typ": "wniosek",
+   "lektor": "Czyli przecięcie żyłki to mniejsze zło, a nie cudowny ratunek. Najlepiej, żeby ryba w ogóle nie połknęła haka.",
+   "zrodla": [
+    "fobert2009",
+    "weltersbach2016"
+   ],
+   "nazwa": "Mniejsze zło"
+  },
+  {
+   "typ": "jak",
+   "lektor": "Jak to zrobić? Pstrągi połykały hak częściej na luźnej żyłce niż na napiętej. Dlatego pilnuj brań i zacinaj od razu.",
+   "zrodla": [
+    "schill1996"
+   ],
+   "nazwa": "Napięta żyłka"
+  },
+  {
+   "typ": "pysk",
+   "lektor": "A gdy hak siedzi płytko, w pysku? Wtedy go wyjmij, bo zostawiony mógłby zostać połknięty. Przyrządu do wyjmowania haczyków i tak wymaga regulamin PZW.",
+   "zrodla": [
+    "butcher2007",
+    "pzw"
+   ],
+   "nazwa": "Hak w pysku: wyjmij"
+  },
+  {
+   "typ": "nasze",
+   "lektor": "Dla karpia, leszcza i okonia takiego porównania nie znalazłem. Ale ten sam wynik powtórzył się u pięciu różnych gatunków.",
+   "zrodla": [
+    "butcher2007",
+    "fobert2009",
+    "schill1996",
+    "vanderwalt2005"
+   ],
+   "nazwa": "Czego nie znalazłem"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Zapamiętaj więc dwie rzeczy. Hak w pysku, wyjmij. Hak w gardle, przetnij żyłkę tuż przy pysku. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [],
+   "nazwa": "Co zapamiętać"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy ryba czuje ból, kiedy ją zacinasz? Naukowcy mocno się o to kłócą. Opowiem w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: czy ryby czują ból"
+  }
+ ]
+}

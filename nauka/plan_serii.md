@@ -38,9 +38,9 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 24 | sierpień | Ryba, która poluje na gołębie na lądzie (sum, Francja) | 7 | ✅ (populacja obca – powiedzieć) | Gołąb pije na brzegu. Spokojnie, to ląd. Nie tym razem | Gdzie są ryby latem i zimą? |
 | 25 | wrzesień | Gdzie są ryby latem, a gdzie zimą? Pokazują nadajniki | 25 | ✅ | Naukowcy śledzili ryby nadajnikami przez cały rok | Czy łowiąc zmieniamy ryby? |
 | 26 | październik | Łowiąc, hodujemy ostrożniejsze ryby | 22 | ✅ | Każda zabrana ryba zmienia jezioro na pokolenia | Ryba, której tarła nikt nie widział |
-| 27 | październik | Tajemnica, której nie rozwiązał nikt (węgorz) | 17 | ✅ | Łowią ją od stuleci, a nikt nie widział, jak się rozmnaża | Ile lat ma ten szczupak? |
-| 28 | listopad | Wiek ryby zapisany jak słoje drzewa (łuska, otolit) | 26 | ✅ (zdjęcie łuski CC) | Ile lat ma ten szczupak? Odpowiedź jest na jednej łusce | Połknął głęboko: wyciągać czy ciąć? |
-| 29 | później | Połknął głęboko: wyciągać czy ciąć? | 29 | ⚠️ (polskie gatunki, przepisy o wypychaczu) | Haczyk w gardle, dwie opcje, jedna dużo lepsza | Czy ryby czują ból? |
+| 27 | podgląd gotowy | Tajemnica, której nie rozwiązał nikt (węgorz) | 17 | ✅ | Łowią ją od stuleci, a nikt nie widział, jak się rozmnaża | Ile lat ma ten szczupak? |
+| 28 | podgląd gotowy | Wiek ryby zapisany jak słoje drzewa (łuska, otolit) | 26 | ✅ (zdjęcie łuski CC) | Ile lat ma ten szczupak? Odpowiedź jest na jednej łusce | Połknął głęboko: wyciągać czy ciąć? |
+| 29 | podgląd gotowy | Połknął głęboko: wyciągać czy ciąć? | 29 | ⚠️ (polskie gatunki, przepisy o wypychaczu) | Haczyk w gardle, dwie opcje, jedna dużo lepsza | Czy ryby czują ból? |
 | 30 | później | Czy ryby czują ból? Naukowcy się kłócą | 30 | ⚠️ (Key 2016, Rose 2014 – pełne teksty) | Wbijasz haczyk w wargę. Czy ryba coś czuje? | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
