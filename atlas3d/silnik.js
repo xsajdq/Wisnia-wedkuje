@@ -1333,7 +1333,7 @@ window.teren = (x, z) => +TEREN(x, z).toFixed(2);
 // diagnostyka kadru: każdy element sceny (ryby, postacie, assety, przynęty na żyłce) z pozycją na ekranie
 // (x, y w -1…1 = w kadrze) – do ustawiania obiektów w wąskim pionowym kadrze bez zgadywania
 // kontrola napisów: pary widocznych napisów, które na siebie nachodzą (powinno być pusto)
-window.nakladki = () => { const el = [...ui.querySelectorAll('.chip, h1, .opis, .karta, .etk')].filter(e => Number(e.style.opacity || 1) > .3 && !(e.classList.contains('karta') && e.closest('.lista') && false));
+window.nakladki = () => { const el = [...ui.querySelectorAll('.chip, h1, .opis, .karta, .etk')].filter(e => { let o = 1; for (let x = e; x && x !== ui; x = x.parentElement) o *= Number(x.style.opacity || 1); return o > .3; }).filter(e => !(e.classList.contains('karta') && e.closest('.lista') && false));
   const r = el.map(e => [e, e.getBoundingClientRect()]), wyn = [];
   for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const [a, A] = r[i], [b, B] = r[j]; if (a.contains(b) || b.contains(a)) continue;
     if (A.left < B.right - 2 && A.right > B.left + 2 && A.top < B.bottom - 2 && A.bottom > B.top + 2) wyn.push(a.textContent.trim().slice(0, 24) + ' ✕ ' + b.textContent.trim().slice(0, 24)); }
