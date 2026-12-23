@@ -76,9 +76,9 @@ function kluczeZima() {
     [T(1, 1.1), [px - 1.05, 1.2, pz + 3.2], [px + .65, .5, pz]],
     [T(1, 2.0), [px - .5, -1.3, pz + 2.6], [px - .05, -1.7, pz]],                      //    nurek za żyłką
     [T(1, 3.2), [px - .55, b + .95, pz + 1.75], [px - .2, b + .62, pz]],
-    [T(2, .9), [px - .5, b + .93, pz + 1.65], [px - .2, b + .62, pz]],                //  2: okoń, potem pod sam lód i w dół wzdłuż termometrów
-    [T(2, 2.4), [tx - .2, -1.05, tz + 2.5], [tx - .22, -.85, tz]],
-    [T(2, 3.4), [tx - .2, -1.1, tz + 2.45], [tx - .22, -.9, tz]],
+    [T(2, .3), [px - .5, b + .93, pz + 1.65], [px - .2, b + .62, pz]],                //  2: okoń, potem pod sam lód i w dół wzdłuż termometrów
+    [T(2, 1.6), [tx - .2, -1.05, tz + 2.5], [tx - .22, -.85, tz]],
+    [T(2, 2.9), [tx - .2, -1.1, tz + 2.45], [tx - .22, -.9, tz]],
     [T(2, 6.4), [tx - .2, b + 1.0, tz + 2.3], [tx - .24, b + .5, tz]],
     [T(2, 12), [tx - .15, b + .95, tz + 2.25], [tx - .22, b + .24, tz]],
     [T(3, 1.5), [q[0], b + .95, q[2] + 2.5], [q[0], b + .3, q[2]]],                    // 3: tablica – ryby nad nią
@@ -112,7 +112,7 @@ function kluczeZima() {
   ];
 }
 // przekroje lodu, gdy kamera przez niego przechodzi
-const ciecie = g => { for (const [[x, z], a, b, c, d] of [[P, -1, 0, T(1, 2.1), T(1, 2.9)], [TH, T(2, 1.2), T(2, 1.9), T(2, 3.8), T(2, 4.8)], [P, T(4, 14), T(5, 0) - .2, T(5, 5.6), T(5, 6.6)], [P, T(12, 5.9), T(12, 6.6), T(12, 7.6), T(12, 8.2)], [TH, T(12, 11.7), T(12, 12.4), T(13, .6), T(13, 1.4)]])
+const ciecie = g => { for (const [[x, z], a, b, c, d] of [[P, -1, 0, T(1, 2.1), T(1, 2.9)], [TH, T(2, .5), T(2, 1.2), T(2, 3.8), T(2, 4.8)], [P, T(4, 14), T(5, 0) - .2, T(5, 5.6), T(5, 6.6)], [P, T(12, 5.9), T(12, 6.6), T(12, 7.6), T(12, 8.2)], [TH, T(12, 11.7), T(12, 12.4), T(13, .6), T(13, 1.4)]])
   if (g >= a && g <= d) return { x, z, kier: 0, gl: przekrojGl(g, a, b, c, d) }; return null; };
 
 function ZIMA(n) {
@@ -154,7 +154,6 @@ function RYBY(n) {
     return r; };
   // 1–2: okoń podpływa do mormyszki przy dnie i przy niej zostaje
   const ok1 = gosc(() => okon3d(.23), T(1, 2.0), T(2, 10.5), { q: [P[0], b, P[1]], x: -.42, y: .5, z: .02, dryf: .012 });
-  if (n === 2) podpis(ok1, 'okoń', 60, -190, .5, 1.5);
   gosc(() => okon3d(.17), T(1, 4.2), T(2, 9), { q: [P[0], b, P[1]], x: .62, y: .92, z: -.7, kier: -1, f: 2, dryf: .03 });
   // 2: płocie w połowie głębokości (mijane przez kamerę)
   for (let i = 0; i < 4; i++) gosc(() => plotka3d(.1 + .012 * i), T(2, 3.4) + .35 * i, T(2, 9), { q: [TH[0], -3.4, TH[1]], x: .75 + .3 * (i % 2), y: .3 * i - .4, z: -.6 - .25 * i, kier: i % 2 ? 1 : -1, f: i * 1.7, dryf: .05 });
@@ -269,7 +268,7 @@ const SC = {
   1: () => { UJECIE(1); return `<div class="chip" style="top:250px" data-od=".1" data-do="1.6">${I('termometr')}nad lodem −20 °C</div>
       <h1 style="top:250px" data-od="2.0">Pod lodem<br><span>o 24° cieplej?</span></h1>${zr('Yang i in. 2021, Geophys. Res. Lett. 48 · Properties of water (Wikipedia)')}`; },
   2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".15" data-do="2.2">Pod lodem<br><span>około zera</span></h1>
-      <div class="chip" style="top:250px" data-od="2.75" data-do="7.3">im głębiej, tym cieplej</div>
+      <div class="chip" style="top:250px" data-od="2.75" data-do="4.2">im głębiej, tym cieplej</div>
       <div class="kafle2" style="top:1130px">
         <div class="sred" data-od="7.3"><span>Zimą</span><b>ciepło na dole</b><small>pod lodem ok. 0 °C</small></div>
         <div data-od="8.2"><span>Latem</span><b>ciepło u góry</b><small>na dole najchłodniej</small></div></div>

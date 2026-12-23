@@ -38,7 +38,7 @@ function WODA(n) {
   kamera(n); ustawObszar(x, z); babelki(5); mul(100); promienie(5, .25); drobiazgi(x, z, 12); kamien(x + 1.4, z - 1.2, .42); kamien(x - 1.5, z - 1.0, .34);
   const od = t => T(n, t), L = P => P.map(([mk, w, dx, y, dz, o = {}], i) => STOI(mk(w), x + dx, b + y, z + dz, { f: 1.7 * i, ...o }));
   const lin = w => ryba3d('lin', w), karp = w => ryba3d('karp', w);
-  if (n === 2) { const [a, c] = L([[SR, .2, -.02, .7, .1], [KA, .2, .0, .43, .12, { wejdzie: od(2.7) }]]); podpis(a, 'srebrzysty', -20, -150, .4, 90, -.5, .1); podpis(c, 'pospolity', 0, 150, 3.4, 90, -.5, -.1); }
+  if (n === 2) { const [a, c] = L([[SR, .2, -.02, .66, .1], [KA, .2, .0, .4, .12, { wejdzie: od(2.0) }]]); podpis(a, 'srebrzysty', -20, -125, .6, 90, -.5, .1); podpis(c, 'pospolity', 0, 150, 3.6, 90, -.5, -.1); }
   if (n === 3) L([[KA, .15, -.16, .72, .1], [KA, .13, .17, .66, -.05]]);
   if (n === 4) L([[SR, .19, -.02, .7, .1]]);
   if (n === 5) { const [a, c] = L([[SR, .17, -.06, .7, .1], [karp, .2, .02, .44, .05, { wejdzie: od(3.6) }]]); podpis(c, 'karp', 0, 140, 4.4, 90, -.5, -.1); void a; }
