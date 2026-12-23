@@ -1,0 +1,121 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 26,
+ "tytul": "Czy łowiąc, zmieniamy ryby?",
+ "zrodla": {
+  "klefoth2017": "Klefoth, Skov, Kuparinen i Arlinghaus 2017, Evolutionary Applications „Toward a mechanistic understanding of vulnerability to hook-and-line fishing: Boldness as the basic target of angling-induced selection” (pełny tekst)",
+  "philipp2009": "Philipp i in. 2009, Transactions of the American Fisheries Society „Selection for Vulnerability to Angling in Largemouth Bass” (streszczenie)",
+  "monk2021": "Monk i in. 2021, PNAS „The battle between harvest and natural selection creates small and shy fish” (streszczenie)",
+  "roser2024": "Roser i in. 2024, Fisheries Management and Ecology „Getting Scarce and Lure Shy” (streszczenie)"
+ },
+ "linki": {
+  "klefoth2017": "https://doi.org/10.1111/eva.12504",
+  "philipp2009": "https://doi.org/10.1577/t06-243.1",
+  "monk2021": "https://doi.org/10.1073/pnas.2009451118",
+  "roser2024": "https://doi.org/10.1111/fme.12769"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Przestań winić przynętę. Dwadzieścia dni łowienia, a prawie połowa tych ryb nie wzięła ani razu.",
+   "zrodla": [
+    "klefoth2017"
+   ],
+   "nazwa": "Hook: 20 dni łowienia"
+  },
+  {
+   "typ": "karp",
+   "lektor": "To młode karpie, dziewięćdziesiąt cztery sztuki w trzech stawach. Naukowcy łowili je na kukurydzę i każdego od razu wypuszczali.",
+   "zrodla": [
+    "klefoth2017"
+   ],
+   "nazwa": "94 młode karpie"
+  },
+  {
+   "typ": "tydzien",
+   "lektor": "W pierwszym tygodniu złapało się trzydzieści osiem. Przez kolejne trzynaście dni doszło tylko jedenaście nowych. A czterdzieści pięć nie wzięło nigdy.",
+   "zrodla": [
+    "klefoth2017"
+   ],
+   "nazwa": "38, 11 i 45"
+  },
+  {
+   "typ": "smiale",
+   "lektor": "Kto wpadał? Te śmielsze. Podpływały do miejsca z jedzeniem około pięć razy na godzinę, a ostrożne około czterech.",
+   "zrodla": [
+    "klefoth2017"
+   ],
+   "nazwa": "Śmiałe wpadają"
+  },
+  {
+   "typ": "rosna",
+   "lektor": "I te złowione szybciej rosły. W pięćdziesiąt osiem dni urosły prawie centymetr, a reszta niecałe sześć milimetrów.",
+   "zrodla": [
+    "klefoth2017"
+   ],
+   "nazwa": "Złowione rosły szybciej"
+  },
+  {
+   "typ": "dziedzic",
+   "lektor": "Tylko czy to przechodzi na potomstwo? Sprawdzono to na bassach, drapieżnikach z Ameryki. Osobno rozmnażano te, które łatwo brały, i te, które brały rzadko.",
+   "zrodla": [
+    "philipp2009"
+   ],
+   "nazwa": "Doświadczenie na bassach"
+  },
+  {
+   "typ": "pokolenia",
+   "lektor": "I przez trzy pokolenia różnica między nimi rosła za każdym razem. Czyli to, jak łatwo rybę złowić, częściowo się dziedziczy.",
+   "zrodla": [
+    "philipp2009"
+   ],
+   "nazwa": "Trzy pokolenia"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "A na wolności? W jednym z jezior badano szczupaki przez cztery lata. Natura stawiała na duże, bo miały więcej potomstwa. A wędka zabierała właśnie duże.",
+   "zrodla": [
+    "monk2021"
+   ],
+   "nazwa": "Szczupaki w jeziorze"
+  },
+  {
+   "typ": "mniejsze",
+   "lektor": "Dlatego badacze ostrzegają, że w łowiskach mogą zostawać ryby mniejsze, mniej ruchliwe i bardziej płochliwe.",
+   "zrodla": [
+    "monk2021"
+   ],
+   "nazwa": "Mniejsze i płochliwe"
+  },
+  {
+   "typ": "baltyk",
+   "lektor": "Podobnie jest nad Bałtykiem. Tam, gdzie wędkowanie ograniczono, szczupaków było od dwóch do czterech razy więcej. I chętniej atakowały przynęty.",
+   "zrodla": [
+    "roser2024"
+   ],
+   "nazwa": "Szczupaki z Bałtyku"
+  },
+  {
+   "typ": "uczasie",
+   "lektor": "Ale uwaga, to nie musi być sama genetyka. Ryby też się uczą, a w jeziorze trudno te dwie rzeczy rozdzielić.",
+   "zrodla": [
+    "roser2024"
+   ],
+   "nazwa": "Geny czy nauka?"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego biorę na ryby? Część ryb wypuszczam, także te duże. A na często łowionej wodzie zmieniam przynętę. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "klefoth2017"
+   ],
+   "nazwa": "Co z tego biorę na ryby"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A w następnym odcinku ryba, której tarła na wolności nikt jeszcze nie widział. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: węgorz"
+  }
+ ]
+}

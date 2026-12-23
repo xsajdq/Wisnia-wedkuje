@@ -22,13 +22,13 @@
 import * as THREE from 'three';
 import { stworzRybe3D, stworzSandacza3D, stworzOkonia3D, stworzSzczupaka } from './postacie.js';
 const NAZWY = { leszcz: ['Leszcz', 'Abramis brama'], karp: ['Karp', 'Cyprinus carpio'], lin: ['Lin', 'Tinca tinca'], karas: ['Karaś pospolity', 'Carassius carassius'], srebrzysty: ['Karaś srebrzysty', 'Carassius gibelio'], klen: ['Kleń', 'Squalius cephalus'],
-  wzdrega: ['Wzdręga', 'Scardinius erythrophthalmus'], bolen: ['Boleń', 'Leuciscus aspius'], brzana: ['Brzana', 'Barbus barbus'], pstrag: ['Pstrąg potokowy', 'Salmo trutta'], sum: ['Sum', 'Silurus glanis'], mietus: ['Miętus', 'Lota lota'], ploc: ['Płoć', 'Rutilus rutilus'], ukleja: ['Ukleja', 'Alburnus alburnus'], sandacz: ['Sandacz', 'Sander lucioperca'], szczupak: ['Szczupak', 'Esox lucius'], okon: ['Okoń', 'Perca fluviatilis'], losos: ['Łosoś coho', 'Oncorhynchus kisutch'], teczowy: ['Pstrąg tęczowy', 'Oncorhynchus mykiss'], zrodlany: ['Pstrąg źródlany', 'Salvelinus fontinalis'] };
+  wzdrega: ['Wzdręga', 'Scardinius erythrophthalmus'], bolen: ['Boleń', 'Leuciscus aspius'], brzana: ['Brzana', 'Barbus barbus'], pstrag: ['Pstrąg potokowy', 'Salmo trutta'], sum: ['Sum', 'Silurus glanis'], mietus: ['Miętus', 'Lota lota'], wegorz: ['Węgorz europejski', 'Anguilla anguilla'], ploc: ['Płoć', 'Rutilus rutilus'], ukleja: ['Ukleja', 'Alburnus alburnus'], sandacz: ['Sandacz', 'Sander lucioperca'], szczupak: ['Szczupak', 'Esox lucius'], okon: ['Okoń', 'Perca fluviatilis'], losos: ['Łosoś coho', 'Oncorhynchus kisutch'], teczowy: ['Pstrąg tęczowy', 'Oncorhynchus mykiss'], zrodlany: ['Pstrąg źródlany', 'Salvelinus fontinalis'] };
 window.losuj = () => .3;   // stała faza ruchu: karty dwóch wersji modelu można porównać piksel w piksel
 const gat = new URLSearchParams(location.search).get('gat') || 'leszcz';
 document.getElementById('h').innerHTML = `${NAZWY[gat][0]} <small>${NAZWY[gat][1]}</small>`;
 const W = 1920, H = 1080, r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; r.autoClear = false; r.setClearColor(0x000000, 0); r.setScissorTest(true); document.body.prepend(r.domElement);
 const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#dcecff', '#a08a68', 1.15)); const sun = new THREE.DirectionalLight('#fff3e0', 2.8); sun.position.set(.3, 1.45, 1.6); sc.add(sun);
-const ryba = gat === 'sandacz' ? stworzSandacza3D({ wys: .9 }) : gat === 'szczupak' ? stworzSzczupaka({ wys: .9 }) : gat === 'okon' ? stworzOkonia3D({ wys: 1 }) : stworzRybe3D(gat, { wys: 1 }), piw = new THREE.Group(); piw.add(ryba); sc.add(piw);
+const ryba = gat === 'sandacz' ? stworzSandacza3D({ wys: .9 }) : gat === 'szczupak' ? stworzSzczupaka({ wys: .9 }) : gat === 'okon' ? stworzOkonia3D({ wys: 1 }) : stworzRybe3D(gat, { wys: gat === 'wegorz' ? .24 : 1 }), piw = new THREE.Group(); piw.add(ryba); sc.add(piw);
 const bb = new THREE.Box3().setFromObject(ryba), L = bb.max.x - bb.min.x, cx = (bb.max.x + bb.min.x) / 2, A = ryba.userData.anat || { Lb: L * .84 };
 const kam = (fov, poz, cel) => { const c = new THREE.PerspectiveCamera(fov, 1, .01, 100); c.position.copy(poz); c.lookAt(cel); c.layers.enableAll(); return c; };
 // [x, y (od góry), szer, wys] w px, obrót ryby, kamera
@@ -36,7 +36,7 @@ const widoki = [
   [40, 140, 1300, 480, 0, 0, () => kam(20, new THREE.Vector3(cx, 0, L * 1.55), new THREE.Vector3(cx, 0, 0))],
   [40, 670, 900, 380, Math.PI / 2, 0, () => kam(20, new THREE.Vector3(cx, 0, L * 1.75), new THREE.Vector3(cx, 0, 0))],
   [980, 670, 900, 380, -.9, .25, () => kam(20, new THREE.Vector3(cx * .3, 0, L * 1.8), new THREE.Vector3(cx * .3, 0, 0))],
-  [1380, 140, 500, 480, 0, 0, () => kam(20, new THREE.Vector3(A.Lb * .32, 0, A.Lb * 1.15), new THREE.Vector3(A.Lb * .32, 0, 0))],
+  [1380, 140, 500, 480, 0, 0, () => gat === 'wegorz' ? kam(20, new THREE.Vector3(A.Lb * .43, 0, A.Lb * .5), new THREE.Vector3(A.Lb * .43, 0, 0)) : kam(20, new THREE.Vector3(A.Lb * .32, 0, A.Lb * 1.15), new THREE.Vector3(A.Lb * .32, 0, 0))],
 ];
 const PAR = new URLSearchParams(location.search), ST = {}; for (const k of ['paszcza', 'luk', 'zwis', 'esowanie', 'kolce']) if (PAR.has(k)) ST[k] = +PAR.get(k);   // stany do sprawdzenia: &paszcza=1
 window.klatka = t => { ryba.userData.okon.anim(t, ST); r.setScissor(0, 0, W, H); r.setViewport(0, 0, W, H); r.clear();
