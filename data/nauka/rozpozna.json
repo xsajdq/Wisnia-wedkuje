@@ -1,0 +1,112 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 45,
+ "tytul": "Czy ryba potrafi Cię rozpoznać?",
+ "zrodla": {
+  "koi2021": "2021, Animals – siedem karpi koi i dłoń badaczki w basenie w Nowym Jorku (pełny tekst)",
+  "nurkowie2025": "2025, Biology Letters – dzikie ryby koło Korsyki i dwoje nurków (pełny tekst)",
+  "twarze2016": "2016, Scientific Reports – strzelczyki i zdjęcia ludzkich twarzy (pełny tekst)",
+  "zlota2022": "2022, Animals – złote rybki i zdjęcia obróconych przedmiotów (streszczenie)"
+ },
+ "linki": {
+  "koi2021": "https://doi.org/10.3390/ani11030706",
+  "nurkowie2025": "https://doi.org/10.1098/rsbl.2024.0558",
+  "twarze2016": "https://doi.org/10.1038/srep27523",
+  "zlota2022": "https://doi.org/10.3390/ani12141797"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Siedem karpi i jedna ręka w wodzie. Nikt ich do niczego nie zmuszał. A one same podpływały i jej dotykały.",
+   "zrodla": [
+    "koi2021"
+   ],
+   "nazwa": "Hook: karpie i ręka"
+  },
+  {
+   "typ": "basen",
+   "lektor": "To karpie koi, ozdobni krewni naszego karpia. Przez trzy i pół miesiąca badacze siadali przy ich basenie z ręką w wodzie i spokojnie czekali. Niczego nie łapali.",
+   "zrodla": [
+    "koi2021"
+   ],
+   "nazwa": "Trzy i pół miesiąca"
+  },
+  {
+   "typ": "czas",
+   "lektor": "A potem policzyli czas. Karpie spędzały przy ręce o trzy czwarte więcej czasu, niż gdyby pływały na chybił trafił. I to nie tylko z głodu. Po karmieniu nadal więcej, o jedną trzecią.",
+   "zrodla": [
+    "koi2021"
+   ],
+   "nazwa": "Czas przy ręce"
+  },
+  {
+   "typ": "charakter",
+   "lektor": "Tylko że każdy robił to po swojemu. Jeden trącał rękę co dwie minuty. Inny prawie wcale.",
+   "zrodla": [
+    "koi2021"
+   ],
+   "nazwa": "Każdy inaczej"
+  },
+  {
+   "typ": "pytanie",
+   "lektor": "No dobrze, ale czy one znały właśnie tę osobę? Tego w basenie nikt nie sprawdził. Sprawdzono to w morzu, koło Korsyki.",
+   "zrodla": [
+    "koi2021",
+    "nurkowie2025"
+   ],
+   "nazwa": "Czy znały tę osobę?"
+  },
+  {
+   "typ": "nurkowie",
+   "lektor": "Dwoje nurków płynęło w różne strony. Za jednym czekała krewetka, za drugim nic. I dzikie ryby szybko się nauczyły, za kim warto płynąć.",
+   "zrodla": [
+    "nurkowie2025"
+   ],
+   "nazwa": "Dwoje nurków"
+  },
+  {
+   "typ": "stroj",
+   "lektor": "A potem oboje założyli taki sam sprzęt. I ryby się pogubiły. Żadna z tych, które badacze śledzili, nie wybierała już właściwego nurka częściej. Czyli poznawały strój, a nie człowieka.",
+   "zrodla": [
+    "nurkowie2025"
+   ],
+   "nazwa": "Ten sam strój"
+  },
+  {
+   "typ": "twarze",
+   "lektor": "A twarz? Tu najlepsza jest tropikalna ryba, strzelczyk. Pluje wodą w obrazek, który wybiera. I potrafiła odróżnić jedną wyuczoną twarz od czterdziestu czterech nowych.",
+   "zrodla": [
+    "twarze2016"
+   ],
+   "nazwa": "Strzelczyk i twarze"
+  },
+  {
+   "typ": "skutecznosc",
+   "lektor": "W najlepszych próbach strzelczyki miały od siedemdziesięciu siedmiu do osiemdziesięciu dziewięciu procent trafień. Ale to były zdjęcia na ekranie, zawsze z przodu.",
+   "zrodla": [
+    "twarze2016"
+   ],
+   "nazwa": "Ile razy trafiły"
+  },
+  {
+   "typ": "zlota",
+   "lektor": "A coś bliżej naszych wód? Złota rybka, bliska krewna karasia. Uczyła się na zdjęciach żółwia i żaby. I poznawała je nawet do góry nogami.",
+   "zrodla": [
+    "zlota2022"
+   ],
+   "nazwa": "Złota rybka"
+  },
+  {
+   "typ": "rady",
+   "lektor": "A dzikie ryby z naszych jezior? Takiego badania nie znalazłem. Ale jeśli karmisz karpie w stawie, przychodź w tym samym ubraniu i siadaj spokojnie. To mój wniosek z tych badań. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [],
+   "nazwa": "Co z tego nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy karp odróżni bluesa od muzyki klasycznej? Ktoś naprawdę puszczał karpiom płyty. Wynik w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: karpie i muzyka"
+  }
+ ]
+}
