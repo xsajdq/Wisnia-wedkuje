@@ -1,0 +1,118 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 11,
+ "tytul": "Szczupak czy sandacz: kto lepiej widzi po ciemku?",
+ "zrodla": {
+  "jokela2019": "Jokela-Määttä i in. 2019, J. Fish Biol. 95: 200–213 „Photoreceptors and eyes of pikeperch, pike, perch and roach from a clear and a brown lake” (streszczenie)",
+  "ranaker2014": "Ranåker i in. 2014, PLoS ONE 9(7): e102002 „Piscivore-prey fish interactions: diurnal patterns in prey selectivity in brown and clear water” (pełny tekst)",
+  "ranaker2012": "Ranåker i in. 2012, Freshwater Biology „Effects of brown and turbid water on piscivore–prey fish interactions along a visibility gradient” (szczupak i płoć, streszczenie)",
+  "wiki_tapetum": "Tapetum lucidum (Wikipedia)",
+  "wiki_pike": "Northern pike, Zander (Wikipedia)"
+ },
+ "linki": {
+  "jokela2019": "https://doi.org/10.1111/jfb.13759",
+  "ranaker2014": "https://doi.org/10.1371/journal.pone.0102002",
+  "ranaker2012": "https://doi.org/10.1111/j.1365-2427.2012.02836.x",
+  "wiki_tapetum": "https://en.wikipedia.org/wiki/Tapetum_lucidum",
+  "wiki_pike": "https://en.wikipedia.org/wiki/Northern_pike"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie zwijaj wędek o zmierzchu. Ta ryba ma wzrok co najmniej dwa razy czulszy niż szczupak.",
+   "zrodla": [
+    "jokela2019"
+   ],
+   "nazwa": "Hook: nie zwijaj wędek o zmierzchu"
+  },
+  {
+   "typ": "sandacz",
+   "lektor": "To sandacz. Badacze z Finlandii porównali oczy czterech gatunków: sandacza, szczupaka, okonia i płoci. Wzięli ryby z dwóch jezior, jednego z przejrzystą wodą i drugiego z ciemnobrązową.",
+   "zrodla": [
+    "jokela2019"
+   ],
+   "nazwa": "To sandacz"
+  },
+  {
+   "typ": "lusterko",
+   "lektor": "A skąd u sandacza taki wzrok? Ma w oku lusterko. Za siatkówką leży warstwa, która odbija światło. Co oko przepuści za pierwszym razem, to odbija się i wraca. I siatkówka dostaje drugą szansę.",
+   "zrodla": [
+    "jokela2019",
+    "wiki_tapetum"
+   ],
+   "nazwa": "Jak działa lusterko"
+  },
+  {
+   "typ": "latarka",
+   "lektor": "To dlatego w świetle latarki takie oczy świecą, tak samo jak u kota. Jest też mała cena. Odbite światło trochę rozmywa obraz.",
+   "zrodla": [
+    "wiki_tapetum"
+   ],
+   "nazwa": "Świecące oczy"
+  },
+  {
+   "typ": "zrenica",
+   "lektor": "Do tego sandacz ma dużą źrenicę, czyli większe okno na światło. I tu masz odpowiedź, kto wygrywa o zmierzchu. Bo dwa razy czulszy wzrok wyszedł nawet przy szczupaku tej samej wielkości.",
+   "zrodla": [
+    "jokela2019"
+   ],
+   "nazwa": "Kto wygrywa po ciemku"
+  },
+  {
+   "typ": "preciki",
+   "lektor": "Ale szczupak też ma swój patent. W oku są pręciki, komórki do widzenia przy słabym świetle. U szczupaka ich światłoczuła część jest od półtora do prawie trzech razy dłuższa niż u pozostałych trzech ryb.",
+   "zrodla": [
+    "jokela2019"
+   ],
+   "nazwa": "Patent szczupaka"
+  },
+  {
+   "typ": "obiektyw",
+   "lektor": "A te z brązowego jeziora miały jeszcze coś. Ich oczy działały jak jaśniejszy obiektyw w aparacie. Łapały więcej światła, ale kosztem ostrości.",
+   "zrodla": [
+    "jokela2019"
+   ],
+   "nazwa": "Szczupak w brązowej wodzie"
+  },
+  {
+   "typ": "metna",
+   "lektor": "Tylko że w mętnej wodzie samo światło nie wystarczy. W Szwecji sprawdzono, z jakiej odległości szczupak zauważa płoć. Im gorsza widoczność, tym później reagował. I mocniej przeszkadzała mu glina i glony niż sama brązowa woda.",
+   "zrodla": [
+    "ranaker2012"
+   ],
+   "nazwa": "Mętna woda a szczupak"
+  },
+  {
+   "typ": "dzien",
+   "lektor": "A sandacz? W dzień najczęściej wybierał okonie. W przejrzystej wodzie, w akwarium, każdy atak na okonia był udany, a na płoć żaden. Płoć uciekała, zanim podpłynął dość blisko.",
+   "zrodla": [
+    "ranaker2014"
+   ],
+   "nazwa": "Sandacz w dzień"
+  },
+  {
+   "typ": "noc",
+   "lektor": "Za to w nocy, w brązowym jeziorze, chętniej brał płocie. Być może po ciemku stado się rozprasza i później ucieka. Ale to na razie przypuszczenie badaczy.",
+   "zrodla": [
+    "ranaker2014"
+   ],
+   "nazwa": "Sandacz w nocy"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? W dzień i w czystej wodzie szukaj szczupaka przy roślinach. O zmierzchu i w mętnej wodzie postaw na sandacza. To mój wniosek, brań w tych badaniach nikt nie liczył. A czy po zmroku wolno łowić, sprawdź w swoim zezwoleniu.",
+   "zrodla": [
+    "jokela2019",
+    "ranaker2014",
+    "wiki_pike"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "Bo ryby widzą też Ciebie na brzegu. Tylko że przez okrągłe okno nad głową. Jak ono działa, pokażę w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
