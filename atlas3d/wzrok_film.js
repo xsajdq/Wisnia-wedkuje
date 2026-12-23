@@ -6,8 +6,8 @@ import { THREE, NOINK, NAKLADKA, scene, kam, postaw, wedkarz3d, ryba3d, okon3d, 
 import { zegar, herm, naRybie, podpis, goscie, zr, R } from './pomoc_film.js';
 
 // ---------- czasy scen (s): przed lektorem szacowane z tekstu (narzedzia/odcinek_nauka.py) ----------
-const D = [6.0, 9.7, 12.2, 8.2, 10.9, 11.7, 8.2, 12.4, 10.3, 9.4, 15.4, 8.5];
-const DP = [6.0, 9.7, 12.2, 8.2, 10.9, 11.7, 8.2, 12.4, 10.3, 9.4, 15.4, 8.5];
+const D = [6.0, 10.4, 12.2, 8.2, 10.9, 11.7, 8.8, 12.4, 10.3, 9.4, 15.4, 8.5];
+const DP = [6.0, 10.4, 12.2, 8.2, 10.9, 11.7, 8.8, 12.4, 10.3, 9.4, 15.4, 8.5];
 const KOTW = null;
 const { S0, T } = zegar(D, DP, KOTW);
 let KL = null; const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 50];
@@ -22,9 +22,9 @@ const DZIEN = { ...LATO, wodaC: '#86d2c4', wodaG: '#43998f', wodaK: .06 }, BRAZ 
 const BRAZ_NOC = { ...NOCNA, wodaC: '#7d6a58', wodaG: '#4a3a30', wodaK: .1 };
 
 // oko sandacza: blask odbity od lusterka (tapetum) – kula i poświata na nakładce przy oku ryby
-const blaskT = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,235,1)'); g.addColorStop(.22, 'rgba(255,240,170,.85)'); g.addColorStop(1, 'rgba(255,220,120,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-function swieci(r, sila, k = 1) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: blaskT, transparent: true, depthTest: false, depthWrite: false })); s.layers.set(NAKLADKA); s.renderOrder = 60; scene.add(s); const c = naRybie(r, .357, .028, 0);
-  anim.push(g => { const v = sila(g); s.visible = v > .01; s.position.copy(c.position); s.scale.setScalar(k * (.055 + .075 * v)); s.material.opacity = Math.min(1, v); }); return s; }
+const blaskT = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,235,1)'); g.addColorStop(.3, 'rgba(255,240,170,.8)'); g.addColorStop(1, 'rgba(255,220,120,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+function swieci(r, sila, k = 1) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: blaskT, transparent: true, depthTest: false, depthWrite: false })); s.layers.set(NAKLADKA); s.renderOrder = 60; scene.add(s); const c = naRybie(r, -.088, .012, 0);
+  anim.push(g => { const v = sila(g); s.visible = v > .01; s.position.copy(c.position); s.scale.setScalar(k * (.03 + .05 * v)); s.material.opacity = Math.min(1, v); }); return s; }
 
 // =====================================================================================================
 // POMOST O ZMIERZCHU (sc. 1: nurkujemy do sandacza, który bierze przynętę; sc. 12: ujęcie pół na pół)
@@ -52,29 +52,29 @@ function WODA(n) {
   KL = tab ? [K(S0[n - 1], -.05, b + .85, 2.05, 0, b + .13), K(S0[n], .06, b + .85, 2.05, 0, b + .13)] : n === 4 ? [K(S0[3], -.1, b + .7, 1.75, 0, b + .46), K(S0[4], .08, b + .72, 1.5, .1, b + .44)] : [K(S0[n - 1], -.06, b + .85, 2.15, 0, b + .36), K(S0[n], .06, b + .85, 2.05, 0, b + .36)];
   kamera(n); ustawObszar(x, z); babelki(5); mul(n === 8 ? 260 : 100); if ([2, 6, 9].includes(n)) promienie(5, .25); drobiazgi(x, z, 12); kamien(x + 1.4, z - 1.2, .42); kamien(x - 1.5, z - 1.0, .34);
   const G = goscie(n, S0, [x, b, z]), stoi = (mk, o) => G(mk, S0[n - 1] - 4, S0[n] + 9, { x: 0, y: .47, z: .1, dryf: .004, stoi: true, ...o });
-  if (n === 2) { const a = stoi(() => SA(.16), { x: -.06, y: .72, z: 0 }); podpis(a, 'sandacz', 0, -120, .3, 9.4, 0, .05);
-    [[() => SZ(.12), 3.4, .1, .42, -1, 'szczupak'], [() => OK(.15), 3.9, -.3, .2, 1, 'okoń'], [() => ploc(.13), 4.5, .3, .12, -1, 'płoć']].forEach(([mk, t, dx, y, k, nap], i) => { const r = G(mk, T(2, t), T(2, 40), { x: dx, y, z: .05 * i, kier: k, f: i, dryf: .004 }); podpis(r, nap, 0, 95, t, 9.4, 0, -.04); }); }
-  if (n === 3 || n === 5) { const s = stoi(() => SA(.17), { x: n === 5 ? -.08 : 0, y: n === 5 ? .36 : .47, f: n }); swieci(s, g => .55 * sm((g - T(n, n === 3 ? 2.4 : .6)) / .8), .9); }
-  if (n === 5) G(() => SZ(.13), T(5, 5.4), T(5, 40), { x: .12, y: .66, z: -.45, kier: -1, f: 2, dryf: .004 });
+  if (n === 2) { const a = stoi(() => SA(.16), { x: -.06, y: .65, z: 0 }); podpis(a, 'sandacz', 0, -110, .3, 6.2, 0, .05);
+    [[() => SZ(.12), 3.4, .1, .4, -1, 'szczupak'], [() => OK(.15), 3.9, -.3, .22, 1, 'okoń'], [() => ploc(.13), 4.5, .3, .23, -1, 'płoć']].forEach(([mk, t, dx, y, k, nap], i) => { const r = G(mk, T(2, t), T(2, 40), { x: dx, y, z: .05 * i, kier: k, f: i, dryf: .004 }); podpis(r, nap, 0, 95, t, 6.2, 0, -.04); }); }
+  if (n === 3 || n === 5) { const s = stoi(() => SA(.17), { x: n === 5 ? -.08 : 0, y: n === 5 ? .39 : .47, f: n }); swieci(s, g => .55 * sm((g - T(n, n === 3 ? 2.4 : .6)) / .8), .9); }
+  if (n === 5) G(() => SZ(.11), T(5, 5.4), T(5, 40), { x: .25, y: .6, z: -.3, kier: -1, f: 2, dryf: .004 });
   if (n === 6 || n === 7) stoi(() => SZ(.17), { f: n });
   if (n === 4) LATARKA(x, b, z, G);
-  if (n === 8) { stoi(() => SZ(.16), { x: -.2, y: .47 }); G(() => ploc(.1), T(8, 4.6), T(8, 40), { x: .36, y: .5, z: .1, kier: 1, dryf: .004, dal: .9 }); }
+  if (n === 8) { stoi(() => SZ(.135), { x: -.17, y: .47 }); G(() => ploc(.1), T(8, 4.6), T(8, 40), { x: .31, y: .5, z: .1, kier: 1, dryf: .004, dal: .9 }); }
   if (n === 9) DZIEN_SA(x, b, z, G);
   if (n === 10) NOC_SA(x, b, z, G);
-  if (n === 11) { G(() => SZ(.15), T(11, 3.2), T(11, 40), { x: -.12, y: .72, z: -.25, kier: 1, f: 1, dryf: .004 }); const s = G(() => SA(.17), T(11, 6.4), T(11, 40), { x: .12, y: .36, z: .15, kier: -1, f: 3, dryf: .004 }); swieci(s, g => .6 * sm((g - T(11, 6)) / .8)); }
+  if (n === 11) { G(() => SZ(.15), T(11, 3.2), T(11, 40), { x: -.12, y: .69, z: -.25, kier: 1, f: 1, dryf: .004 }); const s = G(() => SA(.17), T(11, 6.4), T(11, 40), { x: .08, y: .5, z: .15, kier: -1, f: 3, dryf: .004 }); swieci(s, g => .6 * sm((g - T(11, 6)) / .8)); }
 }
 // sc. 4: snop latarki przesuwa się po rybach, a oczy sandaczy rozbłyskują tylko w świetle
-function LATARKA(x, b, z, G) { const t0 = S0[3], cel = g => x - .62 + .95 * sm((g - t0 - .3) / 3.2) + .06 * Math.sin(.9 * g), S = [[-.16, .62, -.15, .15, 1], [.2, .38, .1, .19, 1], [.34, .86, -.8, .13, -1]];
-  S.forEach(([dx, y, dz, w, k], i) => { const r = G(() => SA(w), S0[3] - 4, S0[4] + 9, { x: dx * k, y, z: dz, kier: k, f: i * 2, dryf: .004, stoi: true }), o = naRybie(r, .357, .028, 0); swieci(r, g => 1.25 * Math.exp(-(((o.position.x - cel(g)) / .3) ** 2)), 1.25); });
-  const gm = new THREE.ConeGeometry(.52, 2.6, 40, 1, true).translate(0, -1.3, 0), kol = gm.attributes.position, c = new Float32Array(kol.count * 4); for (let i = 0; i < kol.count; i++) { const v = 1 + kol.getY(i) / 2.6; c.set([1, .96, .75, .05 + .5 * Math.max(0, v)], i * 4); } gm.setAttribute('color', new THREE.BufferAttribute(c, 4));
+function LATARKA(x, b, z, G) { const t0 = S0[3], cel = g => x - .62 + .95 * sm((g - t0 - .3) / 3.2) + .06 * Math.sin(.9 * g), S = [[-.12, .69, -.15, .13, 1], [.08, .44, .1, .155, 1], [-.36, .8, -.7, .1, -1]];
+  S.forEach(([dx, y, dz, w, k], i) => { const r = G(() => SA(w), S0[3] - 4, S0[4] + 9, { x: dx * k, y, z: dz, kier: k, f: i * 2, dryf: .004, stoi: true }), o = naRybie(r, -.088, .012, 0); swieci(r, g => 1.25 * Math.exp(-(((o.position.x - cel(g)) / .3) ** 2)), 1.25); });
+  const gm = new THREE.ConeGeometry(.9, 4.5, 40, 12, true).translate(0, -2.25, 0), kol = gm.attributes.position, c = new Float32Array(kol.count * 4); for (let i = 0; i < kol.count; i++) { const v = 1 + kol.getY(i) / 4.5; c.set([1, .96, .75, .6 * Math.max(0, v) ** 1.6], i * 4); } gm.setAttribute('color', new THREE.BufferAttribute(c, 4));
   const m = new THREE.Mesh(gm, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })); m.layers.set(NOINK); m.renderOrder = 7; scene.add(m);
   anim.push(g => { m.position.set(x - .75, b + 2.0, z - .2); const dx = cel(g) - m.position.x, dy = -1.45; m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3(dx, dy, .1).normalize()); }); }
 // sc. 9: okoń stoi w miejscu, płoć ucieka, zanim sandacz podpłynie
 function DZIEN_SA(x, b, z, G) { G(() => SA(.17), T(9, .1) + .3, T(9, 40), { x: -.2, y: .48, z: .1, dryf: .02 }); G(() => OK(.13), T(9, 1.9), T(9, 40), { x: .33, y: .34, z: .15, kier: -1, dryf: .002, f: 2 });
-  const p = postaw(ploc(.12), x + 2, b + .78, z - .25), tu = T(9, 7.6), t0 = T(9, 5.6); p.userData.ruch = g => { const w = sm((g - t0) / 1.8), u = Math.max(0, g - tu), q = x + .32 + 1.6 * (1 - w) * (1 - w) * (w < 1 ? 1 : 0) + 1.5 * u * u / (u + .35), kier = u > 0 ? 1 : -1; const k = sm((g - tu + .35) / .5), a = Math.PI * (1 - k); void kier; return { x: q, y: b + .78 + .02 * Math.sin(g), z: z - .25, patrzNa: [q + 20 * Math.cos(a), z - .25 - 20 * Math.sin(a)] }; }; }
+  const p = postaw(ploc(.12), x + 2, b + .78, z - .25), tu = T(9, 7.6), t0 = T(9, 5.6); p.userData.ruch = g => { const w = sm((g - t0) / 1.8), u = Math.max(0, g - tu), q = x + .32 + 1.6 * (1 - w) * (1 - w) * (w < 1 ? 1 : 0) + 1.5 * u * u / (u + .35); const k = sm((g - tu + 1.0) / 1.35), a = Math.PI * (1 - k); return { x: q, y: b + .78 + .02 * Math.sin(g), z: z - .25, patrzNa: [q + 20 * Math.cos(a), z - .25 - 20 * Math.sin(a)] }; }; }
 // sc. 10: ciasne stadko płoci rozchodzi się po ciemku
-function NOC_SA(x, b, z, G) { const s = G(() => SA(.17), T(10, .5), T(10, 40), { x: -.2, y: .42, z: .15, dryf: .012 }); swieci(s, g => .6);
-  [[0, 0], [.13, .05], [-.12, .06], [.05, -.08], [.2, -.05]].forEach(([dx, dy], i) => { const roz = g => sm((g - T(10, 4.2)) / 2.8), D2 = [[-.1, .1], [.28, .14], [-.42, .16], [.02, -.2], [.3, -.22]][i]; G(() => ploc(.09 + .006 * i), T(10, 1.6 + .12 * i), T(10, 40), { x: .16 + dx, y: g => .72 + dy + .55 * D2[1] * roz(g), z: g => -.2 + .06 * i + .5 * D2[0] * roz(g), dryf: .012 + .006 * (i - 2), f: i * 1.9 }); }); }
+function NOC_SA(x, b, z, G) { const s = G(() => SA(.15), T(10, .5), T(10, 40), { x: -.16, y: .42, z: .15, dryf: .012 }); swieci(s, g => .6);
+  [[0, 0], [.13, .05], [-.12, .06], [.05, -.08], [.2, -.05]].forEach(([dx, dy], i) => { const roz = g => sm((g - T(10, 4.2)) / 2.8), D2 = [[-.1, .1], [.28, .14], [-.42, .16], [.02, -.2], [.3, -.22]][i]; G(() => ploc(.09 + .006 * i), T(10, 1.6 + .12 * i), T(10, 40), { x: .02 + dx, y: g => .72 + dy + .55 * D2[1] * roz(g), z: g => -.2 + .06 * i + .5 * D2[0] * roz(g), dryf: .012 + .006 * (i - 2), f: i * 1.9 }); }); }
 
 // ---------- tablice ----------
 const RAMKA = (pan, h = 420) => `<svg viewBox="0 0 810 ${h}" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">${pan}</svg>`;
@@ -105,11 +105,11 @@ const UJECIE = n => n === 1 || n === 12 ? POMOST(n) : WODA(n), JOK = 'Jokela-Mä
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const SC = {
   1: () => { UJECIE(1); return `${H('Nie zwijaj wędek', 'o zmierzchu', .05, 'top:1060px')}<div class="kafle2" style="top:1290px"><div class="ok" data-od="3.8"><span>Wzrok czulszy</span><b>co najmniej 2 razy</b></div></div>${zr(JOK)}`; },
-  2: () => { UJECIE(2); return `${H('To sandacz', 'i trzy inne ryby')}<div class="kafle2" style="top:1150px"><div class="ok" data-od="6.4"><span>Jezioro 1</span><b>przejrzyste</b></div><div class="sred" data-od="7.8"><span>Jezioro 2</span><b>brązowe</b></div></div>${zr(JOK + ' (Finlandia)')}`; },
+  2: () => { UJECIE(2); return `${H('To sandacz', 'i trzy inne ryby')}<div class="kafle2" style="top:1200px"><div class="ok" data-od="6.4"><span>Jezioro 1</span><b>przejrzyste</b></div><div class="sred" data-od="7.8"><span>Jezioro 2</span><b>brązowe</b></div></div>${zr(JOK + ' (Finlandia)')}`; },
   3: () => { UJECIE(3); animT3(); return `${H('Lusterko', 'w oku')}${tab('Oko sandacza w przekroju', 850, 1.6, T3())}${zr(JOK + ' · Tapetum lucidum (Wikipedia); schemat: rysunek')}`; },
   4: () => { UJECIE(4); return `${H('Oczy', 'jak u kota')}<div class="kafle2" style="top:1150px"><div class="ok" data-od="2.0"><span>Zysk</span><b>więcej światła</b></div><div class="sred" data-od="6.0"><span>Cena</span><b>mniej ostro</b></div></div>${zr('Tapetum lucidum (Wikipedia)')}`; },
   5: () => { UJECIE(5); return `${H('Kto wygrywa', 'po ciemku?')}${tab('Dwa oczy', 850, .9, T5())}<div class="kafle2" style="top:1230px"><div class="ok" data-od="5.2"><span>Sandacz: wzrok czulszy</span><b>co najmniej 2 razy</b></div></div>${zr(JOK + ' (szacunek; ryby podobnej wielkości, rysunek oczu bez skali)')}`; },
-  6: () => { UJECIE(6); return `${H('Patent', 'szczupaka')}${tab('Pręciki w oku', 850, 2.2, T6())}${zr(JOK)}`; },
+  6: () => { UJECIE(6); return `${H('Patent', 'szczupaka')}${tab('Pręciki w oku', 850, 2.2, T6())}${zr(JOK + ' (rysunek, bez skali)')}`; },
   7: () => { UJECIE(7); return `${H('Jaśniejszy', 'obiektyw')}${tab('Oczy szczupaków', 850, .8, T7())}<div class="kafle2" style="top:1200px"><div class="ok" data-od="5.6"><span>Więcej</span><b>światła</b></div><div class="sred" data-od="6.8"><span>Mniej</span><b>ostrości</b></div></div>${zr(JOK + '; obiektywy: porównanie')}`; },
   8: () => { UJECIE(8); return `${H('Mętna woda', 'przeszkadza')}${tab('Z jak daleka zauważa płoć?', 850, 4.2, T8())}${zr('Ranåker i in. 2012, Freshwater Biology (słupki: rysunek, bez skali)')}`; },
   9: () => { UJECIE(9); return `${H('Sandacz', 'w dzień')}<div class="kafle2" style="top:1130px"><div class="ok" data-od="5.2"><span>Okoń</span><b>każdy atak udany</b></div><div class="zle" data-od="6.5"><span>Płoć</span><b>żaden</b></div></div>${zr('Ranåker i in. 2014, PLoS ONE 9(7): e102002 (akwarium, widoczność 2 m)')}`; },
