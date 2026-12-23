@@ -1,0 +1,120 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 18,
+ "tytul": "Ryba, która robi swoje kopie",
+ "zrodla": {
+  "wiki_pl": "Wikipedia: Karaś srebrzysty",
+  "wiki_en": "Wikipedia: Prussian carp",
+  "zhang2015": "Zhang i in. 2015, Scientific Reports",
+  "przybyl2019": "Przybył i in. 2019 (zalew Siemianówka; streszczenie)",
+  "simkova2013": "Šimková i in. 2013, BMC Evolutionary Biology",
+  "fuad2021": "Fuad i in. 2021, Journal of Vertebrate Biology"
+ },
+ "linki": {
+  "wiki_pl": "https://pl.wikipedia.org/wiki/Karaś_srebrzysty",
+  "wiki_en": "https://en.wikipedia.org/wiki/Prussian_carp",
+  "zhang2015": "https://doi.org/10.1038/srep10898",
+  "przybyl2019": "https://doi.org/10.3389/conf.fmars.2019.07.00055",
+  "simkova2013": "https://doi.org/10.1186/1471-2148-13-122",
+  "fuad2021": "https://doi.org/10.25225/jvb.21049"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie przenoś tej ryby z wody do wody. Jedna samica może złożyć ponad dziewięćdziesiąt tysięcy jaj. A z nich wyjdą jej kopie.",
+   "zrodla": [
+    "wiki_pl",
+    "przybyl2019"
+   ],
+   "nazwa": "Hook: nie przenoś tej ryby"
+  },
+  {
+   "typ": "kto",
+   "lektor": "To karaś srebrzysty, czyli japończyk. Boki ma srebrne, a nasz karaś pospolity jest złoty.",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "nazwa": "Srebrzysty czy pospolity"
+  },
+  {
+   "typ": "zwykle",
+   "lektor": "U większości ryb dziecko dostaje połowę genów od matki i połowę od ojca. Dlatego każde jest trochę inne.",
+   "zrodla": [
+    "fuad2021"
+   ],
+   "nazwa": "Zwykłe dziecko"
+  },
+  {
+   "typ": "klony",
+   "lektor": "A samica japończyka potrafi inaczej. Plemnik tylko budzi jajo do życia. Geny ojca idą na bok i rosną same kopie matki.",
+   "zrodla": [
+    "zhang2015",
+    "wiki_en"
+   ],
+   "nazwa": "Kopie matki"
+  },
+  {
+   "typ": "obcy",
+   "lektor": "I ten ojciec nie musi być nawet karasiem srebrzystym. W doświadczeniu wystarczył plemnik karpia.",
+   "zrodla": [
+    "wiki_pl",
+    "zhang2015"
+   ],
+   "nazwa": "Ojciec z innego gatunku"
+  },
+  {
+   "typ": "samice",
+   "lektor": "Dlatego kiedyś łowiło się prawie same samice. Do lat dziewięćdziesiątych tak wyglądała większość japończyków w Europie.",
+   "zrodla": [
+    "przybyl2019"
+   ],
+   "nazwa": "Same samice"
+  },
+  {
+   "typ": "siemianowka",
+   "lektor": "Policzono to też u nas, na zalewie Siemianówka. Klon składał średnio prawie dziewięćdziesiąt cztery tysiące jaj. Zwykła samica więcej, sto trzydzieści osiem tysięcy, za to mniejszych.",
+   "zrodla": [
+    "przybyl2019"
+   ],
+   "nazwa": "Zalew Siemianówka"
+  },
+  {
+   "typ": "pasozyty",
+   "lektor": "Czyli same zalety? Nie do końca. Dwa najczęstsze klony miały więcej pasożytów niż ryby, które mają matkę i ojca. Możliwe, że pasożyt, który pasuje do jednej kopii, pasuje do wszystkich.",
+   "zrodla": [
+    "simkova2013"
+   ],
+   "nazwa": "Cena klonowania"
+  },
+  {
+   "typ": "samce",
+   "lektor": "A dziś w Europie przybywa też samców. W jednej wodzie pływają obok siebie klony i ryby z normalnej pary.",
+   "zrodla": [
+    "przybyl2019"
+   ],
+   "nazwa": "Samce wracają"
+  },
+  {
+   "typ": "rodzime",
+   "lektor": "I to jest kłopot, bo naukowcy uznają japończyka za poważne zagrożenie dla rodzimych gatunków.",
+   "zrodla": [
+    "fuad2021"
+   ],
+   "nazwa": "Kłopot dla naszych ryb"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? Nie wpuszczam japończyka do innej wody i nie wylewam tam wiaderka po żywcach. Wystarczy jedna samica, bo ojca znajdzie na miejscu. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "fuad2021"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy karp pamięta haczyk, na który raz się złapał? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}

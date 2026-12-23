@@ -1893,6 +1893,11 @@ const RYBY_V3 = {   // żywe kolory z dawnych modeli; oko o ok. 1/5 większe ni�
     T: [[-.0067, .024], [-.03, .037], [-.06, .046], [-.092, .046], [-.12, .036], [-.138, .018], [-.143, 0], [-.138, -.018], [-.12, -.036], [-.092, -.046], [-.06, -.046], [-.03, -.037], [-.0067, -.024]] },
   sandacz: { v2: true, wachlarz: true, barwy: [[0, '#3f5a4a'], [.16, '#5f7c66'], [.36, '#a8b8a0'], [.52, '#dde2d0'], [.7, '#f4f4ea'], [1, '#fdfdf8']], kolPas: '38,56,44', oko: [.9, .318, .0265], teczowka: '#f2f0d8', luskiN: 88, luskiT: 30, luskaR: .55, liniaQ: .2, liniaG: .12, pysk: 'koncowy', pyskDl: .1, polysk: 'rgba(255,255,255,.25)', nasadaOg: undefined, kolGrzb: ['#a8b6a4', '#d2dac8'], pletwy: ['#c4cdbc', '#a8b4a0'], kolOgon: ['#a8b6a2', '#c8d0bc', '#b4c0aa'], czerwone: ['#fff0cc', '#ecdcae'], kolPiers: ['#ffeec4', '#eed8a4'] },
 };
+// karaś srebrzysty („japończyk”): bryła karasia pospolitego obniżona do ok. 0,39 długości ciała, stalowe boki, duże łuski i ciemne płetwy (wg zdjęć z iNaturalist; Wikipedia PL/EN)
+{ const k = GATUNKI_KARP.karas, q = .9, Z = Object.fromEntries(Object.entries(k.pletwyZ).map(([t, P]) => [t, t === 'T' || !Array.isArray(P) ? P : P.map(([u, y]) => [u, y * q])]));
+  Z.G = [[.64, .185], [.632, .235], [.62, .283], [.603, .318], [.582, .334], [.555, .328], [.52, .312], [.48, .298], [.44, .287], [.4, .278], [.36, .27], [.32, .263], [.285, .258], [.262, .25], [.25, .235], [.248, .21], [.25, .17], [.35, .18], [.45, .19], [.55, .19]];   // długa, brzeg lekko wklęsły
+  GATUNKI_KARP.srebrzysty = { ...k, glowaTon: '#8d9593', pletwyZ: Z, obrys: k.obrys.map(A => A.map(v => v * q)), luskiN: 29, luskiT: 13, grzbiet: '#39434a', bok: '#a9b1b2', brzuch: '#e8ebe8', polysk: 'rgba(240,248,250,.3)' };
+  RYBY_V3.srebrzysty = { barwy: ton3('#46545e', '#b3bcbd', '#eef1ee'), oko: [.918, .41, .0305], teczowka: '#f0e6bc', luskaR: 1.45, kolGrzb: ['#66727a', '#434c54'], czerwone: ['#7a8288', '#4e565e'], kolPiers: ['#a09a92', '#6e6e6e'], kolOgon: ['#6a757d', '#40484f'] }; }
 for (const [gat, d] of Object.entries(RYBY_V3)) {
   const c = GATUNKI_KARP[gat] = { ...GATUNKI_KARP[gat], ...V3, ...d }, Z = c.pletwyZ = { ...c.pletwyZ }, z = RYBY_V2[gat] || {};
   if (gat === 'szczupak') { const S = i => { const u = OBRYS_UZ[i], P = SZCZ_PRZEKROJE; let k = 1; while (k < P.length - 1 && u > P[k][0]) k++; const t = (u - P[k - 1][0]) / (P[k][0] - P[k - 1][0]), q = j => P[k - 1][j] + (P[k][j] - P[k - 1][j]) * t; return [q(3) + q(1), q(3) - q(1)]; };   // smukły, rysunkowy szczupak z „kaczym” pyskiem: połowa dawnego kształtu, połowa ze zdjęć
@@ -2132,5 +2137,5 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);
 export const stworzUkleje3D = o => stworzKarpiowata3D('ukleja', o);
 // kolejne gatunki: stworzRybe3D('leszcz' | 'karp' | 'lin' | 'karas' | 'klen' | 'wzdrega' | 'bolen' | 'brzana' | 'pstrag' | 'sum', { wys })
-export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus'];
+export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty'];
 export const stworzRybe3D = (gat, o) => stworzKarpiowata3D(gat, o);

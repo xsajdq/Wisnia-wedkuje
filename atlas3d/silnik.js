@@ -195,6 +195,7 @@ const OBW = [.02, -.0825, .1625], SZTYWNA = [.012, -.075, .155], CALE = [.028, .
 const STYLE_RYB = {
   leszcz: { tempo: .68, amp: .92, fala: 5.2, obw: SZTYWNA, zryw: .3, okres: 4.6, piers: [1.3, 2.6], nos: -.05, skret: .8, buja: .012 },   // wysoki i płaski: dostojnie, powolne szerokie machnięcia
   karas: { tempo: .82, amp: .85, fala: 5.4, obw: OBW, zryw: .6, okres: 3.1, piers: [1.7, 4.6], nos: -.03, skret: 1, buja: .014 },   // krótki: parę machnięć, przystanek, wiosłuje piersiowymi
+  srebrzysty: { tempo: .92, amp: .88, fala: 5.4, obw: OBW, zryw: .55, okres: 2.8, piers: [1.6, 4.4], nos: -.02, skret: 1, buja: .012 },   // jak karaś, trochę żwawiej
   karp: { tempo: .66, amp: 1.02, fala: 5.8, obw: OBW, zryw: .45, okres: 4.2, piers: [1.5, 2.9], nos: -.1, skret: 1, buja: .008 },   // ciężki: mocne powolne pchnięcie i szybowanie, głowa ku dnu
   lin: { tempo: .58, amp: .95, fala: 6.6, obw: CALE, zryw: .15, okres: 5.4, piers: [1.6, 2.1], nos: -.12, skret: 1.15, buja: .006 },   // najspokojniejszy: miękko faluje przy dnie
   brzana: { tempo: .98, amp: .9, fala: 7, obw: CALE, zryw: .08, okres: 3.6, piers: [.7, 2.4], nos: -.08, skret: 1.1, buja: .003 },   // ryba nurtu: równy rytm całym ciałem, przy dnie
