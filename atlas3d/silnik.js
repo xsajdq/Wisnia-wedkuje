@@ -216,6 +216,7 @@ const STYLE_RYB = {
   zrodlany: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // jak pstrąg potokowy
   losos: { tempo: 1, amp: 1, fala: 6, obw: OBW, zryw: .08, okres: 3.4, piers: [.4, 2.6], nos: .03, skret: 1, buja: .002 },   // wytrwały: mocny równy rytm
 };
+STYLE_RYB.linM = STYLE_RYB.lin; STYLE_RYB.plocM = STYLE_RYB.ploc;   // samce (RN37)
 const STYL0 = { tempo: 1, amp: 1, fala: 6, obw: OBW, zryw: 0, okres: 3, piers: [.7, 3], nos: 0, skret: 1, buja: 0 };
 function plywanie3d(u, t) {
   const S = STYLE_RYB[u.wnetrze?.userData.gat] || STYL0;

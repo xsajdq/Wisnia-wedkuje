@@ -83,7 +83,7 @@ function STAWEK(n) {
 // lot nad lasem i jeziorem: kamera leci obok kaczki
 function LOT8() { nowaScena({ ...LATO, seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); ujecie(S0[7]); const g0 = S0[7], g1 = S0[8], v = 1.5, x = g => -14 - v * (g - g0), y = 4.6, z = 1, P = g => [x(g) + .02 * Math.sin(g), y + .05 * Math.sin(1.1 * g), z];
   KL = []; for (let i = 0; i <= 24; i++) { const g = g0 + (g1 - g0) * i / 24, a = lerp(-.5, .5, i / 24); KL.push([g, [x(g) + a, y + .62, z + 2.6], [x(g), y - .12, z]]); } kamera(8); ustawObszar(-20, 1);
-  const L = (o, dx, dy, dz, f) => KACZKA(g => { const p = P(g); return { x: p[0] - XT + dx, y: p[1] + dy, z: p[2] - ZT + dz, lot: 1, f }; }, { ...o, f }); L({ kaczor: false }, 0, 0, 0, 0); L({ kaczor: true }, .75, .22, -1.1, .4); }
+  const L = (o, dx, dy, dz, f) => KACZKA(g => { const p = P(g); return { x: p[0] - XT + dx, y: p[1] + dy, z: p[2] - ZT + dz, lot: 1, f }; }, { ...o, f }); L({ kaczor: false }, 0, 0, 0, 0); L({ kaczor: true }, 1.12, -.1, -2.0, .4); }
 
 // ---------- tablice ----------
 const RAMKA = (pan, h = 420) => `<svg viewBox="0 0 810 ${h}" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">${pan}</svg>`;

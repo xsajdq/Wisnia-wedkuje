@@ -4,7 +4,7 @@
 import { THREE, NOINK, NAKLADKA, scene, kam, postaw, wedkarz3d, ryba3d, okon3d, szczupak, sandacz, uruchom, TEREN, PRZYNETY, zylka, anim, sm, lerp, ujecie, nowaScena, swiatJezioro, LATO, NOC, toon, otoczka, mietus3d, POSTACIE, rdestnice, trzciny, atak, pomost, wskaz, bezRoslin,
   babelki, mul, promienie, ustawObszar, kamien, drobiazgiDna } from './silnik.js';
 import { golab } from './golab.js';
-import { REKWIZYTY } from './rekwizyty.js';
+import { mewa } from './mewa.js';
 import { TEK } from './otoczenie.js';
 import { zegar, herm, naRybie, podpis, goscie, zr, R, chmura, ryba2 } from './pomoc_film.js';
 
@@ -142,7 +142,7 @@ const SC = {
   7: () => { BRZEG(7); return `${H('Wąsy w górę', 'i czuje drgania', 1.0)}${ZC}`; },
   8: () => { WODA(8); return `${H('Nie każdy sum', 'je gołębie', .5)}${tab('Ile gołębi w diecie?', 980, 4.8, T8())}${zr('Cucherousset i in. 2012 (14 sumów, przedziały 95%)')}`; },
   9: () => { WODA(9); return `${H('W tej rzece', 'sum jest obcy', 1.1)}${K2(['zle', 3.3, 'Tarn, Francja', 'wpuszczony w 1983'], ['ok', 6.0, 'W ojczyźnie suma', 'nie znano tego'])}${ZC}`; },
-  10: () => { const { x, z, g0 } = TAFLA(10); const m = REKWIZYTY.mewa({ dl: .42 }); scene.add(m); anim.push(g => { const u = g - g0; m.position.set(x + 2.2 - .3 * u, .15 + .03 * Math.sin(1.1 * u), z - .35); m.rotation.set(.08 * Math.sin(.9 * u), Math.PI + .25, .04 * Math.sin(1.1 * u + 1)); m.userData.anim(g, { zloz: 0, szyb: .5 + .5 * Math.sin(.8 * u) }); }); return `${H('A w Czechach', 'jadły też ptaki', 3.6)}${tab('Ptaki w żołądkach sumów', 1050, 5.0, T10())}${ZV}`; },
+  10: () => { const { x, z, g0 } = TAFLA(10); const m = mewa({ dl: .43 }); scene.add(m); anim.push(g => { const u = g - g0, X = x + 1.1 - 1.08 * (1 - Math.exp(-u / 3)); m.position.set(X, .02 + .012 * Math.sin(1.3 * u), z + .05); m.rotation.set(.04 * Math.sin(.9 * u), Math.PI + .22, .03 * Math.sin(1.1 * u + 1)); m.userData.anim(g, { plyn: x - X }); }); return `${H('A w Czechach', 'jadły też ptaki', 3.6)}${tab('Ptaki w żołądkach sumów', 1050, 5.0, T10())}${ZV}`; },
   11: () => { WODA(11); return `${H('Ale głównie', 'je ryby', .5)}${tab('Zdobycz sumów, Most 2015', 1090, 1.7, T11())}${ZV}`; },
   12: () => { POMOST(12); return `<div class="lista" style="top:1010px">${R('miejsce', 'Szukaj też płytko', 'tuż przy brzegu', 2.4)}${R('przyneta', 'Przynęta w ruchu', 'sum czuje drgania', 5.1)}${R('ok', 'Zezwolenie', 'zawsze sprawdź swoje', 8.2)}</div>${ZC}`; },
   13: () => { WODA(13); return `${H('Gdzie są ryby', 'latem i zimą?', .1)}<div class="opis" style="top:560px;max-width:620px" data-od="3.0">Następny odcinek · obserwuj <span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },

@@ -1876,6 +1876,9 @@ function teksturaRysunkowa(c, przekroj, gat) {
   kreska(OP); g.strokeStyle = INK; g.lineWidth = 11 * K; g.stroke();
   lin(wz === 'szczupak' ? [[.24, .1], [.21, -.15], [.23, -.42], [.3, -.62]] : [[.4, .12], [.36, -.14], [.38, -.42], [.47, -.64]], 'rgba(36,23,38,.42)', 7);
   { const [uo, th] = c.oko, un = uo + (1 - uo) * .5; if (!c.nozdrza) { g.fillStyle = INK; g.beginPath(); g.ellipse(...PQ(un, Math.cos(th * Math.PI) + .14), 8 * K, 10 * K, 0, 0, 7); g.fill(); } }
+  if (c.wysypka) { const kr = (x, y, r) => { g.fillStyle = 'rgba(40,44,52,.55)'; g.beginPath(); g.arc(x + 2 * K, y + 3 * K, r * 1.35, 0, 7); g.fill(); g.fillStyle = '#fffdf2'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };   // wysypka tarłowa: drobne twarde guzki
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) kr(...PQ(sG(.07 + .1 * i + .05 * (j % 2)), .86 - .2 * j), (9 + 2 * ((i + j) % 3)) * K);
+    const dx = X(gl) / c.luskiN; for (let r = 1; r < 9; r++) for (let k = 0; k < c.luskiN; k += 2) { const x = (k + (r % 2)) * dx + dx * .3; if (x > X(sG(-.06)) || x < X(.06)) continue; kr(x, PQ(.5, .82 - .19 * r)[1], 7.5 * K); } }
   const pd = (c.pyskDl ?? .05) * 1.1, M = c.paszcza ? Array.from({ length: 6 }, (_, i) => [X(1 - (1 - c.paszcza.uK) * i / 5), Y(c.paszcza.v)])
     : c.pysk === 'gorny' ? [[1, .3], [1 - pd * .4, .06], [1 - pd * .8, -.05], [1 - pd * 1.1, -.08]].map(q => PQ(...q)) : c.pysk === 'dolny' ? [[.995, -.45], [.982, -.55], [.968, -.6], [1 - pd * 1.1, -.6]].map(q => PQ(...q)) : [[1, -.16], [1 - pd * .4, -.24], [1 - pd * .75, -.27], [1 - pd, -.24]].map(q => PQ(...q));   // pysk: jedna kreska, kącik lekko w górę
   kreska(M); g.strokeStyle = INK; g.lineWidth = 15 * K; g.stroke(); g.lineCap = 'butt';
@@ -1918,6 +1921,11 @@ const RYBY_V3 = {   // żywe kolory z dawnych modeli; oko o ok. 1/5 większe ni�
 // czebaczek amurski (RN34): mała, walcowata karpiowata; bryła klenia, ok. 36 dużych łusek z ciemnym brzegiem, srebrne boki, blade płetwy (wg FishBase i Wikipedii)
 { const k = GATUNKI_KARP.klen; GATUNKI_KARP.czebaczek = { ...k, nozdrza: undefined, luskiN: 36, luskiT: 11, grzbiet: '#5d6350', bok: '#b9c0b6', brzuch: '#eef0ea', glowaTon: '#98a092' };
   RYBY_V3.czebaczek = { barwy: ton3('#6a705a', '#c4cbc0', '#f4f5ee'), oko: [.915, .4, .029], teczowka: '#f2eed0', luskaR: 1.6, kolGrzb: ['#a9ab94', '#85886f'], czerwone: ['#d8d2b0', '#b9b38f'], kolPiers: ['#d8d2b0', '#b9b38f'], kolOgon: ['#a9ab94', '#85886f'] }; }
+// samiec lina (RN37): większe, łyżkowate płetwy brzuszne sięgające poza odbyt i gruby, spłaszczony pierwszy promień (Fernández i in. 2021; Wikipedia EN „Tench”); zwykły 'lin' = samica
+{ const k = GATUNKI_KARP.lin; GATUNKI_KARP.linM = { ...k, grubyP: ['#3a3f1c', '#a9a052'], pletwyZ: { ...k.pletwyZ, B: [[.4517, -.1717], [.432, -.207], [.402, -.24], [.364, -.27], [.322, -.291], [.28, -.304], [.24, -.307], [.205, -.299], [.184, -.281], [.18, -.26], [.194, -.238], [.22, -.217], [.25, -.198], [.285, -.178], [.3217, -.155]] } };
+  RYBY_V3.linM = { ...RYBY_V3.lin }; }
+// samiec płoci w tarle (RN37): jasna, twarda wysypka tarłowa na głowie i bokach (Kortet i in. 2004)
+GATUNKI_KARP.plocM = { ...GATUNKI_KARP.ploc, wysypka: true }; RYBY_V3.plocM = { ...RYBY_V3.ploc };
 // pstrąg tęczowy (RN22): bryła i płetwy pstrąga (ta sama rodzina, obrys ręczny), barwy i plamki ze zdjęć assets/ryby/pstrt_*.png
 GATUNKI_KARP.teczowy = { ...GATUNKI_KARP.pstrag, wzor: 'teczowy', cetkiG: 0, cetkiPl: 46, cetkiOg: 95, kolCetki: 'rgba(34,32,30,.75)', luskaA: .3, grzbiet: '#4e5a48', bok: '#b9bfae', brzuch: '#eceade', polysk: 'rgba(240,246,250,.28)', teczowka: '#e2d08c',
   kolGrzb: ['#747a62', '#97987e'], kolTluszcz: '#6c7258', pletwy: ['#8a8570', '#a59c86'], czerwone: ['#b08d7c', '#c7a694'], kolPiers: ['#b99c80', '#98806a'], kolOgon: ['#a3a994', '#94977f', '#6c725c'] };
@@ -2049,6 +2057,7 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
         if (c.plamkiPl && typ === 'G') { const nr = 20; for (let k = 0; k < nr; k++) { const f = (k + .5) / nr, e = naK(f), sB = Math.min(.95, f * 1.05), b = [ax + (bx - ax) * sB, ay + (by - ay) * sB], L = Math.hypot(e[0] - b[0], e[1] - b[1]);   // plamki w równych rzędach na błonie (sandacz)
           for (let r = 0; r < 6; r++) { const q = (12 + r * 15 + (k % 2) * 3) / L; if (q > .86) break; g.fillStyle = 'rgba(40,40,26,.62)'; g.beginPath(); g.ellipse(b[0] + (e[0] - b[0]) * q, b[1] + (e[1] - b[1]) * q, 3.4, 2.5, 0, 0, 7); g.fill(); } } }
         const NR = c.v2 ? 16 : 13; for (let k = 1; k < NR; k++) { const f = k / NR, e = naK(f), sB = Math.min(.95, f * 1.05); if (c.v2) { const b = [ax + (bx - ax) * sB, ay + (by - ay) * sB], m = [b[0] + (e[0] - b[0]) * .55, b[1] + (e[1] - b[1]) * .55]; for (const d of [-.34, .34]) { g.beginPath(); g.moveTo(...m); g.lineTo(...naK(Math.max(0, Math.min(1, f + d / NR)))); obrys(g, 1.4, 'rgba(36,23,38,.28)'); } } g.beginPath(); g.moveTo(ax + (bx - ax) * sB, ay + (by - ay) * sB); g.lineTo(...e); obrys(g, 2.2, 'rgba(36,23,38,.42)'); } }
+      if (c.grubyP && typ === 'B') { const n = Math.round(brzeg.length * .5); for (const [kol, gr] of [['#241726', 34], [c.grubyP[1], 23]]) { g.strokeStyle = kol; g.lineWidth = gr; g.lineJoin = g.lineCap = 'round'; g.beginPath(); g.moveTo(...brzeg[0]); for (let i = 1; i < n; i++) g.lineTo(...brzeg[i]); g.stroke(); } }   // gruby pierwszy promień (samiec lina)
       if (c.bialyBrzeg && 'OBP'.includes(typ)) { const n = Math.max(4, Math.round(brzeg.length * .42)); for (const [kol, gr] of [['#2a2020', 30], ['#fbfaf2', 19]]) { g.strokeStyle = kol; g.lineWidth = gr; g.beginPath(); g.moveTo(...brzeg[0]); for (let i = 1; i < n; i++) g.lineTo(...brzeg[i]); g.stroke(); } }   // biały przedni brzeg płetw z czarną linią (pstrąg źródlany)
       g.restore(); g.beginPath(); g.moveTo(...brzeg[0]); for (let i = 1; i < brzeg.length - 1; i++) g.quadraticCurveTo(...brzeg[i], (brzeg[i][0] + brzeg[i + 1][0]) / 2, (brzeg[i][1] + brzeg[i + 1][1]) / 2);
       g.lineTo(...brzeg[brzeg.length - 1]); obrys(g, 5.5); }, S);
@@ -2178,5 +2187,5 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);
 export const stworzUkleje3D = o => stworzKarpiowata3D('ukleja', o);
 // kolejne gatunki: stworzRybe3D('leszcz' | 'karp' | 'lin' | 'karas' | 'klen' | 'wzdrega' | 'bolen' | 'brzana' | 'pstrag' | 'sum', { wys })
-export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz', 'czebaczek'];
+export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz', 'czebaczek', 'linM', 'plocM'];
 export const stworzRybe3D = (gat, o) => stworzKarpiowata3D(gat, o);

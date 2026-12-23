@@ -2,12 +2,13 @@
 // bez szwów), złożone skrzydła z dwiema ciemnymi pręgami, rozkładane skrzydła do lotu, ogon z ciemnym pasem, czerwone nogi.
 // Oś +x = dziób, y = 0 = podłoże. anim(t, { krok, pije, lot, bok }): krok = droga (m) – z niej nogi i kiwanie głową; pije 0..1; lot 0..1; bok = obrót głowy.
 import { THREE, toon, otoczka, NOINK } from './silnik.js';
+import { dachowki } from './ptaki.js';
 const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, lerp = (a, b, k) => a + (b - a) * k;
 const tex = (w, h, rys) => { const c = document.createElement('canvas'); c.width = w; c.height = h; rys(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 const SZARY = '#a9b5c4', JASNY = '#c3ccd8', CIEMNY = '#39414f', TUSZ = '#241726';
 // u: 0 = bark, 1 = koniec skrzydła; v: 0 = górny brzeg
 const texZloz = () => tex(512, 192, (x, W, H) => { x.fillStyle = JASNY; x.fillRect(0, 0, W, H); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(120,134,154,.55)'); g.addColorStop(.5, 'rgba(120,134,154,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.strokeStyle = 'rgba(60,70,88,.35)'; x.lineWidth = 3; for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) { x.beginPath(); x.arc(60 + i * 44 + (k % 2) * 20, 30 + k * 40, 22, -.3, 1.6); x.stroke(); }
+  x.save(); x.translate(W * .56, 0); x.scale(-1, 1); dachowki(x, -20, W * .56, 0, H, 40, H / 5, 7, { brzeg: ['#d3dbe5', '#ccd5e0'], srodek: ['#b3bfce', '#acb8c8'], stos: null }); x.restore(); { const g2 = x.createLinearGradient(0, 0, 0, H); g2.addColorStop(0, 'rgba(95,108,130,.4)'); g2.addColorStop(.5, 'rgba(95,108,130,0)'); x.fillStyle = g2; x.fillRect(0, 0, W * .56, H); }
   x.fillStyle = CIEMNY; for (const [u, w] of [[.5, 26], [.63, 28]]) { x.beginPath(); x.moveTo(u * W, H); x.quadraticCurveTo((u + .05) * W, H * .55, (u + .02) * W, H * .22); x.lineTo((u + .02) * W + w, H * .26); x.quadraticCurveTo((u + .05) * W + w, H * .55, u * W + w, H); x.fill(); }
   x.beginPath(); x.moveTo(W * .8, 0); x.quadraticCurveTo(W * .74, H * .5, W * .8, H); x.lineTo(W, H); x.lineTo(W, 0); x.fill(); x.strokeStyle = '#6d788b'; x.lineWidth = 4; for (let k = 1; k < 4; k++) { x.beginPath(); x.moveTo(W * .8, H * k / 4); x.lineTo(W, H * (.35 + k * .08)); x.stroke(); } });
 // v: 0 = krawędź natarcia
@@ -41,7 +42,7 @@ export function golab({ dl = .34, odcien = 0 } = {}) {
   // ---- ogon ----
   const ogon = siatka(6, 8, (u, v) => { const s = (v - .5) * 2, h = lerp(.016, .036, sm(u * 1.4)); return [-.128 - .082 * u, .131 - .012 * u + .005 * (1 - s * s), s * h]; }, texOgon()); w.add(ogon);
   // ---- skrzydła złożone i do lotu ----
-  const zloz = [-1, 1].map(s => { const m = siatka(26, 10, (u, v) => { const q = (v - .5) * 2, h = .043 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, .1 + .9 * u), .62)), .7) * (1 - .55 * u) + .002, yc = .143 - .012 * u; const r = lerp(.066, .02, sm((u - .25) / .75)); return [.07 - .265 * u, yc - q * h, s * (r * Math.sqrt(Math.max(.05, 1 - Math.pow(Math.min(1, Math.abs(q * h - .012) / .066), 2))) + .003)]; }, zlTex ??= texZloz()); const b = new THREE.Group(); b.add(m); w.add(b); return b; });
+  const zloz = [-1, 1].map(s => { const m = siatka(26, 10, (u, v) => { const q = (v - .5) * 2, h = .043 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, .1 + .9 * u), .62)), .7) * (1 - .55 * u) * Math.sqrt(Math.min(1, .04 + u * 6.5)) + .002, yc = .143 - .012 * u; const r = lerp(.066, .02, sm((u - .25) / .75)); return [.07 - .265 * u, yc - q * h, s * (r * Math.sqrt(Math.max(.05, 1 - Math.pow(Math.min(1, Math.abs(q * h - .012) / .066), 2))) + .003)]; }, zlTex ??= texZloz()); const b = new THREE.Group(); b.add(m); w.add(b); return b; });
   const lot = [-1, 1].map(s => { const b = new THREE.Group(); b.position.set(.03, .165, s * .035); b.add(siatka(22, 8, (u, v) => { const ch = (.115 * (1 - .25 * u)) * Math.sqrt(Math.max(0, 1 - Math.pow(u, 5))) + .002, x0 = .035 + .035 * Math.sin(u * 2.4) - .1 * u * u; return [x0 - ch * v, .01 * Math.sin(Math.PI * v) - .03 * u * u, s * .3 * u]; }, ltTex ??= texLot())); w.add(b); return b; });
   // ---- nogi: udo w piórach, cienki czerwony skok, 3 palce z przodu i 1 z tyłu ----
   const czer = toon('#e8604a'), nogi = [-1, 1].map(s => { const b = new THREE.Group(); b.position.set(-.004, .085, s * .024); const cyl = (r0, r1, a, c, mat) => { const d = new THREE.Vector3().subVectors(c, a), m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, d.length(), 10), mat); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; }, V = (...q) => new THREE.Vector3(...q);

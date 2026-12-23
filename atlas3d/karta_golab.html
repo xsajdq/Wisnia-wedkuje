@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Karta kaczki</title>
+<style>* { margin: 0; } body { width: 1920px; height: 1080px; overflow: hidden; background: #8ec9f0; font: 900 22px sans-serif; } .t { position: absolute; transform: translateX(-50%); }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script></head>
+<body><div id="ui"></div>
+<script type="module">
+// Gołąb (golab.js): kaczor i samica, pływanie, żerowanie, lot, z kilku stron
+import * as THREE from 'three';
+import { golab } from './golab.js';
+const W = 1920, H = 1080, r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; r.setClearColor('#8ec9f0'); document.body.prepend(r.domElement);
+const sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, W, H, 0, -3000, 3000); cam.layers.enableAll();
+sc.add(new THREE.HemisphereLight('#eef6ff', '#8a9aa8', 1.3)); const sun = new THREE.DirectionalLight('#fff3e0', 2.6); sun.position.set(300, 600, 500); sc.add(sun);
+let html = ''; const anim = [];
+const POZY = [[true, {}, 'stoi'], [true, { krok: 1 }, 'idzie'], [true, { pije: 1 }, 'pije'], [true, { lot: 1 }, 'lot']], KATY = [[0, .06, 'bok'], [-.7, .3, '3/4'], [-1.45, .12, 'przód'], [0, 1.4, 'z góry'], [2.4, .25, 'tył']];
+POZY.forEach(([kaczor, o, n], j) => KATY.forEach(([ry, rx, p], i) => { const m = golab(), gr = new THREE.Group(); m.scale.setScalar(o.lot ? 560 : 760); gr.add(m); gr.rotation.set(rx, ry, 0, 'XYZ'); gr.position.set(200 + i * 380, H - 225 - j * 262, 0); sc.add(gr); anim.push(t => m.userData.anim(t, { ...o, bok: 0, plyn: t * .3 }));
+  if (j === 0) html += `<div class="t" style="left:${200 + i * 380}px;top:6px">${p}</div>`; if (i === 0) html += `<div style="position:absolute;left:14px;top:${60 + j * 262}px">${n}</div>`; }));
+document.getElementById('ui').innerHTML = html;
+window.klatka = t => { anim.forEach(f => f(t)); r.render(sc, cam); }; window.klatka(0); window.gotowe = true;
+</script></body></html>
