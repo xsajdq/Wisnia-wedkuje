@@ -1,0 +1,121 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 38,
+ "tytul": "Czy ryba pije wodę?",
+ "zrodla": {
+  "nerka2021": "Takvam i in. 2021, Frontiers in Physiology 12 – nerka ryb w wodzie słodkiej i morskiej (przegląd, pełny tekst)",
+  "aoki2003": "Aoki i in. 2003, Journal of Experimental Biology 206 – picie u węgorza japońskiego (streszczenie)",
+  "angio1986": "American Journal of Physiology 1986, 250 – ile piją ryby morskie i słodkowodne (streszczenie)",
+  "okon2019": "Christensen i in. 2019, Conservation Physiology 7 – zasolenie i krew okonia (pełny tekst)",
+  "szczupak2026": "Conservation Physiology 2026, coag022 – szczupaki z Bałtyku (streszczenie)",
+  "skora2026": "BMC Veterinary Research 2026 – skóra ryby jako bariera (przegląd, streszczenie)"
+ },
+ "linki": {
+  "nerka2021": "https://doi.org/10.3389/fphys.2021.664588",
+  "aoki2003": "https://doi.org/10.1242/jeb.00579",
+  "angio1986": "https://doi.org/10.1152/ajpregu.1986.250.6.R1034",
+  "okon2019": "https://doi.org/10.1093/conphys/coz004",
+  "szczupak2026": "https://doi.org/10.1093/conphys/coag022",
+  "skora2026": "https://doi.org/10.1186/s12917-026-05934-6"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Węgorz w morzu pije czterdzieści razy więcej niż w jeziorze. A przecież i tu, i tu ma wodę dookoła. To po co mu pić?",
+   "zrodla": [
+    "aoki2003"
+   ],
+   "nazwa": "Hook: węgorz pije 40 razy więcej"
+  },
+  {
+   "typ": "wchodzi",
+   "lektor": "Bo w jeziorze pić prawie nie musi. Woda wchodzi do ryby sama, przez skrzela i przez skórę.",
+   "zrodla": [
+    "nerka2021"
+   ],
+   "nazwa": "Woda wchodzi sama"
+  },
+  {
+   "typ": "osmoza",
+   "lektor": "Krew ryby jest słona, dużo bardziej niż jezioro. A woda przenika tam, gdzie soli jest więcej. To się nazywa osmoza.",
+   "zrodla": [
+    "okon2019",
+    "nerka2021"
+   ],
+   "nazwa": "Osmoza"
+  },
+  {
+   "typ": "mocz",
+   "lektor": "Tylko że w ten sposób robi się jej za dużo. Dlatego ryba prawie bez przerwy sika. Kilogramowa potrafi oddać w ciągu doby nawet sto czterdzieści mililitrów, czyli ponad pół szklanki.",
+   "zrodla": [
+    "nerka2021"
+   ],
+   "nazwa": "Pół szklanki na dobę"
+  },
+  {
+   "typ": "sol",
+   "lektor": "A z moczem ucieka trochę soli. Dlatego skrzela działają też w drugą stronę i wyłapują sól z wody, choć w jeziorze jest jej bardzo mało.",
+   "zrodla": [
+    "nerka2021",
+    "okon2019"
+   ],
+   "nazwa": "Skrzela łapią sól"
+  },
+  {
+   "typ": "prawie",
+   "lektor": "No dobrze, a czemu mówię, że prawie nie pije? Bo trochę jednak łyka. Złota rybka i dwa inne słodkowodne gatunki piły najwyżej mililitr na kilogram w ciągu godziny.",
+   "zrodla": [
+    "angio1986"
+   ],
+   "nazwa": "Trochę jednak łyka"
+  },
+  {
+   "typ": "morze",
+   "lektor": "A w morzu wszystko się odwraca. Tam woda jest bardziej słona niż krew, więc z ryby ucieka. Ryba musi pić, a nadmiar soli wyrzuca przez skrzela.",
+   "zrodla": [
+    "nerka2021",
+    "okon2019"
+   ],
+   "nazwa": "W morzu na odwrót"
+  },
+  {
+   "typ": "wegorz",
+   "lektor": "I stąd ten węgorz z początku. Japońskie węgorze w słodkiej wodzie piły dwie setne mililitra na kilogram w ciągu godziny. A w morskiej ponad osiem dziesiątych.",
+   "zrodla": [
+    "aoki2003"
+   ],
+   "nazwa": "Węgorz w dwóch wodach"
+  },
+  {
+   "typ": "okon",
+   "lektor": "A nasz okoń? Okonie z duńskiego jeziora wytrzymywały w badaniu do dziesięciu promili soli. Za to okonie ze słonawej wody aż do siedemnastu i pół.",
+   "zrodla": [
+    "okon2019"
+   ],
+   "nazwa": "Ile soli wytrzyma okoń"
+  },
+  {
+   "typ": "baltyk",
+   "lektor": "Dlatego w Bałtyku można złowić okonia i szczupaka. Tam, gdzie badano szczupaki, woda miała sześć do siedmiu promili. To wciąż mniej niż we krwi ryby.",
+   "zrodla": [
+    "szczupak2026",
+    "okon2019"
+   ],
+   "nazwa": "Szczupak w Bałtyku"
+  },
+  {
+   "typ": "rady",
+   "lektor": "I jeszcze jedno, już nad wodą. Skóra ryby pilnuje, żeby woda i sól były na swoim miejscu. Dlatego moczę ręce, zanim dotknę ryby, i nie kładę jej na suchym. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "skora2026"
+   ],
+   "nazwa": "Co z tego nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A w następnym odcinku kolory. Spójrz na płoć z góry, a potem od dołu. Dlaczego grzbiet ma ciemny, a brzuch jasny? Obserwuj, to się dowiesz.",
+   "zrodla": [],
+   "nazwa": "Co dalej: ciemny grzbiet, jasny brzuch"
+  }
+ ]
+}

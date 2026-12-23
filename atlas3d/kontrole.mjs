@@ -17,7 +17,7 @@ export async function przejdzScene(pg, n, fps = 12, coIle = 6, napisy = true) {
         const t = +(i / fps).toFixed(1);
         for (const x of window.nakladki ? window.nakladki() : []) nap.push([t, x]);
         for (const e of document.querySelectorAll('.karta, .opis, .etk, .kafle2, .rownanie')) {
-          if (Number(getComputedStyle(e).opacity) < .3 || e.closest('.karta') !== e && e.closest('.karta')) continue;
+          if ((() => { let o = 1; for (let x = e; x && x !== document.body; x = x.parentElement) o *= Number(getComputedStyle(x).opacity); return o; })() < .3 || e.closest('.karta') !== e && e.closest('.karta')) continue;
           const r = e.getBoundingClientRect(); if (!r.width) continue; const ky = 1920 / H, kx = 1080 / W;
           if (r.top * ky < 230 - 2 || r.bottom * ky > 1440 + 2 || r.right * kx > 1080 - 230 + 2) nap.push([t, 'strefa: ' + e.textContent.trim().replace(/\s+/g, ' ').slice(0, 28) +
             ` (y ${Math.round(r.top * ky)}–${Math.round(r.bottom * ky)}, prawa krawędź ${Math.round(r.right * kx)})`]); }

@@ -49,6 +49,7 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 35 | podgląd gotowy | Ile ryb mieszka pod jednym zatopionym drzewem? | 35 | – | – | – |
 | 36 | podgląd gotowy | Czy zarybianie działa? Oznakowane ryby w niemieckich jeziorach | 36 | – | – | – |
 | 37 | podgląd gotowy | Samiec czy samica? (lin, wysypka tarłowa) | 37 | – | – | – |
+| 38 | podgląd gotowy | Czy ryba pije wodę? (osmoza, węgorz, okoń) | 38 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |
