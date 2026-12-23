@@ -1,0 +1,123 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 43,
+ "tytul": "Co szczupak robi cały dzień?",
+ "zrodla": {
+  "bezruch1980": "1980, Canadian Journal of Fisheries and Aquatic Sciences – 6 szczupaków z nadajnikami, Lac Ste. Anne, Alberta (streszczenie)",
+  "dzien2012": "2012, Ecology of Freshwater Fish – szczupaki śledzone od końca lata do zimy, dwa lata z rzędu (streszczenie)",
+  "typy2009": "2009, Oecologia – trzy typy zachowania szczupaków w jednym jeziorze (streszczenie)",
+  "czechy2021": "2021, Scientific Reports – 30 szczupaków w dwóch czeskich jeziorach (pełny tekst)",
+  "rzeka2006": "2006, Ecology of Freshwater Fish – 40 szczupaków z rzeki Kajaaninjoki w Finlandii (streszczenie)",
+  "zlowione2011": "2011, Knowledge and Management of Aquatic Ecosystems – szczupaki po złowieniu i wypuszczeniu (streszczenie)"
+ },
+ "linki": {
+  "bezruch1980": "https://doi.org/10.1139/f80-187",
+  "dzien2012": "https://doi.org/10.1111/j.1600-0633.2012.00558.x",
+  "typy2009": "https://doi.org/10.1007/s00442-009-1415-9",
+  "czechy2021": "https://doi.org/10.1038/s41598-021-96908-1",
+  "rzeka2006": "https://doi.org/10.1111/j.1600-0633.2006.00151.x",
+  "zlowione2011": "https://doi.org/10.1051/kmae/2011072"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Sześć szczupaków dostało nadajniki. I przez osiemdziesiąt procent czasu nie robiło nic. Dosłownie stało w miejscu.",
+   "zrodla": [
+    "bezruch1980"
+   ],
+   "nazwa": "Hook: 80% bez ruchu"
+  },
+  {
+   "typ": "test",
+   "lektor": "To było w Kanadzie. Naukowcy patrzyli, czy szczupak przez pięć minut ruszył się z miejsca. Na pięć takich prób cztery razy stał.",
+   "zrodla": [
+    "bezruch1980"
+   ],
+   "nazwa": "Cztery razy na pięć stał"
+  },
+  {
+   "typ": "godzina",
+   "lektor": "Czyli w przeliczeniu na godzinę czterdzieści osiem minut stał, a pływał dwanaście. A nocą nie ruszał się w ogóle.",
+   "zrodla": [
+    "bezruch1980"
+   ],
+   "nazwa": "Godzina szczupaka"
+  },
+  {
+   "typ": "tempo",
+   "lektor": "A jak już ruszył, to bez pośpiechu. Średnio dwadzieścia trzy centymetry na sekundę. To mniej niż kilometr na godzinę.",
+   "zrodla": [
+    "bezruch1980"
+   ],
+   "nazwa": "Jak szybko pływa"
+  },
+  {
+   "typ": "dzien",
+   "lektor": "No dobrze, a kiedy rusza się najwięcej? Inne szczupaki śledzono od końca lata aż do zimy. Też wolały dzień niż noc. A kiedy zrobiło się zimno, pływały tyle samo co wcześniej.",
+   "zrodla": [
+    "dzien2012"
+   ],
+   "nazwa": "Dzień, noc i zima"
+  },
+  {
+   "typ": "typy",
+   "lektor": "Tylko że nie każdy szczupak jest taki sam. W jednym jeziorze znaleziono trzy typy. Dwa trzymały się roślin przy brzegu. A trzeci pływał wszędzie, także po otwartej wodzie.",
+   "zrodla": [
+    "typy2009"
+   ],
+   "nazwa": "Trzy typy szczupaków"
+  },
+  {
+   "typ": "wzrost",
+   "lektor": "I który rósł najlepiej? Żaden. Wszystkie rosły tak samo. Bo ten ruchliwy zużywał więcej sił, ale zdaniem badaczy nadrabiał to jedzeniem.",
+   "zrodla": [
+    "typy2009"
+   ],
+   "nazwa": "Który rósł najlepiej"
+  },
+  {
+   "typ": "czechy",
+   "lektor": "A co, jak roślin jest mało? W Czechach porównano dwa jeziora. Tam, gdzie brakowało kryjówek, szczupaki pływały więcej, na większym obszarze i częściej po otwartej wodzie.",
+   "zrodla": [
+    "czechy2021"
+   ],
+   "nazwa": "Dwa czeskie jeziora"
+  },
+  {
+   "typ": "szuka",
+   "lektor": "No bo gdzie miały się schować? Bez kryjówki czekanie słabo działa, więc trzeba szukać. I wcale na tym nie straciły. Rosły nawet szybciej.",
+   "zrodla": [
+    "czechy2021"
+   ],
+   "nazwa": "Szuka zamiast czekać"
+  },
+  {
+   "typ": "rzeka",
+   "lektor": "Są też takie, które się przeprowadzają. W Finlandii śledzono czterdzieści szczupaków z jednej rzeki. Szesnaście zostało w niej na cały rok. Reszta po tarle odpłynęła do jeziora, a za rok większość wróciła.",
+   "zrodla": [
+    "rzeka2006"
+   ],
+   "nazwa": "Szczupaki, które wędrują"
+  },
+  {
+   "typ": "wypuszczony",
+   "lektor": "A ten, którego złowisz i wypuścisz? On rusza się jeszcze mniej. I chętniej chowa się w roślinach.",
+   "zrodla": [
+    "zlowione2011"
+   ],
+   "nazwa": "Po wypuszczeniu"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego nad wodą? Skoro szczupak głównie stoi, to ja chodzę. Kilka rzutów i następne miejsce. Zaczynam od roślin. A gdzie ich mało, szukam go też na otwartej wodzie. To mój wniosek, a nie wynik badania.",
+   "zrodla": [],
+   "nazwa": "Co robię nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A w następnym odcinku zanęta. Co się dzieje z tym, co wrzucasz do wody, i kto to naprawdę zjada? Obserwuj, to się dowiesz.",
+   "zrodla": [],
+   "nazwa": "Co dalej: zanęta"
+  }
+ ]
+}

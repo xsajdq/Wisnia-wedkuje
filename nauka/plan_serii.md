@@ -54,6 +54,7 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 40 | podgląd gotowy | Czy ryba widzi żyłkę? (żyłka, fluorocarbon, plecionka) | 40 | – | – | – |
 | 41 | podgląd gotowy | Czy najedzony szczupak weźmie przynętę? (głód i brania) | 41 | – | – | – |
 | 42 | podgląd gotowy | Po co rybom ławica? (okoń, sandacz i szczupak kontra tłum płoci) | 42 | – | – | – |
+| 43 | podgląd gotowy | Co szczupak robi cały dzień? (nadajniki, 80% bez ruchu) | 43 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Rybia Nauka 43 – co szczupak robi cały dzień (film)</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  Rybia Nauka #43: „Co szczupak robi cały dzień?” – styl 2.5D (silnik atlas3d/silnik.js).
+  Scenariusz i źródła: nauka/scenariusze/dzien.md, lektor: data/nauka/dzien.json.
+-->
+<link rel="stylesheet" href="styl3d.css">
+<style>
+  .karta .rzad { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .karta .rzad span { font: 800 30px Inter; border: 4px solid #241726; border-radius: 40px; padding: 4px 20px; background: #fff; }
+  .karta.ziel { border-left: 22px solid #3ddc84; }
+  .karta.czer { border-left: 22px solid #e0263b; }
+  .karta.rada { display: flex; align-items: center; gap: 24px; padding: 20px 28px; font: 400 64px/1 Anton; text-transform: uppercase; }
+  .karta.rada i { font-style: normal; font-size: 64px; }
+  .karta.rada small { font: 700 28px/1.25 Inter; text-transform: none; }
+  .uwaga { position: absolute; left: 64px; right: 64px; font: 800 40px/1.2 Inter; border-left: 12px solid var(--zolty); padding-left: 24px; text-shadow: 0 4px 0 #241726, 0 6px 20px rgba(0,0,0,.5); }
+  .uwaga { background: rgba(36,23,38,.85); color: #fff; padding: 14px 24px; border-radius: 0 16px 16px 0; text-shadow: none; }
+  .frac { display: flex; align-items: baseline; gap: 26px; }
+  .frac b { font: 400 130px/1 Anton; }
+  .frac b.ok { color: #1b9a52; } .frac b.zle { color: #e0263b; }
+  .zrodlo3d { position: absolute; left: 64px; right: 160px; top: 1488px; font: 600 20px/1.3 Inter; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px #000; }
+  .ikony { position: absolute; left: 54px; right: 54px; display: flex; flex-direction: column; gap: 16px; }
+  .ikony div { display: flex; align-items: center; gap: 22px; background: var(--zolty); color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 22px; font: 400 54px/1 Anton; text-transform: uppercase; }
+  .ikony div img { width: 92px; height: 92px; flex: none; }
+  .ikony div small { display: block; font: 700 27px/1.2 Inter; text-transform: none; margin-top: 6px; }
+  .chip img { width: 46px; height: 46px; vertical-align: -12px; margin-right: 10px; }
+  .ikony.rzad3 { flex-direction: row; gap: 12px; }
+  .ikony.rzad3 > div { flex: 1; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px 10px; font-size: 38px; }
+  .ikony.rzad3 > div img { width: 84px; height: 84px; }
+  .ikony.rzad3 > div small { font-size: 22px; }
+  .ikony.rzad3 > div { min-width: 0; }
+  .ikony.rzad3 > div > div { display: block; background: none; border: 0; box-shadow: none; padding: 0; font-size: 38px; }
+  .karta.z.ciem { background: #fff; }
+  .barometr { position: absolute; left: 64px; width: 290px; height: 290px; }
+  .barometr svg { width: 100%; height: 100%; filter: drop-shadow(0 7px 0 #241726); }
+  .barometr small { display: block; text-align: center; font: 800 30px Inter; color: #fff; text-shadow: 0 3px 0 #241726; margin-top: 4px; }
+  .lista { position: absolute; left: 54px; right: 230px; background: #fff; color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 22px; }
+  .lista > div { display: flex; align-items: center; gap: 18px; font: 400 46px/1.05 Anton; text-transform: uppercase; padding: 6px 0; }
+  .lista > div img { width: 70px; height: 70px; flex: none; }
+  .lista > div i { font-style: normal; margin-left: auto; }
+  .lista > div i img { width: 54px; height: 54px; }
+  .lista > div small { display: block; font: 700 24px/1.2 Inter; text-transform: none; }
+  .lista > div.zle { color: #b3192b; }
+  .slupki { position: absolute; left: 54px; right: 54px; background: #fff; color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 16px 24px; }
+  .czopki { position: absolute; left: 54px; right: 230px; background: #fff; color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 14px 24px; }
+  .czopki .tyt { font: 400 60px/1 Anton; text-transform: uppercase; margin-bottom: 8px; }
+  .czopki .w { display: flex; align-items: center; gap: 14px; font: 400 44px/1.1 Anton; text-transform: uppercase; padding: 8px 0; border-top: 3px dashed #d9d1c2; }
+  .czopki .w .k { margin-left: auto; display: flex; gap: 10px; }
+  .czopki .w .k b { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #241726; display: grid; place-items: center; font: 800 16px Inter; color: #fff; }
+  .czopki small { display: block; font: 700 26px/1.2 Inter; text-transform: none; margin-top: 6px; }
+  .woda2 { position: absolute; left: 54px; right: 230px; display: flex; gap: 18px; }
+  .woda2 > div { flex: 1; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 14px 16px; color: #fff; }
+  .woda2 .n { font: 400 44px/1 Anton; text-transform: uppercase; text-shadow: 0 3px 0 #241726; margin-bottom: 10px; }
+  .woda2 .sl { display: flex; gap: 12px; height: 420px; align-items: flex-start; }
+  .woda2 .sl > div { flex: 1; height: 0; border-radius: 10px; border: 3px solid #241726; }
+  .woda2 small { display: block; font: 700 24px/1.2 Inter; margin-top: 10px; text-shadow: 0 2px 0 #241726; }
+  .kafle { position: absolute; left: 54px; right: 54px; display: flex; gap: 14px; }
+  .kafle > div { flex: 1; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 14px 10px; text-align: center; color: #fff; font: 400 40px/1 Anton; text-transform: uppercase; text-shadow: 0 3px 0 #241726; }
+  .kafle > div i { display: block; margin: 18px auto 14px; width: 150px; height: 46px; border-radius: 23px 40px 40px 23px; border: 4px solid #241726; }
+  .brudna { position: absolute; inset: 0; background: linear-gradient(rgba(112, 94, 44, 0) 60px, rgba(112, 94, 44, .5) 190px); mix-blend-mode: multiply; }   /* brudna, mętna woda (sc. 6) */
+  .przekroj { position: absolute; left: 40px; right: 190px; background: rgba(255,255,255,.94); border: 5px solid #241726; border-radius: 26px; box-shadow: 0 7px 0 #241726; padding: 10px 14px; }
+  .przekroj svg { display: block; width: 100%; height: auto; }
+  .kafle > div svg { display: block; margin: 14px auto 10px; width: 200px; height: 64px; }
+  .kafle > div small { display: block; font: 700 24px/1.2 Inter; text-transform: none; text-shadow: none; color: #fff; }
+  /* RN04: tablice (sc. 3–4), równanie (sc. 2), kafle uszu (sc. 3) */
+  .tablica { position: absolute; left: 40px; right: 230px; background: #fffdf6; border: 5px solid #241726; border-radius: 28px; box-shadow: 0 9px 0 #241726, 0 18px 40px rgba(0,0,0,.35); overflow: hidden; }
+  .tablica .nag { background: #241726; color: #ffd400; font: 400 44px/1 Anton; text-transform: uppercase; letter-spacing: 1px; padding: 14px 26px 12px; }
+  .tablica svg { display: block; width: 100%; height: auto; padding: 8px 6px 4px; box-sizing: border-box; }
+  .rownanie { position: absolute; left: 40px; right: 230px; display: flex; align-items: center; gap: 8px; }
+  .rownanie > div { flex: 1; background: #fff; color: #241726; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 8px 14px; text-align: center; font: 400 34px/1 Anton; text-transform: uppercase; }
+  .rownanie > div b { display: block; font: 400 64px/1.05 Anton; color: #2f6fd0; }
+  .rownanie > div.wyn { background: var(--zolty); } .rownanie > div.wyn b { color: #b3192b; }
+  .rownanie > div small { display: block; font: 700 19px/1.2 Inter; text-transform: none; margin-top: 6px; }
+  .rownanie > i { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #241726; color: #ffd400; font: 400 40px/1 Anton; font-style: normal; }
+  .ucha { position: absolute; left: 40px; right: 230px; display: flex; gap: 12px; }
+  .ucha > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 12px 6px; font: 400 34px/1 Anton; text-transform: uppercase; background: #fff; color: #241726; }
+  .ucha > div img { width: 64px; height: 64px; }
+  .ucha > div.zle { background: #f3e9e9; color: #8a1f2d; text-decoration: line-through 4px; }
+  .ucha > div.ok { background: #e3f7ea; color: #1b6e3c; }
+  .kafle2 { position: absolute; left: 40px; right: 230px; display: flex; gap: 14px; }
+  .kafle2 > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 14px 10px 16px; background: #fff; color: #241726; }
+  .kafle2 > div img { width: 72px; height: 72px; }
+  .kafle2 > div span { font: 400 40px/1 Anton; text-transform: uppercase; }
+  .kafle2 > div b { font: 400 58px/1.05 Anton; text-transform: uppercase; }
+  .kafle2 > div small { font: 700 22px/1.2 Inter; }
+  .kafle2.trzy > div b { font-size: 44px; } .kafle2.trzy > div span { font-size: 34px; }
+  .kafle2 > div.ok { background: #e3f7ea; } .kafle2 > div.ok b { color: #1b6e3c; }
+  .kafle2 > div.zle { background: #fbe7e2; } .kafle2 > div.zle b { color: #b3192b; }
+  .kafle2 > div.sred { background: #fff4cc; } .kafle2 > div.sred b { color: #a86300; }
+  .tablica .pany { position: relative; height: 362px; }
+  .tablica .pany .pan { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 8px 6px 0; }
+  .tablica .kroki { position: relative; height: 78px; background: #fff4cc; border-top: 4px solid #241726; }
+  .tablica .krok { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; padding: 0 20px; }
+  .tablica .krok b { flex: none; width: 50px; height: 50px; border-radius: 50%; background: #241726; color: #ffd400; display: grid; place-items: center; font: 400 30px/1 Anton; }
+  .tablica .krok span { font: 800 27px/1.15 Inter; color: #241726; }
+  /* 4 kafle w siatce 2×2: duża ikona z lewej, nazwa i podpis z prawej (bez pustego miejsca) */
+  .kafle2.cztery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .kafle2.cztery > div { flex-direction: row; justify-content: flex-start; text-align: left; gap: 14px; padding: 12px 14px; }
+  .kafle2.cztery > div img { width: 104px; height: 104px; flex: none; }
+  .kafle2.cztery > div > i { display: flex; flex-direction: column; font-style: normal; gap: 2px; min-width: 0; }
+  .kafle2.cztery > div span { font-size: 40px; } .kafle2.cztery > div small { font-size: 21px; }
+  .chip img { width: 46px; height: 46px; vertical-align: -12px; margin-right: 10px; }
+  .kafle2 > div img { width: 84px; height: 84px; }
+  /* RN05: większe podpisy, wiersze listy jako osobne karty (bez pustej karty przed tekstem) */
+  .kafle2 > div { align-content: center; } .kafle2 > div small { font-size: 29px; } .kafle2.trzy > div small { font-size: 26px; }
+  .rownanie > div small { font-size: 27px; } .rownanie > div b { font-size: 60px; white-space: nowrap; } .rownanie > div { flex: 1 1 auto; } .rownanie > i { font: 900 38px/1 Inter; }
+  .zrodlo3d { font-size: 24px; color: #fff; text-shadow: 0 1px 4px #000, 0 0 8px rgba(0,0,0,.7); }
+  .tablica .krok span { font-size: 27px; }
+  .lista { background: none; border: 0; box-shadow: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .lista > div { background: #fff; border: 5px solid #241726; border-radius: 22px; box-shadow: 0 7px 0 #241726; padding: 10px 20px; }
+  .lista > div small { font-size: 30px; }
+  .noc { position: absolute; inset: 0; background: rgba(8, 20, 52, .5); opacity: 0; }   /* sc. 8: ciemność */
+  /* tablice, kafelki i listy na środku ekranu (decyzja użytkownika): równe marginesy 230 px; tytuły, etykiety i zdania zostają po lewej */
+  .kafle2, .lista, .tablica { left: 230px; right: 230px; }
+  .lista > div small { font-size: 26px; }
+  .kafle2 > div small { font-size: 26px; } .kafle2 > div b { font-size: 54px; }
+  /* 3 kafle = 3 szerokie wiersze jeden pod drugim: ikona | nazwa i podpis | wynik */
+  .kafle2.trzy { flex-direction: column; gap: 12px; }
+  .kafle2.trzy > div { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; row-gap: 2px; align-items: center; text-align: left; padding: 8px 20px 10px; min-height: 86px; }
+  .kafle2.trzy > div:has(img) { grid-template-columns: 64px 1fr auto; }
+  .kafle2.trzy > div img { width: 64px; height: 64px; grid-row: 1 / 3; }
+  .kafle2.trzy > div span { font-size: 36px; } .kafle2.trzy > div small { font-size: 25px; }
+  .kafle2.trzy > div span:nth-last-child(2) { grid-row: 1 / 3; }
+  .kafle2.trzy > div b { font-size: 44px; grid-row: 1 / 3; grid-column: -2 / -1; }
+  .tablica .nag { text-align: center; } .tablica text { font-size: 36px; } .tablica .pany { height: 292px; }
+  /* RN06 */
+  .tablica svg { padding: 6px; } .tablica .pany { height: 342px; } .tablica text { font-family: Anton; }
+  .zrodlo3d { background: rgba(36,23,38,.5); padding: 6px 12px; border-radius: 10px; left: 52px; right: auto; max-width: 840px; }
+  .tablica .nag { font-size: 40px; }
+  .chip img { width: 50px; height: 50px; vertical-align: -14px; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div class="ui" id="ui"></div>
+<script type="module" src="dzien_film.js"></script>
+</body>
+</html>
