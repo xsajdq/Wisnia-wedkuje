@@ -3902,5 +3902,341 @@
   "autor": "elli",
   "licencja": "CC BY-NC",
   "zrodlo": "https://www.inaturalist.org/observations/397607057"
+ },
+ "zim_niebieska": {
+  "plik": "ryby/zim_niebieska.jpg",
+  "wycinek": "ryby/zim_niebieska.png",
+  "oryginal": "photos/zim_niebieska.jpg",
+  "w": 2048,
+  "h": 1350,
+  "bbox": [
+   68,
+   211,
+   1973,
+   1221
+  ],
+  "autor": "Heiko Max Brunken",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/133519098"
+ },
+ "zim_beton": {
+  "plik": "ryby/zim_beton.jpg",
+  "wycinek": "ryby/zim_beton.png",
+  "oryginal": "photos/zim_beton.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   210,
+   299,
+   1819,
+   1289
+  ],
+  "autor": "Michael Verdirame",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/40326421"
+ },
+ "nag_ciemny": {
+  "plik": "ryby/nag_ciemny.jpg",
+  "wycinek": "ryby/nag_ciemny.png",
+  "oryginal": "photos/nag_ciemny.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   226,
+   196,
+   1888,
+   1314
+  ],
+  "autor": "jelle_wissink",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/409517798"
+ },
+ "nag_rudy": {
+  "plik": "ryby/nag_rudy.jpg",
+  "wycinek": "ryby/nag_rudy.png",
+  "oryginal": "photos/nag_rudy.jpg",
+  "w": 1600,
+  "h": 1200,
+  "bbox": [
+   193,
+   197,
+   1314,
+   1045
+  ],
+  "autor": "Danijel Kanski",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/145572156"
+ },
+ "zim_skala": {
+  "plik": "ryby/zim_skala.jpg",
+  "wycinek": "ryby/zim_skala.png",
+  "oryginal": "photos/zim_skala.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   203,
+   243,
+   1880,
+   1190
+  ],
+  "autor": "Michael Verdirame",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/40326420"
+ },
+ "nag_dno": {
+  "plik": "ryby/nag_dno.jpg",
+  "wycinek": "ryby/nag_dno.png",
+  "oryginal": "photos/nag_dno.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   0,
+   199,
+   1593,
+   1338
+  ],
+  "autor": "Xavier Rufray",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/198681251"
+ },
+ "zim_dno": {
+  "plik": "ryby/zim_dno.jpg",
+  "wycinek": "ryby/zim_dno.png",
+  "oryginal": "photos/zim_dno.jpg",
+  "w": 2048,
+  "h": 1367,
+  "bbox": [
+   144,
+   0,
+   1890,
+   1228
+  ],
+  "autor": "Bernard Picton",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/5639694"
+ },
+ "tob_zywy": {
+  "plik": "ryby/tob_zywy.jpg",
+  "wycinek": "ryby/tob_zywy.png",
+  "oryginal": "photos/tob_zywy.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   98,
+   423,
+   1694,
+   985
+  ],
+  "autor": "Roy Anderson",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/348540791"
+ },
+ "szp_czarna": {
+  "plik": "ryby/szp_czarna.jpg",
+  "wycinek": "ryby/szp_czarna.png",
+  "oryginal": "photos/szp_czarna.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   1,
+   522,
+   2005,
+   1141
+  ],
+  "autor": "Unorthodox Sketch",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/268216994"
+ },
+ "tob_leba": {
+  "plik": "ryby/tob_leba.jpg",
+  "wycinek": "ryby/tob_leba.png",
+  "oryginal": "photos/tob_leba.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   189,
+   628,
+   1833,
+   1026
+  ],
+  "autor": "Albert Wiaderny",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/257827460"
+ },
+ "szp_jasna": {
+  "plik": "ryby/szp_jasna.jpg",
+  "wycinek": "ryby/szp_jasna.png",
+  "oryginal": "photos/szp_jasna.jpg",
+  "w": 2048,
+  "h": 1131,
+  "bbox": [
+   130,
+   312,
+   1845,
+   732
+  ],
+  "autor": "Ulf Teghammar",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/51071599"
+ },
+ "tob_skala": {
+  "plik": "ryby/tob_skala.jpg",
+  "wycinek": "ryby/tob_skala.png",
+  "oryginal": "photos/tob_skala.jpg",
+  "w": 1001,
+  "h": 521,
+  "bbox": [
+   112,
+   83,
+   933,
+   388
+  ],
+  "autor": "Георгий Виноградов (Georgy Vinogradov)",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/29872023"
+ },
+ "szp_biala": {
+  "plik": "ryby/szp_biala.jpg",
+  "wycinek": "ryby/szp_biala.png",
+  "oryginal": "photos/szp_biala.jpg",
+  "w": 2048,
+  "h": 1451,
+  "bbox": [
+   74,
+   531,
+   2034,
+   939
+  ],
+  "autor": "jelle_wissink",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/409511083"
+ },
+ "tob_brzeg": {
+  "plik": "ryby/tob_brzeg.jpg",
+  "wycinek": "ryby/tob_brzeg.png",
+  "oryginal": "photos/tob_brzeg.jpg",
+  "w": 2048,
+  "h": 1365,
+  "bbox": [
+   487,
+   577,
+   1702,
+   759
+  ],
+  "autor": "Chatel",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/392111246"
+ },
+ "szp_skala": {
+  "plik": "ryby/szp_skala.jpg",
+  "wycinek": "ryby/szp_skala.png",
+  "oryginal": "photos/szp_skala.jpg",
+  "w": 2048,
+  "h": 1064,
+  "bbox": [
+   135,
+   325,
+   2042,
+   712
+  ],
+  "autor": "Gaell Mainguy",
+  "licencja": "CC BY-NC-ND",
+  "zrodlo": "https://www.inaturalist.org/observations/52238165"
+ },
+ "tob_plaza": {
+  "plik": "ryby/tob_plaza.jpg",
+  "wycinek": "ryby/tob_plaza.png",
+  "oryginal": "photos/tob_plaza.jpg",
+  "w": 2048,
+  "h": 1356,
+  "bbox": [
+   433,
+   443,
+   1741,
+   829
+  ],
+  "autor": "Mindaugas",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/71692873"
+ },
+ "nag_piasek": {
+  "plik": "ryby/nag_piasek.jpg",
+  "wycinek": "ryby/nag_piasek.png",
+  "oryginal": "photos/nag_piasek.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   58,
+   205,
+   1995,
+   1380
+  ],
+  "autor": "Unorthodox Sketch",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/412227898"
+ },
+ "tob_woda": {
+  "plik": "ryby/tob_woda.jpg",
+  "wycinek": "ryby/tob_woda.png",
+  "oryginal": "photos/tob_woda.jpg",
+  "w": 1200,
+  "h": 900,
+  "bbox": [
+   100,
+   370,
+   1149,
+   522
+  ],
+  "autor": "Jamie O'Neill",
+  "licencja": "CC BY",
+  "zrodlo": "https://www.inaturalist.org/observations/122152277"
+ },
+ "nag_zywy": {
+  "plik": "ryby/nag_zywy.jpg",
+  "wycinek": "ryby/nag_zywy.png",
+  "oryginal": "photos/nag_zywy.jpg",
+  "w": 1600,
+  "h": 1200,
+  "bbox": [
+   160,
+   154,
+   1562,
+   951
+  ],
+  "autor": "Frédéric ANDRE",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/163787362"
+ },
+ "szp_ton": {
+  "plik": "ryby/szp_ton.jpg",
+  "wycinek": "ryby/szp_ton.png",
+  "oryginal": "photos/szp_ton.jpg",
+  "w": 2048,
+  "h": 1536,
+  "bbox": [
+   940,
+   550,
+   1287,
+   734
+  ],
+  "autor": "Nazarov Lev",
+  "licencja": "CC BY-NC",
+  "zrodlo": "https://www.inaturalist.org/observations/306224554"
+ },
+ "zim_rozowa": {
+  "plik": "ryby/zim_rozowa.jpg",
+  "wycinek": "ryby/zim_rozowa.png",
+  "oryginal": "photos/zim_rozowa.jpg",
+  "w": 2000,
+  "h": 1500,
+  "bbox": [
+   69,
+   292,
+   1588,
+   1058
+  ],
+  "autor": "johsan65",
+  "licencja": "©",
+  "zrodlo": "https://www.inaturalist.org/observations/10066964"
  }
 }

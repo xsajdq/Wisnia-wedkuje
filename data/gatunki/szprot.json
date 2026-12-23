@@ -1,0 +1,260 @@
+{
+ "nr": 14,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Szprot",
+ "lacina": "Sprattus sprattus",
+ "rodzaj": "m",
+ "tagi": [
+  "szprotki",
+  "ryba ławicowa",
+  "kuzyn śledzia"
+ ],
+ "nastepny": "nagład",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Lubisz szprotki z puszki?",
+ "hook": {
+  "tekst": "Ta ryba może stracić wzrok przez jednego pasożyta!",
+  "wyroznienie": "A Ty znasz ją tylko z puszki!",
+  "zrodla": [
+   "lern"
+  ],
+  "napisy_od": "mały",
+  "pokaz_zrodlo": true,
+  "rozmiar": 92
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Ostre łuski na brzuchu jak ząbki piły",
+   "px": [
+    1080,
+    1050
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "łuskach"
+  },
+  {
+   "tekst": "Lekko wystająca żuchwa",
+   "px": [
+    1930,
+    1035
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "żuchwa"
+  },
+  {
+   "tekst": "Niebieskawy lub zielonkawy grzbiet",
+   "px": [
+    1080,
+    714
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "grzbiet"
+  },
+  {
+   "tekst": "Srebrne boki bez ciemnych plamek",
+   "px": [
+    700,
+    830
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "boki"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "8–12",
+   "jednostka": "cm",
+   "opis": "najczęstsza długość (Wikipedia)",
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "40",
+   "jednostka": "tys.",
+   "opis": "do tylu jaj składa samica (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "składa"
+  },
+  {
+   "etykieta": "wylęg",
+   "wartosc": "3–4",
+   "jednostka": "dni",
+   "opis": "po tylu dniach wykluwają się młode (Wikipedia)",
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "młode"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Od Norwegii po Maroko, Bałtyk i Morze Czarne",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Pływa w ławicach w otwartej wodzie",
+    "przy": "ławicach"
+   },
+   {
+    "ikona": "🌙",
+    "tekst": "Nocą podpływa pod powierzchnię",
+    "przy": "nocą"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je plankton, głównie drobne skorupiaki",
+    "przy": "je"
+   }
+  ],
+  "zrodla": [
+   "ices",
+   "wiki_en",
+   "fishbase"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Sardynka przed sądem",
+  "tekst": "Młode szproty w puszkach sprzedawano jako „Skippers Sardines”. Francuscy producenci poszli do sądu i sardynki zniknęły z nazwy.",
+  "zrodla": [
+   "wiki_en"
+  ]
+ },
+ "rekord": "Szprot",
+ "bez_rekordu": {
+  "tytul": "Rekordowe <span>okazy</span>",
+  "masa": {
+   "v": "6",
+   "j": "lat",
+   "k": "wiek",
+   "kto": "najstarszy opisany",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "25",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski szprota nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "sześć",
+  "dlugosc": "dwadzieścia",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "siedem",
+  "dopisek": "Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "szp_biala",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "szp_czarna",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "szp_czarna",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "szp_jasna",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "szp_ton"
+  },
+  "ciekawostka": {
+   "nazwa": "szp_skala",
+   "wycinek": true
+  },
+  "rekord": {
+   "nazwa": "szp_biala",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "szp_czarna",
+   "wycinek": true
+  }
+ },
+ "zrodla": {
+  "lern": "Wikipedia (en): Lernaeenicus sprattae",
+  "wiki_pl": "Wikipedia: Szprot",
+  "wiki_en": "Wikipedia (en): European sprat",
+  "ices": "ICES FishMap: Sprat",
+  "fishbase": "FishBase: Sprattus sprattus",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba może stracić wzrok przez jednego pasożyta! A Ty znasz ją tylko z puszki. To mały skorupiak, który wwierca się prosto w jej oko.",
+  "To szprot, niewielki kuzyn śledzia. To właśnie z niego robi się szprotki.",
+  "Poznasz go po ostrych łuskach na brzuchu, ułożonych jak ząbki piły. Jego żuchwa lekko wystaje. Grzbiet ma niebieskawy albo zielonkawy. A srebrne boki nie mają ciemnych plamek.",
+  "Zwykle mierzy od ośmiu do dwunastu centymetrów. Samica składa do czterdziestu tysięcy jaj. Już po trzech, czterech dniach wykluwają się młode.",
+  "Żyje od Norwegii po Maroko, także w Bałtyku i w Morzu Czarnym. Pływa w ławicach w otwartej wodzie. Nocą podpływa pod powierzchnię. Je plankton, głównie drobne skorupiaki.",
+  "Ciekawostka: w Wielkiej Brytanii młode szproty w puszkach sprzedawano jako sardynki. Francuscy producenci poszli z tym do sądu i sardynki zniknęły z nazwy.",
+  "Najstarszy opisany szprot miał sześć lat. Najdłuższy mierzył dwadzieścia pięć centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych szprot nie ma na morzu ani wymiaru, ani okresu ochronnego. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: nagład."
+ ],
+ "napisy_zamiany": [
+  [
+   "ośmiu do dwunastu centymetrów",
+   "8 do 12 cm"
+  ],
+  [
+   "czterdziestu tysięcy",
+   "40 tys."
+  ],
+  [
+   "trzech, czterech dniach",
+   "3–4 dniach"
+  ],
+  [
+   "sześć lat",
+   "6 lat"
+  ],
+  [
+   "dwadzieścia pięć centymetrów",
+   "25 cm"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

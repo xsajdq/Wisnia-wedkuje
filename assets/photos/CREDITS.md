@@ -347,3 +347,32 @@ Licencja i autor pozostają takie jak dla oryginału (przy CC BY-SA utwór zale�
 - mak_teczowa – ovillegas, CC BY-NC – https://www.inaturalist.org/observations/67461684
 - mak_deska – Jeff Stauffer, © (prawo cytatu) – https://www.inaturalist.org/observations/191902421
 - mak_morze – elli, CC BY-NC – https://www.inaturalist.org/observations/397607057
+
+## Zimnica (Limanda limanda)
+- zim_beton – Michael Verdirame, CC BY-NC – https://www.inaturalist.org/observations/40326421
+- zim_niebieska – Heiko Max Brunken, CC BY-NC – https://www.inaturalist.org/observations/133519098
+- zim_skala – Michael Verdirame, CC BY-NC – https://www.inaturalist.org/observations/40326420
+- zim_dno – Bernard Picton, CC BY – https://www.inaturalist.org/observations/5639694
+- zim_rozowa – johsan65, © (prawo cytatu) – https://www.inaturalist.org/observations/10066964
+
+## Szprot (Sprattus sprattus)
+- szp_biala – jelle_wissink, CC BY-NC – https://www.inaturalist.org/observations/409511083
+- szp_czarna – Unorthodox Sketch, CC BY-NC – https://www.inaturalist.org/observations/268216994
+- szp_jasna – Ulf Teghammar, CC BY-NC – https://www.inaturalist.org/observations/51071599
+- szp_ton – Nazarov Lev, CC BY-NC – https://www.inaturalist.org/observations/306224554
+- szp_skala – Gaell Mainguy, CC BY-NC-ND – https://www.inaturalist.org/observations/52238165
+
+## Nagład (Scophthalmus rhombus)
+- nag_ciemny – jelle_wissink, CC BY-NC – https://www.inaturalist.org/observations/409517798
+- nag_zywy – Frédéric ANDRE, CC BY-NC – https://www.inaturalist.org/observations/163787362
+- nag_rudy – Danijel Kanski, © (prawo cytatu) – https://www.inaturalist.org/observations/145572156
+- nag_dno – Xavier Rufray, CC BY-NC – https://www.inaturalist.org/observations/198681251
+- nag_piasek – Unorthodox Sketch, CC BY-NC – https://www.inaturalist.org/observations/412227898
+
+## Tobiasz (Ammodytes tobianus)
+- tob_plaza – Mindaugas, CC BY-NC – https://www.inaturalist.org/observations/71692873
+- tob_zywy – Roy Anderson, CC BY-NC – https://www.inaturalist.org/observations/348540791
+- tob_leba – Albert Wiaderny, © (prawo cytatu) – https://www.inaturalist.org/observations/257827460
+- tob_woda – Jamie O'Neill, CC BY – https://www.inaturalist.org/observations/122152277
+- tob_brzeg – Chatel, CC BY-NC – https://www.inaturalist.org/observations/392111246
+- tob_skala – Георгий Виноградов (Georgy Vinogradov), CC BY – https://www.inaturalist.org/observations/29872023

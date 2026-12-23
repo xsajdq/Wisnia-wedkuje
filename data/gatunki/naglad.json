@@ -1,0 +1,275 @@
+{
+ "nr": 15,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Nagład",
+ "lacina": "Scophthalmus rhombus",
+ "rodzaj": "m",
+ "tagi": [
+  "ryba płaska",
+  "krewny turbota",
+  "mistrz kamuflażu"
+ ],
+ "nastepny": "tobiasz",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Odróżnisz nagłada od turbota?",
+ "hook": {
+  "tekst": "Ta ryba dojrzewa dopiero przy 37 cm,",
+  "wyroznienie": "a można zabrać ją już przy 30!",
+  "zrodla": [
+   "fishbase",
+   "rozp_morskie"
+  ],
+  "napisy_od": "wypuścisz",
+  "pokaz_zrodlo": true,
+  "rozmiar": 90
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Postrzępiony początek płetwy grzbietowej",
+   "px": [
+    335,
+    600
+   ],
+   "zrodla": [
+    "naturalis"
+   ],
+   "przy": "postrzępionym"
+  },
+  {
+   "tekst": "Gładka skóra bez kostnych guzków",
+   "px": [
+    683,
+    900
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "gładką"
+  },
+  {
+   "tekst": "Ciało smuklejsze niż u turbota",
+   "px": [
+    1186,
+    1260
+   ],
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "smuklejsze"
+  },
+  {
+   "tekst": "Ciemne i jasne plamki",
+   "px": [
+    1250,
+    745
+   ],
+   "zrodla": [
+    "wiki_pl"
+   ],
+   "przy": "plamki"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "30",
+   "jednostka": "cm",
+   "opis": "typowa długość (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "zwykle"
+  },
+  {
+   "etykieta": "dojrzewa",
+   "wartosc": "33–41",
+   "jednostka": "cm",
+   "opis": "przy takiej długości (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "dojrzewa"
+  },
+  {
+   "etykieta": "wiek",
+   "wartosc": "6",
+   "jednostka": "lat",
+   "opis": "najstarszy opisany (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "najstarszy"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Od Norwegii po Maroko, Morze Śródziemne i Czarne",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🧭",
+    "tekst": "Do Bałtyku wpływa okresowo",
+    "przy": "bałtyku"
+   },
+   {
+    "ikona": "🏖️",
+    "tekst": "Piaszczyste dno, 5–50 m",
+    "przy": "trzyma"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je ryby denne i większe skorupiaki",
+    "przy": "je"
+   }
+  ],
+  "zrodla": [
+   "wiki_pl",
+   "fishbase"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Rodzina się miesza",
+  "tekst": "Nagład i turbot to dwa różne gatunki, ale potrafią się krzyżować i mieć wspólne młode.",
+  "zrodla": [
+   "wiki_en"
+  ]
+ },
+ "rekord": "Nagład",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "8",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "75",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski nagłada nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "osiem",
+  "dlugosc": "siedemdziesiąt",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "30 cm",
+  "okres": "brak",
+  "przy_uwaga": "turbotem",
+  "dopisek": "Nie pomyl go z turbotem: ten ma okres ochronny 1 VI–31 VII (na wschód od 15°E). Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Dz.U. 2023 poz. 2816.",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "nag_ciemny",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "nag_zywy",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "nag_ciemny",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "nag_rudy",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "nag_dno"
+  },
+  "ciekawostka": {
+   "nazwa": "nag_rudy",
+   "wycinek": true
+  },
+  "rekord": {
+   "nazwa": "nag_piasek",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "nag_zywy",
+   "wycinek": true
+  }
+ },
+ "zrodla": {
+  "naturalis": "Naturalis: Fishes of the NE Atlantic – Scophthalmus rhombus",
+  "wiki_pl": "Wikipedia: Nagład",
+  "wiki_en": "Wikipedia (en): Brill (fish)",
+  "fishbase": "FishBase: Scophthalmus rhombus",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba dojrzewa dopiero przy trzydziestu siedmiu centymetrach, a można zabrać ją już przy trzydziestu! Wypuścisz ją, żeby zdążyła mieć młode?",
+  "To nagład, bliski krewny turbota. Potrafi zmienić kolor tak, żeby zlać się z dnem.",
+  "Poznasz go po postrzępionym początku płetwy grzbietowej. Skórę ma gładką, a turbot ma na niej kostne guzki. Ciało jest smuklejsze niż u turbota. Do tego ma ciemne i jasne plamki.",
+  "Zwykle mierzy około trzydziestu centymetrów. Dojrzewa dopiero przy trzydziestu trzech do czterdziestu jeden. Najstarszy opisany miał sześć lat.",
+  "Żyje od Norwegii po Maroko, w Morzu Śródziemnym i Czarnym. Do Bałtyku wpływa okresowo. Trzyma się piaszczystego dna, zwykle od pięciu do pięćdziesięciu metrów pod wodą. Je ryby denne i większe skorupiaki.",
+  "Ciekawostka: nagład i turbot to dwa różne gatunki, ale potrafią się krzyżować i mieć wspólne młode.",
+  "Największy opisany nagład ważył osiem kilogramów. Najdłuższy miał siedemdziesiąt pięć centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych wymiar ochronny nagłada na morzu to trzydzieści centymetrów. Okresu ochronnego nie ma. Ale nie pomyl go z turbotem, bo turbota w czerwcu i lipcu trzeba wypuścić. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: tobiasz."
+ ],
+ "napisy_zamiany": [
+  [
+   "trzydziestu siedmiu centymetrach",
+   "37 cm"
+  ],
+  [
+   "już przy trzydziestu",
+   "już przy 30"
+  ],
+  [
+   "około trzydziestu centymetrów",
+   "około 30 cm"
+  ],
+  [
+   "trzydziestu trzech do czterdziestu jeden",
+   "33 do 41 cm"
+  ],
+  [
+   "sześć lat",
+   "6 lat"
+  ],
+  [
+   "pięciu do pięćdziesięciu metrów",
+   "5 do 50 m"
+  ],
+  [
+   "osiem kilogramów",
+   "8 kg"
+  ],
+  [
+   "siedemdziesiąt pięć centymetrów",
+   "75 cm"
+  ],
+  [
+   "trzydzieści centymetrów",
+   "30 cm"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

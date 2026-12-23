@@ -1,0 +1,258 @@
+{
+ "nr": 13,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Zimnica",
+ "lacina": "Limanda limanda",
+ "rodzaj": "z",
+ "tagi": [
+  "ryba płaska",
+  "krewna storni",
+  "ryba denna"
+ ],
+ "nastepny": "szprot",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Odróżnisz zimnicę od storni?",
+ "hook": {
+  "tekst": "Ta ryba może złożyć nawet milion jaj!",
+  "wyroznienie": "Tylu imion nie zapamiętasz!",
+  "zrodla": [
+   "adw"
+  ],
+  "napisy_od": "leży",
+  "pokaz_zrodlo": true,
+  "rozmiar": 90
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Linia boczna robi łuk nad płetwą",
+   "px": [
+    1625,
+    600
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "łuk"
+  },
+  {
+   "tekst": "Płetwa piersiowa bywa pomarańczowa",
+   "px": [
+    1440,
+    830
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "pomarańczowa"
+  },
+  {
+   "tekst": "Łuski o szorstkich brzegach",
+   "px": [
+    900,
+    560
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "łuski"
+  },
+  {
+   "tekst": "Oczy zwykle po prawej stronie",
+   "px": [
+    1890,
+    715
+   ],
+   "zrodla": [
+    "wiki_en"
+   ],
+   "przy": "oczu"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "zwykle",
+   "wartosc": "22–30",
+   "jednostka": "cm",
+   "opis": "w wieku około 5 lat (ADW)",
+   "zrodla": [
+    "adw"
+   ],
+   "przy": "pięciu"
+  },
+  {
+   "etykieta": "wylęg",
+   "wartosc": "12",
+   "jednostka": "dni",
+   "opis": "po tylu dniach wykluwa się ikra (ADW)",
+   "zrodla": [
+    "adw"
+   ],
+   "przy": "ikra"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "1",
+   "jednostka": "mln",
+   "opis": "tyle jaj może złożyć samica długa na 30 cm (ADW)",
+   "zrodla": [
+    "adw"
+   ],
+   "przy": "samica"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Od Zatoki Biskajskiej po Islandię i Morze Białe",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🏖️",
+    "tekst": "Piaszczyste dno, do około 100 m",
+    "przy": "lubi"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je skorupiaki, mięczaki i małe ryby",
+    "przy": "je"
+   },
+   {
+    "ikona": "❄️",
+    "tekst": "Z pierwszym mrozem młode schodzą głębiej",
+    "przy": "mrozem"
+   }
+  ],
+  "zrodla": [
+   "fishbase",
+   "wiki_en",
+   "adw"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Kucharze na ratunek",
+  "tekst": "Dawniej mało kto ją cenił. Potem Jamie Oliver i inni kucharze namawiali do jej jedzenia, żeby odciążyć przełowione gatunki.",
+  "zrodla": [
+   "wiki_en"
+  ]
+ },
+ "rekord": "Zimnica",
+ "bez_rekordu": {
+  "tytul": "Największe <span>okazy</span>",
+  "masa": {
+   "v": "1",
+   "j": "kg",
+   "k": "masa",
+   "kto": "największa opisana masa",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "40",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski zimnicy nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "kilogram",
+  "dlugosc": "czterdzieści",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "25 cm",
+  "okres": "brak",
+  "przy_uwaga": "siedem",
+  "dopisek": "Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "zim_beton",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "zim_niebieska",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "zim_niebieska",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "zim_skala",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "zim_dno"
+  },
+  "ciekawostka": {
+   "nazwa": "zim_rozowa",
+   "wycinek": true
+  },
+  "rekord": {
+   "nazwa": "zim_beton",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "zim_skala",
+   "wycinek": true
+  }
+ },
+ "zrodla": {
+  "adw": "Animal Diversity Web: Limanda limanda",
+  "wiki_en": "Wikipedia (en): Common dab",
+  "fishbase": "FishBase: Limanda limanda",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba może złożyć nawet milion jaj! Tylu imion nie zapamiętasz. Leży płasko na dnie i ma oboje oczu po jednej stronie głowy.",
+  "To zimnica, płaska krewna storni i gładzicy. W Bałtyku żyje głównie w zachodniej części.",
+  "Poznasz ją po linii bocznej, która robi łuk nad płetwą piersiową. Sama płetwa bywa pomarańczowa. Łuski mają szorstkie brzegi. Oboje oczu ma zwykle po prawej stronie.",
+  "W wieku około pięciu lat mierzy od dwudziestu dwóch do trzydziestu centymetrów. Jej ikra unosi się w wodzie i wykluwa po około dwunastu dniach. Duża samica może złożyć nawet milion jaj!",
+  "Żyje od Zatoki Biskajskiej po Islandię i Morze Białe. Lubi piaszczyste dno, do około stu metrów głębokości. Je skorupiaki, mięczaki i małe ryby. Z pierwszym mrozem młode zimnice schodzą na głębszą wodę.",
+  "Ciekawostka: dawniej mało kto ją cenił. Potem Jamie Oliver i inni znani kucharze namawiali do jedzenia zimnicy, żeby odciążyć przełowione gatunki.",
+  "Największa opisana zimnica ważyła kilogram. Najdłuższa miała czterdzieści centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych wymiar ochronny zimnicy na morzu to dwadzieścia pięć centymetrów. Okresu ochronnego nie ma. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: szprot."
+ ],
+ "napisy_zamiany": [
+  [
+   "dwudziestu dwóch do trzydziestu centymetrów",
+   "22 do 30 cm"
+  ],
+  [
+   "dwunastu dniach",
+   "12 dniach"
+  ],
+  [
+   "stu metrów",
+   "100 m"
+  ],
+  [
+   "czterdzieści centymetrów",
+   "40 cm"
+  ],
+  [
+   "dwadzieścia pięć centymetrów",
+   "25 cm"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}

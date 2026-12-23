@@ -1,0 +1,264 @@
+{
+ "nr": 16,
+ "seria": "RYBY BAŁTYKU",
+ "nazwa": "Tobiasz",
+ "lacina": "Ammodytes tobianus",
+ "rodzaj": "m",
+ "tagi": [
+  "ryba w piasku",
+  "ryba ławicowa",
+  "mała ryba"
+ ],
+ "nastepny": "dobijak",
+ "cta_slowo": "serię",
+ "cta_pytanie": "Widziałeś go kiedyś na plaży?",
+ "hook": {
+  "tekst": "Ta ryba przesypia zimę nawet 50 cm pod piaskiem!",
+  "wyroznienie": "Nigdy jej nie zauważyłeś!",
+  "zrodla": [
+   "fishbase",
+   "marlin"
+  ],
+  "napisy_od": "wygląda",
+  "pokaz_zrodlo": true,
+  "rozmiar": 96
+ },
+ "rozpoznanie": [
+  {
+   "tekst": "Spiczasty pysk z wystającą żuchwą",
+   "px": [
+    215,
+    975
+   ],
+   "zrodla": [
+    "marlin"
+   ],
+   "przy": "pysku"
+  },
+  {
+   "tekst": "Jedna długa płetwa na grzbiecie",
+   "px": [
+    1195,
+    716
+   ],
+   "zrodla": [
+    "marlin"
+   ],
+   "przy": "długą"
+  },
+  {
+   "tekst": "Łuski na brzuchu w skośnych rzędach",
+   "px": [
+    900,
+    905
+   ],
+   "zrodla": [
+    "marlin"
+   ],
+   "przy": "łuski"
+  },
+  {
+   "tekst": "Mały, rozwidlony ogon",
+   "px": [
+    1790,
+    655
+   ],
+   "zrodla": [
+    "marlin"
+   ],
+   "przy": "ogon"
+  }
+ ],
+ "rozmiary": [
+  {
+   "etykieta": "dojrzewa",
+   "wartosc": "11–15",
+   "jednostka": "cm",
+   "opis": "przy takiej długości (FishBase)",
+   "zrodla": [
+    "fishbase"
+   ],
+   "przy": "dojrzewa"
+  },
+  {
+   "etykieta": "ikra",
+   "wartosc": "20",
+   "jednostka": "tys.",
+   "opis": "do tylu jaj składa samica (MarLIN)",
+   "zrodla": [
+    "marlin"
+   ],
+   "przy": "składa"
+  },
+  {
+   "etykieta": "zimą",
+   "wartosc": "20–50",
+   "jednostka": "cm",
+   "opis": "tak głęboko siedzi w piasku (MarLIN)",
+   "zrodla": [
+    "marlin"
+   ],
+   "przy": "zimą"
+  }
+ ],
+ "wystepowanie": {
+  "tytul": "Gdzie żyje?",
+  "miejsca": [
+   {
+    "ikona": "🌊",
+    "tekst": "Od Murmańska po Hiszpanię, pospolity w Bałtyku",
+    "przy": "żyje"
+   },
+   {
+    "ikona": "🏖️",
+    "tekst": "Piaszczyste zatoki i plaże",
+    "przy": "lubi"
+   },
+   {
+    "ikona": "🐟",
+    "tekst": "Pływa w ławicach, głową w dół",
+    "przy": "ławicach"
+   },
+   {
+    "ikona": "🦐",
+    "tekst": "Je głównie plankton",
+    "przy": "je"
+   }
+  ],
+  "zrodla": [
+   "fishbase",
+   "helcom",
+   "marlin"
+  ]
+ },
+ "ciekawostka": {
+  "naglowek": "Nurek w piasek",
+  "tekst": "Jego łacińska nazwa pochodzi od greckich słów „piasek” i „nurek”. Gdy coś mu grozi, błyskawicznie wbija się w dno.",
+  "zrodla": [
+   "fishbase",
+   "marlin"
+  ]
+ },
+ "rekord": "Tobiasz",
+ "bez_rekordu": {
+  "tytul": "Rekordowe <span>okazy</span>",
+  "masa": {
+   "v": "7",
+   "j": "lat",
+   "k": "wiek",
+   "kto": "najstarszy opisany",
+   "rok": "FishBase"
+  },
+  "dlugosc": {
+   "v": "20",
+   "j": "cm",
+   "k": "długość",
+   "kto": "największa opisana długość",
+   "rok": "FishBase"
+  },
+  "dopisek": "Dane spoza Polski. Oficjalnego rekordu Polski tobiasza nie znaleźliśmy.",
+  "zrodla": [
+   "fishbase"
+  ]
+ },
+ "rekord_przy": {
+  "masa": "siedem",
+  "dlugosc": "dwadzieścia",
+  "kto": "dane"
+ },
+ "przepisy": {
+  "tytul": "Zanim <span>zabierzesz</span>",
+  "wymiar": "brak",
+  "okres": "brak",
+  "przy_uwaga": "siedem",
+  "dopisek": "Limit: 7 kg na dobę, razem z innymi rybami spoza listy limitów. Rozporządzenie MRiRW z 27.12.2023 (Dz.U. 2023 poz. 2816).",
+  "zrodla": [
+   "rozp_morskie"
+  ]
+ },
+ "zdjecia": {
+  "hook": {
+   "nazwa": "tob_plaza",
+   "wycinek": true
+  },
+  "karta": {
+   "nazwa": "tob_zywy",
+   "wycinek": true
+  },
+  "rozpoznanie": {
+   "nazwa": "tob_leba",
+   "wycinek": true
+  },
+  "rozmiary": {
+   "nazwa": "tob_woda",
+   "wycinek": true
+  },
+  "tlo": {
+   "nazwa": "tob_brzeg"
+  },
+  "ciekawostka": {
+   "nazwa": "tob_skala",
+   "wycinek": true
+  },
+  "rekord": {
+   "nazwa": "tob_plaza",
+   "wycinek": true
+  },
+  "cta": {
+   "nazwa": "tob_zywy",
+   "wycinek": true
+  }
+ },
+ "zrodla": {
+  "marlin": "MarLIN: Lesser sand eel (Ammodytes tobianus)",
+  "helcom": "HELCOM Red List: Ammodytes tobianus",
+  "fishbase": "FishBase: Ammodytes tobianus",
+  "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
+ },
+ "lektor": [
+  "Ta ryba przesypia zimę nawet pół metra pod piaskiem! Nigdy jej nie zauważyłeś. Wygląda jak mały, srebrny węgorz.",
+  "To tobiasz, ryba z piaszczystych brzegów. W Bałtyku jest pospolity.",
+  "Poznasz go po spiczastym pysku z wystającą żuchwą. Na grzbiecie ma jedną, długą płetwę. Łuski na brzuchu układają się w skośne rzędy. A mały ogon jest wyraźnie rozwidlony.",
+  "Dojrzewa, gdy ma od jedenastu do piętnastu centymetrów. Samica składa do dwudziestu tysięcy jaj, które kleją się do ziaren piasku. Zimą siedzi w piasku na głębokości od dwudziestu do pięćdziesięciu centymetrów.",
+  "Żyje od Murmańska po Hiszpanię. Lubi piaszczyste zatoki i plaże. Pływa w ławicach, głową w dół. Je głównie plankton.",
+  "Ciekawostka: jego łacińska nazwa pochodzi od greckich słów piasek i nurek. I pasuje idealnie, bo gdy coś mu grozi, błyskawicznie wbija się w dno.",
+  "Najstarszy opisany tobiasz miał siedem lat. Najdłuższy mierzył dwadzieścia centymetrów. To dane spoza Polski.",
+  "Według przepisów państwowych tobiasz nie ma na morzu ani wymiaru, ani okresu ochronnego. Dobowy limit to siedem kilogramów, razem z innymi rybami. Zawsze sprawdź swoje zezwolenie.",
+  "Zapisz serię i obserwuj Wiśnia Wędkuje. Następny gatunek: dobijak."
+ ],
+ "napisy_zamiany": [
+  [
+   "pół metra",
+   "50 cm"
+  ],
+  [
+   "jedenastu do piętnastu centymetrów",
+   "11 do 15 cm"
+  ],
+  [
+   "dwudziestu tysięcy",
+   "20 tys."
+  ],
+  [
+   "dwudziestu do pięćdziesięciu centymetrów",
+   "20 do 50 cm"
+  ],
+  [
+   "siedem lat",
+   "7 lat"
+  ],
+  [
+   "dwadzieścia centymetrów",
+   "20 cm"
+  ],
+  [
+   "siedem kilogramów",
+   "7 kg"
+  ],
+  [
+   "Wiśnia Wędkuje",
+   "@wisnia_wedkuje"
+  ]
+ ],
+ "audio": "lektor.mp3"
+}
