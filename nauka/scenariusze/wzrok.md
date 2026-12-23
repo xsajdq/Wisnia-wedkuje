@@ -3,13 +3,13 @@
 Tekst lektora i źródła do scen: `data/nauka/wzrok.json`. Film: `atlas3d/wzrok_film.js`.
 
 ## Fakty
-- Jokela-Määttä i in. 2019 (streszczenie): sandacz, szczupak, okoń i płoć z dwóch jezior w południowej Finlandii, przejrzystego (Vesijärvi) i ciemnobrązowego (Tuusulanjärvi).
+- Jokela-Määttä i in. 2019 (streszczenie): sandacz, szczupak, okoń i płoć z dwóch jezior w południowej Finlandii, przejrzystego (Vesijärvi) i brudnego (Tuusulanjärvi).
   - Sandacz: szacowana czułość wzroku najwyższa, „co najmniej dwa razy” większa niż u szczupaka podobnej wielkości. Powód: duże oko (źrenica) i odbijające światło tapetum za siatkówką.
   - Szczupak: zewnętrzne (światłoczułe) części pręcików 1,5–2,8 raza dłuższe niż u pozostałych gatunków → „od półtora do prawie trzech razy”.
-  - Szczupaki z brązowego jeziora: mniejsza liczba przysłony oka, więc większa czułość kosztem ostrości → „jaśniejszy obiektyw”.
+  - Szczupaki z brudnego jeziora: mniejsza liczba przysłony oka, więc większa czułość kosztem ostrości → „jaśniejszy obiektyw”.
 - Tapetum lucidum (Wikipedia): odbija światło z powrotem przez siatkówkę, lekko rozmywa obraz, daje świecenie oczu w świetle latarki.
-- Ranåker i in. 2012 (streszczenie): odległość reakcji szczupaka na płoć maleje z widocznością, a glina i glony działają silniej niż brązowa woda.
-- Ranåker i in. 2014 (pełny tekst; jeziora w Skanii w Szwecji i akwarium 2 m): sandacze w dzień wybierały okonie. Akwarium, widoczność 2 m, dzień: 100% udanych ataków na okonie, 0% na płocie, bo płoć uciekała z odległości większej niż odległość ataku. W nocy w brązowym jeziorze wybierały płocie. Autorzy piszą, że wyjaśnienie nocnej zmiany (gorsze stado, późniejsza ucieczka) jest „bardziej spekulatywne”.
+- Ranåker i in. 2012 (streszczenie): odległość reakcji szczupaka na płoć maleje z widocznością, a glina i glony działają silniej niż brudna woda.
+- Ranåker i in. 2014 (pełny tekst; jeziora w Skanii w Szwecji i akwarium 2 m): sandacze w dzień wybierały okonie. Akwarium, widoczność 2 m, dzień: 100% udanych ataków na okonie, 0% na płocie, bo płoć uciekała z odległości większej niż odległość ataku. W nocy w brudnym jeziorze wybierały płocie. Autorzy piszą, że wyjaśnienie nocnej zmiany (gorsze stado, późniejsza ucieczka) jest „bardziej spekulatywne”.
 
 ## Wnioski i uproszczenia
 - „Dwa razy czulszy wzrok” to szacunek z budowy oka, nie test zachowania. Zapis pod kaflem: „szacunek”.
@@ -24,3 +24,5 @@ Tekst lektora i źródła do scen: `data/nauka/wzrok.json`. Film: `atlas3d/wzrok
 
 ## Hook
 Wersje angielskie: 66 (wybrana: „Stop packing up at dusk…”), 36, 20.
+
+- Nazwy wody (decyzja użytkownika): „brudna” = w badaniach ciemna od substancji humusowych (ang. brown), „zamulona” = z gliną i glonami (ang. turbid).

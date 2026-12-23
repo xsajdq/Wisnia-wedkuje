@@ -1,0 +1,119 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 20,
+ "tytul": "Ryby nie śpią i pamiętają trzy sekundy? Dwa mity",
+ "zrodla": {
+  "ct1984": "Campbell i Tobler 1984, Neuroscience & Biobehavioral Reviews (przegląd)",
+  "norman2024": "Norman i in. 2024, Journal of Experimental Biology (przegląd)",
+  "wiki": "Wikipedia: Sleep in fish",
+  "czapla2023": "Czapla i in. 2023, Fisheries Research",
+  "triki2019": "Triki i Bshary 2019, Ethology",
+  "sowersby2025": "Sowersby i in. 2025, Journal of Sleep Research"
+ },
+ "linki": {
+  "ct1984": "https://doi.org/10.1016/0149-7634(84)90054-X",
+  "norman2024": "https://doi.org/10.1242/jeb.247138",
+  "wiki": "https://en.wikipedia.org/wiki/Sleep_in_fish",
+  "czapla2023": "https://doi.org/10.1016/j.fishres.2022.106573",
+  "triki2019": "https://doi.org/10.1111/eth.12978",
+  "sowersby2025": "https://doi.org/10.1111/jsr.70005"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie czekaj na tę rybę w nocy. Ona wtedy odpoczywa, nawet dziesięć godzin.",
+   "zrodla": [
+    "ct1984"
+   ],
+   "nazwa": "Hook: nie czekaj na nią w nocy"
+  },
+  {
+   "typ": "okon",
+   "lektor": "To okoń. Dziesięć okoni obserwowano w akwarium o różnych porach roku. Cały odpoczynek wypadał im w nocy, od pięciu do dziesięciu godzin.",
+   "zrodla": [
+    "ct1984"
+   ],
+   "nazwa": "Okoń śpi w nocy"
+  },
+  {
+   "typ": "powieki",
+   "lektor": "Tylko skąd wiadomo, że ryba śpi, skoro nie ma powiek? Oczy ma przecież cały czas otwarte.",
+   "zrodla": [
+    "wiki"
+   ],
+   "nazwa": "Sen z otwartymi oczami"
+  },
+  {
+   "typ": "cechy",
+   "lektor": "Patrzy się na zachowanie. Ryba nieruchomieje o swojej porze, w swoim miejscu, i słabiej reaguje na otoczenie. A po obudzeniu od razu jest sobą.",
+   "zrodla": [
+    "norman2024",
+    "ct1984"
+   ],
+   "nazwa": "Po czym poznać sen ryby"
+  },
+  {
+   "typ": "lin",
+   "lektor": "A lin robi odwrotnie. Dwadzieścia pięć linów odpoczywało przez osiemdziesiąt procent dnia, a w nocy przez czterdzieści. I to drzemkami po dziesięć, dwadzieścia minut.",
+   "zrodla": [
+    "ct1984"
+   ],
+   "nazwa": "Lin śpi w dzień"
+  },
+  {
+   "typ": "porownanie",
+   "lektor": "Za to wzdręga odpoczywała tylko od godziny do trzech na dobę. Często nawet nie stawała, tylko zwalniała.",
+   "zrodla": [
+    "ct1984"
+   ],
+   "nazwa": "Okoń, lin i wzdręga"
+  },
+  {
+   "typ": "bezprzerwy",
+   "lektor": "Są też ryby, które płyną bez przerwy, jak tuńczyk czy makrela. U nich snu nie widać wcale.",
+   "zrodla": [
+    "norman2024",
+    "wiki"
+   ],
+   "nazwa": "Ryby, które nie stają"
+  },
+  {
+   "typ": "sekundy",
+   "lektor": "No dobrze, a słynne trzy sekundy pamięci? To bajka. Karp po siedmiu miesiącach wciąż ostrożniej podchodził do haczyka.",
+   "zrodla": [
+    "czapla2023"
+   ],
+   "nazwa": "Trzy sekundy pamięci"
+  },
+  {
+   "typ": "rekord",
+   "lektor": "A mała ryba z rafy pamiętała jeszcze dłużej. Jedenaście miesięcy po złapaniu w siatkę połowa z nich chowała się na sam widok siatki.",
+   "zrodla": [
+    "triki2019"
+   ],
+   "nazwa": "Jedenaście miesięcy"
+  },
+  {
+   "typ": "sen",
+   "lektor": "I jedno łączy się z drugim. Rybom tego samego gatunku świecono w nocy, żeby nie spały. Pierwszego dnia nauki myliły się jedenaście razy, a wyspane około trzech.",
+   "zrodla": [
+    "sowersby2025"
+   ],
+   "nazwa": "Sen pomaga się uczyć"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? Okonia szukam w dzień, a lina od wieczora do rana, jeśli regulamin pozwala łowić w nocy. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "ct1984"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A ile ryb przeżywa, gdy je wypuszczasz? Policzę to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
