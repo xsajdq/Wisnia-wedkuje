@@ -1,0 +1,120 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 31,
+ "tytul": "Czy księżyc wpływa na brania?",
+ "zrodla": {
+  "vinson2014": "Vinson i Angradi 2014, PLoS ONE „Muskie Lunacy: Does the Lunar Cycle Influence Angler Catch of Muskellunge?” (pełny tekst)",
+  "kuparinen2010": "Kuparinen, Klefoth i Arlinghaus 2010, Fisheries Research „Abiotic and fishing-related correlates of angling catch rates in pike” (wyniki wg omówień w Vinson i Angradi 2014 oraz Arlinghaus i in. 2017)",
+  "arlinghaus2017": "Arlinghaus i in. 2017, Fisheries Research 186 „Determinants of angling catch of northern pike” (pełny tekst)",
+  "solunar2023": "„Popular solunar tables fail to predict fishing success in North American recreational freshwater trout fisheries”, SN Applied Sciences 2023 (streszczenie)"
+ },
+ "linki": {
+  "vinson2014": "https://doi.org/10.1371/journal.pone.0098046",
+  "kuparinen2010": "https://doi.org/10.1016/j.fishres.2010.03.011",
+  "arlinghaus2017": "https://doi.org/10.1016/j.fishres.2016.09.009",
+  "solunar2023": "https://doi.org/10.1007/s42452-023-05379-8"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Przestań planować ryby według księżyca. Na trzystu czterdziestu dwóch tysiącach ryb dał pięć procent więcej.",
+   "zrodla": [
+    "vinson2014"
+   ],
+   "nazwa": "Hook: 342 tysiące ryb"
+  },
+  {
+   "typ": "kuzyn",
+   "lektor": "Bo ktoś to naprawdę policzył. Chodziło o amerykańskiego kuzyna szczupaka. Badacze sprawdzili, w jakiej fazie księżyca wędkarze łowili go najczęściej.",
+   "zrodla": [
+    "vinson2014"
+   ],
+   "nazwa": "Kuzyn szczupaka"
+  },
+  {
+   "typ": "fazy",
+   "lektor": "I wygrały dwie: pełnia i nów. Tylko zobacz, jak mała jest różnica między najlepszym a najgorszym dniem.",
+   "zrodla": [
+    "vinson2014"
+   ],
+   "nazwa": "Pełnia i nów"
+  },
+  {
+   "typ": "piec",
+   "lektor": "Za dnia wyglądało to tak. Kto łowił tylko w najlepszy dzień, zamiast stu ryb miał średnio sto pięć.",
+   "zrodla": [
+    "vinson2014"
+   ],
+   "nazwa": "105 zamiast 100"
+  },
+  {
+   "typ": "noc",
+   "lektor": "W nocy różnica była większa. Przy pełni ryb było o dwadzieścia osiem procent więcej niż w przypadkową noc.",
+   "zrodla": [
+    "vinson2014"
+   ],
+   "nazwa": "W nocy +28%"
+  },
+  {
+   "typ": "ludzie",
+   "lektor": "Ale uwaga. Na jednym z jezior wędkarze sami częściej wypływali przy pełni i nowiu. Więc nie wiadomo, ile w tym ryb, a ile ludzi.",
+   "zrodla": [
+    "vinson2014"
+   ],
+   "nazwa": "Ryby czy ludzie?"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "No dobrze, a nasz szczupak? W niemieckim jeziorze też brał lepiej przy pełni i nowiu. Ale mocniej liczyły się pora dnia, temperatura wody i presja wędkarzy.",
+   "zrodla": [
+    "kuparinen2010",
+    "vinson2014"
+   ],
+   "nazwa": "Nasz szczupak"
+  },
+  {
+   "typ": "presja",
+   "lektor": "Bo im dłużej się go łowi, tym gorzej bierze. Pod Berlinem łowiono szczupaki przez tydzień i z czasem szło coraz słabiej.",
+   "zrodla": [
+    "arlinghaus2017"
+   ],
+   "nazwa": "Tydzień łowienia"
+  },
+  {
+   "typ": "kalendarze",
+   "lektor": "A gotowe kalendarze brań? Sprawdzono je na pstrągach. Żaden nie przewidział dobrych połowów. Lepszą wskazówką była zwykła temperatura powietrza.",
+   "zrodla": [
+    "solunar2023"
+   ],
+   "nazwa": "Kalendarze brań"
+  },
+  {
+   "typ": "czemu",
+   "lektor": "Skąd więc wpływ księżyca? Tego nie wie nikt. Może chodzi o światło, bo w jasną noc łatwiej wypatrzyć ofiarę.",
+   "zrodla": [
+    "vinson2014"
+   ],
+   "nazwa": "Może światło"
+  },
+  {
+   "typ": "brak",
+   "lektor": "Dla karpia, leszcza i suma takich badań nie znalazłem. Jeśli masz dziennik połowów, możesz sprawdzić to u siebie.",
+   "zrodla": [],
+   "nazwa": "Czego nie znalazłem"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Ja najpierw wybieram świt albo zmierzch, płytką wodę i miejsce, w którym dawno nikt nie łowił. Księżyc zostawiam na koniec. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "arlinghaus2017"
+   ],
+   "nazwa": "Co wybieram najpierw"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A wiesz, czym gryzie karp? Bo w pysku nie ma ani jednego zęba. Pokażę ci to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: zęby karpia"
+  }
+ ]
+}
