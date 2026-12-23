@@ -1,0 +1,119 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 14,
+ "tytul": "Jedna noc bez tlenu",
+ "zrodla": {
+  "epa": "U.S. EPA, CADDIS: Dissolved Oxygen",
+  "wiki_kill": "Fish kill (Wikipedia)",
+  "wiki_hyp": "Hypoxia (environmental) (Wikipedia)",
+  "przyducha": "Przyducha (Wikipedia; rozpuszczalność tlenu 15 °C 10,3 mg/l, 30 °C 7,8 mg/l)",
+  "kragh2020": "Kragh i in. 2020, Science of the Total Environment „From drought to flood…” (streszczenie; jezioro Fil: Stage Sø i in. 2022, 10.1016/j.ecoleng.2021.106516)",
+  "he2015": "He, Cao i Fu 2015, Comparative Biochemistry and Physiology A (karaś a odporność na brak tlenu; streszczenie)"
+ },
+ "linki": {
+  "epa": "https://www.epa.gov/caddis/dissolved-oxygen",
+  "wiki_kill": "https://en.wikipedia.org/wiki/Fish_kill",
+  "wiki_hyp": "https://en.wikipedia.org/wiki/Hypoxia_(environmental)",
+  "przyducha": "https://pl.wikipedia.org/wiki/Przyducha",
+  "kragh2020": "https://doi.org/10.1016/j.scitotenv.2020.140072",
+  "he2015": "https://doi.org/10.1016/j.cbpa.2014.05.004"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie zarzucaj wędki, kiedy ryby o świcie łykają powietrze. One mogą się dusić.",
+   "zrodla": [
+    "epa"
+   ],
+   "nazwa": "Hook: łykają powietrze"
+  },
+  {
+   "typ": "dzien",
+   "lektor": "Skąd ten brak tlenu? Zacznijmy od dnia. W słońcu rośliny i glony robią tlen. W żyznej wodzie bywa go wtedy nawet więcej, niż powinno się zmieścić.",
+   "zrodla": [
+    "wiki_kill"
+   ],
+   "nazwa": "W dzień tlenu przybywa"
+  },
+  {
+   "typ": "noc",
+   "lektor": "Ale słońce zachodzi i produkcja staje. A oddychają dalej wszyscy. Ryby, bakterie, i same glony.",
+   "zrodla": [
+    "wiki_hyp",
+    "epa"
+   ],
+   "nazwa": "Nocą wszyscy oddychają"
+  },
+  {
+   "typ": "swit",
+   "lektor": "Dlatego przez całą noc tlenu ubywa. A najmniej jest go tuż przed świtem. Potem wschodzi słońce i wszystko rusza od nowa.",
+   "zrodla": [
+    "epa"
+   ],
+   "nazwa": "Najgorzej przed świtem"
+  },
+  {
+   "typ": "upal",
+   "lektor": "Upał dokłada swoje, bo ciepła woda mieści mniej tlenu. Przy piętnastu stopniach ponad dziesięć miligramów w litrze. Przy trzydziestu już niecałe osiem.",
+   "zrodla": [
+    "przyducha"
+   ],
+   "nazwa": "Ciepła woda mieści mniej"
+  },
+  {
+   "typ": "zakwit",
+   "lektor": "Najgroźniej robi się po zakwicie. Kilka dni słońca i glonów robi się mnóstwo. Potem przychodzą chmury, glony obumierają, a bakterie, które je rozkładają, zużywają resztę tlenu.",
+   "zrodla": [
+    "epa",
+    "wiki_kill"
+   ],
+   "nazwa": "Kiedy glony umierają"
+  },
+  {
+   "typ": "ulewa",
+   "lektor": "Czasem wystarczy też ulewa. W Danii po długiej suszy lunęło i do jeziora Fil spłynęło mnóstwo materii organicznej. Przez cztery noce nie było w nim tlenu wcale. Ryby padły masowo.",
+   "zrodla": [
+    "kragh2020"
+   ],
+   "nazwa": "Ulewa po suszy"
+  },
+  {
+   "typ": "objawy",
+   "lektor": "Po czym to poznasz? Ryby stoją płytko i łykają powietrze przy samej tafli. I co ciekawe, duże zwykle giną pierwsze, a małe mogą jeszcze żyć.",
+   "zrodla": [
+    "epa"
+   ],
+   "nazwa": "Po czym to poznać"
+  },
+  {
+   "typ": "karas",
+   "lektor": "No, chyba że to karaś. On znosi brak tlenu wyjątkowo dobrze, ale o nim był już osobny odcinek.",
+   "zrodla": [
+    "he2015"
+   ],
+   "nazwa": "Karaś wytrzyma"
+  },
+  {
+   "typ": "potem",
+   "lektor": "A co dzieje się potem? W tym duńskim jeziorze po roku znów było pełno płoci i leszczy, bo przypłynęły z sąsiedniej części. Ale dużych okoni i szczupaków wciąż brakowało.",
+   "zrodla": [
+    "kragh2020"
+   ],
+   "nazwa": "Rok później"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? Widzę duszące się ryby, to nie łowię, tylko dzwonię do gospodarza wody. W upały nie trzymam ryb w siatce. I skracam hol, a rybę od razu wypuszczam.",
+   "zrodla": [
+    "epa"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A wiosną ta sama temperatura decyduje o czymś innym. Kto pierwszy zacznie gody? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
