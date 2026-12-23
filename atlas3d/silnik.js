@@ -1229,7 +1229,7 @@ window.klatka = tr => { const tk = REAL ? tr : naProjekt(tr), t = REAL ? tr + GO
   // HTML: wejścia „pop”, liczniki, etykiety przypięte do świata; T0 = opóźnienie na przejście
   const tt = tk - T0, wd = x => REAL ? tk - chwila(T0 + x) : tt - x;   // w trybie rzeczywistym: pop 0,35 s w czasie rzeczywistym, start na słowo
   for (const el of ui.querySelectorAll('[data-od]')) {
-    const p = Math.max(0, Math.min(1, wd(Number(el.dataset.od)) / .35)) * (el.dataset.do ? 1 - sm(wd(Number(el.dataset.do)) / .25) : 1);
+    const p = Math.max(0, Math.min(1, wd(Number(el.dataset.od)) / .35)) * (el.dataset.do ? 1 - sm((wd(Number(el.dataset.do)) + .16) / .22) : 1);
     el.style.opacity = String(Math.min(1, p * 3));
     const sk = p <= 0 ? .6 : backOut(p);
     if (el.classList.contains('etk')) {

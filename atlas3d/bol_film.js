@@ -66,7 +66,7 @@ function JEZIORO(n) {
   if (n === 8) { L(G('mietus', .2), -.02, .5, .12, { wejdzie: g0 - 1 }); }
   if (n === 9) { L(G('leszcz', .18), -.02, .74, .1, { wejdzie: g0 - 1 }); }
   if (n === 10) { L(G('ploc', .16), -.1, .54, .14, { wejdzie: g0 - 1 }); L(G('wzdrega', .15), .2, .68, -.2, { wejdzie: g0 - .4, f: 2 }); }
-  if (n === 11) { L(G('lin', .16), -.02, .74, .1, { wejdzie: g0 - 1 }); }
+  if (n === 11) { L(G('lin', .16), -.02, .68, .1, { wejdzie: g0 - 1 }); }
   if (n === 12) { L(G('karp', .2), -.12, .5, .12, { wejdzie: g0 - 1 }); L(OK(.13), .26, .74, -.25, { wejdzie: g0 - .4, f: 2 }); }
   if (n === 14) { L(SZ(.15), -.02, .46, .12, { wejdzie: g0 - 1 }); L(G('karas', .13), .24, .76, -.4, { wejdzie: g0 - .4, f: 2 }); }
 }

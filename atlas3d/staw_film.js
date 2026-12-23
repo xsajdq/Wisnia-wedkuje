@@ -73,9 +73,9 @@ function STAWEK(n) {
   const L = (r, dx, y, dz, o = {}) => STOI(r, x + dx, b + y, z + dz, o), G = (g, w) => ryba3d(g, w);
   if (n === 5) { const a = L(G('srebrzysty', .19), -.06, .58, .05, { wejdzie: T(5, .2) - 2.0 }), c = L(G('wzdrega', .15), .1, .34, .12, { wejdzie: T(5, 1.0) - 2.0, f: 2 }), d = L(G('czebaczek', .08), -.1, .14, .3, { wejdzie: T(5, 1.6) - 2.0, f: 4 });
     podpis(a, 'karaś srebrzysty', 190, 95, .4, 6.6, -.1, .12); podpis(c, 'wzdręga', 190, -60, 1.1, 6.6, -.05, .08); podpis(d, 'czebaczek', 220, 40, 1.7, 6.6, 0, .02); }
-  if (n === 7) { for (let i = 0; i < 3; i++) L(G('karp', .034), -.2 + .2 * i, .42 + .09 * (i % 2), .3, { wejdzie: T(7, 3.4) - 2.2 + .25 * i, f: 1.7 * i }); L(G('wzdrega', .12), .1, .62, -.4, { wejdzie: g0 - 1, odplywa: T(7, 2.4) }); }
-  if (n === 9) { L(G('leszcz', .19), .04, .56, -.05, { wejdzie: g0 - 1 }); }
-  if (n === 10) { L(G('karp', .17), .02, .56, .0, { wejdzie: g0 - 1, odplywa: T(10, 4.9) }); L(G('srebrzysty', .14), .1, .54, .05, { wejdzie: T(10, 5.3), f: 2 }); }
+  if (n === 7) { for (let i = 0; i < 3; i++) L(G('karp', .034), -.2 + .2 * i, .42 + .09 * (i % 2), .3, { wejdzie: T(7, 3.4) - 2.2 + .25 * i, f: 1.7 * i }); L(G('wzdrega', .12), .1, .5, -.4, { wejdzie: g0 - 1, odplywa: T(7, 2.4) }); }
+  if (n === 9) { L(G('leszcz', .19), .04, .47, -.05, { wejdzie: g0 - 1 }); }
+  if (n === 10) { L(G('karp', .17), .02, .48, .0, { wejdzie: g0 - 1, odplywa: T(10, 4.9) }); L(G('srebrzysty', .14), .1, .48, .05, { wejdzie: T(10, 5.3), f: 2 }); }
   if (n === 11) { L(G('karp', .19), .0, .56, .05, { wejdzie: g0 - 1, odplywa: T(11, 4.4) }); L(G('klen', .14), .06, .56, .05, { wejdzie: T(11, 4.9), f: 2 }); }
   if (n === 13) { zatopioneDrzewo(x + 2.2, z - 2.6, Math.PI * .96, 5); L(OK(.16), .02, .46, .3, { wejdzie: g0 - 1 }); L(OK(.12), .24, .3, .1, { wejdzie: g0 - .6, f: 2 }); L(G('ploc', .1), -.12, .2, .3, { wejdzie: g0 - .3, f: 4 }); L(G('ploc', .09), .12, .12, .2, { wejdzie: g0 - .1, f: 5 }); }
 }
@@ -83,7 +83,7 @@ function STAWEK(n) {
 // lot nad lasem i jeziorem: kamera leci obok kaczki
 function LOT8() { nowaScena({ ...LATO, seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); ujecie(S0[7]); const g0 = S0[7], g1 = S0[8], v = 1.5, x = g => -14 - v * (g - g0), y = 4.6, z = 1, P = g => [x(g) + .02 * Math.sin(g), y + .05 * Math.sin(1.1 * g), z];
   KL = []; for (let i = 0; i <= 24; i++) { const g = g0 + (g1 - g0) * i / 24, a = lerp(-.5, .5, i / 24); KL.push([g, [x(g) + a, y + .62, z + 2.6], [x(g), y - .12, z]]); } kamera(8); ustawObszar(-20, 1);
-  const L = (o, dx, dy, dz, f) => KACZKA(g => { const p = P(g); return { x: p[0] - XT + dx, y: p[1] + dy, z: p[2] - ZT + dz, lot: 1, f }; }, { ...o, f }); L({ kaczor: false }, 0, 0, 0, 0); L({ kaczor: true }, 1.12, -.1, -2.0, .4); }
+  const L = (o, dx, dy, dz, f) => KACZKA(g => { const p = P(g); return { x: p[0] - XT + dx, y: p[1] + dy, z: p[2] - ZT + dz, lot: 1, f }; }, { ...o, f }); L({ kaczor: false }, 0, 0, 0, 0); L({ kaczor: true }, .8, -.02, -2.2, .4); }
 
 // ---------- tablice ----------
 const RAMKA = (pan, h = 420) => `<svg viewBox="0 0 810 ${h}" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">${pan}</svg>`;
@@ -99,7 +99,7 @@ const STAWY = od => { let o = ''; for (let i = 0; i < 123; i++) { const x = 46 +
 const T3 = () => RAMKA(`${TLK(440)}${STAWY(null)}${Txt(405, 424, '123 nowe stawy bez ryb', '#241726', 38, 'middle')}`, 440);
 const T4 = () => RAMKA(`${TLK(500)}${STAWY(1.2)}<g data-od="1.3">${Txt(405, 424, 'ryby w 72 ze 123', '#241726', 40, 'middle')}</g><g data-od="5.8">${Txt(405, 476, 'po roku: 4 stawy na 10', '#c2410c', 38, 'middle')}</g>`, 500);
 // 8000 podanych jaj, 12 żywych zarodków, 3 wyklute (Lovas-Kiss 2020)
-const T7 = () => { const W = (y, od, a, b, k) => `<g data-od="${od}">${Txt(300, y, a, k, 84, 'end')}${Txt(336, y - 8, b, '#241726', 42)}</g>`; return RAMKA(`${TLK(360)}${W(100, 2.2, '8000', 'ziaren ikry (ok.)', '#8a6d2f')}<path d="M40 128H770M40 238H770" stroke="#e4d6b4" stroke-width="4"/>${W(212, 1.0, '12', 'żywych zarodków', '#c2410c')}${W(324, 3.8, '3', 'wyklute ryby', '#2f8f46')}`, 360); };
+const T7 = () => { const W = (y, od, a, b, k) => `<g data-od="${od}">${Txt(300, y, a, k, 84, 'end')}${Txt(336, y - 8, b, '#241726', 42)}</g>`; return RAMKA(`${TLK(360)}${W(100, 1.0, '12', 'żywych zarodków', '#c2410c')}<path d="M40 128H770M40 238H770" stroke="#e4d6b4" stroke-width="4"/>${W(212, 2.2, '8000', 'ziaren ikry (ok.)', '#8a6d2f')}${W(324, 3.8, '3', 'wyklute ryby', '#2f8f46')}`, 360); };
 // 9 gatunków, u 5 przeżyły zarodki (Lovas-Kiss 2024)
 const T9 = () => RAMKA(`${TLK(250)}${[...Array(9)].map((_, i) => { const x = 58 + 87 * i; return `<g data-od="${(.9 + .05 * i).toFixed(2)}"><circle cx="${x}" cy="80" r="37" fill="#fff" stroke="#241726" stroke-width="5"/>${RYBC(x - 2, 80, '#d8d2c0', 1.5)}</g>${i < 5 ? `<g data-od="${(3.8 + .1 * i).toFixed(2)}"><circle cx="${x}" cy="80" r="37" fill="#d9f2dc" stroke="#241726" stroke-width="5"/>${RYBC(x - 2, 80, '#6cc466', 1.5)}</g>` : ''}`; }).join('')}<g data-od="3.9">${Txt(405, 200, 'żywe zarodki u 5 z 9 gatunków', '#241726', 42, 'middle')}</g>`, 250);
 // schemat: im dalej od domów, tym rzadziej ryby w stawie
@@ -112,12 +112,12 @@ const SC = {
   1: () => { const { g0 } = TAFLA(1); IKRA(-.3, .06, { od: g0 + 1.3, tempo: 13 }); KACZKA(g => ({ x: .17 - .05 * sm((g - g0) / 1.2) - .1 * sm((g - g0 - 2) / 4.5), zer: ZERUJE(g, g0 + .55, g0 + 6.8) }), { kaczor: false }); STOI(ryba3d('srebrzysty', .13), XT + .32, -.62, ZT + .1, { wejdzie: g0 + .8 }); return `<div data-od=".05" data-do="1.6">${H('Tę ikrę zjadła', 'kaczka', .05)}</div><div data-od="1.7" data-do="4.0">${H('3 ryby', 'i tak się wykluły', 1.7)}</div><div data-od="4.1">${H('Tak trafiają', 'do nowego stawu?', 4.1)}</div>${zr('Lovas-Kiss i in. 2020')}`; },
   2: () => { TAFLA(2, { swiat: KWIECIEN, cy: -.16 }); IKRA(-.36, -.1, { ile: 0, gora: -.16, ziarno: 8 }); STOI(ryba3d('wzdrega', .1), XT + .02, -.52, ZT, { wejdzie: S0[1] - 1.5 }); STOI(ryba3d('srebrzysty', .1), XT + .3, -.68, ZT + .1, { wejdzie: S0[1] - 1.2, f: 3 }); SKOK(ryba3d('wzdrega', .13), .16, .1, T(2, 1.0)); SKOK(ryba3d('srebrzysty', .13), .3, -.15, T(2, 3.9), { h: .26 }); return `${H('Nikt nie wpuszczał', 'tu ryb', .1)}`; },
   3: () => { const { g0 } = TAFLA(3); KACZKA(g => ({ x: .36 - .13 * (g - g0), v: .5 }), { kaczor: true }); return `${H('123 nowe stawy', 'bez ryb', .7)}${tab('Czechy, Morawy Południowe', 900, 1.0, T3())}${zr('Janáč i in. 2025')}`; },
-  4: () => { const { g0 } = TAFLA(4); KACZKA(g => ({ x: .3 - .05 * (g - g0), zer: ZERUJE(g, T(4, 4.3), T(4, 7)), v: .3 }), { kaczor: false, f: 1 }); return `${H('Ryby były', 'w 72 stawach', .1)}${tab('Kto już tu pływa?', 860, .2, T4())}${zr('Janáč i in. 2025')}`; },
+  4: () => { const { g0 } = TAFLA(4); KACZKA(g => ({ x: .3 - .05 * (g - g0), v: .3 }), { kaczor: false, f: 1 }); return `${H('Ryby były', 'w 72 stawach', .1)}${tab('Kto już tu pływa?', 860, .2, T4())}${zr('Janáč i in. 2025')}`; },
   5: () => { STAWEK(5); return `${H('Ikra trafia', 'na rośliny', 2.6)}<div data-od=".1" data-do="2.5">${H('Najczęściej', 'w nowych stawach', .1)}</div>${zr('Janáč i in. 2025')}`; },
   6: () => { const { g0 } = TAFLA(6); IKRA(-.34, .06, { od: T(6, 1.6), tempo: 8, ziarno: 11 }); KACZKA(g => ({ x: .13 - .1 * sm((g - T(6, 1.8)) / 6), zer: ZERUJE(g, T(6, .8), T(6, 7.6)) }), { kaczor: true }); void g0; return `${H('Kaczka je', 'ikrę z roślin', .2)}${K2(['ok', 2.6, 'W badaniu', '8 kaczek'], ['sred', 6.5, 'Za każdym razem', 'ok. 500 jaj'])}${zr('Lovas-Kiss i in. 2020')}`; },
   7: () => { STAWEK(7); return `${H('Przeżyło mało', 'ale przeżyło', .1)}${tab('Ikra po przejściu przez kaczki', 880, .1, T7())}${zr('Lovas-Kiss i in. 2020')}`; },
   8: () => { LOT8(); return `${H('Godzina lotu', 'do 60 kilometrów', 2.9)}${K2(['sred', 4.7, 'Nawet', 'do 60 km'], ['ok', 5.9, 'Zwykle', 'do 10 km'])}${zr('Lovas-Kiss i in. 2020')}`; },
-  9: () => { STAWEK(9); return `${H('5 z 9', 'gatunków', .7)}${tab('Czyja ikra przeszła przez kaczkę?', 930, .3, T9())}${zr('Lovas-Kiss i in. 2024')}`; },
+  9: () => { STAWEK(9); return `${H('5 z 9', 'gatunków', .7)}${tab('Czyja ikra to przetrwała?', 930, .3, T9())}${zr('Lovas-Kiss i in. 2024')}`; },
   10: () => { STAWEK(10); return `<div data-od=".1" data-do="5.6">${H('Czy to kaczki?', 'Raczej nie', .1)}</div><div data-od="5.7">${H('Bliżej domów', 'częściej ryby', 5.7)}</div>${tab('Kto zarybił te stawy?', 900, 5.7, T10())}${zr('Janáč i in. 2025')}`; },
   11: () => { STAWEK(11); return `${H('Głównie', 'ludzie', 1.0)}<div class="lista" style="top:1010px">${R('dlon', 'Człowiek', 'karp, żywce po wędkowaniu', 2.6)}${R('kropla_wody', 'Powódź', 'może przynieść ryby z rzeki', 4.7)}</div>${zr('Janáč i in. 2025')}`; },
   12: () => { POMOST(12); return `<div class="lista" style="top:984px">${R('nie', 'Ryby z innej wody', 'nie przenoszę', .4)}${R('oko', 'Gatunki inwazyjne', 'woda mniej przejrzysta', 3.8)}${R('ok', 'Zezwolenie', 'zawsze sprawdź swoje', 6.5)}</div>`; },
