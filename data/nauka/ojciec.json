@@ -1,0 +1,125 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 17,
+ "tytul": "Ojciec na warcie",
+ "zrodla": {
+  "polishchuk2023": "Polishchuk i Simón 2023, Agrology (przegląd: rozród sandacza)",
+  "malinovskyi2024": "Malinovskyi i in. 2024 (wybór partnera u sandacza; streszczenie)",
+  "wiki": "Wikipedia: Zander (DE, FR, EN)",
+  "lipno2025": "Biology Centre CAS 2025 (zbiornik Lipno)",
+  "sutter2012": "Sutter i in. 2012, PNAS (bass; streszczenie)",
+  "arl2013": "Arlinghaus 2013, raport IGB („Fürsorgliche Fischväter”)",
+  "steinhart2004": "Steinhart 2004 (bass i babka bycza, jezioro Erie; streszczenie)",
+  "hanson2007": "Hanson i in. 2007 (bass po wypuszczeniu; streszczenie)",
+  "rozp2023": "Dz.U. 2023 poz. 1373",
+  "pzw": "Regulaminy okręgów PZW (data/przepisy_pzw.json)"
+ },
+ "linki": {
+  "polishchuk2023": "https://doi.org/10.32819/021112",
+  "wiki": "https://de.wikipedia.org/wiki/Zander",
+  "lipno2025": "https://www.hbu.cas.cz/en/news/news-detail/7560-monitoring-the-spawning-of-pikeperch-in-lipno-reservoir-using-artificial-nests",
+  "sutter2012": "https://doi.org/10.1073/pnas.1212536109",
+  "arl2013": "https://www.agrar.hu-berlin.de/de/institut/departments/dntw/jp_bfm/publ_html/Arlinghaus2013Fischvaeter",
+  "hanson2007": "https://doi.org/10.1111/j.1365-2400.2007.00534.x"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie odciągaj tego ojca od gniazda. Może przepaść cała ikra, nawet dwieście tysięcy jaj.",
+   "zrodla": [
+    "wiki",
+    "lipno2025"
+   ],
+   "nazwa": "Hook: ojciec na gnieździe"
+  },
+  {
+   "typ": "on",
+   "lektor": "To sandacz. U niego ikry nie pilnuje matka, tylko ojciec.",
+   "zrodla": [
+    "polishchuk2023"
+   ],
+   "nazwa": "To sandacz"
+  },
+  {
+   "typ": "gniazdo",
+   "lektor": "Najpierw szykuje gniazdo. Odkopuje korzenie roślin na dnie i robi dołek. Pół metra szerokości, a głębokości raptem pięć centymetrów.",
+   "zrodla": [
+    "polishchuk2023"
+   ],
+   "nazwa": "Budowa gniazda"
+  },
+  {
+   "typ": "wybor",
+   "lektor": "Potem wybiera ona. W czeskim doświadczeniu samice najczęściej wolały większego samca. A wszyscy wybrani lepiej czyścili gniazdo.",
+   "zrodla": [
+    "malinovskyi2024"
+   ],
+   "nazwa": "Ona wybiera"
+  },
+  {
+   "typ": "ikra",
+   "lektor": "I składa ikrę. Sto pięćdziesiąt do dwustu tysięcy jaj na każdy kilogram swojej masy.",
+   "zrodla": [
+    "wiki"
+   ],
+   "nazwa": "Ile jaj"
+  },
+  {
+   "typ": "warta",
+   "lektor": "No i zaczyna się warta. Mniej więcej przez tydzień ojciec stoi nad gniazdem i ciągle rusza płetwami. Tak podaje ikrze świeżą wodę z tlenem.",
+   "zrodla": [
+    "polishchuk2023"
+   ],
+   "nazwa": "Tydzień na warcie"
+  },
+  {
+   "typ": "ploszenie",
+   "lektor": "A jak ktoś mu przeszkodzi? Czescy badacze ostrzegają, że spłoszony samiec może porzucić gniazdo. Wtedy przepada cała ikra.",
+   "zrodla": [
+    "lipno2025"
+   ],
+   "nazwa": "Spłoszony ojciec"
+  },
+  {
+   "typ": "bass",
+   "lektor": "Tylko czy taki ojciec w ogóle bierze? Sprawdzono to na bassie, amerykańskiej rybie, która też broni gniazda. Najłatwiej łowiły się samce najbardziej agresywne. I to one były najlepszymi ojcami.",
+   "zrodla": [
+    "sutter2012",
+    "arl2013"
+   ],
+   "nazwa": "Najlepsi ojcowie"
+  },
+  {
+   "typ": "babka",
+   "lektor": "Nawet wypuszczenie nie załatwia sprawy. W jeziorze Erie, zanim złowiony bass wrócił na gniazdo, babki bycze zjadały ponad osiemset jaj. A ta babka żyje już i u nas.",
+   "zrodla": [
+    "steinhart2004"
+   ],
+   "nazwa": "Osiemset jaj"
+  },
+  {
+   "typ": "nieznane",
+   "lektor": "Czy u sandacza jest tak samo? Takiego badania nie znalazłem. Ale tam też ojciec stoi nad gniazdem i go broni.",
+   "zrodla": [
+    "arl2013"
+   ],
+   "nazwa": "Czego nie wiadomo"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego sandacz ma okres ochronny. Według przepisów państwowych od marca do końca maja, a na wodach PZW często już od stycznia. Weźmie przypadkiem? Odhaczam go w wodzie i od razu puszczam. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "rozp2023",
+    "pzw",
+    "hanson2007"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A są ryby, które ojca prawie nie potrzebują. W następnym odcinku karaś, który rodzi własne kopie. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
