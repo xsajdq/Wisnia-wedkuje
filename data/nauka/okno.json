@@ -1,0 +1,127 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 12,
+ "tytul": "Jak ryba widzi Cię na brzegu?",
+ "zrodla": {
+  "wiki_snell": "Snell's window (Wikipedia)",
+  "wiki_tir": "Total internal reflection, Refractive index (Wikipedia; woda 1,333, kąt graniczny 48,6°)",
+  "obliczenia": "Obliczenia własne z prawa Snella i wzorów Fresnela (nauka/scenariusze/okno.md)",
+  "newport2016": "Newport i in. 2016, Scientific Reports 6: 27523 „Discrimination of human faces by archerfish”",
+  "malavasi2008": "Malavasi i in. 2008, Aquaculture Research „Antipredator responses to overhead fright stimuli in … sea bass juveniles” (streszczenie)"
+ },
+ "linki": {
+  "wiki_snell": "https://en.wikipedia.org/wiki/Snell%27s_window",
+  "wiki_tir": "https://en.wikipedia.org/wiki/Total_internal_reflection",
+  "obliczenia": "https://en.wikipedia.org/wiki/Fresnel_equations",
+  "newport2016": "https://doi.org/10.1038/srep27523",
+  "malavasi2008": "https://doi.org/10.1111/j.1365-2109.2007.01894.x"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie stój na brzegu jak słup. Ta ryba może Cię widzieć z dziesięciu metrów. Uklęknij, a będziesz dla niej ponad dwa razy niższy.",
+   "zrodla": [
+    "obliczenia"
+   ],
+   "nazwa": "Hook: uklęknij"
+  },
+  {
+   "typ": "okno",
+   "lektor": "Skąd to wiem? Z fizyki. Ryba patrzy na nasz świat przez okrągłe okno w tafli wody. Ma ono dziewięćdziesiąt siedem stopni szerokości. A mieści się w nim całe niebo, od brzegu do brzegu.",
+   "zrodla": [
+    "wiki_snell"
+   ],
+   "nazwa": "Okrągłe okno"
+  },
+  {
+   "typ": "zalamanie",
+   "lektor": "Jak to możliwe? Na granicy powietrza i wody światło skręca. Promień z samej góry leci prosto. Ale ten znad horyzontu załamuje się najmocniej i trafia na sam skraj okna.",
+   "zrodla": [
+    "wiki_tir",
+    "wiki_snell"
+   ],
+   "nazwa": "Światło skręca"
+  },
+  {
+   "typ": "lustro",
+   "lektor": "A co ryba widzi obok okna? Lustro. W gładkiej tafli odbija się dno, rośliny i inne ryby. Albo jest tam po prostu ciemno.",
+   "zrodla": [
+    "wiki_snell",
+    "wiki_tir"
+   ],
+   "nazwa": "A poza oknem lustro"
+  },
+  {
+   "typ": "srednica",
+   "lektor": "Okno płynie razem z rybą. Metr pod wodą ma prawie dwa metry i trzydzieści centymetrów średnicy. Na dwóch metrach już ponad cztery i pół. Ale głębiej ryba wcale nie widzi więcej nieba, bo kąt jest ciągle ten sam.",
+   "zrodla": [
+    "obliczenia"
+   ],
+   "nazwa": "Okno płynie z rybą"
+  },
+  {
+   "typ": "wedkarz",
+   "lektor": "No dobrze, a gdzie w tym oknie jesteś Ty? Na samym skraju, mocno spłaszczony. Policzyłem to dla ryby metr pod wodą i wędkarza dziesięć metrów dalej. Ma trochę ponad jeden stopień wysokości, czyli tyle, co dwa i pół Księżyca na niebie.",
+   "zrodla": [
+    "obliczenia"
+   ],
+   "nazwa": "Ty na skraju okna"
+  },
+  {
+   "typ": "klek",
+   "lektor": "A kiedy uklękniesz? Zostaje niecałe sześć dziesiątych stopnia. Jesteś wtedy tylko odrobinę wyższy niż Księżyc.",
+   "zrodla": [
+    "obliczenia"
+   ],
+   "nazwa": "Kiedy uklękniesz"
+  },
+  {
+   "typ": "blisko",
+   "lektor": "Za to pięć metrów od ryby stojący wędkarz robi się cztery razy wyższy. Dlatego każdy krok w tył naprawdę coś daje.",
+   "zrodla": [
+    "obliczenia"
+   ],
+   "nazwa": "Pięć metrów bliżej"
+  },
+  {
+   "typ": "swiatlo",
+   "lektor": "Jest jeszcze jedna rzecz. Im niżej nad wodą leci światło, tym więcej odbija się od tafli. Od Twojej czapki do ryby dociera około siedemdziesiąt procent. Od kolan już tylko trzydzieści. A na falach cały ten obraz rozpada się na kawałki.",
+   "zrodla": [
+    "obliczenia",
+    "wiki_snell"
+   ],
+   "nazwa": "Nisko znaczy ciemniej"
+  },
+  {
+   "typ": "twarze",
+   "lektor": "Tylko czy ryby w ogóle patrzą nad wodę? Strzelczyk z tropików na pewno, bo strąca owady strumieniem wody. W badaniu nauczył się nawet rozróżniać ludzkie twarze na ekranie. O naszych rybach takiego badania nie znalazłem.",
+   "zrodla": [
+    "newport2016"
+   ],
+   "nazwa": "Ryba, która zna twarze"
+  },
+  {
+   "typ": "cien",
+   "lektor": "A cień? Sprawdzono to na młodych labraksach, czyli okoniach morskich. Kiedy przesunął się nad nimi cień, schodziły bliżej dna i zamierały w bezruchu.",
+   "zrodla": [
+    "malavasi2008"
+   ],
+   "nazwa": "Cień nad głową"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? Podchodź nisko i powoli. Stań krok dalej od brzegu. I pilnuj, żeby Twój cień nie padał na wodę. A lekka fala jest po Twojej stronie. To mój wniosek z obliczeń, brań nikt tu nie liczył.",
+   "zrodla": [
+    "obliczenia",
+    "malavasi2008"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A wiesz, że zraniona ryba potrafi ostrzec inne? Bez dźwięku, samym zapachem. O tym opowiem w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
