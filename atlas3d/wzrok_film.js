@@ -53,7 +53,7 @@ function WODA(n) {
   kamera(n); ustawObszar(x, z); babelki(5); mul(n === 8 ? 260 : 100); if ([2, 6, 9].includes(n)) promienie(5, .25); drobiazgi(x, z, 12); kamien(x + 1.4, z - 1.2, .42); kamien(x - 1.5, z - 1.0, .34);
   const G = goscie(n, S0, [x, b, z]), stoi = (mk, o) => G(mk, S0[n - 1] - 4, S0[n] + 9, { x: 0, y: .47, z: .1, dryf: .004, stoi: true, ...o });
   if (n === 2) { const a = stoi(() => SA(.16), { x: -.06, y: .65, z: 0 }); podpis(a, 'sandacz', 0, -110, .3, 6.2, 0, .05);
-    [[() => SZ(.12), 3.4, .1, .4, -1, 'szczupak'], [() => OK(.15), 3.9, -.3, .22, 1, 'okoń'], [() => ploc(.13), 4.5, .3, .23, -1, 'płoć']].forEach(([mk, t, dx, y, k, nap], i) => { const r = G(mk, T(2, t), T(2, 40), { x: dx, y, z: .05 * i, kier: k, f: i, dryf: .004 }); podpis(r, nap, 0, 95, t, 6.2, 0, -.04); }); }
+    [[() => SZ(.12), 3.4, .1, .4, -1, 'szczupak'], [() => OK(.15), 3.9, -.3, .22, 1, 'okoń'], [() => ploc(.13), 4.5, .3, .23, -1, 'płoć']].forEach(([mk, t, dx, y, k, nap], i) => { const r = G(mk, T(2, t) - .9, T(2, 40), { x: dx, y, z: .05 * i, kier: k, f: i, dryf: .004 }); podpis(r, nap, 0, 95, t + .35, 6.2, 0, -.04); }); }
   if (n === 3 || n === 5) { const s = stoi(() => SA(.17), { x: n === 5 ? -.08 : 0, y: n === 5 ? .39 : .47, f: n }); swieci(s, g => .55 * sm((g - T(n, n === 3 ? 2.4 : .6)) / .8), .9); }
   if (n === 5) G(() => SZ(.11), T(5, 5.4), T(5, 40), { x: .25, y: .6, z: -.3, kier: -1, f: 2, dryf: .004 });
   if (n === 6 || n === 7) stoi(() => SZ(.17), { f: n });

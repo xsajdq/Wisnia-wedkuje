@@ -1,0 +1,119 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 23,
+ "tytul": "Dlaczego w upał ryby nie biorą?",
+ "zrodla": {
+  "kuparinen2010": "Kuparinen, Klefoth i Arlinghaus 2010, Fisheries Research 105: 111–117 „Abiotic and fishing-related correlates of angling catch rates in pike” (pełny tekst)",
+  "riha2025": "Říha i in. 2025, Movement Ecology „Ecosystem, spatial and trophic dimensions of niche partitioning among freshwater fish predators” (pełny tekst)",
+  "santos2024": "Santos i in. 2024, Ecology of Freshwater Fish „Behaviour of the apex predator European catfish on a recently invaded reservoir” (streszczenie)",
+  "oyugi2012": "Oyugi i in. 2012, J. Thermal Biology 37: 89–94 „Effects of temperature on the foraging and growth rate of juvenile common carp” (streszczenie)",
+  "heermann2013": "Heermann i in. 2013, Fisheries Management and Ecology 20: 187–200 „Explaining recreational angling catch rates of Eurasian perch” (pełny tekst)",
+  "frisk2012": "Frisk, Skov i Steffensen 2012, Aquaculture 324–325: 151–157 „Thermal optimum for pikeperch” (streszczenie)",
+  "ea2008": "Environment Agency (UK) 2008, raport o wymaganiach cieplnych łososia i troci/pstrąga (SCHO0808BOLV)"
+ },
+ "linki": {
+  "kuparinen2010": "https://doi.org/10.1016/j.fishres.2010.03.011",
+  "riha2025": "https://doi.org/10.1186/s40462-025-00559-0",
+  "santos2024": "https://doi.org/10.1111/eff.12817",
+  "oyugi2012": "https://doi.org/10.1016/j.jtherbio.2011.11.005",
+  "heermann2013": "https://www.agrar.hu-berlin.de/de/institut/departments/dntw/jp_bfm/publ_html/heermann-et-al.-2013",
+  "frisk2012": "https://orbit.dtu.dk/en/publications/thermal-optimum-for-pikeperch-sander-lucioperca-and-the-use-of-ve/",
+  "ea2008": "https://assets.publishing.service.gov.uk/media/5a7c9245ed915d6969f45d11/scho0808bolv-e-e.pdf"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "W upał zero brań? Polujesz na niewłaściwą rybę. Ta bierze wtedy ponad dwa razy rzadziej.",
+   "zrodla": [
+    "kuparinen2010"
+   ],
+   "nazwa": "Hook: w upał zero brań"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "To szczupak. Na jeziorze na północ od Berlina naukowcy łowili go na wędkę i codziennie mierzyli wodę. Miała od piętnastu do dwudziestu czterech stopni.",
+   "zrodla": [
+    "kuparinen2010"
+   ],
+   "nazwa": "Szczupak i termometr"
+  },
+  {
+   "typ": "wykres",
+   "lektor": "I im cieplejsza była woda, tym rzadziej brał. Przy dwudziestu czterech stopniach ponad dwa razy rzadziej niż przy piętnastu.",
+   "zrodla": [
+    "kuparinen2010"
+   ],
+   "nazwa": "Im cieplej, tym mniej brań"
+  },
+  {
+   "typ": "dlaczego",
+   "lektor": "Bo w ciepłej wodzie samo życie kosztuje rybę więcej energii. Zdaniem badaczy dorosły szczupak po prostu oszczędza wtedy siły. Mniej pływa i mniej je.",
+   "zrodla": [
+    "kuparinen2010"
+   ],
+   "nazwa": "Dlaczego szczupak oszczędza siły"
+  },
+  {
+   "typ": "granica",
+   "lektor": "Lubi też trzymać się bliżej chłodu. W czeskich zbiornikach szczupaki stały latem przy granicy ciepłej i zimnej wody, a sumy bliżej powierzchni.",
+   "zrodla": [
+    "riha2025"
+   ],
+   "nazwa": "Granica ciepłej i zimnej wody"
+  },
+  {
+   "typ": "sum",
+   "lektor": "No właśnie, sum. Jemu ciepło pasuje. W portugalskim zbiorniku sumy z nadajnikami najwięcej ruszały się właśnie latem.",
+   "zrodla": [
+    "santos2024"
+   ],
+   "nazwa": "Sum lubi ciepło"
+  },
+  {
+   "typ": "karp",
+   "lektor": "Podobnie karp. Młode karpie karmiono w czterech temperaturach, od szesnastu do dwudziestu ośmiu stopni. Najszybciej jadły przy dwudziestu czterech.",
+   "zrodla": [
+    "oyugi2012"
+   ],
+   "nazwa": "Karp je najszybciej przy 24 stopniach"
+  },
+  {
+   "typ": "okon",
+   "lektor": "Okoń też nie robi sobie wakacji. Na niemieckich jeziorach wiosną bez okonia kończyło się dwadzieścia siedem wypraw na sto. Latem tylko piętnaście.",
+   "zrodla": [
+    "heermann2013"
+   ],
+   "nazwa": "Okoń latem"
+  },
+  {
+   "typ": "sandacz",
+   "lektor": "A sandacz? Dorosły dobrze znosi ciepło, ale do czasu. Powyżej dwudziestu pięciu stopni jego zapas sił zaczyna maleć.",
+   "zrodla": [
+    "frisk2012"
+   ],
+   "nazwa": "Sandacz do 25 stopni"
+  },
+  {
+   "typ": "pstrag",
+   "lektor": "Najgorzej ma pstrąg potokowy. Powyżej dziewiętnastu i pół stopnia przestaje rosnąć, a ciepła woda to dla niego stres. Wtedy daję mu spokój.",
+   "zrodla": [
+    "ea2008"
+   ],
+   "nazwa": "Pstrąg: daj mu spokój"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co robię w upał? W dzień szukam okonia albo karpia. Na szczupaka idę o zmierzchu i kiedy wieje, bo wtedy brał lepiej. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "kuparinen2010"
+   ],
+   "nazwa": "Co robię w upał"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A sum latem potrafi zapolować nawet na gołębia. Na brzegu. O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: sum i gołębie"
+  }
+ ]
+}
