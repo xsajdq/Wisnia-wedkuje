@@ -1,0 +1,113 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 44,
+ "tytul": "Kto zjada Twoją zanętę?",
+ "zrodla": {
+  "dolln2018": "2018, Ecosystems – ponad tona kukurydzy i kulek w jeziorze Kleiner Döllnsee, karpie z nadajnikami, połowy na wędkę (pełny tekst, wersja autorska)",
+  "dieta2024": "2024, Freshwater Biology – udział zanęty i przynęt w diecie karpia i płoci, 16 żwirowni we Francji (streszczenie)",
+  "fosfor2023": "2023, Scientific Reports – ile fosforu oddaje do wody zanęta (streszczenie)",
+  "balaton2022": "2022, Ecosystem Health and Sustainability – bilans zanęty w Balatonie (streszczenie)",
+  "polska2026": "2026, Knowledge and Management of Aquatic Ecosystems – ankieta wśród 1574 wędkarzy w Polsce i badanie 12 zanęt (streszczenie)"
+ },
+ "linki": {
+  "dolln2018": "https://doi.org/10.1007/s10021-018-0273-x",
+  "dieta2024": "https://doi.org/10.1111/fwb.14248",
+  "fosfor2023": "https://doi.org/10.1038/s41598-023-44381-3",
+  "balaton2022": "https://doi.org/10.1080/20964129.2022.2095928",
+  "polska2026": "https://doi.org/10.1051/kmae/2026009"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nęcisz na karpia? W jednym jeziorze na kukurydzę i kulki złowiono dwadzieścia osiem karpi. I sześćset szesnaście leszczy.",
+   "zrodla": [
+    "dolln2018"
+   ],
+   "nazwa": "Hook: 28 karpi, 616 leszczy"
+  },
+  {
+   "typ": "tona",
+   "lektor": "To był prawdziwy eksperyment. Do jeziora na północ od Berlina naukowcy wrzucili ponad tonę zanęty. Od lipca do października, zawsze w tych samych ośmiu miejscach.",
+   "zrodla": [
+    "dolln2018"
+   ],
+   "nazwa": "Ponad tona zanęty"
+  },
+  {
+   "typ": "teren",
+   "lektor": "Karpie miały tam nadajniki. Wcześniej w tych miejscach prawie się nie pokazywały. A potem zaglądał tam każdy z nich i teren, po którym pływały, skurczył się o ponad połowę.",
+   "zrodla": [
+    "dolln2018"
+   ],
+   "nazwa": "Karpie zmieniły trasę"
+  },
+  {
+   "typ": "znika",
+   "lektor": "I prawie nic się nie marnowało. Kiedy badacze zostawili tam porcje na próbę, po kilku godzinach prawie zawsze było pusto.",
+   "zrodla": [
+    "dolln2018"
+   ],
+   "nazwa": "Po kilku godzinach pusto"
+  },
+  {
+   "typ": "lowy",
+   "lektor": "To kto to zjadał? Naukowcy usiedli tam z wędkami. Karpi złowili tylko dwadzieścia osiem. Linów trzydzieści dwa, wzdręg czterdzieści, płoci sześćdziesiąt dwie. A leszczy ponad sześćset.",
+   "zrodla": [
+    "dolln2018"
+   ],
+   "nazwa": "Kogo tam złowiono"
+  },
+  {
+   "typ": "dieta",
+   "lektor": "Zresztą zanętę da się znaleźć nawet w ciele ryby. Z jej składu widać, co jadła. W jeziorach we Francji to, co wrzucili wędkarze, było dla płoci około czterdziestoma procentami jedzenia. A dla karpi trzydziestoma.",
+   "zrodla": [
+    "dieta2024"
+   ],
+   "nazwa": "Zanęta w diecie"
+  },
+  {
+   "typ": "wzrost",
+   "lektor": "No i ryby od tego rosną. W niemieckim jeziorze duże leszcze urosły w tamtym czasie bardziej niż zwykle. A szczupak, który zanęty nie je? U niego bez zmian.",
+   "zrodla": [
+    "dolln2018"
+   ],
+   "nazwa": "Leszcze rosły szybciej"
+  },
+  {
+   "typ": "fosfor",
+   "lektor": "A co, jak wrzucisz za dużo i nikt tego nie zje? Wtedy zanęta nawozi wodę. Już w pierwsze dwanaście godzin oddaje mniej więcej jedną piątą fosforu. A na fosforze rosną glony.",
+   "zrodla": [
+    "fosfor2023"
+   ],
+   "nazwa": "Niezjedzona nawozi wodę"
+  },
+  {
+   "typ": "balaton",
+   "lektor": "Dlatego nad Balatonem badacze proponują limit. Najwyżej półtora kilograma na wędkarza dziennie.",
+   "zrodla": [
+    "balaton2022"
+   ],
+   "nazwa": "Limit na Balatonie"
+  },
+  {
+   "typ": "polska",
+   "lektor": "A u nas? Zapytano o to ponad półtora tysiąca polskich wędkarzy. Regularnie nęci więcej niż sześciu na dziesięciu. A najwięcej fosforu i azotu miały zanęty karpiowe.",
+   "zrodla": [
+    "polska2026"
+   ],
+   "nazwa": "Jak nęcimy w Polsce"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego nad wodą? Nęcę ciągle w tym samym miejscu, bo ryby uczą się tam wracać. Wrzucam mniej, a częściej. A jak nęcę na karpia, to szykuję się też na leszcze. To moje wnioski. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [],
+   "nazwa": "Co robię nad wodą"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy ryba, którą karmisz, może cię rozpoznać? Naukowcy sprawdzili to z ludzkimi twarzami. Wynik pokażę w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: czy ryba cię rozpozna"
+  }
+ ]
+}

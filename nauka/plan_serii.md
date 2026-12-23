@@ -55,6 +55,7 @@ Każdy odcinek kończy się zapowiedzią następnego (pytanie, na które odpowia
 | 41 | podgląd gotowy | Czy najedzony szczupak weźmie przynętę? (głód i brania) | 41 | – | – | – |
 | 42 | podgląd gotowy | Po co rybom ławica? (okoń, sandacz i szczupak kontra tłum płoci) | 42 | – | – | – |
 | 43 | podgląd gotowy | Co szczupak robi cały dzień? (nadajniki, 80% bez ruchu) | 43 | – | – | – |
+| 44 | podgląd gotowy | Kto zjada Twoją zanętę? (tona zanęty, 28 karpi, 616 leszczy) | 44 | – | – | – |
 
 ## Nowe tematy (rezerwa – research od zera, każdy fakt ze źródła)
 | Temat | Dlaczego ciekawy | Do sprawdzenia |
