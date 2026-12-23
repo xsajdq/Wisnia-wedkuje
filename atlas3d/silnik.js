@@ -208,7 +208,7 @@ const STYLE_RYB = {
   sandacz: { tempo: .8, amp: .9, fala: 6.3, obw: OBW, zryw: .12, okres: 4.4, piers: [.7, 2.2], nos: -.03, skret: .95, buja: .003 },   // cichy patrol przy dnie: długie równe ruchy
   szczupak: { tempo: .62, amp: .5, fala: 6.4, obw: [.006, -.055, .149], zryw: .75, okres: 5, piers: [2, 7.4], nos: 0, skret: .65, buja: .004 },   // wisi jak kłoda, wachluje piersiowymi, ledwie rusza ogonem
   sum: { tempo: .52, amp: 1.25, fala: 8.2, obw: CALE, zryw: 0, okres: 6, piers: [1, 1.7], nos: -.02, skret: 1.5, buja: .004 },   // długi ogon: powolna fala przez całe ciało, węgorzowato
-  wegorz: { tempo: .8, amp: 1.5, fala: 11, obw: CALE, zryw: 0, okres: 6, piers: [.6, 1.8], nos: 0, skret: 1.6, buja: .001 },   // fala biegnie przez całe ciało od głowy do ogona
+  wegorz: { tempo: .8, amp: 2.6, fala: 12, obw: CALE, zryw: 0, okres: 6, piers: [.6, 1.8], nos: 0, skret: 1.6, buja: .001 },   // fala biegnie przez całe ciało od głowy do ogona
   mietus: { tempo: .62, amp: 1.2, fala: 8, obw: CALE, zryw: .1, okres: 5, piers: [1.2, 2.2], nos: -.03, skret: 1.4, buja: .003 },   // przydenny: wije się całym ciałem, ogon węgorzowaty
   pstrag: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // stoi pod prąd w stałym rytmie
   teczowy: { tempo: 1.2, amp: .92, fala: 6.2, obw: OBW, zryw: .15, okres: 2.6, piers: [.6, 3.4], nos: .03, skret: 1, buja: .003 },   // jak pstrąg potokowy

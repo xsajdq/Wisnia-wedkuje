@@ -1,0 +1,137 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 27,
+ "tytul": "Ryba, której tarła nikt nie widział",
+ "zrodla": {
+  "wright2022": "Wright i in. 2022, Scientific Reports „First direct evidence of adult European eels migrating to their breeding place in the Sargasso Sea” (pełny tekst)",
+  "righton2016": "Righton i in. 2016, Science Advances „Empirical observations of the spawning migration of European eels” (pełny tekst)",
+  "pelster2015": "Pelster 2015, Frontiers in Physiology „Swimbladder function and the spawning migration of the European eel” (streszczenie)",
+  "cresci2020": "Cresci 2020, Biological Reviews „A comprehensive hypothesis on the migration of European glass eels” (streszczenie)",
+  "bonhommeau2009": "Bonhommeau i in. 2009, Fisheries Oceanography „How fast can the European eel larvae cross the Atlantic Ocean?” (streszczenie)",
+  "bernas2026": "Bernaś i in. 2026, Scientific Reports „Emigration of silver eels from the Great Masurian Lakes complex” (streszczenie)",
+  "rozp2023": "Rozporządzenie MRiRW z 12.07.2023, Dz.U. 2023 poz. 1373",
+  "pzw": "Regulaminy 5 okręgów PZW (data/przepisy_pzw.json)"
+ },
+ "linki": {
+  "wright2022": "https://doi.org/10.1038/s41598-022-19248-8",
+  "righton2016": "https://doi.org/10.1126/sciadv.1501694",
+  "pelster2015": "https://doi.org/10.3389/fphys.2014.00486",
+  "cresci2020": "https://doi.org/10.1111/brv.12609",
+  "bonhommeau2009": "https://doi.org/10.1111/j.1365-2419.2009.00517.x",
+  "bernas2026": "https://doi.org/10.1038/s41598-026-50573-4"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Tarła tej ryby nikt jeszcze nie widział. Mimo stu lat szukania nie znaleziono nawet jednego jajka.",
+   "zrodla": [
+    "wright2022"
+   ],
+   "nazwa": "Hook: nikt nie widział"
+  },
+  {
+   "typ": "wegorz",
+   "lektor": "To węgorz. W jeziorach i rzekach żyje zwykle od pięciu do dwudziestu pięciu lat. A potem którejś jesieni rusza w drogę.",
+   "zrodla": [
+    "cresci2020",
+    "righton2016"
+   ],
+   "nazwa": "To węgorz"
+  },
+  {
+   "typ": "droga",
+   "lektor": "I to jaką! Od pięciu do dziesięciu tysięcy kilometrów, przez cały Atlantyk, aż do Morza Sargassowego.",
+   "zrodla": [
+    "righton2016"
+   ],
+   "nazwa": "Droga przez Atlantyk"
+  },
+  {
+   "typ": "glod",
+   "lektor": "Najdziwniejsze, że po drodze nic nie je. Płynie na samym tłuszczu, który wcześniej odłożył.",
+   "zrodla": [
+    "pelster2015"
+   ],
+   "nazwa": "Nic nie je"
+  },
+  {
+   "typ": "gleboko",
+   "lektor": "Nocą trzyma się płycej, a na dzień schodzi w ciemność, nawet na tysiąc metrów.",
+   "zrodla": [
+    "righton2016"
+   ],
+   "nazwa": "Nocą płycej, w dzień głębiej"
+  },
+  {
+   "typ": "nadajniki",
+   "lektor": "Skąd to wiadomo? Siedmiuset siedmiu węgorzom założono nadajniki. Z tych, które płynęły dłużej niż tydzień, około połowę coś zjadło.",
+   "zrodla": [
+    "righton2016"
+   ],
+   "nazwa": "707 nadajników"
+  },
+  {
+   "typ": "dotarly",
+   "lektor": "Dopiero w dwa tysiące dwudziestym drugim roku opisano pierwsze dorosłe węgorze, które tam dotarły. Pięć z dwudziestu sześciu.",
+   "zrodla": [
+    "wright2022"
+   ],
+   "nazwa": "Pierwsze, które dotarły"
+  },
+  {
+   "typ": "larwy",
+   "lektor": "Tylko że samego tarła dalej nikt nie widział. Jedyny ślad to larwy, płaskie jak listek i mniejsze niż centymetr.",
+   "zrodla": [
+    "wright2022"
+   ],
+   "nazwa": "Jedyny ślad: larwy"
+  },
+  {
+   "typ": "powrot",
+   "lektor": "I taka larwa wraca przez ocean do Europy. Jedni badacze liczą, że pół roku, inni, że ponad dwa lata.",
+   "zrodla": [
+    "bonhommeau2009"
+   ],
+   "nazwa": "Larwa wraca do Europy"
+  },
+  {
+   "typ": "mazury",
+   "lektor": "A nasze węgorze? Zbadano je w Wielkich Jeziorach Mazurskich. Do granicy Polski dopłynęło tylko dwadzieścia sześć procent.",
+   "zrodla": [
+    "bernas2026"
+   ],
+   "nazwa": "Węgorze z Mazur"
+  },
+  {
+   "typ": "tama",
+   "lektor": "Prawie połowa stanęła w zbiorniku przed elektrownią wodną i dalej nie popłynęła.",
+   "zrodla": [
+    "bernas2026"
+   ],
+   "nazwa": "Zbiornik przed elektrownią"
+  },
+  {
+   "typ": "mniej",
+   "lektor": "I widać to na młodych. Do Europy dopływa ich o dziewięćdziesiąt pięć procent mniej niż w latach osiemdziesiątych.",
+   "zrodla": [
+    "wright2022"
+   ],
+   "nazwa": "95% mniej młodych"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego węgorza najlepiej wypuścić. Według przepisów państwowych ma wymiar pięćdziesiąt centymetrów, a na wodach PZW najczęściej sześćdziesiąt. Od grudnia do końca marca jest pod ochroną. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "rozp2023",
+    "pzw"
+   ],
+   "nazwa": "Wymiar i okres ochronny"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A ile lat może mieć ryba, którą właśnie złowiłeś? W następnym odcinku odczytam to z łuski. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: wiek z łuski"
+  }
+ ]
+}
