@@ -1,0 +1,125 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 25,
+ "tytul": "Gdzie są ryby latem, a gdzie zimą?",
+ "zrodla": {
+  "ros2026": "Ros i in. 2026, Movement Ecology „Buoyancy aptitude of the European wels catfish in relation to vertical migration and hunting behaviour” (pełny tekst)",
+  "westrelin2023": "Westrelin i in. 2023, Movement Ecology „Overwintering aggregation patterns of European catfish Silurus glanis” (streszczenie)",
+  "bajer2011": "Bajer, Chizinski i Sorensen 2011, Fisheries Management and Ecology „Using the Judas technique to locate and remove wintertime aggregations of invasive common carp” (streszczenie)",
+  "monk2023": "Monk i in. 2023, Movement Ecology „Rhythm of relationships in a social fish over the course of a full year in the wild” (pełny tekst)",
+  "bronmark2008": "Brönmark i in. 2008, PLoS ONE 3(4): e1957 „Seasonal Migration Determined by a Trade-Off between Predator Avoidance and Growth” (pełny tekst)",
+  "roset2026": "Roset 2026, praca magisterska „Home range and depth use of ide (Leuciscus idus) and European perch (Perca fluviatilis) in Lake Mjøsa” (streszczenie)"
+ },
+ "linki": {
+  "ros2026": "https://doi.org/10.1186/s40462-026-00634-0",
+  "westrelin2023": "https://doi.org/10.1186/s40462-023-00373-6",
+  "bajer2011": "https://doi.org/10.1111/j.1365-2400.2011.00805.x",
+  "monk2023": "https://doi.org/10.1186/s40462-023-00410-4",
+  "bronmark2008": "https://doi.org/10.1371/journal.pone.0001957"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Nie szukaj zimą tej ryby tam, gdzie latem. Może być dziewięć metrów głębiej.",
+   "zrodla": [
+    "ros2026"
+   ],
+   "nazwa": "Hook: 9 metrów głębiej"
+  },
+  {
+   "typ": "sum",
+   "lektor": "To sum. W Jeziorze Bodeńskim naukowcy wszyli takim rybom małe rejestratory, które zapisywały głębokość i temperaturę.",
+   "zrodla": [
+    "ros2026"
+   ],
+   "nazwa": "Sum z rejestratorem"
+  },
+  {
+   "typ": "glebokosc",
+   "lektor": "Latem sumy pływały średnio na czterech metrach. Zimą na trzynastu. A jeden zszedł prawie na sześćdziesiąt sześć.",
+   "zrodla": [
+    "ros2026"
+   ],
+   "nazwa": "Latem 4 m, zimą 13 m"
+  },
+  {
+   "typ": "stopien",
+   "lektor": "I szło to w parze z temperaturą. Na każdy stopień chłodniej sumy były o jakieś sześćdziesiąt pięć centymetrów głębiej.",
+   "zrodla": [
+    "ros2026"
+   ],
+   "nazwa": "65 cm na stopień"
+  },
+  {
+   "typ": "stado",
+   "lektor": "Czyli zimą stoją rozproszone po głębinach? Niekoniecznie. We Francji śledzono czterdzieści siedem sumów. Gdy woda spadła poniżej dziewięciu stopni, zaczęły się zbierać.",
+   "zrodla": [
+    "westrelin2023"
+   ],
+   "nazwa": "Poniżej 9 stopni"
+  },
+  {
+   "typ": "miejsce",
+   "lektor": "Głównie w jednym małym miejscu, na czterech metrach, i to na półtora do dwóch miesięcy. A miejsce było całkiem zwyczajne: ta sama temperatura, tlen i dno co obok.",
+   "zrodla": [
+    "westrelin2023"
+   ],
+   "nazwa": "Jedno zwyczajne miejsce"
+  },
+  {
+   "typ": "karp",
+   "lektor": "A karp? W trzech amerykańskich jeziorach karpie też zbijały się zimą w stada. Tylko że tuż pod lodem, na półtora metra, choć głębiej było cieplej.",
+   "zrodla": [
+    "bajer2011"
+   ],
+   "nazwa": "Karpie pod lodem"
+  },
+  {
+   "typ": "karp2",
+   "lektor": "W niemieckim jeziorze karpie z nadajnikami zimą trzymały się razem za dnia, a latem pływały w mniejszych grupkach. Ale już drugiej zimy stado było dużo luźniejsze.",
+   "zrodla": [
+    "monk2023"
+   ],
+   "nazwa": "Karpie w dzień razem"
+  },
+  {
+   "typ": "ploc",
+   "lektor": "A płoć potrafi w ogóle wyprowadzić się z jeziora. W Szwecji jesienią płocie masowo płynęły do strumieni, a wracały wiosną.",
+   "zrodla": [
+    "bronmark2008"
+   ],
+   "nazwa": "Płoć wyprowadza się"
+  },
+  {
+   "typ": "dlaczego",
+   "lektor": "Po co? Zimą w jeziorze mają mało jedzenia, a szczupak dalej poluje. W strumieniach szczupaków prawie nie było.",
+   "zrodla": [
+    "bronmark2008"
+   ],
+   "nazwa": "Ucieczka przed szczupakiem"
+  },
+  {
+   "typ": "okon",
+   "lektor": "Za to okonie w norweskim jeziorze Mjøsa zostawały u siebie, tylko jesienią i zimą schodziły głębiej.",
+   "zrodla": [
+    "roset2026"
+   ],
+   "nazwa": "Okoń schodzi głębiej"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego biorę na ryby? Jesienią szukam głębiej i sprawdzam ujścia strumieni. Gdy nic nie bierze, zmieniam miejsce, bo ryby mogą stać w jednym punkcie. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "westrelin2023",
+    "bronmark2008"
+   ],
+   "nazwa": "Co z tego biorę na ryby"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A czy łowiąc, zmieniamy ryby na pokolenia? O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: ostrożniejsze ryby"
+  }
+ ]
+}
