@@ -1915,6 +1915,9 @@ const RYBY_V3 = {   // żywe kolory z dawnych modeli; oko o ok. 1/5 większe ni�
   Z.G = [[.64, .185], [.632, .235], [.62, .283], [.603, .318], [.582, .334], [.555, .328], [.52, .312], [.48, .298], [.44, .287], [.4, .278], [.36, .27], [.32, .263], [.285, .258], [.262, .25], [.25, .235], [.248, .21], [.25, .17], [.35, .18], [.45, .19], [.55, .19]];   // długa, brzeg lekko wklęsły
   GATUNKI_KARP.srebrzysty = { ...k, glowaTon: '#8d9593', pletwyZ: Z, obrys: k.obrys.map(A => A.map(v => v * q)), luskiN: 29, luskiT: 13, grzbiet: '#39434a', bok: '#a9b1b2', brzuch: '#e8ebe8', polysk: 'rgba(240,248,250,.3)' };
   RYBY_V3.srebrzysty = { barwy: ton3('#46545e', '#b3bcbd', '#eef1ee'), oko: [.918, .41, .0305], teczowka: '#f0e6bc', luskaR: 1.45, kolGrzb: ['#66727a', '#434c54'], czerwone: ['#7a8288', '#4e565e'], kolPiers: ['#a09a92', '#6e6e6e'], kolOgon: ['#6a757d', '#40484f'] }; }
+// czebaczek amurski (RN34): mała, walcowata karpiowata; bryła klenia, ok. 36 dużych łusek z ciemnym brzegiem, srebrne boki, blade płetwy (wg FishBase i Wikipedii)
+{ const k = GATUNKI_KARP.klen; GATUNKI_KARP.czebaczek = { ...k, nozdrza: undefined, luskiN: 36, luskiT: 11, grzbiet: '#5d6350', bok: '#b9c0b6', brzuch: '#eef0ea', glowaTon: '#98a092' };
+  RYBY_V3.czebaczek = { barwy: ton3('#6a705a', '#c4cbc0', '#f4f5ee'), oko: [.915, .4, .029], teczowka: '#f2eed0', luskaR: 1.6, kolGrzb: ['#a9ab94', '#85886f'], czerwone: ['#d8d2b0', '#b9b38f'], kolPiers: ['#d8d2b0', '#b9b38f'], kolOgon: ['#a9ab94', '#85886f'] }; }
 // pstrąg tęczowy (RN22): bryła i płetwy pstrąga (ta sama rodzina, obrys ręczny), barwy i plamki ze zdjęć assets/ryby/pstrt_*.png
 GATUNKI_KARP.teczowy = { ...GATUNKI_KARP.pstrag, wzor: 'teczowy', cetkiG: 0, cetkiPl: 46, cetkiOg: 95, kolCetki: 'rgba(34,32,30,.75)', luskaA: .3, grzbiet: '#4e5a48', bok: '#b9bfae', brzuch: '#eceade', polysk: 'rgba(240,246,250,.28)', teczowka: '#e2d08c',
   kolGrzb: ['#747a62', '#97987e'], kolTluszcz: '#6c7258', pletwy: ['#8a8570', '#a59c86'], czerwone: ['#b08d7c', '#c7a694'], kolPiers: ['#b99c80', '#98806a'], kolOgon: ['#a3a994', '#94977f', '#6c725c'] };
@@ -2175,5 +2178,5 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);
 export const stworzUkleje3D = o => stworzKarpiowata3D('ukleja', o);
 // kolejne gatunki: stworzRybe3D('leszcz' | 'karp' | 'lin' | 'karas' | 'klen' | 'wzdrega' | 'bolen' | 'brzana' | 'pstrag' | 'sum', { wys })
-export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz'];
+export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz', 'czebaczek'];
 export const stworzRybe3D = (gat, o) => stworzKarpiowata3D(gat, o);

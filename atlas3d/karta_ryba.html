@@ -21,7 +21,7 @@
 // Kontrola jednego gatunku: node atlas3d/render_karta.mjs "karta_ryba?gat=leszcz"
 import * as THREE from 'three';
 import { stworzRybe3D, stworzSandacza3D, stworzOkonia3D, stworzSzczupaka } from './postacie.js';
-const NAZWY = { leszcz: ['Leszcz', 'Abramis brama'], karp: ['Karp', 'Cyprinus carpio'], lin: ['Lin', 'Tinca tinca'], karas: ['Karaś pospolity', 'Carassius carassius'], srebrzysty: ['Karaś srebrzysty', 'Carassius gibelio'], klen: ['Kleń', 'Squalius cephalus'],
+const NAZWY = { czebaczek: ['Czebaczek amurski', 'Pseudorasbora parva'], leszcz: ['Leszcz', 'Abramis brama'], karp: ['Karp', 'Cyprinus carpio'], lin: ['Lin', 'Tinca tinca'], karas: ['Karaś pospolity', 'Carassius carassius'], srebrzysty: ['Karaś srebrzysty', 'Carassius gibelio'], klen: ['Kleń', 'Squalius cephalus'],
   wzdrega: ['Wzdręga', 'Scardinius erythrophthalmus'], bolen: ['Boleń', 'Leuciscus aspius'], brzana: ['Brzana', 'Barbus barbus'], pstrag: ['Pstrąg potokowy', 'Salmo trutta'], sum: ['Sum', 'Silurus glanis'], mietus: ['Miętus', 'Lota lota'], wegorz: ['Węgorz europejski', 'Anguilla anguilla'], ploc: ['Płoć', 'Rutilus rutilus'], ukleja: ['Ukleja', 'Alburnus alburnus'], sandacz: ['Sandacz', 'Sander lucioperca'], szczupak: ['Szczupak', 'Esox lucius'], okon: ['Okoń', 'Perca fluviatilis'], losos: ['Łosoś coho', 'Oncorhynchus kisutch'], teczowy: ['Pstrąg tęczowy', 'Oncorhynchus mykiss'], zrodlany: ['Pstrąg źródlany', 'Salvelinus fontinalis'] };
 window.losuj = () => .3;   // stała faza ruchu: karty dwóch wersji modelu można porównać piksel w piksel
 const gat = new URLSearchParams(location.search).get('gat') || 'leszcz';

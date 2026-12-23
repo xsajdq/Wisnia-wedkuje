@@ -199,6 +199,7 @@ const STYLE_RYB = {
   karp: { tempo: .66, amp: 1.02, fala: 5.8, obw: OBW, zryw: .45, okres: 4.2, piers: [1.5, 2.9], nos: -.1, skret: 1, buja: .008 },   // ciężki: mocne powolne pchnięcie i szybowanie, głowa ku dnu
   lin: { tempo: .58, amp: .95, fala: 6.6, obw: CALE, zryw: .15, okres: 5.4, piers: [1.6, 2.1], nos: -.12, skret: 1.15, buja: .006 },   // najspokojniejszy: miękko faluje przy dnie
   brzana: { tempo: .98, amp: .9, fala: 7, obw: CALE, zryw: .08, okres: 3.6, piers: [.7, 2.4], nos: -.08, skret: 1.1, buja: .003 },   // ryba nurtu: równy rytm całym ciałem, przy dnie
+  czebaczek: { tempo: 1.25, amp: .85, fala: 6, obw: OBW, zryw: .45, okres: 1.9, piers: [1, 4.5], nos: .02, skret: 1, buja: .006 },   // mały, ruchliwy, krótkie serie
   klen: { tempo: .98, amp: 1, fala: 6, obw: OBW, zryw: .25, okres: 3.3, piers: [.7, 3], nos: 0, skret: 1, buja: .005 },   // silny pływak nurtu: równo i pewnie
   ploc: { tempo: 1.18, amp: .86, fala: 5.8, obw: OBW, zryw: .55, okres: 1.9, piers: [1.1, 5], nos: 0, skret: 1, buja: .01 },   // stadna: krótkie serie, szybowanie
   wzdrega: { tempo: 1.08, amp: .9, fala: 5.5, obw: OBW, zryw: .65, okres: 2.4, piers: [1.3, 4.4], nos: .07, skret: 1, buja: .012 },   // głową lekko ku powierzchni, z przystankami

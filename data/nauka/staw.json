@@ -1,0 +1,117 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 34,
+ "tytul": "Skąd ryby w stawie, którego nikt nie zarybiał?",
+ "zrodla": {
+  "janac2025": "Janáč i in. 2025, Scientific Reports 15 „Factors affecting colonization and assemblage structure of fish in newly created ponds” (pełny tekst)",
+  "lovas2020": "Lovas-Kiss i in. 2020, PNAS 117 „Experimental evidence of dispersal of invasive cyprinid eggs inside migratory waterfowl” (pełny tekst)",
+  "lovas2024": "Lovas-Kiss i in. 2024, Ecography „Bird-mediated endozoochory as a potential dispersal mechanism of bony fishes” (streszczenie)"
+ },
+ "linki": {
+  "janac2025": "https://doi.org/10.1038/s41598-025-27349-3",
+  "lovas2020": "https://doi.org/10.1073/pnas.2004805117",
+  "lovas2024": "https://doi.org/10.1111/ecog.07124"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Tę ikrę zjadła kaczka. A trzy ryby i tak się wykluły. Tak mogą trafić do stawu, którego nikt nie zarybiał.",
+   "zrodla": [
+    "lovas2020"
+   ],
+   "nazwa": "Hook: ikra w kaczce"
+  },
+  {
+   "typ": "staw",
+   "lektor": "Bo pewnie znasz takie miejsce. Nikt nie wpuszczał tam ryb, a coś pluska.",
+   "zrodla": [],
+   "nazwa": "Coś pluska"
+  },
+  {
+   "typ": "czechy",
+   "lektor": "W Czechach sprawdzono sto dwadzieścia trzy nowe stawy. Wszystkie zaczynały bez ryb.",
+   "zrodla": [
+    "janac2025"
+   ],
+   "nazwa": "123 nowe stawy"
+  },
+  {
+   "typ": "wynik",
+   "lektor": "Ryby pływały już w siedemdziesięciu dwóch. I to szybko. Wśród stawów, które miały dopiero rok, były w czterech na dziesięć.",
+   "zrodla": [
+    "janac2025"
+   ],
+   "nazwa": "Ryby w 72 stawach"
+  },
+  {
+   "typ": "gatunki",
+   "lektor": "Najczęściej karaś srebrzysty, wzdręga i czebaczek amurski. Cała trójka składa ikrę na roślinach.",
+   "zrodla": [
+    "janac2025"
+   ],
+   "nazwa": "Kto najczęściej"
+  },
+  {
+   "typ": "kaczka",
+   "lektor": "A w roślinach żeruje kaczka. Węgierscy badacze podali ośmiu kaczkom ikrę karpia, a potem karasia srebrzystego. Za każdym razem po około pięćset jaj.",
+   "zrodla": [
+    "lovas2020"
+   ],
+   "nazwa": "Test na kaczkach"
+  },
+  {
+   "typ": "przezylo",
+   "lektor": "Przez kaczkę przeszło żywych dwanaście zarodków z około ośmiu tysięcy. Wykluły się trzy młode ryby.",
+   "zrodla": [
+    "lovas2020"
+   ],
+   "nazwa": "12 z 8000"
+  },
+  {
+   "typ": "lot",
+   "lektor": "Prawie cała ta ikra wyszła w ciągu godziny. Kaczka może w tym czasie przelecieć nawet sześćdziesiąt kilometrów. Zwykle jednak lata do dziesięciu.",
+   "zrodla": [
+    "lovas2020"
+   ],
+   "nazwa": "Jak daleko"
+  },
+  {
+   "typ": "gatunki2",
+   "lektor": "Nowsze badanie objęło dziewięć gatunków. Żywe zarodki przeszły przez kaczkę u pięciu.",
+   "zrodla": [
+    "lovas2024"
+   ],
+   "nazwa": "5 z 9 gatunków"
+  },
+  {
+   "typ": "ludzie",
+   "lektor": "Czyli to kaczki zarybiły te czeskie stawy? Raczej nie. Ptaki nie miały tam wyraźnego wpływu. Za to im bliżej domów, tym częściej były ryby.",
+   "zrodla": [
+    "janac2025"
+   ],
+   "nazwa": "Im bliżej domów"
+  },
+  {
+   "typ": "kto",
+   "lektor": "Dlatego badacze wskazują przede wszystkim na ludzi. Ktoś wpuszcza karpia, ktoś pewnie wylewa żywce. A niektóre ryby mogła przynieść powódź.",
+   "zrodla": [
+    "janac2025"
+   ],
+   "nazwa": "Głównie ludzie"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego nie przenoszę ryb z jednej wody do drugiej. W stawach, gdzie rządziły gatunki inwazyjne, woda była mniej przejrzysta. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [
+    "janac2025"
+   ],
+   "nazwa": "Czego nie robię"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A ile ryb mieszka pod jednym zatopionym drzewem? Sprawdzę to w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: zatopione drzewo"
+  }
+ ]
+}
