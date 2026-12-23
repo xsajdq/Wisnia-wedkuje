@@ -1,0 +1,122 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 10,
+ "tytul": "Jak szybko atakuje szczupak?",
+ "zrodla": {
+  "harper1991": "Harper i Blake 1991, J. Exp. Biol. 155: 175 „Prey capture and the fast-start performance of northern pike” (szczupaki 38 cm)",
+  "harper1990": "Harper i Blake 1990, J. Exp. Biol. 150: 321 „Fast-start performance of rainbow trout and northern pike”",
+  "woods2015": "Woods i in. 2015, Front. Hum. Neurosci. 9: 131 (1469 osób, średni czas reakcji 231 ms)",
+  "webb1980": "Webb i Skadsen 1980, Can. J. Zool. 58: 1462 „Strike tactics of Esox” (tiger musky – krzyżówka szczupaka z muskellunge)",
+  "kogan2015": "Kogan i in. 2015, Biology Open 4: 1715 „The invisible fish” (modele przepływu wody)",
+  "nilsson1999": "Nilsson i Brönmark 1999, Behav. Ecol. 10: 557 „Foraging among cannibals and kleptoparasites”"
+ },
+ "linki": {
+  "harper1991": "https://doi.org/10.1242/jeb.155.1.175",
+  "harper1990": "https://doi.org/10.1242/jeb.150.1.321",
+  "woods2015": "https://doi.org/10.3389/fnhum.2015.00131",
+  "webb1980": "https://doi.org/10.1139/z80-201",
+  "kogan2015": "https://doi.org/10.1242/bio.014720",
+  "nilsson1999": "https://doi.org/10.1093/beheco/10.5.557"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Ta ryba bierze przynętę w trzynaście setnych sekundy. Twoja ręka nie zdąży nawet drgnąć.",
+   "zrodla": [
+    "harper1991",
+    "woods2015"
+   ],
+   "nazwa": "Hook: szybciej niż ręka"
+  },
+  {
+   "typ": "szczupak",
+   "lektor": "To szczupak. Kanadyjscy naukowcy wszyli takim rybom pod skórę malutkie czujniki. I nagrali atak bardzo szybką kamerą. Szczupaki były nieduże, miały średnio trzydzieści osiem centymetrów.",
+   "zrodla": [
+    "harper1991"
+   ],
+   "nazwa": "To szczupak"
+  },
+  {
+   "typ": "wyscig",
+   "lektor": "I co wyszło? Atak trwał średnio trzynaście setnych sekundy. A człowiek? Potrzebuje około dwudziestu trzech setnych, żeby zareagować na to, co zobaczył. Kiedy Twoja ręka dopiero rusza, jest już po wszystkim.",
+   "zrodla": [
+    "harper1991",
+    "woods2015"
+   ],
+   "nazwa": "Wyścig z Twoją ręką"
+  },
+  {
+   "typ": "wolno",
+   "lektor": "Dlatego teraz zwolnię czas. Najpierw szczupak wygina się w literę S, jak sprężyna. Potem ogon mocno odpycha wodę. I cała ryba leci do przodu jak strzała.",
+   "zrodla": [
+    "webb1980",
+    "harper1991"
+   ],
+   "nazwa": "W zwolnionym tempie"
+  },
+  {
+   "typ": "moc",
+   "lektor": "W tej chwili przyspiesza prawie dziesięć razy mocniej niż spadający kamień. Ale rekordu prędkości nie bije. Rozpędza się do jedenastu kilometrów na godzinę, bo cały atak kończy się po kilkunastu, góra trzydziestu centymetrach.",
+   "zrodla": [
+    "harper1991"
+   ],
+   "nazwa": "Przyspieszenie"
+  },
+  {
+   "typ": "budowa",
+   "lektor": "Skąd ta moc? Spójrz na jego płetwy. Grzbietowa i odbytowa siedzą tuż przy ogonie, więc cały tył działa jak jedno wielkie wiosło. W takim samym teście pstrąg przyspieszał dwa razy słabiej.",
+   "zrodla": [
+    "harper1990",
+    "kogan2015"
+   ],
+   "nazwa": "Zbudowany do zrywu"
+  },
+  {
+   "typ": "fala",
+   "lektor": "Tylko że szczupak ma też słaby punkt. Kiedy płynie, mocno burzy wodę przed sobą. A ryby czują to linią boczną, o niej był poprzedni odcinek. Dlatego końcówka musi być błyskawiczna.",
+   "zrodla": [
+    "kogan2015"
+   ],
+   "nazwa": "Fala przed pyskiem"
+  },
+  {
+   "typ": "cel",
+   "lektor": "A gdzie celuje? W środek ryby, bo ten punkt najmniej ucieka. Sprawdzono to na krzyżówce szczupaka z jego amerykańskim kuzynem. Z bliska, z ciałem już wygiętym w S, trafiał dziewięćdziesiąt pięć razy na sto. Z dalsza, z prostego ciała, już tylko czterdzieści dwa.",
+   "zrodla": [
+    "webb1980"
+   ],
+   "nazwa": "Gdzie celuje"
+  },
+  {
+   "typ": "glowa",
+   "lektor": "No i dobrze, trafił. Teraz musi rybę obrócić i połknąć, a najszybciej idzie to głową do przodu. Im większa zdobycz, tym dłużej to trwa. A wtedy może podpłynąć inny szczupak i mu ją zabrać. Albo zjeść jego.",
+   "zrodla": [
+    "nilsson1999"
+   ],
+   "nazwa": "Głową do przodu"
+  },
+  {
+   "typ": "mniejsze",
+   "lektor": "Dlatego szczupaki częściej wybierają mniejsze ryby, niż wynikałoby z samych obliczeń energii. Mniejszy kąsek, ale szybciej w brzuchu.",
+   "zrodla": [
+    "nilsson1999"
+   ],
+   "nazwa": "Mniejsze bezpieczniejsze"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Co z tego dla nas? Nie próbuj zobaczyć brania i dopiero wtedy reagować. Trzymaj żyłkę napiętą, żeby od razu poczuć uderzenie. I prowadź przynętę blisko trzcin i zielska, bo z bliska szczupak trafia dużo pewniej. To mój wniosek, przynęt w tych badaniach nie było.",
+   "zrodla": [
+    "harper1991",
+    "webb1980"
+   ],
+   "nazwa": "Co z tego dla nas"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A co, kiedy robi się ciemno? Szczupak ma w naszych wodach rywala, który widzi dużo lepiej. Kto wygrywa o zmierzchu, pokażę w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Zapowiedź następnego odcinka"
+  }
+ ]
+}
