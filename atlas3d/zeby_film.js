@@ -5,8 +5,8 @@ import { THREE, NOINK, NAKLADKA, scene, kam, postaw, wedkarz3d, ryba3d, okon3d, 
 import { zegar, herm, naRybie, podpis, goscie, zr, R, chmura, ryba2 } from './pomoc_film.js';
 
 // ---------- czasy scen (s): przed lektorem szacowane z tekstu (narzedzia/odcinek_nauka.py) ----------
-const D = [7.0, 9.0, 8.4, 8.4, 9.7, 7.7, 10.6, 8.0, 7.4, 10.9, 10.4, 9.2, 7.2];
-const DP = [7.0, 9.0, 8.4, 8.4, 9.7, 7.7, 10.6, 8.0, 7.4, 10.9, 10.4, 9.2, 7.2];
+const D = [7.0, 9.0, 8.4, 8.4, 9.7, 7.7, 10.6, 8.0, 7.4, 10.9, 10.4, 9.2, 9.2];
+const DP = [7.0, 9.0, 8.4, 8.4, 9.7, 7.7, 10.6, 8.0, 7.4, 10.9, 10.4, 9.2, 9.2];
 const KOTW = null;
 const { S0, T } = zegar(D, DP, KOTW);
 let KL = null; const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 50];
@@ -120,7 +120,7 @@ const SC = {
   10: () => { JEZIORO(10); return `${H('Limit', '1,5 cm', 1.6)}${tab('Karp: 50 cm bez ogona', 880, 2.3, T10())}${zr('Sibbing 1984, przeliczone z 3% i 7,5% długości')}`; },
   11: () => { JEZIORO(11); return `${H('Różne ryby,', 'różne zęby', .4)}${zr('Pasco-Viel i in. 2010')}`; },
   12: () => { POMOST(12); return `<div class="lista" style="top:984px">${R('miarka', 'Na jeden kęs', 'przynęta do ok. 1,5 cm', 1.3)}${R('miejsce', 'Szukam małży', 'tam karp ma co jeść', 4.1)}${R('ok', 'Zezwolenie', 'zawsze sprawdź swoje', 5.9)}</div>`; },
-  13: () => { JEZIORO(13); return `${H('Najedzony', 'szczupak', .4)}<div class="opis" style="top:560px;max-width:620px" data-od="3.2">Następny odcinek · obserwuj <span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
+  13: () => { JEZIORO(13); return `${H('Szczupak', 'za przynętą', .4)}<div class="opis" style="top:560px;max-width:620px" data-od="4.7">Następny odcinek · obserwuj <span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 void wskaz; void zylka; void rdestnice; void trzciny; void goscie; void ryba2; void chmura; void podpis;
 uruchom({ sceny: SC, liczba: 13, tytul: 'RYBIA NAUKA <b>#32</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: () => false, dlugosc: n => DP[n - 1], czas: n => ({ dl: D[n - 1], kotwice: KOTW?.[n - 1] || [] }),

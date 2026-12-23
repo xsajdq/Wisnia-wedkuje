@@ -1,0 +1,115 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 33,
+ "tytul": "Ile szczupaków płynie za przynętą i nie bierze?",
+ "zrodla": {
+  "lucas2025": "Lucas i in. 2025, Fisheries Research 283 „Predator responses in recreational fishing: Assessing selective pressure of bait types on behavioral diversity in northern pike” (pełny tekst)",
+  "lucas2023": "Lucas i in. 2023, Can. J. Fish. Aquat. Sci. 80 „Effects of behavioral strategies on catchability, bait selectivity, and hunting behavior in northern pike” (pełny tekst)"
+ },
+ "linki": {
+  "lucas2025": "https://doi.org/10.1016/j.fishres.2025.107299",
+  "lucas2023": "https://doi.org/10.1139/cjfas-2023-0004"
+ },
+ "sceny": [
+  {
+   "typ": "hook",
+   "lektor": "Szczupaki odpuszczają tuż za twoją przynętą, a ty o tym nie wiesz. Kamera nagrała sto dwadzieścia dwa. Złowiono trzydzieści dwa.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "Hook: 122 szczupaki"
+  },
+  {
+   "typ": "jezioro",
+   "lektor": "Nagrano to na jeziorze Mindelsee w Niemczech. Za łódką płynęły dwie przynęty: guma i martwa płoć. Obie po czternaście centymetrów.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "Guma i płoć"
+  },
+  {
+   "typ": "kamera",
+   "lektor": "A pół metra przed każdą z nich płynęła mała kamera.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "Mała kamera"
+  },
+  {
+   "typ": "sledzi",
+   "lektor": "I co nagrała? Trzydzieści dwa szczupaki tylko płynęły za przynętą. Popatrzyły i odpuściły.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "32 tylko płynęły"
+  },
+  {
+   "typ": "kamere",
+   "lektor": "Dwanaście zamiast przynęty ugryzło kamerę.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "12 ugryzło kamerę"
+  },
+  {
+   "typ": "atak",
+   "lektor": "Prawdziwych ataków było siedemdziesiąt osiem. Ale czterdzieści sześć z tych szczupaków uciekło. To więcej niż połowa.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "46 uciekło"
+  },
+  {
+   "typ": "hak",
+   "lektor": "Dlaczego? Dziesięć chwyciło przynętę tam, gdzie nie było haka. Z tej dziesiątki nie złowiono żadnego.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "Chwyciły obok haka"
+  },
+  {
+   "typ": "guma",
+   "lektor": "Do gumy podpływało więcej szczupaków. Ale to na płoć łowiło się szybciej. Szesnaście ryb w piętnaście godzin. Z gumą zajęło to prawie dwa razy dłużej.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "Guma czy płoć"
+  },
+  {
+   "typ": "lab",
+   "lektor": "W akwarium wyszło podobnie. Młode szczupaki wypluwały gumę prawie za każdym razem. Martwą rybkę tylko raz na osiem.",
+   "zrodla": [
+    "lucas2023"
+   ],
+   "nazwa": "Wypluwały gumę"
+  },
+  {
+   "typ": "nauka",
+   "lektor": "I szybko się uczyły. Z każdą próbą rzadziej atakowały przynętę. A żywe ryby łapały dalej tak samo.",
+   "zrodla": [
+    "lucas2023"
+   ],
+   "nazwa": "Szybko się uczą"
+  },
+  {
+   "typ": "czemu",
+   "lektor": "A te, które tylko płynęły? Może były najedzone. Badacze biorą to pod uwagę, ale tego nie sprawdzili.",
+   "zrodla": [
+    "lucas2025"
+   ],
+   "nazwa": "Może najedzone"
+  },
+  {
+   "typ": "rady",
+   "lektor": "Dlatego po pustym braniu nie odchodzę, tylko zmieniam przynętę. I sprawdzam, czy hak w gumie siedzi dość daleko z tyłu. Zawsze sprawdź swoje zezwolenie.",
+   "zrodla": [],
+   "nazwa": "Co robię po pustym braniu"
+  },
+  {
+   "typ": "cta",
+   "lektor": "A skąd biorą się ryby w stawie, którego nikt nie zarybiał? Jedna z odpowiedzi ma skrzydła. O tym w następnym odcinku. Obserwuj.",
+   "zrodla": [],
+   "nazwa": "Co dalej: ryby znikąd"
+  }
+ ]
+}
