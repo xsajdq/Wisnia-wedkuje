@@ -50,16 +50,16 @@ function WODA(n) {
   if (n === 4) opada(L(SU(.23), -.02, .74, .1, { f: 2 }), od(2.6), .24);
   if (n === 9) for (let i = 0; i < 16; i++) PLYNIE(ploc(.085 + .012 * ((i * 7) % 4)), x - .2 + .16 * i, b + .44 + .1 * ((i * 3) % 4), z + .2 - .16 * ((i * 5) % 4), S0[8], .24 + .012 * ((i * 11) % 5), 1.9 * i);
   if (n === 10) { for (let i = 0; i < 4; i++) PLYNIE(ploc(.09 + .01 * (i % 2)), x + .05 + .2 * i, b + .5 + .1 * (i % 3), z + .1 - .15 * (i % 2), S0[9], .16 + .01 * i, 2.1 * i); L(SZ(.2), -.02, .52, .1, { wejdzie: od(2.7) }); }
-  if (n === 13) { L(SZ(.2), .0, .42, .1); L(OK(.12), -.2, .72, -.3, { wejdzie: od(1.0), f: 2 }); }
+  if (n === 13) { L(SZ(.2), .0, .42, .1); L(OK(.12), .22, .2, -.2, { wejdzie: od(1.0), f: 2 }); }
 }
 // ryba schodzi płynnie o `ile` w ciągu ok. 3 s, głową lekko w dół
 const opada = (r, od, ile) => { const f = r.userData.ruch, k = g => sm((g - od) / 3.2); r.userData.ruch = g => { const p = f(g); return { ...p, y: p.y - ile * k(g) }; }; anim.push(g => { r.userData.wnetrze.rotation.z -= .55 * ile * (k(g + .2) - k(g - .2)) / .4; }); return r; };
 // zima: głębia pod lodem (dno ok. 6,5 m; sc. 1, 11), jaśniejsza półka (sc. 5, 6, 8) i karpie tuż pod sufitem z lodu
-const LEZY = [[-.16, .20, .35, .125], [.26, .13, .1, .12], [-.1, .06, -.1, .12], [.2, .33, .2, .11], [-.22, .42, -.15, .115], [.27, .52, -.25, .115], [-.12, .60, -.4, .115]];
+const LEZY = [[-.16, .20, .35, .125], [.26, .13, .1, .12], [-.1, .06, -.1, .12], [.2, .33, .2, .11], [-.22, .42, -.15, .115], [.27, .52, -.25, .115], [-.12, .55, -.4, .11]];
 function ZIMA(n) {
   ZIMOWE_JEZIORO(ZIMOWA); ujecie(S0[n - 1]); ustawSufit(LOD_D);
   const PL = n === 5 || n === 6 || n === 8, x = PL ? -20.2 : -7.6, z = PL ? -2.2 : -1, b = TEREN(x, z), K = (t, dx, y, dz, cx, cy) => [t, [x + dx, y, z + dz], [x + cx, cy, z]], g0 = S0[n - 1], g1 = S0[n], od = t => T(n, t), P = n === 7;
-  if (n === 1) KL = [K(g0, -.1, LOD_D - .95, 2.4, 0, LOD_D - .75), K(od(1.1), -.08, LOD_D - 1.2, 2.4, 0, LOD_D - 1.3), K(od(3.7), 0, b + 1.0, 2.2, 0, b + .42), K(g1, .05, b + .85, 2.0, 0, b + .36)];
+  if (n === 1) KL = [K(g0, -.1, LOD_D - .95, 2.4, 0, LOD_D - .75), K(od(.6), -.08, LOD_D - 1.2, 2.4, 0, LOD_D - 1.3), K(od(2.3), 0, b + 1.0, 2.2, 0, b + .42), K(g1, .05, b + .85, 2.0, 0, b + .36)];
   else if (P) KL = [K(g0, -.06, LOD_D - 1.35, 2.3, 0, LOD_D - .95), K(g1, .06, LOD_D - 1.3, 2.2, 0, LOD_D - .95)];
   else KL = [K(g0, -.06, b + .85, 2.15, 0, b + .36), K(g1, .06, b + .85, 2.05, 0, b + .36)];
   kamera(n); ustawObszar(x, z); mul(130); snieg(); drobiazgi(x, z, 17); kamien(x + 1.4, z - 1.2, .4);
@@ -70,7 +70,7 @@ function ZIMA(n) {
   if (n === 5) { L(SU(.17), -.02, .72, .1, { odplywa: od(5.0) }); LEZY.forEach(([dx, y, dz, w], i) => L(SU(w), dx, y + .2, dz, { wejdzie: od(4.6 + .42 * i), f: 1.7 * i })); }
   if (n === 6) LEZY.forEach(([dx, y, dz, w], i) => L(SU(w), dx, y + .2, dz, { f: 1.7 * i }));
   if (P) { for (let i = 0; i < 9; i++) STOI(KP(.095 + .012 * (i % 3)), x - .33 + .34 * (i % 3) + .08 * (Math.floor(i / 3) % 2), LOD_D - .52 - .2 * Math.floor(i / 3) - .03 * (i % 2), z + .1 - .1 * (i % 3), { wejdzie: i < 3 ? null : od(.6 + .35 * i), f: 2.3 * i }); }
-  if (n === 8) { for (let i = 0; i < 8; i++) { const r = L(KP(.1 + .012 * (i % 3)), 0, 0, 0), a = 2.4 * i, R0 = .1 + .1 * Math.sqrt(i); r.userData.ruch = g => { const s = 1 + .42 * sm((g - od(3.6)) / 3); return { x: x + .92 * R0 * s * Math.cos(a) + .015 * Math.sin(.6 * g + a), y: b + .62 + .6 * R0 * s * Math.sin(a) + .01 * Math.sin(.8 * g + 2 * a), z: z - .1 + .5 * R0 * Math.sin(2.1 * a), patrzNa: [x - 20, z] }; }; } }
+  if (n === 8) { for (let i = 0; i < 8; i++) { const r = L(KP(.1 + .012 * (i % 3)), 0, 0, 0), a = 2.4 * i, R0 = .1 + .1 * Math.sqrt(i); r.userData.ruch = g => { const s = 1 + .42 * sm((g - od(3.6)) / 3); return { x: x + .92 * R0 * s * Math.cos(a) + .015 * Math.sin(.6 * g + a), y: b + .57 + .6 * R0 * s * Math.sin(a) + .01 * Math.sin(.8 * g + 2 * a), z: z - .1 + .5 * R0 * Math.sin(2.1 * a), patrzNa: [x - 20, z] }; }; } }
   if (n === 11) opada(L(OK(.24), -.03, .74, .1), od(3.2), .26);
 }
 // ---------- tablice ----------

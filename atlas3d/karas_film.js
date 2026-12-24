@@ -156,7 +156,7 @@ const SC = {
   4: () => { UJECIE(4); animT4(); return `<h1 style="top:250px" data-od=".3">Kwas zmienia<br><span>w alkohol</span></h1>${tab('Karaś bez tlenu', 850, .7, T4())}
       ${zr('Fagernes i in. 2017, Sci. Rep. 7: 7884')}`; },
   5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".3" data-do="8.9">Karaś<br><span>na promilach?</span></h1><h1 style="top:250px" data-od="9.1">Szumi mu<br><span>w głowie?</span></h1>
-      ${tab('Alkohol we krwi (promile)', 960, 2.2, T5())}<div class="chip" style="top:1350px;left:230px" data-od="7.6" data-do="10.6">karaś dalej się rusza</div><div class="chip" style="top:1350px;left:230px" data-od="10.9">nie znalazłem takiego badania</div>
+      ${tab('Alkohol we krwi (promile)', 960, 2.2, T5())}<div class="chip" style="top:1350px;left:0;right:0;width:max-content;margin:0 auto" data-od="7.6" data-do="10.6">karaś dalej się rusza</div><div class="chip" style="top:1350px;left:0;right:0;width:max-content;margin:0 auto;font-size:36px" data-od="10.9">nie znalazłem takiego badania</div>
       ${zr('Comp. Biochem. Physiol. A 1986 (maks. ok. 0,1%) · Nilsson 2001 · kodeks karny, art. 115 § 16')}`; },
   6: () => { UJECIE(6); return `<h1 style="top:250px" data-od=".3">Skąd ta<br><span>sztuczka?</span></h1>${tab('Podwojone geny', 830, 2.1, T6())}
       ${zr('Fagernes i in. 2017, Sci. Rep. 7: 7884')}`; },

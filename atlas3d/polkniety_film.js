@@ -61,7 +61,7 @@ function JEZIORO(n) {
   if (n === 9) { L(SZ(.15), -.02, .5, .1, { wejdzie: g0 - 1 }); L(G('wzdrega', .13), .24, .76, -.3, { wejdzie: g0 - .3, f: 2 }); }
   if (n === 10) { const r = L(G('teczowy', .2), .02, .5, .12, { wejdzie: g0 - 1 }), nap = g => { const u = sm((g - od(3.3)) / .8), v = 1 - u; return [-.62 + .0 * v, 1.25, .1]; }; LUZ(r, .0, -.01, nap, g => .5 * (1 - sm((g - od(3.3)) / .8))); }
   if (n === 11) { const r = L(OK(.25), .0, .5, .12, { wejdzie: g0 - 1 }); HAK(r, .0, .0); podpis(r, 'hak w pysku', -20, 150, .7, undefined, -.01, 0); }
-  if (n === 12) { L(G('karp', .2), -.14, .5, .12, { wejdzie: g0 - 1.4 }); L(G('leszcz', .16), .26, .7, -.25, { wejdzie: g0 - .4, f: 2 }); L(OK(.12), -.2, .8, -.2, { wejdzie: od(.6), f: 3 }); }
+  if (n === 12) { L(G('karp', .2), -.14, .5, .12, { wejdzie: g0 - 1.4 }); L(G('leszcz', .16), .26, .7, -.25, { wejdzie: g0 - .4, f: 2 }); L(OK(.12), -.2, .74, -.2, { wejdzie: od(.6), f: 3 }); }
   if (n === 14) { const r = L(OK(.24), .0, .48, .12, { wejdzie: g0 - 1 }); L(G('karp', .13), .26, .78, -.4, { wejdzie: g0 - .4, f: 2 }); void r; }
 }
 // żyłka z luzem: łuk zwisający między pyskiem a wędką, który się prostuje

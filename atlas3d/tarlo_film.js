@@ -61,7 +61,7 @@ function WODA(n) {
   if (n === 7) { LODYGI(x, b, z, [...GAJ, [-.95, -.2, .7], [.95, -.35, .9]]); W(() => KP(.22), 0, { x: -.05, y: .66, z: .1 }); W(() => KP(.17), .9, { x: .25, y: .45, z: -.18, f: 3 }); }
   if (n === 8) { LODYGI(x, b, z, GAJ, false); GNIAZDO(x + .1, b, z + .1, .3); G(() => LI(.17), T(8, .6), T(8, 5.5), { x: -.05, y: .4, z: .12 }); W(() => SU(.21), 5.2, { x: .05, y: .33, z: .05, dryf: .004 }); }
   if (n === 9) { [[LE, .15, -.2, .7], [ploc, .1, .2, .74], [LE, .13, .2, .56], [ploc, .095, -.14, .5]].forEach(([mk, w, dx, y], i) => stoi(() => mk(w), { x: dx, y, z: .09 * i - .25, f: 1.7 * i, dryf: .006 })); }
-  if (n === 11) stoi(() => SZ(.24), { x: 0, y: .55, z: .1, f: 1 }), stoi(() => SZ(.1), { x: -.2, y: .84, z: -.25, f: 3 });
+  if (n === 11) stoi(() => SZ(.24), { x: 0, y: .55, z: .1, f: 1 }), stoi(() => SZ(.1), { x: .2, y: .32, z: -.1, f: 3 });
 }
 // ---------- tablice ----------
 const RAMKA = (pan, h = 420) => `<svg viewBox="0 0 810 ${h}" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">${pan}</svg>`;

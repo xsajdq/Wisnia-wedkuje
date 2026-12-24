@@ -155,11 +155,11 @@ const SC = {
       ${zr('Robinson i in. 2023, N. Am. J. Fish. Manage. 44: 492 (Minnesota); mapa: schemat')}`; },
   4: () => { UJECIE(4); animT4(); return `<h1 style="top:250px" data-od=".1">Zimna woda<br><span>pełny żołądek</span></h1>${tab('Dolna Odra, prawie 1700 ryb', 850, 5.85, T4())}
       ${zr('Nagel i in. 2011, J. Appl. Ichthyol. 27: 1236 (dolna Odra, V–X 2003)')}`; },
-  5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".1" data-do="6.7">Latem<br><span>zaciska pasa</span></h1><h1 style="top:250px" data-od="6.9">Jesienią<br><span>odrabia</span></h1>${tab('Zapas w wątrobie', 850, 1.5, T5())}<div class="chip" style="top:1330px;left:230px" data-od="9.4">dla niego najtrudniejsze jest lato</div>
+  5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".1" data-do="6.7">Latem<br><span>zaciska pasa</span></h1><h1 style="top:250px" data-od="6.9">Jesienią<br><span>odrabia</span></h1>${tab('Zapas w wątrobie', 850, 1.5, T5())}<div class="chip" style="top:1330px;left:0;right:0;width:max-content;margin:0 auto;font-size:32px" data-od="9.4">dla niego najtrudniejsze jest lato</div>
       ${zr('Nagel i in. 2011, J. Appl. Ichthyol. 27: 1236; wykres: schemat')}`; },
-  6: () => { UJECIE(6); animT6(); return `<h1 style="top:250px" data-od=".1">Kocha<br><span>lodowatą?</span></h1>${tab('Co wybiera młody miętus', 880, .8, T6())}<div class="chip" style="top:1310px;left:230px" data-od="8.7">zimno mniej mu przeszkadza</div>
+  6: () => { UJECIE(6); animT6(); return `<h1 style="top:250px" data-od=".1">Kocha<br><span>lodowatą?</span></h1>${tab('Co wybiera młody miętus', 880, .8, T6())}<div class="chip" style="top:1310px;left:0;right:0;width:max-content;margin:0 auto;font-size:36px" data-od="8.7">zimno mniej mu przeszkadza</div>
       ${zr('Hofmann i Fischer 2002, Trans. Am. Fish. Soc. 131: 1164')}`; },
-  7: () => { UJECIE(7); animT7(); return `<h1 style="top:250px" data-od=".1">Ikra woli<br><span>chłód</span></h1>${tab('Gdzie najwięcej larw', 880, 2.4, T7())}<div class="chip" style="top:1310px;left:230px" data-od="10.2">zima w sam raz na gody</div>
+  7: () => { UJECIE(7); animT7(); return `<h1 style="top:250px" data-od=".1">Ikra woli<br><span>chłód</span></h1>${tab('Gdzie najwięcej larw', 880, 2.4, T7())}<div class="chip" style="top:1310px;left:0;right:0;width:max-content;margin:0 auto" data-od="10.2">zima w sam raz na gody</div>
       ${zr('Journal of Fish Biology 2026, doi 10.1111/jfb.70508; rysunek: schemat')}`; },
   8: () => { UJECIE(8); animT8(); return `<h1 style="top:250px" data-od=".1" data-do="9.4">Bębni<br><span>pod lodem</span></h1><h1 style="top:250px" data-od="9.6">Po co?<br><span>nie wiadomo</span></h1>${tab('Głos miętusa', 850, 3.4, T8())}
       ${zr('Cott i in. 2014, J. Great Lakes Res. · Grabowski i in. 2019, Freshwater Biology; fala: schemat')}`; },

@@ -64,7 +64,7 @@ function JEZIORO(n) {
   kamera(n); ustawObszar(x, z); babelki(5); mul(100); promienie(5, .2); drobiazgi(x, z, 12); kamien(x + 1.4, z - 1.2, .42); kamien(x - 1.5, z - 1.0, .34);
   const od = q => T(n, q), L = (r, dx, y, dz, o = {}) => STOI(r, x + dx, b + y, z + dz, o);
   if (n === 1) PLYNIE(WG(.05), x + .42, b + .5, z + .12, g0, .07);
-  if (n === 2) { L(WG(.05), .02, .5, .1, { wejdzie: g0 - 1, odplywa: od(6.6) }); L(ploc(.1), .2, .74, -.3, { wejdzie: g0 - 1, odplywa: od(5.2), f: 2 }); }
+  if (n === 2) { L(WG(.05), .02, .5, .1, { wejdzie: g0 - 1, odplywa: od(8.2) }); L(ploc(.1), .2, .74, -.3, { wejdzie: g0 - 1, odplywa: od(5.2), f: 2 }); }
   if (n === 10) { PLYNIE(WG(.05), x + .55, b + .66, z + .1, g0, .1); PLYNIE(WG(.042), x + .95, b + .5, z - .1, g0, .11, 2); }
   if (n === 11) { [[-.05, .62, .1, .046], [.12, .5, -.08, .042], [.0, .74, -.25, .04]].forEach(([dx, y, dz, w], i) => L(WG(w), dx, y, dz, { wejdzie: g0 - 1 + .8 * i, f: 1.9 * i })); }
   if (n === 12) { for (let i = 0; i < 9; i++) PLYNIE(WG(.0135), x + .1 + .13 * i, b + .5 + .055 * ((i * 4) % 5), z + .45 - .12 * (i % 3), g0, .1 + .008 * ((i * 5) % 4), 1.7 * i); L(WG(.05), .02, .76, -.35, { wejdzie: g0 - 1, f: 1 }); }

@@ -47,14 +47,14 @@ function WODA(n) {
   if (n === 1) { STOI(SA(.225), x - .04, b + .52, NY, {}); PRZELOT(x, b + .27, z + .36, S0[0] - .9, .42); }
   if (n === 2) STOI(SA(.225), x - .04, b + .52, NY, { f: 1 });
   if (n === 3) STOI(SA(.225), x - .04, b + .68, NY, { f: 2 });
-  if (n === 4) { const a = STOI(SA(.205), x - .02, b + .585, NY, { wejdzie: S0[3] + .3 }), c = STOI(SA(.165), x - .05, b + .37, NY + .05, { f: 3 }); podpis(a, 'ona', 120, -150, 1.6, 90, -.72, .07); podpis(c, 'on', 0, 115, 2.6, 90, -.5, -.05); }
-  if (n === 5) STOI(SA(.225), x - .04, b + .6, NY, { f: 1 });
+  if (n === 4) { const a = STOI(SA(.19), x - .02, b + .565, NY, { wejdzie: S0[3] + .3 }), c = STOI(SA(.165), x - .05, b + .37, NY + .05, { f: 3 }); podpis(a, 'ona', 120, -150, 1.6, 90, -.72, .07); podpis(c, 'on', 0, 115, 2.6, 90, -.5, -.05); }
+  if (n === 5) STOI(SA(.21), x - .04, b + .56, NY, { f: 1 });
   if (n === 6) STOI(SA(.225), x - .04, b + .5, NY, { f: 2 });
   if (n === 7) { STOI(SA(.225), x - .04, b + .52, NY, { odplywa: T(7, 3.2) }); PRZELOT(x, b + .27, z + .36, S0[6] + .2, .45); }
   if (n === 8) STOI(SA(.225), x - .04, b + .67, NY, { f: 1 });
   if (n === 9) STOI(SA(.22), x, b + .67, NY - .1, { f: 2, odplywa: S0[8] + 1.0 }), [[.085, -.2, .66], [.075, .1, .72], [.08, .26, .6]].forEach(([w, dx, y], i) => STOI(OK(w), x + dx, b + y, z - .15 * i, { wejdzie: S0[8] + 2.4 + .3 * i, f: 1.9 * i }));
   if (n === 10) STOI(SA(.225), x - .04, b + .52, NY, { f: 1 });
-  if (n === 12) { [[.115, -.2, .3, -.1], [.125, .2, .46, .05], [.13, .0, .26, .15], [.11, -.27, .16, .1], [.115, .3, .2, -.05]].forEach(([w, dx, y, dz], i) => STOI(ryba3d('karas', w), x + dx, b + y, z + dz, { wejdzie: T(12, 3.2) + .15 * i, f: 1.7 * i })); }
+  if (n === 12) { [[.115, -.2, .3, -.1], [.125, .2, .46, .05], [.13, .0, .26, .15], [.11, -.27, .16, .1], [.115, .3, .2, -.05]].forEach(([w, dx, y, dz], i) => STOI(ryba3d('karas', w), x + dx, b + y, z + dz, { wejdzie: T(12, .3) + .15 * i, f: 1.7 * i })); }
 }
 // ---------- tablice ----------
 const RAMKA = (pan, h = 420) => `<svg viewBox="0 0 810 ${h}" font-family="Anton" stroke-linecap="round" stroke-linejoin="round">${pan}</svg>`;

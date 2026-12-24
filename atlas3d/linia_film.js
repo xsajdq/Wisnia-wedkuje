@@ -127,23 +127,23 @@ const SC = {
       <div class="kafle2" style="top:1180px"><div class="ok" data-od="2.75"><span>Płynie po śladzie</span><b>sprzed 10 sekund</b><small>w zupełnej ciemności</small></div></div>
       ${zr('Pohlmann i in. 2001, PNAS 98: 7371')}`; },
   2: () => { UJECIE(2); return `<h1 style="top:250px" data-od=".1">Sum<br><span>nocny łowca</span></h1>
-      <div class="chip" style="top:1190px;left:230px" data-od="2.75">doświadczenie bez światła</div>
+      <div class="chip" style="top:1190px;left:0;right:0;width:max-content;margin:0 auto" data-od="2.75">doświadczenie bez światła</div>
       ${zr('Pohlmann i in. 2001, PNAS 98: 7371')}`; },
   3: () => { UJECIE(3); return `<h1 style="top:250px" data-od=".1">Zakręt<br><span>w zakręt</span></h1>
-      <div class="chip" style="top:1150px;left:230px" data-od="3.4" data-do="9.4">smuga zawirowań za rybką</div><div class="kafle2" style="top:1130px"><div class="ok" data-od="9.9"><span>Po śladzie nawet</span><b>55 długości rybki</b></div></div>
+      <div class="chip" style="top:1150px;left:0;right:0;width:max-content;margin:0 auto" data-od="3.4" data-do="9.4">smuga zawirowań za rybką</div><div class="kafle2" style="top:1130px"><div class="ok" data-od="9.9"><span>Po śladzie nawet</span><b>55 długości rybki</b></div></div>
       ${zr('Pohlmann i in. 2001, PNAS 98: 7371; smuga: rysunek')}`; },
-  4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1" data-do="1.8">Czym on<br><span>to czuje?</span></h1><h1 style="top:250px" data-od="2.0">Linia<br><span>boczna</span></h1><div class="chip" style="top:1240px;left:230px" data-od="3.0" data-do="6.8">na przykład kleń</div>${tab('Łuski linii bocznej', 850, 6.9, T4())}
+  4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1" data-do="1.8">Czym on<br><span>to czuje?</span></h1><h1 style="top:250px" data-od="2.0">Linia<br><span>boczna</span></h1><div class="chip" style="top:1240px;left:0;right:0;width:max-content;margin:0 auto" data-od="3.0" data-do="6.8">na przykład kleń</div>${tab('Łuski linii bocznej', 850, 6.9, T4())}
       ${zr('Webb 2023, J. Acoust. Soc. Am. 154; rysunek: schemat')}`; },
   5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".1">Czujnik<br><span>z galaretki</span></h1>${tab('Jeden czujnik w powiększeniu', 850, 1.0, T5())}
       ${zr('Webb 2023, J. Acoust. Soc. Am. · PNAS 2026, doi 10.1073/pnas.2508669123; schemat')}`; },
-  6: () => { UJECIE(6); return `<h1 style="top:250px" data-od=".1">Także<br><span>na skórze</span></h1><div class="chip" style="top:900px;left:230px" data-od="3.8" data-do="8.4">12 europejskich gatunków</div>${tab('Rekordzistka: certa', 900, 8.7, T6())}
+  6: () => { UJECIE(6); return `<h1 style="top:250px" data-od=".1">Także<br><span>na skórze</span></h1><div class="chip" style="top:900px;left:0;right:0;width:max-content;margin:0 auto" data-od="3.8" data-do="8.4">12 europejskich gatunków</div>${tab('Rekordzistka: certa', 900, 8.7, T6())}
       ${zr('Beckmann i in. 2010, Int. Rev. Hydrobiol. 95: 273 (certa: 233 na cm)')}`; },
   7: () => { UJECIE(7); animT7(); return `<h1 style="top:250px" data-od=".1">Ślad<br><span>czy smak?</span></h1>${tab('Dwa doświadczenia', 850, 3.8, T7())}
       ${zr('Pohlmann i in. 2004, J. Exp. Biol. 207: 2971; rysunek: schemat')}`; },
   8: () => { UJECIE(8); return `<h1 style="top:250px" data-od=".1">A szczupak?<br><span>oczy i bok</span></h1>
-      <div class="kafle2" style="top:1120px"><div class="sred" data-od="7.2"><span>Z daleka</span><b>oczy</b><small>podkrada się</small></div><div class="ok" data-od="9.0"><span>Z bliska</span><b>linia boczna</b><small>pomaga trafić</small></div></div><div class="chip" style="top:1130px;left:230px" data-od="1.2" data-do="6.8">badanie: szczupak amerykański</div>
+      <div class="kafle2" style="top:1120px"><div class="sred" data-od="7.2"><span>Z daleka</span><b>oczy</b><small>podkrada się</small></div><div class="ok" data-od="9.0"><span>Z bliska</span><b>linia boczna</b><small>pomaga trafić</small></div></div><div class="chip" style="top:1130px;left:0;right:0;width:max-content;margin:0 auto;font-size:36px" data-od="1.2" data-do="6.8">badanie: szczupak amerykański</div>
       ${zr('New i in. 2001, J. Exp. Biol. 204: 1207 (Esox masquinongy)')}`; },
-  9: () => { UJECIE(9); return `<h1 style="top:250px" data-od=".1">Trzyma<br><span>ławicę razem</span></h1><div class="chip" style="top:1180px;left:230px" data-od="6.9">bez linii bocznej: gubi stado</div>
+  9: () => { UJECIE(9); return `<h1 style="top:250px" data-od=".1">Trzyma<br><span>ławicę razem</span></h1><div class="chip" style="top:1180px;left:0;right:0;width:max-content;margin:0 auto;font-size:36px" data-od="6.9">bez linii bocznej: gubi stado</div>
       ${zr('Pitcher i in. 1976, Science 194: 963 (czarniaki, zasłonięte oczy)')}`; },
   10: () => { UJECIE(10); return `<h1 style="top:250px" data-od=".1">Krótki<br><span>zasięg</span></h1>
       <div class="kafle2 trzy" style="top:1060px"><div class="ok" data-od="3.2"><span>Zasięg</span><b>kilka</b><small>długości ciała ryby</small></div><div class="sred" data-od="5.6"><span>Drgania</span><b>do ok. 200</b><small>na sekundę</small></div><div data-od="8.7"><span>Dalej</span><b>uszy, nos, oczy</b></div></div>

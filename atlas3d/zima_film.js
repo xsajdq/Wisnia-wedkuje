@@ -285,11 +285,11 @@ const SC = {
   5: () => { UJECIE(5); return `<h1 style="top:250px" data-od=".4" data-do="5.2">Lód to<br><span>pokrywa</span></h1>
       <div class="chip" style="top:520px" data-od="2.2" data-do="5.2">${I('wiatr')}wiatr już nie miesza wody</div>
       <h1 style="top:250px" data-od="6.0">Dno oddaje<br><span>ciepło lata</span></h1>
-      <div class="chip" style="top:1200px;left:230px" data-od="8.7">cieplejsza woda leży na dole</div>
+      <div class="chip" style="top:1200px;left:0;right:0;width:max-content;margin:0 auto;font-size:36px" data-od="8.7">cieplejsza woda leży na dole</div>
       ${zr('Shi i in. 2026, PNAS 123(47) · Aquatic Sciences 2024 (ciepło z osadów: 2–5 W/m²)')}`; },
   6: () => { UJECIE(6); return `<h1 style="top:250px" data-od=".3">Nie w każdym<br><span>jeziorze</span></h1>
       <div class="tablica" style="top:830px" data-od="1.4"><div class="nag">Zimą pod lodem</div>${JEZIORA}</div>
-      <div class="chip" style="top:1395px;left:230px;font-size:34px" data-od="10.7">jezioro Simcoe: ok. 1 °C aż do dna</div>
+      <div class="chip" style="top:1395px;left:0;right:0;width:max-content;margin:0 auto;font-size:34px" data-od="10.7">jezioro Simcoe: ok. 1 °C aż do dna</div>
       ${zr('Yang i in. 2021, Geophys. Res. Lett. 48 (19 jezior) · Shi i in. 2026, PNAS (Simcoe, zimy 2023 i 2024)')}`; },
   7: () => { UJECIE(7); return `<h1 style="top:250px" data-od=".9" data-do="11.4">Woda ustala<br><span>tempo ryby</span></h1>
       <div class="kafle2" style="top:1130px" data-do="11.5">
