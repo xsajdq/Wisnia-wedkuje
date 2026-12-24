@@ -26,3 +26,6 @@ Teza: to zależy od gatunku. Szczupak i pstrąg tracą na upale, a karp, sum i o
 ## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
 - Sc. 1: W upał zero brań na szczupaka? To nie twoja wina. On bierze wtedy ponad dwa razy rzadziej.
 - Sc. 2: Na jeziorze na północ od Berlina naukowcy łowili szczupaki na wędkę i codziennie mierzyli wodę. Miała od piętnastu do dwudziestu czterech stopni.
+
+## Poprawka z audytu faktów (12.2026)
+- sc. 5: obie ryby były głównie nad termokliną; szczupak częściej niż sum schodził pod nią (Říha i in. 2025), stąd nowe zdanie.

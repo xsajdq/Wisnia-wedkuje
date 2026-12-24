@@ -7,8 +7,8 @@ import { ZIMOWE_JEZIORO, ZIMA_LOD, LOD_D } from './swiat_lod.js';
 import { zegar, herm, chmura, naRybie, podpis, goscie, V3, zr, I, R, ryba2, SYL } from './pomoc_film.js';
 
 // ---------- czasy scen (s): przed lektorem szacowane z tekstu (narzedzia/odcinek_nauka.py) ----------
-const D = [6.8, 9.8, 12.4, 13.5, 13.0, 14.6, 15.4, 14.4, 13.0, 15.8, 14.6, 12.4];
-const DP = [6.8, 9.8, 12.4, 13.5, 13.0, 14.6, 15.4, 14.4, 13.0, 15.8, 14.6, 12.4];
+const D = [6.8, 9.8, 12.4, 13.5, 13.0, 14.6, 15.4, 17.4, 13.0, 15.8, 14.6, 12.4];
+const DP = [6.8, 9.8, 12.4, 13.5, 13.0, 14.6, 15.4, 17.4, 13.0, 15.8, 14.6, 12.4];
 const KOTW = null;
 const { S0, T } = zegar(D, DP, KOTW);
 let KL = null; const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 50];
@@ -25,7 +25,7 @@ function kluczeZima() { const [x, b, z] = Q(), K = (t, dx, y, dz, cx, cy) => [t,
     K(T(1, 0), -.1, -.08, 2.35, 0, -.42), K(T(1, 1.4), -.05, -.16, 2.2, 0, -.5), K(T(1, 3.2), .05, b + .82, 1.8, 0, b + .36), K(T(2, 1.0), .02, b + .82, 1.85, 0, b + .43),
     K(T(2, 9.6), .1, b + .85, 2.0, 0, b + .43), K(T(3, 1.6), 0, b + .85, 2.2, 0, b + .12), K(T(4, 13.4), .08, b + .85, 2.1, .03, b + .12),
     K(T(5, 1.2), .02, b + .82, 1.75, .02, b + .4), K(T(5, 12.6), -.08, b + .82, 1.65, 0, b + .4), K(T(6, 1.4), 0, b + .85, 2.3, 0, b + .1), K(T(6, 14.6), .1, b + .85, 2.2, 0, b + .1),
-    K(T(8, 0), -.2, b + .8, 1.8, 0, b + .42), K(T(8, 14.4), .15, b + .8, 1.55, .02, b + .42), K(T(9, 1.6), 0, b + .85, 2.2, 0, b + .12), K(T(9, 13), .1, b + .85, 2.1, 0, b + .12),
+    K(T(8, 0), -.2, b + .8, 1.8, 0, b + .42), K(T(8, 17.4), .15, b + .8, 1.55, .02, b + .42), K(T(9, 1.6), 0, b + .85, 2.2, 0, b + .12), K(T(9, 13), .1, b + .85, 2.1, 0, b + .12),
     K(T(12, 0), -.1, b + .82, 1.8, 0, b + .48), K(T(12, 12.4), .15, b + .85, 2.3, .05, b + .5)];
 }
 function ZIMOWY(n) {
@@ -142,7 +142,7 @@ const tab = (nag, top, od, tresc) => `<div class="tablica" style="top:${top}px" 
 const UJECIE = n => n === 7 ? JESIENNY(n) : n >= 10 && n <= 11 ? LETNI(n) : ZIMOWY(n);
 // sc. 8: serce bije coraz wolniej (10 → 4 na minutę: na ekranie przyspieszone 6×), wzrok przygasa
 function animT8() { let faza = 0, pop = null; anim.push(g => { const e = document.getElementById('serce8')?.querySelector('img'); const cz = g2 => { const t = g2 - S0[7], a = T(8, 5.0) - S0[7]; const f = u => u; return f(t) - .6 * (t > a ? (t - a) - .75 * (1 - Math.exp(-(t - a) / .75)) : 0); }; faza = cz(g); void pop; if (e) { const u = faza % 1, b = Math.exp(-((u - .12) ** 2) / .004) + .6 * Math.exp(-((u - .34) ** 2) / .005); e.style.transform = `scale(${(1 + .2 * b).toFixed(3)})`; }
-  const l = document.getElementById('bpm8'); if (l) l.textContent = '10 → ' + (g < T(8, 6.2) ? '…' : '4'); const c = document.getElementById('noc'); if (c) c.style.opacity = (.75 * sm((g - T(8, 9.6)) / 1.2) * (1 - .55 * sm((g - T(8, 11.6)) / 1.2))).toFixed(3); }); }
+  const l = document.getElementById('bpm8'); if (l) l.textContent = '10 → ' + (g < T(8, 6.2) ? '…' : '4'); const c = document.getElementById('noc'); if (c) c.style.opacity = (.75 * sm((g - T(8, 12.6)) / 1.2) * (1 - .55 * sm((g - T(8, 14.6)) / 1.2))).toFixed(3); }); }
 
 const SC = {
   1: () => { UJECIE(1); return `<h1 style="top:250px" data-od=".05" data-do="6.6">Zero tlenu<br><span>pod lodem</span></h1>
@@ -164,7 +164,7 @@ const SC = {
       <div class="kafle2" style="top:1290px"><div class="zle" data-od="9.0"><span>Wątroba oddaje</span><b>prawie 80%</b></div><div class="ok" data-od="11.6"><span>Wystarcza na</span><b>ponad 6 tyg.</b></div></div>
       ${zr('Zoological Science 2016 (zapas jesienią) · J. Comp. Physiol. B 2016 (zużycie, 2 °C)')}`; },
   8: () => { UJECIE(8); animT8(); return `<div class="noc" id="noc"></div><h1 style="top:250px" data-od=".4">Oszczędza<br><span>na czym się da</span></h1>
-      <div class="kafle2 trzy" style="top:1080px"><div class="sred" id="serce8" data-od="3.8">${I('serce')}<span>Serce</span><b id="bpm8">10 → 4</b><small>uderzenia na minutę</small></div><div class="ok" data-od="7.1">${I('energia')}<span>Energia</span><b>−78%</b><small>zużycie bez tlenu, 2 °C</small></div><div class="zle" data-od="9.6">${I('oko')}<span>Wzrok</span><b>przygasa</b></div></div>
+      <div class="kafle2 trzy" style="top:1080px"><div class="sred" id="serce8" data-od="3.8">${I('serce')}<span>Serce</span><b id="bpm8">10 → 4</b><small>uderzenia na minutę</small></div><div class="ok" data-od="7.1">${I('energia')}<span>Energia</span><b>−45%</b><small>zimą, bez tlenu jeszcze mniej</small></div><div class="zle" data-od="12.6">${I('oko')}<span>Wzrok</span><b>przygasa</b></div></div>
       ${zr('J. Exp. Biol. 2017 (serce) · Comp. Biochem. Physiol. A 2023, 111537 i 2022, 111244 · Nilsson 2001')}`; },
   9: () => { UJECIE(9); animT9(); return `<h1 style="top:250px" data-od=".4">Skrzela<br><span>na zawołanie</span></h1>${tab('Skrzela karasia (schemat)', 850, 3.4, T9())}
       ${zr('Sollid i in. 2005, J. Exp. Biol. 208: 1109')}`; },

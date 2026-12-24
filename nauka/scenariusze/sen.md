@@ -23,3 +23,6 @@ Hook: „Mówią, że ryby nie śpią. A okoń odpoczywa co noc, nawet dziesię�
 ## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
 - Sc. 1: Mówią, że ryby nie śpią. A okoń odpoczywa co noc, nawet dziesięć godzin.
 - Sc. 2: Dziesięć okoni obserwowano w akwarium o różnych porach roku. Cały odpoczynek wypadał im w nocy, od pięciu do dziesięciu godzin.
+
+## Poprawka z audytu faktów (12.2026)
+- sc. 9: „połowa ryb z tego miejsca”, bo badacze nie mogli stwierdzić, że to dokładnie te same ryby, które wcześniej złapano.

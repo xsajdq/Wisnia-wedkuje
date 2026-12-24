@@ -51,3 +51,6 @@ Podgląd z tekstem: `atlas3d/podglady.json` → `mietus_film`. Lektor nienagrany
 ## Nowy początek (decyzja użytkownika: bez „ta ryba” i odsłony gatunku)
 - Sc. 1: Zima, noc, wszystko pod lodem. A miętusy mają właśnie gody. Nawet dwadzieścia ryb w jednej kuli.
 - Sc. 2: Miętus to krewny dorsza. Jedyna ryba z rzędu dorszokształtnych, która mieszka w słodkiej wodzie. Poznasz go po jednym wąsie na środku brody. Tylko co on robi zimą, kiedy inne ryby zwalniają?
+
+## Poprawka z audytu faktów (12.2026)
+- sc. 5: usunięte porównanie „odwrotnie niż karaś” – było błędne, obie ryby odkładają zapas, gdy woda stygnie.

@@ -24,7 +24,7 @@ Program punktuje głównie długość i zwrot do widza; żaden wariant nie przek
 | spadek temperatury uruchamia odkładanie glikogenu i zimowy post | Zoological Science 2016, doi 10.2108/zs150072 |
 | w 1. tygodniu bez tlenu uruchamia 79,5% glikogenu wątroby; starcza na ponad 6 tygodni | J. Comp. Physiol. B 2016, doi 10.1007/s00360-016-1007-z (2 °C) |
 | serce 10,3 → 4,1 uderzeń/min | J. Exp. Biol. 2017, doi 10.1242/jeb.145177 (2 °C) |
-| zużycie energii bez tlenu niższe o 78% | „Three steps down”, CBPA 111537 (2 °C, ryby zimowe) |
+| spoczynkowe zużycie energii u karasi zimowych niższe o 45% niż u letnich (pomiar w 10 °C); bez tlenu spada jeszcze: wynosi 78% spoczynkowego (2 °C) | „Three steps down”, CBPA 111537, streszczenie. Poprawka z audytu 12.2026: wcześniej błędnie „spada o 78%” |
 | wzrok przygasa (odwracalnie) | CBPA 2022, 111244 |
 | skrzela: przy niedoborze tlenu odsłaniają się blaszki, powierzchnia ok. 7,5× | Sollid i in. 2005, doi 10.1242/jeb.01505 |
 | po zimie w płytkich stawach często zostaje tylko karaś; bez drapieżników dużo i drobne, przy szczupaku większe i wyższe | Ecology and Evolution 2021, doi 10.1002/ece3.7176 (12 jezior w Norwegii) |

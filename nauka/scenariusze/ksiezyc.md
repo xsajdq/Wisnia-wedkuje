@@ -12,7 +12,7 @@ Film: `atlas3d/ksiezyc_film.js` (13 scen). Status: podgląd z tekstem, bez lekto
 7. No dobrze, a nasz szczupak? W niemieckim jeziorze też brał lepiej przy pełni i nowiu. Ale mocniej liczyły się pora dnia, temperatura wody i presja wędkarzy.
 8. Bo im dłużej się go łowi, tym gorzej bierze. Pod Berlinem łowiono szczupaki przez tydzień i z czasem szło coraz słabiej.
 9. A gotowe kalendarze brań? Sprawdzono je na pstrągach. Żaden nie przewidział dobrych połowów. Lepszą wskazówką była zwykła temperatura powietrza.
-10. Skąd więc wpływ księżyca? Tego nie wie nikt. Może chodzi o światło, bo w jasną noc łatwiej wypatrzyć ofiarę.
+10. Skąd więc wpływ księżyca? Tego nie wie nikt. Samo światło tego nie tłumaczy, bo w nowiu, kiedy jest ciemno, też brały lepiej. (Vinson i Angradi 2014: prawie równe szczyty w pełni i w nowiu nie potwierdzają hipotezy światła.)
 11. Dla karpia, leszcza i suma takich badań nie znalazłem. Jeśli masz dziennik połowów, możesz sprawdzić to u siebie.
 12. Ja najpierw wybieram świt albo zmierzch, płytką wodę i miejsce, w którym dawno nikt nie łowił. Księżyc zostawiam na koniec. Zawsze sprawdź swoje zezwolenie.
 13. A wiesz, czym gryzie karp? Bo w pysku nie ma ani jednego zęba. Pokażę ci to w następnym odcinku. Obserwuj.

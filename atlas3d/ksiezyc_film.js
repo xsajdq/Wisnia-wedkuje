@@ -90,7 +90,7 @@ const SC = {
   7: () => { JEZIORO(7); return `${H('Nasz', 'szczupak', 1.0)}<div class="lista" style="top:850px">${R('ksiezyc', 'Pełnia i nów', 'brał lepiej', 3.8)}${R('swit', 'Pora dnia', 'ważniejsza niż księżyc', 6.5)}${R('termometr', 'Temperatura wody', 'ważniejsza niż księżyc', 7.1)}${R('stado', 'Presja wędkarzy', 'ważniejsza niż księżyc', 8.0)}</div>${zr('Kuparinen i in. 2010 (wg Vinson i Angradi 2014)')}`; },
   8: () => { JEZIORO(8); return `${H('Tydzień', 'łowienia', 4.0)}${K2(['zle', 5.6, 'Z czasem', 'coraz słabiej'])}${zr('Arlinghaus i in. 2017')}`; },
   9: () => { JEZIORO(9); return `${H('Kalendarze', 'brań', .4)}${K2(['zle', 3.2, 'Kalendarze', 'nie trafiły'], ['ok', 6.0, 'Temperatura', 'trafniejsza'])}${zr('SN Applied Sciences 2023 (łowisko pstrągów)')}`; },
-  10: () => { JEZIORO(10); return `${H('Dlaczego?', 'Nikt nie wie', .2)}${K2(['sred', 3.2, 'Może chodzi', 'o światło'])}${zr('Vinson i Angradi 2014')}`; },
+  10: () => { JEZIORO(10); return `${H('Dlaczego?', 'Nikt nie wie', .2)}${K2(['sred', 3.2, 'Samo światło', 'nie tłumaczy'])}${zr('Vinson i Angradi 2014')}`; },
   11: () => { JEZIORO(11); return `${H('Karp, leszcz, sum:', 'brak badań', .1)}${K2(['ok', 3.5, 'Dziennik połowów', 'sprawdź u siebie'])}`; },
   12: () => { POMOST(12); return `<div class="lista" style="top:984px">${R('swit', 'Świt albo zmierzch', 'i płytka woda', 1.0)}${R('miejsce', 'Spokojne miejsce', 'dawno nieobławiane', 2.8)}${R('ok', 'Zezwolenie', 'zawsze sprawdź swoje', 6.8)}</div>${zr('Arlinghaus i in. 2017')}`; },
   13: () => { JEZIORO(13); return `${H('Czym gryzie', 'karp?', .3)}<div class="opis" style="top:560px;max-width:620px" data-od="5.0">Następny odcinek · obserwuj <span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },

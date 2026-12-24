@@ -77,7 +77,6 @@ function LETNI(n) {
   KL = [[T(5, 0), [x - .1, b + 1.0, z + 2.5], [x, b + .4, z]], [T(5, 1.8), [x, b + .75, z + 2.0], [x, b - .13, z]], [T(5, 12.4), [x + .1, b + .75, z + 1.95], [x, b - .13, z]]];
   kamera(n); ustawObszar(x, z); babelki(12); mul(90); promienie(5, .25); drobiazgi(x, z, 12); kamien(x - .62, z - .2, .5); kamien(x + .7, z - .35, .42); kamien(x + .05, z - .55, .5);
   const G = goscie(n, S0, [x, b, z]); G(() => M(.22), S0[4] - 4, T(5, 40), { x: .02, y: .24, z: .12, stoi: true, dryf: 0 });
-  G(() => karas3d(.2), T(5, 10.0), T(5, 40), { x: .16, y: .6, z: .1, kier: -1, dryf: .02 });
 }
 const PM = [-20, 11.4], PMY = .65;
 function POMOST(n) {
@@ -156,7 +155,7 @@ const SC = {
       ${zr('Robinson i in. 2023, N. Am. J. Fish. Manage. 44: 492 (Minnesota); mapa: schemat')}`; },
   4: () => { UJECIE(4); animT4(); return `<h1 style="top:250px" data-od=".1">Zimna woda<br><span>pełny żołądek</span></h1>${tab('Dolna Odra, prawie 1700 ryb', 850, 5.85, T4())}
       ${zr('Nagel i in. 2011, J. Appl. Ichthyol. 27: 1236 (dolna Odra, V–X 2003)')}`; },
-  5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".1" data-do="6.7">Latem<br><span>zaciska pasa</span></h1><h1 style="top:250px" data-od="6.9">Jesienią<br><span>odrabia</span></h1>${tab('Zapas w wątrobie', 850, 1.5, T5())}<div class="chip" style="top:1330px;left:230px" data-od="9.4">karaś: odwrotnie, zapas na zimę</div>
+  5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".1" data-do="6.7">Latem<br><span>zaciska pasa</span></h1><h1 style="top:250px" data-od="6.9">Jesienią<br><span>odrabia</span></h1>${tab('Zapas w wątrobie', 850, 1.5, T5())}<div class="chip" style="top:1330px;left:230px" data-od="9.4">dla niego najtrudniejsze jest lato</div>
       ${zr('Nagel i in. 2011, J. Appl. Ichthyol. 27: 1236; wykres: schemat')}`; },
   6: () => { UJECIE(6); animT6(); return `<h1 style="top:250px" data-od=".1">Kocha<br><span>lodowatą?</span></h1>${tab('Co wybiera młody miętus', 880, .8, T6())}<div class="chip" style="top:1310px;left:230px" data-od="8.7">zimno mniej mu przeszkadza</div>
       ${zr('Hofmann i Fischer 2002, Trans. Am. Fish. Soc. 131: 1164')}`; },

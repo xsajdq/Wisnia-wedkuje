@@ -33,3 +33,6 @@ Tłum gubi okonia, ale nie szczupaka ani sandacza; do tego z tyłu ławicy płyn
 
 ## Następny odcinek
 Cały dzień szczupaka: czy naprawdę stoi w jednym miejscu?
+
+## Poprawka z audytu faktów (12.2026)
+- sc. 7 i 11: w badaniu ginęły ryby w środku ławicy, więc usunięta rada „nie w samym środku” i tytuł „która odstaje”.
