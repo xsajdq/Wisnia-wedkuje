@@ -60,7 +60,7 @@ function JEZIORO(n) {
   if (n === 9) { L(G('teczowy', .2), -.02, .5, .12, { wejdzie: g0 - 1 }); L(G('pstrag', .13), .24, .76, -.3, { wejdzie: g0 - .4, f: 2 }); }
   if (n === 10) { L(SA(.18), .0, .48, .12, { wejdzie: g0 - 1 }); L(G('ukleja', .07), -.3, .72, .05, { wejdzie: g0 - .6, f: 2 }); L(G('ukleja', .065), -.22, .8, -.1, { wejdzie: g0 - .3, f: 3 }); }
   if (n === 11) { L(G('sum', .15), .05, .34, .12, { wejdzie: T(n, .8) }); L(G('karp', .16), -.18, .6, 0, { wejdzie: g0 - 1.6 }); L(G('leszcz', .14), .22, .76, -.2, { wejdzie: g0 - .8, f: 2 }); }
-  if (n === 13) { L(G('karp', .26), .0, .46, .12, { wejdzie: g0 - 1 }); L(G('karas', .12), .26, .78, -.4, { wejdzie: g0 - .4, f: 2 }); }
+  if (n === 13) { L(G('karp', .26), .0, .39, .12, { wejdzie: g0 - 1 }); L(G('karas', .12), .26, .78, -.4, { wejdzie: g0 - .4, f: 2 }); }
 }
 
 // ---------- tablice ----------
@@ -84,11 +84,11 @@ const SC = {
   1: () => { POMOST(1); return `<div data-od=".05" data-do="2.0">${H('Księżyc', 'rządzi rybami?', .05, 'top:1090px')}</div><div data-od="2.1">${H('342 tysiące ryb', 'tylko +5%', 2.1, 'top:1090px')}</div>${zr('Vinson i Angradi 2014')}`; },
   2: () => { JEZIORO(2); return `${H('Kuzyn', 'szczupaka', 2.6)}${K2(['ok', 3.8, 'Ameryka Północna', '341 959 ryb'])}${zr('Vinson i Angradi 2014 (Esox masquinongy)')}`; },
   3: () => { JEZIORO(3); return `${H('Pełnia', 'i nów', 1.0)}${tab('Połowy w cyklu (model)', 850, .2, T3())}${zr('Vinson i Angradi 2014, połowy za dnia')}`; },
-  4: () => { JEZIORO(4); return `${H('Zamiast 100', '105 ryb', 4.6)}${tab('Łowienie za dnia', 940, .3, T4())}${zr('Vinson i Angradi 2014')}`; },
+  4: () => { JEZIORO(4); return `${H('Ile daje', 'najlepszy dzień?', .3)}${tab('Łowienie za dnia', 940, .3, T4())}${zr('Vinson i Angradi 2014')}`; },
   5: () => { JEZIORO(5); return `${H('W nocy', 'więcej', .1)}${K2(['ok', 2.0, 'Noc w pełni', '+28% ryb'])}${zr('Vinson i Angradi 2014')}`; },
   6: () => { POMOST(6); return `<div data-od=".1">${H('Ryby', 'czy ludzie?', .1, 'top:1090px')}</div>${`<div class="kafle2" style="top:1330px"><div class="sred" data-od="2.3"><span>Przy pełni i nowiu</span><b>więcej wędkarzy</b></div></div>`}`; },
   7: () => { JEZIORO(7); return `${H('Nasz', 'szczupak', 1.0)}<div class="lista" style="top:850px">${R('ksiezyc', 'Pełnia i nów', 'brał lepiej', 3.8)}${R('swit', 'Pora dnia', 'ważniejsza niż księżyc', 6.5)}${R('termometr', 'Temperatura wody', 'ważniejsza niż księżyc', 7.1)}${R('stado', 'Presja wędkarzy', 'ważniejsza niż księżyc', 8.0)}</div>${zr('Kuparinen i in. 2010 (wg Vinson i Angradi 2014)')}`; },
-  8: () => { JEZIORO(8); return `${H('Tydzień', 'łowienia', 4.0)}${K2(['zle', 5.6, 'Z czasem', 'coraz słabiej'])}${zr('Arlinghaus i in. 2017')}`; },
+  8: () => { JEZIORO(8); return `${H('Tydzień', 'łowienia', .3)}${K2(['zle', 5.6, 'Z czasem', 'coraz słabiej'])}${zr('Arlinghaus i in. 2017')}`; },
   9: () => { JEZIORO(9); return `${H('Kalendarze', 'brań', .4)}${K2(['zle', 3.2, 'Kalendarze', 'nie trafiły'], ['ok', 6.0, 'Temperatura', 'trafniejsza'])}${zr('SN Applied Sciences 2023 (łowisko pstrągów)')}`; },
   10: () => { JEZIORO(10); return `${H('Dlaczego?', 'Nikt nie wie', .2)}${K2(['sred', 3.2, 'Samo światło', 'nie tłumaczy'])}${zr('Vinson i Angradi 2014')}`; },
   11: () => { JEZIORO(11); return `${H('Karp, leszcz, sum:', 'brak badań', .1)}${K2(['ok', 3.5, 'Dziennik połowów', 'sprawdź u siebie'])}`; },

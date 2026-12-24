@@ -43,7 +43,7 @@ function ZIMOWY(n) {
   if (n === 4 || n === 3) { const k4 = kar(T(4, .6), T(5, .1), { x: -.05, y: .46, z: .1 }); if (k4) alkohol(k4, T(4, 9.2), T(4, 13.4)); }
   if (n === 5 || n === 4 || n === 6) kar(T(5, 1.4), T(6, .1), { x: .03, y: .6, z: .1, kier: -1, w: .24 });
   if (n === 6 || n === 5) { kar(T(6, 1.2), T(6, 14.4), { x: .24, y: .46, z: .1, kier: -1, w: .2 }); G(() => karp3d(.2), T(6, 2.2), T(6, 14.2), { x: -.3, y: .44, z: -.25, f: 3, dryf: .006 }); }
-  if (n === 8 || n === 9) { kar(T(8, .4), T(9, .3), { x: -.04, y: .6, z: .15, w: .25, stoi: n === 8, dryf: .006 }); kar(T(9, 1.6), T(9, 12.8), { x: 0, y: .48, z: .1, kier: -1 }); }
+  if (n === 8 || n === 9) { kar(T(8, .4), T(9, .3), { x: -.04, y: .56, z: .15, w: .25, stoi: n === 8, dryf: .006 }); kar(T(9, 1.6), T(9, 12.8), { x: 0, y: .48, z: .1, kier: -1 }); }
   if (n === 12) kar(S0[11] - 1, S0[12] + 1, { x: -.06, y: .56, z: .1, stoi: true, dryf: .008 });
 }
 // alkohol uciekający przez skrzela do wody: złote krople od pokrywy skrzelowej

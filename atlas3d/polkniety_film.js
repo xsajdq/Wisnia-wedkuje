@@ -99,7 +99,7 @@ const SC = {
   7: () => { JEZIORO(7); return `${H('Pstrąg', 'tęczowy', .1)}${K2(['ok', 3.8, 'Po miesiącu bez haka', '60% dzikich ryb'])}${zr('Schill 1996')}`; },
   8: () => { JEZIORO(8); return `${H('Węgorz', 'ma gorzej', .3)}${K2(['zle', 3.2, 'Duży hak', 'nie wyszedł'], ['zle', 5.6, 'Padło mimo cięcia', '27–50%'])}${zr('Weltersbach i in. 2016')}`; },
   9: () => { JEZIORO(9); return `${H('Cięcie to', 'mniejsze zło', 1.0)}${K2(['ok', 4.4, 'Najlepiej', 'niech nie połknie'])}`; },
-  10: () => { JEZIORO(10); return `${H('Napięta', 'żyłka', 3.6)}${K2(['zle', 2.6, 'Luźna: połyka', 'częściej'], ['ok', 5.9, 'Zacinaj', 'od razu'])}${zr('Schill 1996')}`; },
+  10: () => { JEZIORO(10); return `${H('Napięta', 'żyłka', .3)}${K2(['zle', 2.6, 'Luźna: połyka', 'częściej'], ['ok', 5.9, 'Zacinaj', 'od razu'])}${zr('Schill 1996')}`; },
   11: () => { JEZIORO(11); return `${H('Hak w pysku?', 'wyjmij', 1.6)}${K2(['ok', 5.3, 'Wymóg regulaminu PZW', 'przyrząd do haczyków'])}${zr('Butcher i in. 2007; regulaminy okręgów PZW')}`; },
   12: () => { JEZIORO(12); return `${H('Nasze ryby?', 'nie zbadane', 1.6)}${K2(['ok', 4.4, 'Ten sam wynik', 'u 5 gatunków'])}${zr('Butcher 2007; Fobert 2009; Schill 1996; van der Walt 2005')}`; },
   13: () => { POMOST(13); return `<div class="lista" style="top:984px">${R('hak', 'Hak w pysku', 'wyjmij', 1.7)}${R('nozyczki', 'Hak w gardle', 'przetnij żyłkę tuż przy pysku', 3.2)}${R('ok', 'Zezwolenie', 'zawsze sprawdź swoje', 6.0)}</div>${zr('wnioski z odcinka')}`; },

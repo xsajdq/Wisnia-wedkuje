@@ -82,7 +82,7 @@ const SC = {
   7: () => { WODA(7); return `${H('Jak długo', 'to pamięta?', .3)}${tab('Pamięć haczyka', 960, 1.85, T7())}${zr('Czapla i in. 2023, Fisheries Research')}`; },
   8: () => { WODA(8); return `${H('Siedem miesięcy', 'później', .1)}${tab('Ile minut do brania', 960, .5, T8())}${zr('Czapla i in. 2023, tab. 1')}`; },
   9: () => { WODA(9); return `${H('A w jeziorze?', 'podobnie', 1.5)}${K2(['zle', 3.2, 'Karp', 'brania zgasły'], ['ok', 6.0, 'Lin', 'bez spadku'])}${zr('Monk i Arlinghaus 2017, PLOS ONE')}`; },
-  10: () => { WODA(10); return `${H('Umie wypluć', 'haczyk', 4.1)}${K2(['sred', 2.9, 'Karpie z łowionego stawu', 'podpływały ostrożnie'])}${zr('Klefoth i in. 2013, za: Lovén Wallerius 2020')}`; },
+  10: () => { WODA(10); return `${H('Umie wypluć', 'haczyk', .3)}${K2(['sred', 2.9, 'Karpie z łowionego stawu', 'podpływały ostrożnie'])}${zr('Klefoth i in. 2013, za: Lovén Wallerius 2020')}`; },
   11: () => { POMOST(11); return `<div class="lista" style="top:1010px">${R('przyneta', 'Brak brań', 'najpierw inny zestaw', 1.3)}${R('miejsce', 'To samo miejsce', 'parę dni spokoju', 3.8)}${R('ok', 'Zezwolenie', 'zawsze sprawdź swoje', 5.9)}</div>${zr('rady: mój wniosek z badań')}`; },
   12: () => { WODA(12); return `${H('Trzy sekundy', 'pamięci?', 2.5)}<div class="opis" style="top:560px;max-width:620px" data-od="4.1">Następny odcinek · obserwuj <span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };

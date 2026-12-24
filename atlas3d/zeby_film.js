@@ -70,7 +70,7 @@ function JEZIORO(n) {
   if (n === 2) { const r = L(G('karp', .27), .12, .22, .12, { wejdzie: g0 - 1.6 }); POCHYL(r, .36); KU(-.34, .16, T(n, 5.5), r); KU(-.46, .05); KU(-.4, .32); }
   if (n === 3) { const r = L(G('karp', .19), 0, .72, .1, { wejdzie: g0 - 1.6 }); podpis(r, 'za skrzelami', -290, 60, 1.0, 8.3, -.22, .02); }
   if (n === 4) { const r = L(G('karp', .19), 0, .72, .1, { wejdzie: g0 - 1.6 }); ZUJE(r, okno(T(n, 2.3), g1), .05); }
-  if (n === 5) { const r = L(G('karp', .28), .0, .48, .12, { wejdzie: g0 - 1.6 }); ZUJE(r, okno(T(n, 1.7), g1), .13); podpis(r, 'unosi głowę', -10, -230, 4.7, 9.6, -.38, .1); podpis(r, 'mięśnie tułowia', 150, 190, 2.6, 4.6, .1, 0); }
+  if (n === 5) { const r = L(G('karp', .28), .0, .48, .12, { wejdzie: g0 - 1.6 }); ZUJE(r, okno(T(n, 1.7), g1), .13); podpis(r, 'unosi głowę', -10, -230, 4.7, 9.6, -.15, .05); podpis(r, 'mięśnie tułowia', 60, 230, 2.6, 4.6, -.55, -.02); }
   if (n === 6) { const r = L(G('karp', .27), .12, .24, .12, { wejdzie: g0 - 1.6 }); POCHYL(r, g => .36 * (1 - .75 * sm((g - T(n, 1.9)) / 1.0))); ZUJE(r, okno(T(n, 2.3), g1), .12); KU(-.34, .16, T(n, 1.6), r); KU(-.46, .05); KU(-.4, .32); CHRUP(r, T(n, 3.5)); }
   if (n === 7) { for (const [a, c, k, R0] of [[-.32, .3, 9, .17], [.02, .48, 6, .13], [.34, .34, 8, .16]]) RACICZNICE(x + a, TEREN(x + a, z + c) + .03, z + c, k, R0); const r = L(G('karp', .25), .12, .5, .1, { wejdzie: g0 - 1.6 }); POCHYL(r, .2); ZUJE(r, okno(T(n, 1), g1), .09); }
   if (n === 8) { const r = L(G('karp', .27), .0, .54, .12, { wejdzie: g0 - 1.6 }); POCHYL(r, .16); MULZE(r, T(n, 3.0), g1); L(G('lin', .11), .28, .8, -.4, { wejdzie: g0 - .6, f: 2 }); }

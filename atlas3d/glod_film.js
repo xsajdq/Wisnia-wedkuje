@@ -96,7 +96,7 @@ const T10 = () => RAMKA(`<rect width="810" height="330" rx="22" fill="#5fa7b0"/>
 const H = (a, b, od = .1, s = 'top:250px') => `<h1 style="${s}" data-od="${od}">${a}<br><span>${b}</span></h1>`;
 const K2 = (...K) => `<div class="kafle2" style="top:1120px">${K.map(([k, od, a, b]) => `<div class="${k}" data-od="${od}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
 const SC = {
-  1: () => { HOOK41(); return `<div data-od=".05" data-do="2.2">${H('Ani jednego', 'brania?', .05)}</div><div data-od="3.1">${H('Wciąż trawi', 'obiad?', 3.1)}</div>`; },
+  1: () => { HOOK41(); return `<div data-od=".05" data-do="2.2">${H('Ani jednego', 'brania?', .05)}</div><div data-od="2.6">${H('Wciąż trawi', 'obiad?', 2.6)}</div>`; },
   2: () => { const { L, G, g0 } = ZWIR(2, { swiat: DZIEN9 }); L(G('szczupak', .19), .0, .92, .1, { wejdzie: g0 - 1.6 }); return `${H('Jeden posiłek,', 'pięć dni pracy', .1)}${tab('Szczupak po posiłku (schemat)', 930, 1.85, T2())}${zr('Journal of Fish Biology 2004')}`; },
   3: () => { const Z = ZWIR(3, { swiat: JES, cy: .58 }), { L, G, g0 } = Z; L(G('szczupak', .21), .06, .66, .1, { wejdzie: g0 - 1.6 }); MIJA(Z, T(3, 3.65) - 1.6, .32, .6); return `${H('Czy najedzony', 'w ogóle bierze?', .1)}${K2(['sred', 5.15, 'Test na wędkę', 'szczupak amerykański'])}${zr('Fisheries Management and Ecology 2023')}`; },
   4: () => { const { L, G, g0 } = ZWIR(4, { swiat: JES }); L(G('szczupak', .19), .0, .92, .1, { wejdzie: g0 - 1.6 }); return `${H('Głodny', 'łowi się częściej', .1)}${tab('Złowione szczupaki', 930, 0.9, T4())}${zr('Fisheries Management and Ecology 2023')}`; },

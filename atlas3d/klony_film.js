@@ -71,7 +71,7 @@ const SC = {
   1: () => { POMOST(1); return `<div data-od=".05" data-do="2.15">${H('Karaś srebrzysty', 'robi swoje kopie', .05, 'top:1290px')}</div><div data-od="2.25">${H('Jedna samica', '90 tys. jaj', 2.25, 'top:1290px')}</div>`; },
   2: () => { WODA(2); return `${H('Japończyk', 'czyli srebrzysty', .4)}<div class="kafle2" style="top:1190px"><div class="sred" data-od="2"><span>Karaś srebrzysty</span><b>srebrne boki</b></div><div class="ok" data-od="3.2"><span>Nasz pospolity</span><b>złote boki</b></div></div>${zr('Wikipedia: Karaś srebrzysty')}`; },
   3: () => { WODA(3); return `${H('Zwykle geny', 'są pół na pół')}${tab('Matka i ojciec', 960, .5, T3())}${zr('Fuad i in. 2021 (przegląd)')}`; },
-  4: () => { WODA(4); return `${H('Tu geny ojca', 'idą na bok', 4.1)}${tab('Gynogeneza', 960, .5, T4())}${zr('Zhang i in. 2015, Scientific Reports')}`; },
+  4: () => { WODA(4); return `${H('Tu geny ojca', 'idą na bok', .3)}${tab('Gynogeneza', 960, .5, T4())}${zr('Zhang i in. 2015, Scientific Reports')}`; },
   5: () => { WODA(5); return `${H('Ojciec może być', 'z innego gatunku', .4)}${K2(['sred', 3.5, 'Doświadczenie: plemnik', 'karpia'], ['ok', 4.4, 'Z jaj powstały', 'kopie matki'])}${zr('Zhang i in. 2015; Wikipedia PL')}`; },
   6: () => { WODA(6); return `${H('Prawie', 'same samice', 1.3)}${K2(['sred', 2.9, 'Tak było w Europie', 'do lat 90.'])}${zr('Przybył i in. 2019')}`; },
   7: () => { WODA(7); return `${H('Policzone', 'na Siemianówce', 1.6)}${tab('Średnio jaj w samicy', 960, 2.7, T7())}${zr('Przybył i in. 2019 (17 samic)')}`; },

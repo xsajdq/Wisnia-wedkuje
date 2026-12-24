@@ -55,7 +55,7 @@ function DZIENNY(n) {
   const G = goscie(n, S0, [x, b, z]);
   if (n === 4 || n === 5) { const k = G(() => klen3d(.26), S0[3] - 4, T(6, .4), { x: -.03, y: .47, z: .1, dryf: .004, stoi: true }); linia(k, T(4, 2.0), T(5, .8)); if (n === 4) podpis(k, 'linia boczna', 60, 190, 2.0, 6.8, -.55, .01); }
   if (n === 6) { const F = [[plotka3d, .12, -.27, .55, 6.4, 'płoć', 1], [lin3d, .1, .27, .51, 6.9, 'lin', -1], [klen3d, .12, -.27, .36, 7.3, 'kleń', 1], [brzana3d, .12, .27, .34, 7.9, 'brzana', -1]];
-    F.forEach(([f, w, fx, fy, t, nz, k], i) => { const r = G(() => f(w), T(6, t), T(6, 40), { x: fx, y: fy, z: .05 * i, kier: k, f: i * 1.7, dryf: .006, dal: 1.5 }); podpis(r, nz, nz === 'płoć' ? 170 : k > 0 ? -90 : 60, nz === 'płoć' ? -40 : nz === 'lin' ? -84 : -62, t + .3, 12.2, -.45, .12); }); }
+    F.forEach(([f, w, fx, fy, t, nz, k], i) => { const r = G(() => f(w), T(6, .5 + .45 * i), T(6, 40), { x: fx, y: fy, z: .05 * i, kier: k, f: i * 1.7, dryf: .006, dal: 1.5 }); podpis(r, nz, nz === 'płoć' ? 170 : k > 0 ? -90 : 60, nz === 'płoć' ? -40 : nz === 'lin' ? -84 : -62, t + .3, 12.2, -.45, .12); }); }
   if (n === 8) SZCZUPAK(x, b, z);
   if (n === 9) LAWICA(x, b, z);
   if (n === 12) { const s = G(() => szczupak(.16, { mina: 'spokojny' }), S0[11] - 4, T(12, 40), { x: -.14, y: .47, z: .1, dryf: .008, stoi: true }); void s; G(() => plotka3d(.1), T(12, .6), T(12, 40), { x: .3, y: .65, z: 0, dryf: .004, kier: -1 }); }
@@ -132,7 +132,7 @@ const SC = {
   3: () => { UJECIE(3); return `<h1 style="top:250px" data-od=".1">Zakręt<br><span>w zakręt</span></h1>
       <div class="chip" style="top:1150px;left:230px" data-od="3.4" data-do="9.4">smuga zawirowań za rybką</div><div class="kafle2" style="top:1130px"><div class="ok" data-od="9.9"><span>Po śladzie nawet</span><b>55 długości rybki</b></div></div>
       ${zr('Pohlmann i in. 2001, PNAS 98: 7371; smuga: rysunek')}`; },
-  4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1" data-do="1.8">Czym on<br><span>to czuje?</span></h1><h1 style="top:250px" data-od="2.0">Linia<br><span>boczna</span></h1><div class="chip" style="top:1150px;left:230px" data-od="3.0" data-do="6.8">na przykład kleń</div>${tab('Łuski linii bocznej', 850, 6.9, T4())}
+  4: () => { UJECIE(4); return `<h1 style="top:250px" data-od=".1" data-do="1.8">Czym on<br><span>to czuje?</span></h1><h1 style="top:250px" data-od="2.0">Linia<br><span>boczna</span></h1><div class="chip" style="top:1240px;left:230px" data-od="3.0" data-do="6.8">na przykład kleń</div>${tab('Łuski linii bocznej', 850, 6.9, T4())}
       ${zr('Webb 2023, J. Acoust. Soc. Am. 154; rysunek: schemat')}`; },
   5: () => { UJECIE(5); animT5(); return `<h1 style="top:250px" data-od=".1">Czujnik<br><span>z galaretki</span></h1>${tab('Jeden czujnik w powiększeniu', 850, 1.0, T5())}
       ${zr('Webb 2023, J. Acoust. Soc. Am. · PNAS 2026, doi 10.1073/pnas.2508669123; schemat')}`; },
