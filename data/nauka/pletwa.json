@@ -1,0 +1,34 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 15,
+ "tytul": "Czy rybie odrośnie płetwa?",
+ "zrodla": {
+  "jeb2013": "2013, Journal of Experimental Biology – utrata i odrastanie płetwy ogonowej u trzech karpiowatych (streszczenie)",
+  "danio2011": "2011, Developmental Dynamics – powtarzane odcinanie płetwy u danio (streszczenie)",
+  "danio2019": "2019, rozprawa, Universidade NOVA de Lisboa – etapy odrastania płetwy danio (streszczenie)",
+  "aphanius2017": "2017, Iranian Journal of Ichthyology / IJAB – odrastanie płetwy Aphanius dispar a temperatura (streszczenie)",
+  "kizucz1997": "1997, North American Journal of Fisheries Management – odrastanie płetwy tłuszczowej kiżucza (streszczenie)",
+  "siatki2017": "2017, North American Journal of Fisheries Management – siatki podbieraków a uszkodzenia pstrągów źródlanych (streszczenie)"
+ },
+ "linki": {
+  "jeb2013": "https://doi.org/10.1242/jeb.084244",
+  "danio2011": "https://doi.org/10.1002/dvdy.22603",
+  "danio2019": "http://hdl.handle.net/10362/88339",
+  "aphanius2017": "https://doi.org/10.22034/ijab.v5i5.375",
+  "kizucz1997": "https://doi.org/10.1577/1548-8675(1997)017<0467:roafgc>2.3.co;2",
+  "siatki2017": "https://doi.org/10.1002/nafm.10033"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: karp bez ogona", "zrodla": ["jeb2013"], "lektor": "Karp stracił płetwę ogonową. Po dwudziestu dniach miał już prawie połowę nowej."},
+  {"typ": "wolniej", "nazwa": "Bez płetwy pływa wolniej", "zrodla": ["jeb2013"], "lektor": "Taka strata w wodzie naprawdę sporo kosztuje. Bez płetwy ogonowej młode karpie pływały wyraźnie wolniej. Ich najwyższa prędkość spadła o trzydzieści dwa procent."},
+  {"typ": "polowa", "nazwa": "Pół płetwy wystarcza", "zrodla": ["jeb2013"], "lektor": "Tylko że nie trzeba czekać, aż odrośnie cała. Z niecałą połową nowej płetwy karpie miały już dziewięćdziesiąt jeden procent dawnej prędkości."},
+  {"typ": "zlota", "nazwa": "Złota rybka", "zrodla": ["jeb2013"], "lektor": "Złotym rybkom odrosło mniej, jakaś jedna czwarta. A i tak pływały prawie tak szybko jak zdrowe."},
+  {"typ": "jak", "nazwa": "Jak odrasta płetwa", "zrodla": ["danio2019"], "lektor": "Jak to się dzieje? Najpierw zamyka się rana. Potem pod nią zbierają się komórki, które mnożą się na potęgę. I to z nich wyrasta nowa płetwa."},
+  {"typ": "powtorka", "nazwa": "Odrasta kolejny raz", "zrodla": ["danio2011"], "lektor": "A jeśli ryba straci ją znowu? Danio pręgowanemu usuwano płetwę wiele razy. Odrastała tak samo dobrze jak za pierwszym."},
+  {"typ": "cieplo", "nazwa": "W cieple rusza szybciej", "zrodla": ["aphanius2017"], "lektor": "Dużo zależy też od ciepła. U małej rybki z ciepłych krajów w dwudziestu pięciu stopniach płetwa ruszała po dwóch dniach. W chłodniejszej wodzie dopiero po pięciu."},
+  {"typ": "tluszczowa", "nazwa": "Wyjątek: płetwa tłuszczowa", "zrodla": ["kizucz1997"], "lektor": "Jest jednak wyjątek. Ta mała płetwa na grzbiecie łososi, tłuszczowa. Kiedy usunięto ją całą, nie odrosła ani jednej rybie. A minęło dwadzieścia jeden miesięcy."},
+  {"typ": "kawalek", "nazwa": "Wystarczy zostawić kawałek", "zrodla": ["kizucz1997"], "lektor": "Za to gdy został chociaż kawałek, u dwudziestu trzech ryb na sto odrosła w całości."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["siatki2017", "jeb2013"], "lektor": "Co z tego dla nas? Płetwa może odrosnąć, ale do tego czasu ryba pływa wolniej. Siatka z węzłami strzępiła pstrągom płetwy najbardziej. Dlatego wybieram podbierak bez węzłów. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: po co rybie śluz", "zrodla": [], "lektor": "A po podbieraku ręce i siatka są całe w śluzie. Po co on rybie? Opowiem w następnym odcinku. Obserwuj."}
+ ]
+}
