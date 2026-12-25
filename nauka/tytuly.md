@@ -59,8 +59,8 @@ RN06 zostaje szósty, bo zapowiada go opublikowany RN05. Potem nowe tematy ogól
 | 07 | 07 | goraczka | Czy ryba może mieć gorączkę? |
 | 08 | 08 | pasozyt | Czy pasożyt steruje rybą? |
 | 09 | 09 | ziewanie | Czy ryby ziewają? |
-| 10 | – | do zrobienia | Czy ryba może się uzależnić? |
-| 11 | – | do zrobienia | Czy ryby umieją liczyć? |
+| 10 | 10 | uzaleznienie | Czy ryba może się uzależnić? |
+| 11 | 11 | liczenie | Czy ryby umieją liczyć? |
 | 12 | – | do zrobienia | Czy ryba może oddychać skórą? |
 | 13 | – | do zrobienia | Co robi szczupak z zerwaną przynętą? |
 | 14 | – | do zrobienia | Czy szczupak zjada szczupaka? |

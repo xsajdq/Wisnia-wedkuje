@@ -1,0 +1,28 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 11,
+ "tytul": "Czy ryby umieją liczyć?",
+ "zrodla": {
+  "dodawanie2022": "2022, Scientific Reports – dodawanie i odejmowanie u pyszczaków i płaszczek (pełny tekst)",
+  "ciernik2015": "2015, Animal Cognition – ciernik i wielkość stada (wynik cytowany w Scientific Reports 2022)",
+  "gupik2012": "2012, PLoS ONE – gupiki i studenci w tym samym zadaniu (streszczenie)"
+ },
+ "linki": {
+  "dodawanie2022": "https://doi.org/10.1038/s41598-022-07552-2",
+  "ciernik2015": "https://doi.org/10.1007/s10071-015-0884-y",
+  "gupik2012": "https://doi.org/10.1371/journal.pone.0031923"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: trzy plus jeden", "zrodla": ["dodawanie2022"], "lektor": "Trzy plus jeden. Ile to jest? Jeśli powiedziałeś cztery, to właśnie zdałeś test, który zdała też ryba."},
+  {"typ": "zasada", "nazwa": "Niebieski i żółty", "zrodla": ["dodawanie2022"], "lektor": "Zasada była prosta. Niebieskie figury znaczyły: dodaj jeden. Żółte: odejmij jeden. Nikt tego rybom nie wytłumaczył, musiały same na to wpaść."},
+  {"typ": "przebieg", "nazwa": "Jak wyglądał test", "zrodla": ["dodawanie2022"], "lektor": "Najpierw ryba widziała jeden obrazek, na przykład trzy niebieskie figury. Potem znikał i pojawiały się dwa inne. Na jednym cztery figury, na drugim dwie. Trzeba było podpłynąć do dobrego."},
+  {"typ": "kto", "nazwa": "Kto zdał", "zrodla": ["dodawanie2022"], "lektor": "Do nauki stanęło osiem pyszczaków, czyli kolorowych ryb z akwarium, i osiem płaszczek słodkowodnych. Za dobrą odpowiedź było jedzenie. Zasadę załapało sześć pyszczaków i cztery płaszczki."},
+  {"typ": "trojka", "nazwa": "Liczba, której nie znały", "zrodla": ["dodawanie2022"], "lektor": "Najciekawsze jest to, że trójki w czasie nauki nigdy nie widziały. A płaszczki i tak dodały do niej jeden dobrze pięćdziesiąt osiem razy na sześćdziesiąt."},
+  {"typ": "spryt", "nazwa": "Cztery czy pięć", "zrodla": ["dodawanie2022"], "lektor": "A może ryba po prostu brała tam, gdzie więcej? Badacze też o tym pomyśleli. Dali jej do wyboru cztery i pięć. Najczęściej wybierała cztery, czyli naprawdę dodawała jeden."},
+  {"typ": "ciernik", "nazwa": "Nasz ciernik", "zrodla": ["ciernik2015"], "lektor": "To teraz ryba z naszych wód. Ciernik, mały, z kolcami na grzbiecie. On odróżnia stado sześciu ryb od stada siedmiu. Spróbuj tak na oko, bez liczenia."},
+  {"typ": "gupik", "nazwa": "Gupiki kontra studenci", "zrodla": ["gupik2012"], "lektor": "Bo to nie jest liczenie na głos. Gupiki i studenci dostali podobne zadanie: gdzie jest więcej? Do czterech jednym i drugim szło równie łatwo. Powyżej wszystko zależało od różnicy."},
+  {"typ": "poco", "nazwa": "Po co rybie liczby", "zrodla": ["ciernik2015", "dodawanie2022"], "lektor": "I po co rybie taka umiejętność? Choćby po to, żeby wybrać większe stado. W tłumie trudniej zostać obiadem szczupaka."},
+  {"typ": "rady", "nazwa": "Co z naszymi rybami", "zrodla": ["dodawanie2022"], "lektor": "Badania o karpiu, który dodaje, nie znalazłem. Ale jedno warto zapamiętać: ryba potrafi nauczyć się zasady, jeśli dostaje za to jedzenie. Pomyśl o tym, gdy nęcisz co dzień w tym samym miejscu. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: skóra", "zrodla": [], "lektor": "A na koniec zagadka. Która nasza ryba potrafi przejść po mokrej trawie i się nie udusić? Podpowiem, że oddycha też skórą. Odpowiedź w następnym odcinku. Obserwuj."}
+ ]
+}

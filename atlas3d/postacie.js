@@ -1926,6 +1926,14 @@ const RYBY_V3 = {   // żywe kolory z dawnych modeli; oko o ok. 1/5 większe ni�
   RYBY_V3.linM = { ...RYBY_V3.lin }; }
 // samiec płoci w tarle (RN37): jasna, twarda wysypka tarłowa na głowie i bokach (Kortet i in. 2004)
 GATUNKI_KARP.plocM = { ...GATUNKI_KARP.ploc, wysypka: true }; RYBY_V3.plocM = { ...RYBY_V3.ploc };
+// ciernik (RN11): wrzecionowaty, bardzo cienki trzon, prosty wachlarz ogona, miękka grzbietowa i odbytowa przesunięte ku tyłowi, trzy wolne kolce na grzbiecie dokłada CIERNIK w nauka_film.js (wg FishBase i Wikipedii)
+{ const k = GATUNKI_KARP.ploc, g = [.021, .022, .025, .033, .046, .062, .078, .092, .102, .109, .113, .115, .115, .113, .108, .101, .092, .081, .069, .057, .043, .03, .012], d = [.021, .022, .025, .034, .048, .066, .084, .099, .11, .118, .122, .124, .123, .12, .114, .105, .094, .081, .068, .055, .042, .03, .012].map(v => -v);
+  const Y = (A, u) => { const q = u * 22, i = Math.min(21, Math.floor(q)); return A[i] + (A[i + 1] - A[i]) * (q - i); };
+  GATUNKI_KARP.ciernik = { ...k, obrys: [g, d], luskiN: 70, luskiT: 26, luskaA: .1, grzbiet: '#4c5a3c', bok: '#b9c2ac', brzuch: '#f0f0e4', glowaTon: '#a8ae90',
+    pletwyZ: { ...k.pletwyZ, G: [[.42, .0], [.4, .05], [.37, .078], [.33, .078], [.28, .066], [.22, .05], [.16, .036], [.13, .022], [.125, .0]].map(([u, y]) => [u, Y(g, u) - .006 + y]), O: [[.36, .0], [.34, .045], [.31, .066], [.27, .062], [.21, .046], [.155, .032], [.13, .018], [.125, .0]].map(([u, y]) => [u, Y(d, u) + .006 - y]),
+      B: [[.56, Y(d, .56) + .006], [.545, Y(d, .55) - .02], [.5, Y(d, .5) - .062], [.49, Y(d, .49) - .06], [.515, Y(d, .515) - .015], [.52, Y(d, .52) + .006]],
+      T: [[-.0067, .02], [-.05, .042], [-.1, .068], [-.145, .086], [-.162, .08], [-.168, .04], [-.17, 0], [-.168, -.04], [-.162, -.08], [-.145, -.086], [-.1, -.068], [-.05, -.042], [-.0067, -.02]] } };
+  RYBY_V3.ciernik = { barwy: ton3('#5a6a44', '#c6cfb6', '#fbfaee'), oko: [.915, .4, .036], teczowka: '#dfe6c8', luskaR: .2, kolGrzb: ['#c4c6a4', '#a2a584'], czerwone: ['#d8d8b8', '#b4b694'], kolPiers: ['#e0dcb8', '#c0ba94'], kolOgon: ['#c8caa8', '#a4a884'] }; }
 // pstrąg tęczowy (RN22): bryła i płetwy pstrąga (ta sama rodzina, obrys ręczny), barwy i plamki ze zdjęć assets/ryby/pstrt_*.png
 GATUNKI_KARP.teczowy = { ...GATUNKI_KARP.pstrag, wzor: 'teczowy', cetkiG: 0, cetkiPl: 46, cetkiOg: 95, kolCetki: 'rgba(34,32,30,.75)', luskaA: .3, grzbiet: '#4e5a48', bok: '#b9bfae', brzuch: '#eceade', polysk: 'rgba(240,246,250,.28)', teczowka: '#e2d08c',
   kolGrzb: ['#747a62', '#97987e'], kolTluszcz: '#6c7258', pletwy: ['#8a8570', '#a59c86'], czerwone: ['#b08d7c', '#c7a694'], kolPiers: ['#b99c80', '#98806a'], kolOgon: ['#a3a994', '#94977f', '#6c725c'] };
@@ -2187,5 +2195,5 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);
 export const stworzUkleje3D = o => stworzKarpiowata3D('ukleja', o);
 // kolejne gatunki: stworzRybe3D('leszcz' | 'karp' | 'lin' | 'karas' | 'klen' | 'wzdrega' | 'bolen' | 'brzana' | 'pstrag' | 'sum', { wys })
-export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz', 'czebaczek', 'linM', 'plocM'];
+export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz', 'czebaczek', 'ciernik', 'linM', 'plocM'];
 export const stworzRybe3D = (gat, o) => stworzKarpiowata3D(gat, o);

@@ -75,6 +75,17 @@ export const DANIO = w => { const r = ryba3d('ukleja', w), M = new Map(); r.trav
     x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
     const t = m.map.clone(); t.source = new THREE.Source(c); t.needsUpdate = true; M.set(m.map, t); }
   o.material = m.clone(); o.material.userData = m.userData; o.material.onBeforeCompile = m.onBeforeCompile; o.material.map = M.get(m.map); if (o.material.emissiveMap) o.material.emissiveMap = M.get(m.map); }); return r; };
+// przemalowanie całej ryby: fn(x, W, H) rysuje po kopii tekstury (oryginał gatunku bez zmian, przezroczystość zostaje)
+export const PRZEMALUJ = (r, fn) => { const M = new Map(); r.traverse(o => { const m = o.isMesh && o.material, im = m && m.map && m.map.image; if (!im || im.width < 128) return;
+  if (!M.has(m.map)) { const c = document.createElement('canvas'), W = c.width = im.width, Hh = c.height = im.height, x = c.getContext('2d'); x.drawImage(im, 0, 0); fn(x, W, Hh); x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); const t = m.map.clone(); t.source = new THREE.Source(c); t.needsUpdate = true; M.set(m.map, t); }
+  o.material = m.clone(); o.material.userData = m.userData; o.material.onBeforeCompile = m.onBeforeCompile; o.material.map = M.get(m.map); if (o.material.emissiveMap) o.material.emissiveMap = M.get(m.map); }); return r; };
+// młody łosoś atlantycki (smolt): kształt pstrąga, srebrny bok, chłodny ciemniejszy grzbiet
+export const SMOLT = w => PRZEMALUJ(ryba3d('pstrag', w), (x, W, Hh) => { x.globalCompositeOperation = 'saturation'; x.fillStyle = '#808080'; x.fillRect(0, 0, W, Hh); x.globalCompositeOperation = 'screen'; x.fillStyle = '#1f2a33'; x.fillRect(0, 0, W, Hh); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#dfeaf2'; x.fillRect(0, 0, W, Hh); });
+// ciernik: smukła mała ryba z trzema wolnymi kolcami przed płetwą grzbietową, oliwkowy grzbiet i srebrny bok
+export const CIERNIK = w => { const r = ryba3d('ciernik', w);
+  const A = r.userData.ryba.anat, W = r.userData.wnetrze; for (const [f, y, h] of [[-.3, .1, .085], [-.4, .118, .095], [-.52, .122, .045]]) { const k = new THREE.Mesh(new THREE.ConeGeometry(.013 * A.Lb, h * A.Lb * 1.25, 8), TWOR('#6f6a45')); k.position.set(A.pysk[0] + f * A.Lb, A.pysk[1] + (y + h * .3) * A.Lb, 0); k.rotation.z = .5 * Math.sign(A.pysk[0] || 1); otoczka(k, .12 * .013 * A.Lb); k.traverse(o => o.layers.set(POSTACIE)); W.add(k); } return r; };
+// pyszczak z jeziora Malawi: kształt karasia, niebieski z ciemnymi pręgami
+export const PYSZCZAK = w => PRZEMALUJ(ryba3d('karas', w), (x, W, Hh) => { x.globalCompositeOperation = 'color'; x.fillStyle = '#4f9fe8'; x.fillRect(0, 0, W, Hh); if (W >= 1024) { x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgba(28,40,96,.72)'; for (let i = 0; i < 6; i++) { const u = W * (.12 + i * .105); x.beginPath(); x.ellipse(u, Hh / 2, W * .02, Hh * .5, 0, 0, 7); x.fill(); } } });
 export const WIRUS = (x, y, s = 1, k = '#c0397a') => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#241726" stroke-width="5">${[...Array(8)].map((_, i) => `<g transform="rotate(${i * 45})"><path d="M0 -26V-42" /><circle cy="-46" r="6" fill="${k}"/></g>`).join('')}<circle r="28" fill="${k}"/><circle cx="-9" cy="-7" r="6" fill="#fff" stroke="none" opacity=".7"/></g>`;
 
 // zbiornik z jasną tylną ścianą, listwami i dnem; w, h, gl = szerokość, wysokość, głębokość (stoi na dnie jeziora)
