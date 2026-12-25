@@ -1,0 +1,36 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 21,
+ "tytul": "Czy ryba może się utopić?",
+ "zrodla": {
+  "arapaima1978": "1978, Canadian Journal of Zoology – jak arapaima nabiera powietrza (streszczenie)",
+  "arapaima2004": "2004, Journal of Experimental Biology – skrzela rosnącej arapaimy (streszczenie)",
+  "jelito2014": "2014, Journal of Fish Biology – ryby oddychające powietrzem (streszczenie przeglądu)",
+  "tunczyk2012": "2012, Journal of Morphology – skrzela tuńczyków i makreli (streszczenie)",
+  "makrela2016": "2016, Fisheries Science – oddychanie młodych makreli w dzień i w nocy (streszczenie)",
+  "pstrag1985": "1985, Journal of Experimental Biology – pstrąg przestaje pompować wodę (streszczenie)",
+  "blaszki2025": "2025, Interface Focus – sklejanie się blaszek skrzeli (streszczenie)"
+ },
+ "linki": {
+  "arapaima1978": "https://doi.org/10.1139/z78-129",
+  "arapaima2004": "https://doi.org/10.1242/jeb.00887",
+  "jelito2014": "https://doi.org/10.1111/jfb.12323",
+  "tunczyk2012": "https://doi.org/10.1002/jmor.20082",
+  "makrela2016": "https://doi.org/10.1007/s12562-016-0975-y",
+  "pstrag1985": "https://doi.org/10.1242/jeb.114.1.141",
+  "blaszki2025": "https://doi.org/10.1098/rsfs.2024.0053"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: są ryby, które toną", "zrodla": ["jelito2014"], "lektor": "Są ryby, które potrafią utonąć. W zwykłej wodzie."},
+  {"typ": "arapaima", "nazwa": "Oddech co cztery minuty", "zrodla": ["arapaima1978"], "lektor": "Na przykład arapaima z Amazonki. Średnio co cztery minuty wypływa po łyk powietrza i nabiera go do pęcherza pławnego, trochę jak do płuca."},
+  {"typ": "skrzela", "nazwa": "Skrzela, które zarastają", "zrodla": ["arapaima2004"], "lektor": "Po co, skoro ma skrzela? Bo one z wiekiem zarastają. U młodej są cienkie blaszki, a u większej zostają prawie gładkie słupki."},
+  {"typ": "utonie", "nazwa": "Bez powietrza utonie", "zrodla": ["jelito2014"], "lektor": "Dlatego gdy taka ryba nie dostanie się do powierzchni, po prostu się utopi. Tak samo jak człowiek."},
+  {"typ": "nasze", "nazwa": "A nasze ryby?", "zrodla": ["jelito2014"], "lektor": "A nasze ryby? Karp czy okoń nie utonie, bo tlen bierze z wody. Nawet piskorz łyka powietrze tylko na dokładkę, gdy w wodzie jest duszno."},
+  {"typ": "tunczyk", "nazwa": "Tuńczyk musi płynąć", "zrodla": ["tunczyk2012"], "lektor": "Tuńczyk ma za to inny kłopot. On sam wody nie pompuje. Płynie z otwartym pyskiem i dopiero wtedy woda idzie przez skrzela. Dlatego nie może się zatrzymać."},
+  {"typ": "makrela", "nazwa": "Makrela: dzień i noc", "zrodla": ["makrela2016"], "lektor": "Młoda makrela jest sprytniejsza. W dzień oddycha w biegu, a w nocy zwalnia i zaczyna pompować wodę."},
+  {"typ": "pstrag", "nazwa": "Pstrąg oszczędza", "zrodla": ["pstrag1985"], "lektor": "Tę samą sztuczkę zna pstrąg tęczowy. Gdy płynie dość szybko, przestaje ruszać skrzelami i zużywa o jedną dziesiątą mniej tlenu."},
+  {"typ": "blaszki", "nazwa": "Na powietrzu się sklejają", "zrodla": ["blaszki2025"], "lektor": "A na brzegu wszystko się odwraca. Tlenu dookoła pełno, ale mokre blaszki skrzeli zapadają się i sklejają, jak kartki zamoczonej książki."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["blaszki2025"], "lektor": "Co z tego dla nas? Haczyk wyjmuję, gdy ryba jest jeszcze w wodzie. A przed wypuszczeniem trzymam ją tak, żeby skrzela były zanurzone, aż sama odpłynie. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: czy ryba ma język", "zrodla": [], "lektor": "Skoro już zajrzałem rybie do pyska: czy ona ma język? Sprawdzam w następnym odcinku. Obserwuj."}
+ ]
+}
