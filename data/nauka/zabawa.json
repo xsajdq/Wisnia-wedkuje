@@ -1,0 +1,30 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 18,
+ "tytul": "Czy ryby się bawią?",
+ "zrodla": {
+  "laser2022": "Eisenbeiser i in. 2022, Animals – „Can Fish Play Games, Just like Us?”",
+  "burghardt": "Burghardt i in. 2015 – pielęgnice i termometr, za: Animals 2022",
+  "mormyrus": "Meyer-Holzapfel 1960 – mruk i gałązki, za: Animals 2022",
+  "sterlet": "Ladiges 1954 – sterlet, za: Animals 2022"
+ },
+ "linki": {
+  "laser2022": "https://doi.org/10.3390/ani12131684",
+  "burghardt": "https://doi.org/10.3390/ani12131684",
+  "mormyrus": "https://doi.org/10.3390/ani12131684",
+  "sterlet": "https://doi.org/10.3390/ani12131684"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: jak kot za laserem", "zrodla": ["laser2022"], "lektor": "Kot goni czerwoną kropkę lasera. A ryba?"},
+  {"typ": "laser", "nazwa": "66 gatunków i laser", "zrodla": ["laser2022"], "lektor": "Naukowcy poszli z laserem do sklepów zoologicznych. Sprawdzili sześćdziesiąt sześć gatunków. Kropką zainteresowało się prawie dziewięć na dziesięć."},
+  {"typ": "kolor", "nazwa": "Najczęściej czerwona", "zrodla": ["laser2022"], "lektor": "Ponad połowa wolała wyłącznie czerwoną. A brzanki sumatrzańskie były w ścisłej czołówce i ganiały za nią najchętniej."},
+  {"typ": "obojetne", "nazwa": "Kogo to nie rusza", "zrodla": ["laser2022"], "lektor": "Za to nasza strzebla potokowa w ogóle się nie przejęła. Złote rybki zwykle też nie."},
+  {"typ": "termometr", "nazwa": "Pielęgnica i termometr", "zrodla": ["burghardt"], "lektor": "Tylko czy to zabawa, czy polowanie? Lepszy trop to termometr. Trzy pielęgnice w kółko przewracały taki, który sam wstaje. A przecież nie da się go zjeść."},
+  {"typ": "powtorka", "nazwa": "Powtórka nie wyszła", "zrodla": ["laser2022"], "lektor": "Potem ktoś to powtórzył na trzech innych pielęgnicach. Czekał dziesięć tygodni. I nic, żadna nie tknęła termometru."},
+  {"typ": "mruk", "nazwa": "Mruk i gałązka", "zrodla": ["mormyrus"], "lektor": "Są też starsze opisy. Afrykański mruk popychał po akwarium gałązki i nosił je na pysku. Nawet kiedy nie był głodny."},
+  {"typ": "sterlet", "nazwa": "Sterlet przestawia rzeczy", "zrodla": ["sterlet"], "lektor": "A sterlet, czyli mały jesiotr, z zapałem pchał i ciągnął przedmioty w swoim zbiorniku."},
+  {"typ": "wynik", "nazwa": "Zabawa czy nie", "zrodla": ["laser2022"], "lektor": "Czyli bawią się czy nie? Autorzy mówią uczciwie: wygląda jak zabawa, ale może to być ciekawość albo złość. Pewności jeszcze nie ma."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["laser2022"], "lektor": "Co z tego dla nas? Ruch potrafi zaciekawić rybę. Ale brzankom kropka po dwóch tygodniach zaczęła się nudzić. Dlatego ja co jakiś czas zmieniam przynętę. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: lustro", "zrodla": [], "lektor": "A co zrobi ryba, kiedy zobaczy siebie w lustrze? Pozna się? O tym będzie następny odcinek. Obserwuj."}
+ ]
+}
