@@ -1,0 +1,26 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 9,
+ "tytul": "Czy ryby ziewają?",
+ "zrodla": {
+  "danio2025": "2025, Communications Biology – ziewanie i zarażanie się nim u danio (pełny tekst)",
+  "palia2023": "2023, Journal of Ethology – młode palie Salvelinus leucomaenis (streszczenie)"
+ },
+ "linki": {
+  "danio2025": "https://doi.org/10.1038/s42003-025-08004-z",
+  "palia2023": "https://doi.org/10.1007/s10164-023-00777-2"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: 0,9 sekundy", "zrodla": ["danio2025"], "lektor": "Dziewięć dziesiątych sekundy. Tyle trwa ziewnięcie ryby. Tak, ryby ziewają. I zarażają się tym od siebie. Uważaj, bo Ty też zaraz ziewniesz."},
+  {"typ": "oddech", "nazwa": "Ziewnięcie czy oddech", "zrodla": ["danio2025"], "lektor": "Skąd wiadomo, że to nie zwykły oddech? Bo oddech trwa prawie sześć razy krócej. Przy ziewaniu pysk otwiera się powoli, do samego końca, a potem szybko się zamyka."},
+  {"typ": "przeciaganie", "nazwa": "Z przeciąganiem", "zrodla": ["danio2025"], "lektor": "Zmierzono to u danio, małych rybek z akwarium. I co ciekawe, przy ponad połowie ziewnięć ryba się przeciągała. Rozkładała płetwy i opuszczała ogon."},
+  {"typ": "palie", "nazwa": "Młode palie", "zrodla": ["palia2023"], "lektor": "Tylko po co ryba ziewa? Podpowiedź dały młode palie z Japonii, krewne naszego pstrąga. Czterdzieści jeden ryb przez dziesięć minut ziewnęło czterdzieści osiem razy."},
+  {"typ": "rusza", "nazwa": "Ziewa i rusza", "zrodla": ["palia2023"], "lektor": "Najczęściej wtedy, gdy ryba leżała na dnie. A zaraz potem ruszała z miejsca. Wygląda na to, że ziewnięcie pomaga jej się rozbudzić."},
+  {"typ": "film", "nazwa": "Film dla ryb", "zrodla": ["danio2025"], "lektor": "No dobrze, a zarażanie? Dwadzieścia dwa danio dostały do obejrzenia dwa filmy. Na jednym ryba ziewała, na drugim tylko oddychała."},
+  {"typ": "wynik", "nazwa": "Ponad dwa razy częściej", "zrodla": ["danio2025"], "lektor": "Przy filmie z ziewaniem widzowie ziewali ponad dwa razy chętniej. I zaczynali szybciej. U ludzi wychodzi bardzo podobnie."},
+  {"typ": "zolw", "nazwa": "Żółw nie, ryba tak", "zrodla": ["danio2025"], "lektor": "Do tej pory takie zarażanie znano u ssaków. Z zimnokrwistych sprawdzano wcześniej tylko żółwia i nic z tego nie wyszło. A mała rybka dała radę."},
+  {"typ": "lawica", "nazwa": "Po co to ławicy", "zrodla": ["danio2025"], "lektor": "I po co jej to? Badacze podejrzewają, że wspólne ziewanie pomaga stadu robić to samo w tym samym czasie. Ale to na razie pomysł, a nie dowód."},
+  {"typ": "rady", "nazwa": "Co z naszymi rybami", "zrodla": ["palia2023"], "lektor": "A nasze ryby? Badania o ziewającym szczupaku czy okoniu nie znalazłem. Ale jeśli zobaczysz rybę, która stoi i nagle szeroko otwiera pysk, popatrz, co zrobi za chwilę. Może właśnie się budzi. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: uzależnienie", "zrodla": [], "lektor": "Skoro ryba ziewa jak my, to czy może się też uzależnić? Zrobiono taką próbę z pstrągiem, a wszystko zaczyna się w ściekach. Opowiem w następnym odcinku. Obserwuj."}
+ ]
+}

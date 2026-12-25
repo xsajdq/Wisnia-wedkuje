@@ -57,8 +57,8 @@ RN06 zostaje szósty, bo zapowiada go opublikowany RN05. Potem nowe tematy ogól
 |---|---|---|---|
 | 06 | 06 | zima | Ile stopni ma woda pod lodem? |
 | 07 | 07 | goraczka | Czy ryba może mieć gorączkę? |
-| 08 | – | do zrobienia | Czy pasożyt steruje rybą? |
-| 09 | – | do zrobienia | Czy ryby ziewają? |
+| 08 | 08 | pasozyt | Czy pasożyt steruje rybą? |
+| 09 | 09 | ziewanie | Czy ryby ziewają? |
 | 10 | – | do zrobienia | Czy ryba może się uzależnić? |
 | 11 | – | do zrobienia | Czy ryby umieją liczyć? |
 | 12 | – | do zrobienia | Czy ryba może oddychać skórą? |

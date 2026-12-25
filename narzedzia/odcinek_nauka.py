@@ -9,7 +9,8 @@ def czasy(sciezka, margines=.55):
         for zd in re.findall(r'[^.?!]+[.?!]', s['lektor']):
             for w in zd.split(): o.append(f"{w}@{x+.15:.1f}"); x += 1 / 3.35
             x += .35
-        D.append(round(x + margines, 1)); print(i, s['typ'], D[-1], ' '.join(o))
+        t = .15 + (0 if i > 1 else .15) + sum(.04 + .115 * max(1, len(re.findall('[aeiouyąęó]', w.lower()))) + (.35 if w[-1] in '.?!' else .1 if w[-1] in ',:;' else 0) for w in s['lektor'].split())   # drugi szacunek (sylaby, jak w podglądzie)
+        D.append(round(max(x + margines, t + .55), 1)); print(i, s['typ'], D[-1], ' '.join(o))
     print('const D =', D, ' razem', round(sum(D), 1))
 
 if __name__ == '__main__': czasy(sys.argv[1])

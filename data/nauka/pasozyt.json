@@ -1,0 +1,34 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 8,
+ "tytul": "Czy pasożyt steruje rybą?",
+ "zrodla": {
+  "loot2002": "2002, Canadian Journal of Zoology – płocie z tasiemcem i bez, bodziec „czapla” (streszczenie)",
+  "brown2001": "2001, Parasitology – zarażone płocie przy brzegu jesienią (streszczenie)",
+  "hecker2010": "2010, Parasitology – hormony i dojrzewanie zarażonych płoci (streszczenie)",
+  "gabagambi2019": "2019, Behavioural Processes – Engraulicypris sardella z Afryki (streszczenie)",
+  "czechy2022": "2022, Folia Parasitologica – sześć czeskich zbiorników (streszczenie)",
+  "nb2023": "2023, Journal of Parasitology – tasiemce ok. 26 cm, wzdęty brzuch (pełny tekst)"
+ },
+ "linki": {
+  "loot2002": "https://doi.org/10.1139/z02-043",
+  "brown2001": "https://doi.org/10.1017/s0031182001008678",
+  "hecker2010": "https://doi.org/10.1017/s003118200999151x",
+  "gabagambi2019": "https://doi.org/10.1016/j.beproc.2018.11.002",
+  "czechy2022": "https://doi.org/10.14411/fp.2022.018",
+  "nb2023": "https://doi.org/10.1645/22-127"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: dwie płocie", "zrodla": ["loot2002"], "lektor": "Dwie płocie w jednym zbiorniku. Jedna trzyma się dna, druga pływa pod samą powierzchnią. Bo ta druga wozi pasażera."},
+  {"typ": "rzemieniec", "nazwa": "Pasażer: rzemieniec", "zrodla": ["nb2023"], "lektor": "To rzemieniec, tasiemiec. Biały i płaski jak wstążka. Siedzi rybie w brzuchu i potrafi mieć ponad dwadzieścia centymetrów."},
+  {"typ": "cykl", "nazwa": "Skąd się bierze", "zrodla": ["brown2001", "gabagambi2019"], "lektor": "Skąd się tam wziął? Płoć zjadła małego skorupiaka, a w nim była larwa. Tylko że ryba to dla niego przystanek. Dorośnie dopiero w ptaku, który tę rybę zje."},
+  {"typ": "zbiornik", "nazwa": "Próba w zbiorniku", "zrodla": ["loot2002"], "lektor": "I tu robi się ciekawie. Badacze porównali płocie z tasiemcem i bez. Zdrowe trzymały się dna. Zarażone pływały blisko powierzchni, czyli tam, gdzie poluje ptak."},
+  {"typ": "czapla", "nazwa": "Udawana czapla", "zrodla": ["loot2002"], "lektor": "Potem nad wodą pojawiało się coś, co udawało czaplę. Zarażone zareagowały, ale przez cały czas ruszały się mniej niż zdrowe. Dla ptaka to łatwiejszy obiad."},
+  {"typ": "brzeg", "nazwa": "Jesienią przy brzegu", "zrodla": ["brown2001"], "lektor": "A na prawdziwej wodzie? Jesienią zarażone płocie częściej wybierały brzeg. I im większy tasiemiec, tym mocniej było to widać."},
+  {"typ": "tarlo", "nazwa": "Bez tarła", "zrodla": ["hecker2010"], "lektor": "Na tym nie koniec, bo pasażer psuje też tarło. W jednym badaniu dojrzało tylko pięć na sto zarażonych płoci."},
+  {"typ": "spor", "nazwa": "Steruje czy osłabia?", "zrodla": ["brown2001", "gabagambi2019"], "lektor": "To co, on nią steruje? Badacze wciąż się o to spierają. Może ryba jest po prostu słaba i głodna. Ale jest pewna wskazówka. U małej rybki z Afryki zachowanie zmieniało się dopiero wtedy, gdy tasiemiec był już gotowy na ptaka."},
+  {"typ": "ile", "nazwa": "Jak często", "zrodla": ["czechy2022"], "lektor": "A jak często się trafia? W Czechach sprawdzono sześć zbiorników. Najczęściej miały go właśnie płocie, a w najgorszym jeziorze mniej więcej co siódma ryba."},
+  {"typ": "rady", "nazwa": "Co z tego nad wodą", "zrodla": ["nb2023", "brown2001"], "lektor": "Więc jeśli płoć ma mocno wypchany brzuch, to nie zawsze jest ikra. Wnętrzności takiej ryby nie zostawiam nad wodą, żeby nie zjadł ich ptak. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: ziewanie", "zrodla": [], "lektor": "A teraz coś lżejszego. Czy ryba może ziewać? I czy inna ryba ziewnie zaraz po niej? O tym w następnym odcinku. Obserwuj."}
+ ]
+}

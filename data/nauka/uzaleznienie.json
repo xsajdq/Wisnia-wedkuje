@@ -1,0 +1,32 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 10,
+ "tytul": "Czy ryba może się uzależnić?",
+ "zrodla": {
+  "pstrag2021": "2021, Journal of Experimental Biology – metamfetamina i pstrąg potokowy (streszczenie)",
+  "losos2026": "2026, Current Biology – kokaina i łosoś w jeziorze Wetter (streszczenie)",
+  "okon2013": "2013, Science – oksazepam i okoń w laboratorium (streszczenie)",
+  "okon2021": "2021, Environmental Science & Technology – oksazepam i okoń w całym jeziorze (streszczenie)",
+  "mietus2019": "2019, Science of the Total Environment – oksazepam i miętus (streszczenie)"
+ },
+ "linki": {
+  "pstrag2021": "https://doi.org/10.1242/jeb.242145",
+  "losos2026": "https://doi.org/10.1016/j.cub.2026.03.026",
+  "okon2013": "https://doi.org/10.1126/science.1226850",
+  "okon2021": "https://doi.org/10.1021/acs.est.0c05587",
+  "mietus2019": "https://doi.org/10.1016/j.scitotenv.2019.02.049"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: pstrąg na odwyku", "zrodla": ["pstrag2021"], "lektor": "Pstrąg na odwyku. Brzmi jak żart, ale badacze naprawdę to sprawdzili. I pstrąg wybierał wodę z narkotykiem."},
+  {"typ": "scieki", "nazwa": "Skąd to w rzece", "zrodla": ["pstrag2021"], "lektor": "Skąd narkotyk w rzece? Z toalety. To, co człowiek zażyje, częściowo wydala, a oczyszczalnia nie wyłapuje wszystkiego."},
+  {"typ": "dawka", "nazwa": "Jedna milionowa grama", "zrodla": ["pstrag2021"], "lektor": "Są to śladowe ilości. W tym badaniu była jedna milionowa grama metamfetaminy na litr wody. Tyle, ile może trafić się w prawdziwej rzece."},
+  {"typ": "wybor", "nazwa": "Dwie wody do wyboru", "zrodla": ["pstrag2021"], "lektor": "Pstrągi najpierw pływały w takiej wodzie, a potem trafiły do czystej. I wtedy dostały wybór. Ciągnęło je tam, gdzie był narkotyk."},
+  {"typ": "mozg", "nazwa": "Ślad w mózgu", "zrodla": ["pstrag2021"], "lektor": "Inaczej też pływały, a ślady narkotyku badacze znaleźli w ich mózgach. Dlatego piszą wprost: to było uzależnienie."},
+  {"typ": "losos", "nazwa": "Łososie i kokaina", "zrodla": ["losos2026"], "lektor": "A co z kokainą? W szwedzkim jeziorze Wetter młode łososie dostały implanty, które powoli uwalniały ją albo to, co z niej zostaje w organizmie."},
+  {"typ": "dystans", "nazwa": "Prawie dwa razy dalej", "zrodla": ["losos2026"], "lektor": "Mocniej zadziałała właśnie ta pozostałość. Takie łososie przepływały w tydzień nawet prawie dwa razy więcej niż zwykłe. I rozpływały się o ponad dwanaście kilometrów dalej."},
+  {"typ": "okon", "nazwa": "Okoń na uspokojenie", "zrodla": ["okon2013", "okon2021"], "lektor": "Do wody trafiają też zwykłe leki. Po środku uspokajającym okonie w laboratorium były ruchliwsze i więcej jadły. Ale w prawdziwym jeziorze zrobiły się wręcz ostrożniejsze."},
+  {"typ": "mietus", "nazwa": "Miętus wraca do siebie", "zrodla": ["mietus2019"], "lektor": "Jest i dobra wiadomość. Miętus po tym samym leku rzadziej siedział w kryjówce, ale w czystej wodzie zmiany w zachowaniu się cofnęły."},
+  {"typ": "rady", "nazwa": "Co możesz zrobić", "zrodla": [], "lektor": "Co możesz zrobić? Nie wrzucaj starych leków do toalety, tylko oddaj je w aptece, która je zbiera. Rzeka ma wtedy trochę lżej. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: liczenie", "zrodla": [], "lektor": "Skoro ryba może wpaść w nałóg jak człowiek, to może umie też liczyć? Kilka ryb zdało test z dodawania i odejmowania. Pokażę Ci ten test w następnym odcinku. Obserwuj."}
+ ]
+}

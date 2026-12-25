@@ -77,6 +77,18 @@ export const DANIO = w => { const r = ryba3d('ukleja', w), M = new Map(); r.trav
   o.material = m.clone(); o.material.userData = m.userData; o.material.onBeforeCompile = m.onBeforeCompile; o.material.map = M.get(m.map); if (o.material.emissiveMap) o.material.emissiveMap = M.get(m.map); }); return r; };
 export const WIRUS = (x, y, s = 1, k = '#c0397a') => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#241726" stroke-width="5">${[...Array(8)].map((_, i) => `<g transform="rotate(${i * 45})"><path d="M0 -26V-42" /><circle cy="-46" r="6" fill="${k}"/></g>`).join('')}<circle r="28" fill="${k}"/><circle cx="-9" cy="-7" r="6" fill="#fff" stroke="none" opacity=".7"/></g>`;
 
+// zbiornik z jasną tylną ścianą, listwami i dnem; w, h, gl = szerokość, wysokość, głębokość (stoi na dnie jeziora)
+export const AKWA = (Z, { w = .95, h = .78, gl = .4, kol = '#8fd3ea', dx = 0, dz = 0 } = {}) => { const G = new THREE.Group(), D3 = (o, x, y, z) => { o.position.set(x, y, z); G.add(o); return o; };
+  D3(BRYLA(new THREE.BoxGeometry(w + .04, .035, gl + .04), '#4a535f'), 0, .017, 0); const t = document.createElement('canvas'); t.width = 16; t.height = 256; const c = t.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 256), K = new THREE.Color(kol);
+  g.addColorStop(0, '#' + K.clone().lerp(new THREE.Color('#ffffff'), .45).getHexString()); g.addColorStop(1, '#' + K.clone().multiplyScalar(.72).getHexString()); c.fillStyle = g; c.fillRect(0, 0, 16, 256); const tx = new THREE.CanvasTexture(t); tx.colorSpace = THREE.SRGBColorSpace;
+  D3(new THREE.Mesh(new THREE.BoxGeometry(w, h, .014), new THREE.MeshToonMaterial({ map: tx, gradientMap: TWOR('#ffffff').gradientMap })), 0, .035 + h / 2, -gl / 2);
+  D3(BRYLA(new THREE.BoxGeometry(w - .02, .02, gl - .03), '#d9c49a'), 0, .043, 0);
+  [-1, 1].forEach(s => { D3(BRYLA(new THREE.BoxGeometry(.02, h, .02), '#4a535f'), s * w / 2, .035 + h / 2, gl / 2); D3(BRYLA(new THREE.BoxGeometry(.02, h, .02), '#4a535f'), s * w / 2, .035 + h / 2, -gl / 2); D3(BRYLA(new THREE.BoxGeometry(.022, .024, gl), '#4a535f'), s * w / 2, h + .04, 0); });
+  D3(BRYLA(new THREE.BoxGeometry(w + .02, .024, .022), '#4a535f'), 0, h + .04, -gl / 2); G.traverse(o => o.layers.set(POSTACIE)); G.position.set(Z.x + dx, Z.b, Z.z + dz); scene.add(G); return G; };
+// ryba krążąca w poziomej elipsie (rx, rz) z okresem w sekundach; zawsze głową wzdłuż toru
+export const KRAZY = (r, Z, y, { rx = .3, rz = .11, okres = 9, f = 0, dz = 0, dx = 0, kier = 1 } = {}) => { r.userData.bezKolizji = true; postaw(r, Z.x, Z.b + .3, Z.z); const Y = typeof y === 'function' ? y : () => y;
+  r.userData.ruch = g => { const a = kier * 6.2832 * g / okres + f, q = d => [Z.x + dx + rx * Math.cos(a + d), Z.z + dz + rz * Math.sin(a + d)], p = q(0), n = q(.05 * kier); return { x: p[0], y: Z.b + Y(g) + .01 * Math.sin(1.1 * g + f), z: p[1], patrzNa: [p[0] + 40 * (n[0] - p[0]), p[1] + 40 * (n[1] - p[1])] }; }; return r; };
+
 export function nauka({ nr, D, DP = D, KOTW = null }) {
   const { S0, T } = zegar(D, DP, KOTW); let KL = null;
   const CAM = g => [herm(KL, g, 1), herm(KL, g, 2), 50], kamera = n => { const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 50, sciezka: CAM }); };
@@ -92,7 +104,7 @@ export function nauka({ nr, D, DP = D, KOTW = null }) {
     kamera(n); ustawObszar(px, pz - 2.7); babelki(5); mul(100); drobiazgi(px, pz - 2.8, 21); kamien(px + 1.3, pz - 2.0, .3);
     const st = { mina: 'zadowolony', korba: true, wzdluzP: true, glowaX: .15, kierWedki: [-.1, .5, 1], chwytWedki: [-.035, .59, .14] };
     postaw(wedkarz3d(1.9, { kierunek: Math.PI, st }), px + (noc ? .35 : .1), PMY, pz + .45);
-    PLYNIE(ryba(), px + .55, -.42, pz - 4, g0, .06);
+    PLYNIE(ryba(), px + .55, -.56, pz - 4, g0, .06);
   }
   // spokojne miejsce nad dnem jeziora; klucze = [[ułamek sceny, dx, cy, dal]…] daje ruch kamery
   function ZWIR(n, { swiat = CHLOD, cy = .5, dal = 2.55, x = XW, z = ZW, jazda = .09, y0 = .8, rosl = 1, klucze = null } = {}) {
