@@ -1,0 +1,34 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 20,
+ "tytul": "Czy ryba wraca do domu?",
+ "zrodla": {
+  "sum2026": "2026, Fisheries Management and Ecology – sumy z Jeziora Bodeńskiego i dopływów (streszczenie)",
+  "amazonka2016": "2016, Journal of Applied Ecology – powroty wielkich sumów w Amazonii (streszczenie)",
+  "bass2015": "2015, Behavioural Processes – bass wraca na gniazdo z 200 m (streszczenie)",
+  "troc2021": "2021, Journal of Fish Biology – troć i zapamiętywanie drogi (streszczenie)",
+  "losos2019": "2019, Journal of Experimental Biology – powroty łososi i pole magnetyczne (streszczenie przeglądu)",
+  "wegorz1987": "1987, Journal of Fish Biology – węgorze wypuszczone w morzu (streszczenie)"
+ },
+ "linki": {
+  "sum2026": "https://doi.org/10.1111/fme.70082",
+  "amazonka2016": "https://doi.org/10.1111/1365-2664.12665",
+  "bass2015": "https://doi.org/10.1016/j.beproc.2015.08.011",
+  "troc2021": "https://doi.org/10.1111/jfb.14673",
+  "losos2019": "https://doi.org/10.1242/jeb.184077",
+  "wegorz1987": "https://doi.org/10.1111/j.1095-8649.1987.tb05222.x"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: sumy wywiezione z jeziora", "zrodla": ["sum2026"], "lektor": "Sumy z jeziora wypuszczono w rzece. Zostały tam?"},
+  {"typ": "osiem", "nazwa": "Osiem na osiem", "zrodla": ["sum2026"], "lektor": "Później udało się złowić osiem z nich. I wszystkie co do jednego były już z powrotem w Jeziorze Bodeńskim."},
+  {"typ": "usiebie", "nazwa": "Kto został u siebie", "zrodla": ["sum2026"], "lektor": "A te, które wypuszczono tam, gdzie je złowiono? Czternaście z siedemnastu znów wpadło blisko tego samego miejsca."},
+  {"typ": "wygoda", "nazwa": "Dom czy wygoda", "zrodla": ["sum2026"], "lektor": "Tylko czy to tęsknota za domem? Dwa sumy z rzeki trafiły do jeziora i już tam zostały. Może po prostu w jeziorze jest im lepiej."},
+  {"typ": "amazonka", "nazwa": "Osiem tysięcy kilometrów", "zrodla": ["amazonka2016"], "lektor": "Dużo dalej wędruje wielki sum z Amazonki. W ciągu życia robi ponad osiem tysięcy kilometrów, a większość dorosłych i tak wraca w rodzinne strony."},
+  {"typ": "bass", "nazwa": "Bass bez węchu", "zrodla": ["bass2015"], "lektor": "Skąd ryba zna drogę? Bassy pilnujące gniazda wywieziono dwieście metrów dalej. Te, którym na chwilę wyłączono węch, wracały gorzej."},
+  {"typ": "troc", "nazwa": "Troć musi widzieć drogę", "zrodla": ["troc2021"], "lektor": "Troć musi jeszcze poznać trasę. Młode, które wywieziono w morze w zamkniętym zbiorniku, słabiej trafiały potem do swojej rzeki."},
+  {"typ": "losos", "nazwa": "Łosoś na pełnym morzu", "zrodla": ["losos2019"], "lektor": "Ale na środku morza rzeki nie czuć. Tam łososia prowadzi prawdopodobnie pole magnetyczne Ziemi, a węch przejmuje dopiero przy brzegu."},
+  {"typ": "wegorz", "nazwa": "Węgorz bez adresu", "zrodla": ["wegorz1987"], "lektor": "Za to żółty węgorz adresu nie szukał. Wypuszczony w morzu, najczęściej wpływał po prostu tam, gdzie było najbliżej."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["sum2026"], "lektor": "Co z tego dla nas? Wypuszczony sum często trzyma się swojej okolicy. Dlatego oddaję go wodzie tam, gdzie go złowiłem. I za jakiś czas tam wracam. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: czy ryba może się utopić", "zrodla": [], "lektor": "Ryba ma dom w wodzie. A czy może się w tej wodzie utopić? Odpowiedź w następnym odcinku. Obserwuj."}
+ ]
+}

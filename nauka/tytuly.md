@@ -69,7 +69,7 @@ RN06 zostaje szósty, bo zapowiada go opublikowany RN05. Potem nowe tematy ogól
 | 17 | 17 | dzwieki | Czy ryby wydają dźwięki? |
 | 18 | 18 | zabawa | Czy ryby się bawią? |
 | 19 | 19 | lustro | Czy ryba pozna się w lustrze? |
-| 20 | – | do zrobienia | Czy ryba wraca do domu? |
+| 20 | 20 | dom | Czy ryba wraca do domu? |
 | 21 | – | do zrobienia | Czy ryba może się utopić? |
 | 22 | – | do zrobienia | Czy ryba ma język? |
 | 23 | 30 | bol | Czy ryba czuje ból? |
