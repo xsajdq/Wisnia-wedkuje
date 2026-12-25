@@ -49,51 +49,69 @@ Tytuł = proste pytanie, jakie wpisałby wędkarz. Używaj go w pierwszej linii 
 
 RN08 i RN10 zapowiadają w końcówkach odłożone odcinki 09 i 11 – przed nagraniem lektora zmienić te zapowiedzi.
 
-## Kolejność publikacji: od najciekawszych (prośba użytkownika, 25.12.2026)
+## Kolejność publikacji (decyzja użytkownika, 25.12.2026)
 
-Ułożona według ciekawości pytania dla kogoś spoza wędkarstwa (ocena własna, nie dane z profilu). 07, 06 i 08 są wcześniej, bo pasują do zimy. „Nr filmu” = numer podglądu i plików w repo; numer publikacji nadajemy dopiero przed nagraniem lektora. Po zmianie kolejności trzeba przepisać końcówki („w następnym odcinku…”) i zapowiadaną rybę.
+Najpierw nowe tematy ogólnie o rybach (filmów jeszcze nie ma, opis i źródła w tabeli niżej), potem gotowe podglądy od najciekawszych. „Nr filmu” = numer podglądu i plików w repo; numer publikacji nadajemy przed nagraniem lektora. Końcówki gotowych filmów („w następnym odcinku…”) trzeba przepisać do tej kolejności.
 
 | Kolejność | Nr filmu | Film | Tytuł |
 |---|---|---|---|
-| 1 | 30 | bol | Czy ryba czuje ból? |
-| 2 | 45 | rozpozna | Czy ryba rozpoznaje człowieka? |
-| 3 | 40 | zylka | Czy ryba widzi żyłkę? |
-| 4 | 07 | karas | Jak karaś przeżywa zimę? |
-| 5 | 20 | sen | Czy ryby śpią? |
-| 6 | 06 | zima | Ile stopni ma woda pod lodem? |
-| 7 | 12 | okno | Czy ryba widzi wędkarza? |
-| 8 | 38 | picie | Czy ryby piją wodę? |
-| 9 | 08 | mietus | Kiedy miętus ma tarło? |
-| 10 | 32 | zeby | Czy karp ma zęby? |
-| 11 | 19 | pamiec | Czy karp pamięta haczyk? |
-| 12 | 24 | golebie | Czy sum zjada gołębie? |
-| 13 | 46 | muzyka | Czy karp rozróżnia muzykę? |
-| 14 | 10 | atak | Jak szybko atakuje szczupak? |
-| 15 | 31 | ksiezyc | Czy księżyc wpływa na brania ryb? |
-| 16 | 18 | klony | Czy karaś srebrzysty się klonuje? |
-| 17 | 13 | alarm | Czy ryby ostrzegają się nawzajem? |
-| 18 | 34 | staw | Skąd się biorą ryby w stawie? |
-| 19 | 33 | kamera | Czy szczupak zawsze atakuje przynętę? |
-| 20 | 27 | wegorz | Gdzie węgorz ma tarło? |
-| 21 | 29 | polkniety | Co zrobić, gdy ryba połknie haczyk? |
-| 22 | 21 | wypusc | Czy ryba przeżyje po wypuszczeniu? |
-| 23 | 28 | wiek | Jak sprawdzić wiek ryby? |
-| 24 | 42 | lawica | Dlaczego ryby pływają w ławicy? |
-| 25 | 15 | tarlo | Kiedy ryby mają tarło? |
-| 26 | 14 | tlen | Dlaczego ryby łykają powietrze? |
-| 27 | 41 | glod | Jak często je szczupak? |
-| 28 | 39 | grzbiet | Dlaczego ryba ma jasny brzuch? |
-| 29 | 17 | ojciec | Jak sandacz pilnuje ikry? |
-| 30 | 37 | samiec | Jak odróżnić samca od samicy ryby? |
-| 31 | 23 | upal | Dlaczego ryby nie biorą w upał? |
-| 32 | 22 | zdjecie | Ile ryba wytrzyma bez wody? |
-| 33 | 44 | zaneta | Jakie ryby zjadają zanętę? |
-| 34 | 43 | dzien | Co robi szczupak cały dzień? |
-| 35 | 26 | plochliwe | Dlaczego niektóre ryby nie biorą? |
-| 36 | 35 | drzewo | Czy ryby lubią zatopione drzewa? |
-| 37 | 16 | samice | Dlaczego warto wypuszczać duże ryby? |
-| 38 | 25 | pory | Gdzie szukać ryb latem i zimą? |
-| 39 | 36 | zarybianie | Czy zarybianie działa? |
+| 1 | – | do zrobienia | Czy karp ma kompas? |
+| 2 | – | do zrobienia | Czy ryba może mieć gorączkę? |
+| 3 | – | do zrobienia | Czy pasożyt steruje rybą? |
+| 4 | – | do zrobienia | Która ryba składa jaja w małżu? |
+| 5 | – | do zrobienia | Czy ryby ziewają? |
+| 6 | – | do zrobienia | Czy ryba może się uzależnić? |
+| 7 | – | do zrobienia | Czy ryby umieją liczyć? |
+| 8 | – | do zrobienia | Czy ryba może oddychać skórą? |
+| 9 | – | do zrobienia | Co robi szczupak z zerwaną przynętą? |
+| 10 | – | do zrobienia | Czy szczupak zjada szczupaka? |
+| 11 | – | do zrobienia | Czy rybie odrośnie płetwa? |
+| 12 | – | do zrobienia | Po co rybie śluz? |
+| 13 | – | do zrobienia | Czy ryby wydają dźwięki? |
+| 14 | – | do zrobienia | Czy ryby się bawią? |
+| 15 | – | do zrobienia | Czy ryba pozna się w lustrze? |
+| 16 | – | do zrobienia | Czy ryba wraca do domu? |
+| 17 | – | do zrobienia | Czy ryba może się utopić? |
+| 18 | – | do zrobienia | Czy ryba ma język? |
+| 19 | 30 | bol | Czy ryba czuje ból? |
+| 20 | 45 | rozpozna | Czy ryba rozpoznaje człowieka? |
+| 21 | 40 | zylka | Czy ryba widzi żyłkę? |
+| 22 | 07 | karas | Jak karaś przeżywa zimę? |
+| 23 | 20 | sen | Czy ryby śpią? |
+| 24 | 06 | zima | Ile stopni ma woda pod lodem? |
+| 25 | 12 | okno | Czy ryba widzi wędkarza? |
+| 26 | 38 | picie | Czy ryby piją wodę? |
+| 27 | 08 | mietus | Kiedy miętus ma tarło? |
+| 28 | 32 | zeby | Czy karp ma zęby? |
+| 29 | 19 | pamiec | Czy karp pamięta haczyk? |
+| 30 | 24 | golebie | Czy sum zjada gołębie? |
+| 31 | 46 | muzyka | Czy karp rozróżnia muzykę? |
+| 32 | 10 | atak | Jak szybko atakuje szczupak? |
+| 33 | 31 | ksiezyc | Czy księżyc wpływa na brania ryb? |
+| 34 | 18 | klony | Czy karaś srebrzysty się klonuje? |
+| 35 | 13 | alarm | Czy ryby ostrzegają się nawzajem? |
+| 36 | 34 | staw | Skąd się biorą ryby w stawie? |
+| 37 | 33 | kamera | Czy szczupak zawsze atakuje przynętę? |
+| 38 | 27 | wegorz | Gdzie węgorz ma tarło? |
+| 39 | 29 | polkniety | Co zrobić, gdy ryba połknie haczyk? |
+| 40 | 21 | wypusc | Czy ryba przeżyje po wypuszczeniu? |
+| 41 | 28 | wiek | Jak sprawdzić wiek ryby? |
+| 42 | 42 | lawica | Dlaczego ryby pływają w ławicy? |
+| 43 | 15 | tarlo | Kiedy ryby mają tarło? |
+| 44 | 14 | tlen | Dlaczego ryby łykają powietrze? |
+| 45 | 41 | glod | Jak często je szczupak? |
+| 46 | 39 | grzbiet | Dlaczego ryba ma jasny brzuch? |
+| 47 | 17 | ojciec | Jak sandacz pilnuje ikry? |
+| 48 | 37 | samiec | Jak odróżnić samca od samicy ryby? |
+| 49 | 23 | upal | Dlaczego ryby nie biorą w upał? |
+| 50 | 22 | zdjecie | Ile ryba wytrzyma bez wody? |
+| 51 | 44 | zaneta | Jakie ryby zjadają zanętę? |
+| 52 | 43 | dzien | Co robi szczupak cały dzień? |
+| 53 | 26 | plochliwe | Dlaczego niektóre ryby nie biorą? |
+| 54 | 35 | drzewo | Czy ryby lubią zatopione drzewa? |
+| 55 | 16 | samice | Dlaczego warto wypuszczać duże ryby? |
+| 56 | 25 | pory | Gdzie szukać ryb latem i zimą? |
+| 57 | 36 | zarybianie | Czy zarybianie działa? |
 
 Odłożone: 09 (powtarza RN05), 11 (powtarza RN03).
 
