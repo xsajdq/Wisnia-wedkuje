@@ -162,6 +162,7 @@ const MALOWANIA = {
   okon: { grz: '#3f5a24', bok: '#c3cf5a', brz: '#fff2c8', pregi: 'rgba(32,46,16,.85)', luska: 'rgba(60,70,20,.25)', pletwa: '#f0701f' },
   ukleja: { grz: '#4f8a5a', bok: '#eaf3f3', brz: '#ffffff', luska: 'rgba(90,120,130,.3)', pletwa: '#f2c24a' },
   szczupak: { grz: '#44561f', bok: '#93a04a', brz: '#f6edc8', plamki: 'rgba(240,240,170,.85)', luska: 'rgba(40,50,10,.2)', pletwa: '#e2762a' },
+  czerwony: { grz: '#c92a1c', bok: '#fff6ea', brz: '#ffffff', luska: 'rgba(150,60,50,.22)', pletwa: '#d8301f' },
 };
 const tekWobler = m => tekstura((g, W, H) => { wypelnijCala(g, W, H, [[0, kol(m.grz, -.06)], [.2, m.grz], [.36, m.bok], [.68, m.bok], [.86, m.brz], [1, m.brz]]);
   for (let y = H * .16, r = 0; y < H * .82; y += 13, r++) for (let x = W * .27 + (r % 2) * 9; x < W * .97; x += 18) { g.beginPath(); g.arc(x, y, 9.5, -1.25, 1.25); obrys(g, 2.4, m.luska); }

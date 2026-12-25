@@ -1,0 +1,28 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 13,
+ "tytul": "Co robi szczupak z zerwaną przynętą?",
+ "zrodla": {
+  "szczeka2008": "Arlinghaus i in. 2008, Fisheries Management and Ecology – szczupaki z przynętą w dolnej szczęce (pełny tekst)",
+  "nadajniki2019": "Pullen i in. 2019, Fisheries Research – 51 szczupaków z nadajnikiem w przynęcie (streszczenie)",
+  "lab2017": "Pullen i in. 2017, Fisheries Research – przynęta w pysku a fizjologia szczupaka (streszczenie)"
+ },
+ "linki": {
+  "szczeka2008": "https://doi.org/10.1111/j.1365-2400.2008.00625.x",
+  "nadajniki2019": "https://doi.org/10.1016/j.fishres.2018.11.013",
+  "lab2017": "https://doi.org/10.1016/j.fishres.2016.03.026"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: strzeliła żyłka", "zrodla": [], "lektor": "Strzał, luźna żyłka i po rybie. Szczupak odpłynął z Twoim woblerem w pysku. Zginie?"},
+  {"typ": "badanie", "nazwa": "Kanada: 22 szczupaki", "zrodla": ["szczeka2008"], "lektor": "Naukowcy sprawdzili to w kanadyjskim jeziorze. Dwunastu szczupakom zaczepili przynętę w dolnej szczęce, a dziesięciu nie. Wszystkie dostały nadajniki."},
+  {"typ": "godzina", "nazwa": "Pierwszy kwadrans", "zrodla": ["szczeka2008"], "lektor": "Najpierw te z przynętą prawie się nie ruszały. W pierwszym kwadransie przepłynęły średnio cztery metry. Pozostałe dziewiętnaście."},
+  {"typ": "doba", "nazwa": "Pierwsza doba", "zrodla": ["szczeka2008"], "lektor": "A potem ruszyły i w ciągu doby uciekły dalej niż reszta. Badacze sądzą, że szukały kryjówki albo próbowały pozbyć się przynęty."},
+  {"typ": "trzy", "nazwa": "Trzy tygodnie", "zrodla": ["szczeka2008"], "lektor": "Za to od drugiego dnia pływały już podobnie jak pozostałe. I przez trzy tygodnie nie padł ani jeden."},
+  {"typ": "zgubily", "nazwa": "50 z 51", "zrodla": ["nadajniki2019"], "lektor": "No dobrze, a co z przynętą? W drugim badaniu nadajnik ukryto w niej samej. Dostało ją pięćdziesiąt jeden szczupaków. Wszystkie oprócz jednego zgubiły ją w dwa tygodnie."},
+  {"typ": "zadzior", "nazwa": "Zadzior trzyma dłużej", "zrodla": ["nadajniki2019"], "lektor": "Najdłużej trzymały się haki z zadziorem i te wbite w dolną szczękę. Bez zadziora wypadały szybciej."},
+  {"typ": "gardlo", "nazwa": "Przynęta w gardle", "zrodla": ["nadajniki2019"], "lektor": "Ale nie zawsze kończy się dobrze. Z tych pięćdziesięciu jeden padły trzy. A te, które miały przynętę głęboko w gardle, pływały wyraźnie mniej."},
+  {"typ": "lab", "nazwa": "Laboratorium", "zrodla": ["lab2017"], "lektor": "W laboratorium wyszło podobnie. Przynęta w pysku nie zmieniła ani zużycia tlenu, ani wyników krwi. Tylko szczupaki zahaczone głęboko szybciej ruszały skrzelami."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["nadajniki2019"], "lektor": "Czyli szczupak zwykle sobie poradzi. Ale lepiej mu tego oszczędzić. Daję przypon odporny na zęby, mocną linkę i przyginam zadziory. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: szczupak kanibal", "zrodla": [], "lektor": "A wiesz, kto potrafi zjeść młodego szczupaka? Drugi szczupak. I to nie zawsze dużo większy. O tym w następnym odcinku. Obserwuj."}
+ ]
+}

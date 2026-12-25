@@ -111,7 +111,7 @@ export function nauka({ nr, D, DP = D, KOTW = null }) {
   // ryba po torze x(g), y(g); kier -1 = głową w lewo, 1 = w prawo
   const TOREM = (r, x, y, z, kier = -1) => { r.userData.bezKolizji = true; postaw(r, x(S0[0]), y(S0[0]), z); r.userData.ruch = g => ({ x: x(g), y: y(g) + .008 * Math.sin(1.1 * g), z, patrzNa: [x(g) + 20 * kier, z] }); return r; };
   // wędkarz na pomoście, pod nim ryba (gat: funkcja tworząca)
-  function POMOST(n, { swiat = LATO, ryba = () => OK(.15), noc = false } = {}) {
+  function POMOST(n, { swiat = LATO, ryba = () => OK(.15), noc = false, ry = -.56 } = {}) {
     nowaScena({ ...(noc ? NOCNA : swiat), seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); ujecie(S0[n - 1]);
     if (noc) { const ks = ksiezyc(-28.5, 29.5, 90, 3.6), oko = new THREE.Vector3(PM[0] - .35, .07, PM[1] - 6.2); anim.push(() => ks.lookAt(oko)); }
     pomost(PM[0], 21.5, PM[1]); const [px, pz] = PM, g0 = S0[n - 1];
@@ -119,7 +119,7 @@ export function nauka({ nr, D, DP = D, KOTW = null }) {
     kamera(n); ustawObszar(px, pz - 2.7); babelki(5); mul(100); drobiazgi(px, pz - 2.8, 21); kamien(px + 1.3, pz - 2.0, .3);
     const st = { mina: 'zadowolony', korba: true, wzdluzP: true, glowaX: .15, kierWedki: [-.1, .5, 1], chwytWedki: [-.035, .59, .14] };
     postaw(wedkarz3d(1.9, { kierunek: Math.PI, st }), px + (noc ? .35 : .1), PMY, pz + .45);
-    PLYNIE(ryba(), px + .55, -.56, pz - 4, g0, .06);
+    PLYNIE(ryba(), px + .55, ry, pz - 4, g0, .06);
   }
   // łąka przy brzegu (nad wodą): kamera od strony jeziora, patrzy na trawę; b = wysokość gruntu, h(x, z) = teren
   function LAKA(n, { swiat = NOCNA, x = -13, wys = 1.0, dal = 2.3, cy = .22, y0 = .62, jazda = .12, pas = .32 } = {}) {
