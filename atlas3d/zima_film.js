@@ -11,9 +11,9 @@ import { ZIMOWE_JEZIORO, ZIMA_LOD, LOD_D, LOD_G } from './swiat_lod.js';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- czasy scen (s): przed lektorem szacowane z tekstu (3,35 słowa/s); po nagraniu D i KOTW wpisuje narzedzia/lektor_zima.py ----------
-const D = [6.0, 12.0, 15.2, 15.6, 12.2, 16.4, 19.0, 14.9, 11.0, 19.0, 12.2, 15.0, 14.4];
+const D = [6.0, 12.0, 15.2, 15.6, 12.2, 16.4, 19.0, 14.9, 11.0, 19.0, 12.2, 15.0, 13.0];
 const S0 = [0]; for (const d of D) S0.push(S0[S0.length - 1] + d);
-const DP = [6.0, 12.0, 15.2, 15.6, 12.2, 16.4, 19.0, 14.9, 11.0, 19.0, 12.2, 15.0, 14.4];   // długości w czasie projektu
+const DP = [6.0, 12.0, 15.2, 15.6, 12.2, 16.4, 19.0, 14.9, 11.0, 19.0, 12.2, 15.0, 13.0];   // długości w czasie projektu
 const KOTW = null;
 const MAPY = D.map((dl, i) => { const M = [[0, 0]]; for (const [r, p] of (KOTW?.[i] || [])) if (r > M[M.length - 1][0] + .05 && r < dl && p < DP[i]) M.push([r, p]); M.push([dl, DP[i]]); return M; });
 const T = (n, t) => { const M = MAPY[n - 1]; if (t > DP[n - 1]) return S0[n - 1] + D[n - 1] + t - DP[n - 1]; let i = 0; while (i < M.length - 2 && t > M[i + 1][1]) i++; const [r0, p0] = M[i], [r1, p1] = M[i + 1]; return S0[n - 1] + r0 + (r1 - r0) * (t - p0) / (p1 - p0); };
@@ -188,10 +188,10 @@ function RYBY(n) {
       const tE = T(12, .1), kE = krag(tE), kF = krag(tE + .05), h0 = Math.atan2(kF[2] - kE[2], kF[0] - kE[0]), v0 = Math.hypot(kF[0] - kE[0], kF[2] - kE[2]) / .05, h1 = Math.cos(h0) > 0 ? -.15 : (h0 > 0 ? Math.PI + .15 : -Math.PI + .15);
       const poz = g => { if (g <= tE) return krag(g); const p = [...kE], N = Math.round(Math.min(16, g - tE) * 60); for (let q = 0; q < N; q++) { const t = q / 60, h = lerp(h0, h1, sm(t / 1.6)), v = v0 + .55 * sm(t / 1.8); p[0] += Math.cos(h) * v / 60; p[2] += Math.sin(h) * v / 60; } return p; };
       const r = postaw(okon3d(.2 + .015 * i), ...poz(S0[n - 1])); r.userData.ruch = g => { const p = poz(g), a = poz(g - .15), c = poz(g + .15); return { x: p[0], y: p[1], z: p[2], patrzNa: [p[0] + 60 * (c[0] - a[0]), p[2] + 60 * (c[2] - a[2])] }; }; }); }
-  // 12: karpie wyżej w toni przy podniesionej przynęcie; 13: karaś
+  // 12: karpie wyżej w toni przy podniesionej przynęcie; 13: karp (zapowiedź RN07)
   gosc(() => karp3d(.26), T(12, 4.6), T(12, 11), { q: [P[0], -1.6, P[1]], x: -.5, y: .28, z: -.35, dryf: .02 }); gosc(() => karp3d(.22), T(12, 5.2), T(12, 11), { q: [P[0], -1.6, P[1]], x: .55, y: .06, z: -.9, kier: -1, dryf: .03, f: 2 });
   const lz13 = gosc(() => plotka3d(.13), S0[12] + .2, T(13, 3.6), { x: .25, y: .75, z: -.2 }); void lz13;
-  const ka13 = gosc(() => karas3d(.27), T(13, 4.4), T(13, 40), { x: -.02, y: .5, z: .05, kier: 1, dryf: .008 }); void ka13;
+  const ka13 = gosc(() => karp3d(.27), T(13, 4.4), T(13, 40), { x: -.02, y: .5, z: .05, kier: 1, dryf: .008 }); void ka13;
 }
 
 // =====================================================================================================
@@ -329,8 +329,8 @@ const SC = {
   12: () => { UJECIE(12); return `<h1 style="top:250px" data-od=".3" data-do="6.8">Co z tego<br><span>dla nas?</span></h1><div class="lista" style="top:1000px">${R('plycej', 'Nie tylko dno', 'także 1,5 m pod lodem', 2.5)}${R('miejsce', 'Kilka miejsc', 'stada się przenoszą', 7.7)}${R('slonce', 'Okoń: w dzień', '', 10.4)}${R('lod', 'Lód min. 10 cm', 'zmierz, zanim wejdziesz dalej', 12.2)}</div>
       ${zr('Bajer i in. 2011 · Nakayama i in. 2018 · Wody Polskie (grubość lodu)')}`; },
   13: () => { UJECIE(13); return `<div class="chip" style="top:250px" data-od=".4" data-do="4.2">na dnie najcieplej, ale bywa duszno</div>
-      <h1 style="top:1000px" data-od="4.7">Przeżyje<br><span>bez tlenu?</span></h1>
-      <div class="opis" style="top:1270px;max-width:740px" data-od="10.6">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
+      <h1 style="top:1000px" data-od="4.7">Czy ryba ma<br><span>gorączkę?</span></h1>
+      <div class="opis" style="top:1270px;max-width:740px" data-od="8.4">Następny odcinek · obserwuj<br><span style="color:#ffd400">@wisnia_wedkuje</span></div>`; },
 };
 uruchom({ sceny: SC, liczba: 13, tytul: 'RYBIA NAUKA <b>#06</b>', ruchRzeczywisty: true, bezPrzenikania: true, ciagla: n => ![1, 4, 5].includes(n), dlugosc: n => DP[n - 1], czas: n => ({ dl: D[n - 1], kotwice: KOTW?.[n - 1] || [] }),
   kadry: [[1, 1], [1, 4.8], [2, 3], [2, 10], [3, 5], [3, 12], [4, 5], [4, 15], [5, 3], [5, 10], [6, 12], [7, 9], [7, 17], [8, 12], [9, 7], [10, 7], [10, 17], [11, 7], [12, 14], [13, 12]] });

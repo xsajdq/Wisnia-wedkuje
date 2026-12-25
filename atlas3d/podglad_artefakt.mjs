@@ -69,7 +69,20 @@ const nazwa = opt('--tytul') || 'Podgląd ' + tytul.split(/\s+[–-]\s+/)[0];   
 html = html.replace(/<title>[^<]*<\/title>/, `<title>${nazwa.replace(/[<&]/g, '')}</title>\n<meta name="claude:search" content="Podgląd animowanego filmu 3D na żywo, przed renderem: świat, postacie, napisy i lektor odtwarzane w przeglądarce. Oś czasu, przewijanie, pełny ekran i uwagi przypięte do sekundy filmu. Inne nazwy: odtwarzacz, animatik, podgląd rolki.">\n<meta name="claude:viewport-fit-sides" content="cover">`)
   .replace(/<!doctype html>\s*/i, '').replace(/<html[^>]*>\s*/, '').replace(/<\/?head>\s*/g, '').replace(/<\/?body>\s*/g, '').replace(/<\/html>\s*/, '')
   .replace('<script type="module" src="odtwarzacz.js"></script>', '').concat('\n<script type="module" src="odtwarzacz.js"></script>\n');
+// 5. wszystko w jednym index.html (kod przez esbuild, czcionki i użyte ikony jako data:) – artefakt wgrywa się jednym plikiem; obok zostaje tylko lektor.mp3
+const { build } = await import('esbuild');
+const IK = Object.fromEntries([...pliki].filter(f => /^ikony\/.*\.svg$/.test(f)).map(f => [f.slice(6, -4), 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(A3, f)).toString('base64')]));
+const wynik = await build({ stdin: { contents: `import './${film}.js'; import './odtwarzacz.js';`, resolveDir: OUT }, bundle: true, format: 'esm', external: ['three'], minifyWhitespace: true, minifySyntax: false, charset: 'utf8', write: false, legalComments: 'none' });
+let kod = wynik.outputFiles[0].text, uzyte = new Set();
+const ikony = t => t.replace(/ikony\/\$\{(\w+)\}\.svg/g, (_, n) => '${window.IK[' + n + ']}').replace(/ikony\/([\w-]+)\.svg/g, (c, n) => IK[n] || c);
+for (const n of Object.keys(IK)) if (new RegExp(`['"\`/]${n}['"\`.]`).test(kod + html)) uzyte.add(n);
+kod = `window.IK = ${JSON.stringify(Object.fromEntries([...uzyte].map(n => [n, IK[n]])))};\n` + ikony(kod);
+const fonty = fs.readFileSync(path.join(A3, 'fonty/fonty.css'), 'utf8').replace(/url\(['"]?([^'")]+\.woff2)['"]?\)/g, (_, u) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(A3, 'fonty', path.basename(u))).toString('base64')})`);
+const styl = fs.readFileSync(path.join(OUT, 'styl3d.css'), 'utf8').replace(/@import[^;]*fonty[^;]*;/g, '');
+html = ikony(html).replace('<link rel="stylesheet" href="styl3d.css">', () => `<style>${fonty}\n${styl}</style>`)
+  .replace(`<script type="module" src="${film}.js"></script>`, '').replace('<script type="module" src="odtwarzacz.js"></script>', () => `<script type="module">${kod.replace(/<\/script/gi, '<\\/script')}</script>`);
+for (const f of pliki) if (f !== 'lektor.mp3' && !/^(tekstury|obrazy|assets)\//.test(f)) { fs.rmSync(path.join(OUT, f), { force: true }); pliki.delete(f); }   // kopie robocze utworzone wyżej
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
-const mapa = Object.fromEntries([...pliki].sort().map(f => [f, path.relative(ROOT, path.join(OUT, f))]));
+const mapa = Object.fromEntries([...pliki, 'index.html'].sort().map(f => [f, path.relative(ROOT, path.join(OUT, f))]));
 fs.writeFileSync(path.join(OUT, '..', 'podglad_pliki.json'), JSON.stringify(mapa, null, 1));
-console.log('gotowe:', path.relative(ROOT, OUT), '–', pliki.size, 'plików; mapa:', path.relative(ROOT, path.join(OUT, '..', 'podglad_pliki.json')));
+console.log('gotowe:', path.relative(ROOT, OUT), '–', pliki.size + 1, 'plików; mapa:', path.relative(ROOT, path.join(OUT, '..', 'podglad_pliki.json')));

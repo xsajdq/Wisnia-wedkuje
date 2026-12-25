@@ -56,7 +56,7 @@ RN06 zostaje szósty, bo zapowiada go opublikowany RN05. Potem nowe tematy ogól
 | RN | Nr filmu | Film | Tytuł |
 |---|---|---|---|
 | 06 | 06 | zima | Ile stopni ma woda pod lodem? |
-| 07 | – | do zrobienia | Czy ryba może mieć gorączkę? |
+| 07 | 07 | goraczka | Czy ryba może mieć gorączkę? |
 | 08 | – | do zrobienia | Czy pasożyt steruje rybą? |
 | 09 | – | do zrobienia | Czy ryby ziewają? |
 | 10 | – | do zrobienia | Czy ryba może się uzależnić? |
@@ -119,7 +119,7 @@ Status „streszczenie” = przeczytane streszczenie badania; „wstępnie” = 
 
 | Tytuł | Co wiadomo | Źródło | Status |
 |---|---|---|---|
-| Czy ryba może mieć gorączkę? | Zakażone karpie trzymane w 24°C padły; te, które mogły popłynąć do cieplejszej wody (do 32°C), przeżywały. | Rakus i in. 2017, 10.1016/j.chom.2017.01.010 | streszczenie |
+| Czy ryba może mieć gorączkę? | Zakażone karpie trzymane w 24°C padły; te, które mogły popłynąć do cieplejszej wody (do 32°C), przeżywały. | Rakus i in. 2017, 10.1016/j.chom.2017.01.010 | pełny tekst |
 | Czy pasożyt steruje rybą? | Płocie z tasiemcem ligulą pływały przy powierzchni, zdrowe przy dnie (laboratorium, makieta czapli). | 10.1139/z02-043; Loot i in. 2001 | wstępnie |
 | Czy ryby ziewają? | Danio ziewają i „zarażają się” ziewaniem od innych. | 2025, 10.1038/s42003-025-08004-z | streszczenie |
 | Czy ryba może się uzależnić? | Pstrągi potokowe z wody z metamfetaminą (1 µg/l) po odstawieniu wybierały wodę z narkotykiem. | 2021, 10.1242/jeb.242145; łososie 2026, 10.1016/j.cub.2026.03.026 | streszczenie |

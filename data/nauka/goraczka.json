@@ -1,0 +1,26 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 7,
+ "tytul": "Czy ryba może mieć gorączkę?",
+ "zrodla": {
+  "rakus2017": "2017, Cell Host & Microbe – karpie, wirus i trzy komory (pełny tekst)",
+  "boltana2013": "2013, Proceedings of the Royal Society B – gorączka u danio (streszczenie)"
+ },
+ "linki": {
+  "rakus2017": "https://doi.org/10.1016/j.chom.2017.01.010",
+  "boltana2013": "https://doi.org/10.1098/rspb.2013.1381"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: karpie przy grzałce", "zrodla": ["rakus2017"], "lektor": "Chore karpie zbierały się przy grzałce w akwarium. Przypadek? Nie. One dostały gorączki."},
+  {"typ": "cialo", "nazwa": "Ryba nie grzeje się sama", "zrodla": ["rakus2017"], "lektor": "Bo ryba nie grzeje się sama. Jej ciało ma prawie taką temperaturę jak woda. My mamy gorączkę pod kołdrą, a ona musi po nią popłynąć."},
+  {"typ": "komory", "nazwa": "Trzy komory", "zrodla": ["rakus2017"], "lektor": "Sprawdził to zespół z Belgii, razem z badaczami z Krakowa. Małe karpie dostały trzy połączone komory. W pierwszej dwadzieścia cztery stopnie, w drugiej dwadzieścia osiem, w trzeciej trzydzieści dwa."},
+  {"typ": "zakazone", "nazwa": "Chore płyną do ciepła", "zrodla": ["rakus2017"], "lektor": "Zdrowe karpie trzymały się głównie tej najchłodniejszej. Potem część ryb zakażono groźnym wirusem. I między czwartym a szóstym dniem chore zaczęły przenosić się do najcieplejszej."},
+  {"typ": "powrot", "nazwa": "Po trzynastu dniach", "zrodla": ["rakus2017"], "lektor": "Najwięcej siedziało ich tam po tygodniu. A trzynastego dnia prawie wszystkie były z powrotem, jakby nic się nie stało."},
+  {"typ": "przezycie", "nazwa": "Ile przeżyło", "zrodla": ["rakus2017"], "lektor": "Tylko czy taka gorączka coś daje? W samych dwudziestu czterech stopniach nie przeżył żaden zakażony karp. W dwudziestu ośmiu co piąty. A tam, gdzie mogły wybierać, przeżyły wszystkie."},
+  {"typ": "wirus", "nazwa": "Wirus nie lubi ciepła", "zrodla": ["rakus2017"], "lektor": "Bo ten wirus źle znosi ciepło. Powyżej trzydziestu stopni szybko przestaje się mnożyć."},
+  {"typ": "sztuczka", "nazwa": "Sztuczka wirusa", "zrodla": ["rakus2017"], "lektor": "Ale on też ma swoją sztuczkę. Robi białko, które wyłapuje sygnał do gorączki. Karp dłużej siedzi w chłodniejszej wodzie, a wirus zyskuje czas. Bez tego białka karpie popłynęły się grzać dwa dni wcześniej."},
+  {"typ": "danio", "nazwa": "Danio robi to samo", "zrodla": ["boltana2013"], "lektor": "I nie tylko karpie tak robią. Danio, małe rybki z akwarium, też szukały cieplejszej wody, kiedy walczyły z wirusem. Te, które nie miały wyboru, przeżywały rzadziej."},
+  {"typ": "rady", "nazwa": "Co z tego nad wodą", "zrodla": ["rakus2017"], "lektor": "Czyli karp w nagrzanej zatoce jest chory? Z brzegu tego nie poznasz, bo zdrowy też lubi ciepło. A karp, który wyzdrowiał, może dalej nosić wirusa. Dlatego nie przenoszę ryb z jednej wody do drugiej. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: pasożyt", "zrodla": [], "lektor": "A co, jeśli o tym, gdzie pływa ryba, decyduje ktoś w jej brzuchu? Pewien tasiemiec robi to z płocią. Opowiem w następnym odcinku. Obserwuj."}
+ ]
+}
