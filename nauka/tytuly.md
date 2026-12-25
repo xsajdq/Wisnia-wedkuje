@@ -49,18 +49,78 @@ Tytuł = proste pytanie, jakie wpisałby wędkarz. Używaj go w pierwszej linii 
 
 RN08 i RN10 zapowiadają w końcówkach odłożone odcinki 09 i 11 – przed nagraniem lektora zmienić te zapowiedzi.
 
-## Nowe pomysły (bez powtórek, fakty do sprawdzenia w badaniach)
+## Kolejność publikacji: od najciekawszych (prośba użytkownika, 25.12.2026)
 
-- Czy ryba czuje prąd?
-- Czy ryby wydają dźwięki?
-- Czy ryba ma kompas?
-- Czy ryby umieją liczyć?
-- Czy ryba pozna się w lustrze?
-- Czy ryby się bawią?
-- Czy ryba wraca do domu?
-- Czy rybie odrośnie płetwa?
-- Czy węgorz chodzi po lądzie?
-- Czy ryba może się utopić? (zostaje – decyzja użytkownika; skupić się na tym, jak działają skrzela, bez powtarzania karasia z RN07 i nocy bez tlenu z RN14)
-- Czy ryba ma język? (zostaje – decyzja użytkownika; skupić się na budowie pyska, bez powtarzania smaku z RN05)
+Ułożona według ciekawości pytania dla kogoś spoza wędkarstwa (ocena własna, nie dane z profilu). 07, 06 i 08 są wcześniej, bo pasują do zimy. „Nr filmu” = numer podglądu i plików w repo; numer publikacji nadajemy dopiero przed nagraniem lektora. Po zmianie kolejności trzeba przepisać końcówki („w następnym odcinku…”) i zapowiadaną rybę.
 
-Odrzucone jako powtórka: więcej kolorów niż człowiek (RN03).
+| Kolejność | Nr filmu | Film | Tytuł |
+|---|---|---|---|
+| 1 | 30 | bol | Czy ryba czuje ból? |
+| 2 | 45 | rozpozna | Czy ryba rozpoznaje człowieka? |
+| 3 | 40 | zylka | Czy ryba widzi żyłkę? |
+| 4 | 07 | karas | Jak karaś przeżywa zimę? |
+| 5 | 20 | sen | Czy ryby śpią? |
+| 6 | 06 | zima | Ile stopni ma woda pod lodem? |
+| 7 | 12 | okno | Czy ryba widzi wędkarza? |
+| 8 | 38 | picie | Czy ryby piją wodę? |
+| 9 | 08 | mietus | Kiedy miętus ma tarło? |
+| 10 | 32 | zeby | Czy karp ma zęby? |
+| 11 | 19 | pamiec | Czy karp pamięta haczyk? |
+| 12 | 24 | golebie | Czy sum zjada gołębie? |
+| 13 | 46 | muzyka | Czy karp rozróżnia muzykę? |
+| 14 | 10 | atak | Jak szybko atakuje szczupak? |
+| 15 | 31 | ksiezyc | Czy księżyc wpływa na brania ryb? |
+| 16 | 18 | klony | Czy karaś srebrzysty się klonuje? |
+| 17 | 13 | alarm | Czy ryby ostrzegają się nawzajem? |
+| 18 | 34 | staw | Skąd się biorą ryby w stawie? |
+| 19 | 33 | kamera | Czy szczupak zawsze atakuje przynętę? |
+| 20 | 27 | wegorz | Gdzie węgorz ma tarło? |
+| 21 | 29 | polkniety | Co zrobić, gdy ryba połknie haczyk? |
+| 22 | 21 | wypusc | Czy ryba przeżyje po wypuszczeniu? |
+| 23 | 28 | wiek | Jak sprawdzić wiek ryby? |
+| 24 | 42 | lawica | Dlaczego ryby pływają w ławicy? |
+| 25 | 15 | tarlo | Kiedy ryby mają tarło? |
+| 26 | 14 | tlen | Dlaczego ryby łykają powietrze? |
+| 27 | 41 | glod | Jak często je szczupak? |
+| 28 | 39 | grzbiet | Dlaczego ryba ma jasny brzuch? |
+| 29 | 17 | ojciec | Jak sandacz pilnuje ikry? |
+| 30 | 37 | samiec | Jak odróżnić samca od samicy ryby? |
+| 31 | 23 | upal | Dlaczego ryby nie biorą w upał? |
+| 32 | 22 | zdjecie | Ile ryba wytrzyma bez wody? |
+| 33 | 44 | zaneta | Jakie ryby zjadają zanętę? |
+| 34 | 43 | dzien | Co robi szczupak cały dzień? |
+| 35 | 26 | plochliwe | Dlaczego niektóre ryby nie biorą? |
+| 36 | 35 | drzewo | Czy ryby lubią zatopione drzewa? |
+| 37 | 16 | samice | Dlaczego warto wypuszczać duże ryby? |
+| 38 | 25 | pory | Gdzie szukać ryb latem i zimą? |
+| 39 | 36 | zarybianie | Czy zarybianie działa? |
+
+Odłożone: 09 (powtarza RN05), 11 (powtarza RN03).
+
+## Nowe pomysły: ichtiologia, życie ryb, wędkarstwo i nauka (od najciekawszych)
+
+Status „streszczenie” = przeczytane streszczenie badania; „wstępnie” = tylko wyniki wyszukiwania, źródło trzeba przeczytać przed pisaniem tekstu.
+
+| Tytuł | Co wiadomo | Źródło | Status |
+|---|---|---|---|
+| Czy karp ma kompas? | 14 537 karpi w 80 kadziach na czeskich targach przed świętami ustawiało się częściej wzdłuż osi północ–południe. Pole magnetyczne to wniosek autorów, nie dowód. | Hart i in. 2012, 10.1371/journal.pone.0051100 | streszczenie |
+| Czy ryba może mieć gorączkę? | Zakażone karpie trzymane w 24°C padły; te, które mogły popłynąć do cieplejszej wody (do 32°C), przeżywały. | Rakus i in. 2017, 10.1016/j.chom.2017.01.010 | streszczenie |
+| Czy pasożyt steruje rybą? | Płocie z tasiemcem ligulą pływały przy powierzchni, zdrowe przy dnie (laboratorium, makieta czapli). | 10.1139/z02-043; Loot i in. 2001 | wstępnie |
+| Która ryba składa jaja w małżu? | Różanka składa ikrę do żywego małża, młode rozwijają się w jego skrzelach ok. miesiąca. | Smith i in. 2004 (przegląd); 10.1038/s41598-025-93717-8 | wstępnie |
+| Czy ryby ziewają? | Danio ziewają i „zarażają się” ziewaniem od innych. | 2025, 10.1038/s42003-025-08004-z | streszczenie |
+| Czy ryba może się uzależnić? | Pstrągi potokowe z wody z metamfetaminą (1 µg/l) po odstawieniu wybierały wodę z narkotykiem. | 2021, 10.1242/jeb.242145; łososie 2026, 10.1016/j.cub.2026.03.026 | streszczenie |
+| Czy ryby umieją liczyć? | Pyszczaki i płaszczki nauczyły się dodawać i odejmować jeden w zakresie 1–5. Obce gatunki, kilka osobników. | Schluessel i in. 2022, 10.1038/s41598-022-07552-2 | streszczenie |
+| Czy ryba może oddychać skórą? | Węgorz bierze skórą ok. 32% tlenu (w wodzie, normalne warunki). Zastępuje „Czy węgorz chodzi po lądzie?”. | 1986, „Cutaneous and gill O2 uptake in the European eel” | streszczenie |
+| Co robi szczupak z zerwaną przynętą? | W jeziorze wszystkie szczupaki poza jednym pozbyły się przynęty w 14 dni; haki z zadziorem trzymały dłużej. Nie powtarzać połkniętego haka z RN29. | Pullen i in., telemetria, jez. Opinicon | wstępnie |
+| Czy szczupak zjada szczupaka? | U narybku kanibalizm zaczynał się, gdy jeden był ok. 2 razy dłuższy od drugiego. | Giles i in. 1986; okoń: 10.1371/journal.pone.0260938 | wstępnie |
+| Czy rybie odrośnie płetwa? | Ogon karpia odrasta; odbudowę opisano dzień po dniu. | 2010 i 2015, prace o płetwie ogonowej karpia | streszczenie |
+| Po co rybie śluz? | Chroni przed zarazkami i zmniejsza opór wody. Dobre wyjaśnienie mokrych rąk i maty. | przegląd 2018, 10.3390/fishes3040041 | wstępnie |
+| Czy ryby wydają dźwięki? | Głowacze stukają przy obronie terytorium; dla okonia są nagrania w FishBase. | praca o głowaczach, 10.1186/1742-9994-10-71 | wstępnie |
+| Czy ryby się bawią? | Trzy pielęgnice przez lata odbijały pływający termometr. Mała próba, gatunek akwariowy. | Burghardt i in. 2014 | wstępnie |
+| Czy ryba pozna się w lustrze? | Badania na wargatkach czyścicielach, wynik dyskutowany. | 2023, 10.1073/pnas.2208420120 | wstępnie |
+| Czy ryba wraca do domu? | 89% karpi z nadajnikami wróciło na zimę do tego samego jeziora. Uważać na RN25. | badanie 67 karpi, Univ. of Minnesota | wstępnie |
+| Czy ryba może się utopić? | Zostaje (decyzja użytkownika): jak działają skrzela, bez RN07 i RN14. | do znalezienia | brak |
+| Czy ryba ma język? | Zostaje (decyzja użytkownika): kość gnykowa zamiast mięśnia, u łososiowatych z zębami; bez smaku z RN05. | Sanford i Lauder 1989 | wstępnie |
+
+Odrzucone jako powtórka: więcej kolorów niż człowiek (RN03), nauka unikania haka od innych ryb (RN19 i RN13), kał szczupaka jako ostrzeżenie i zaraźliwy strach (blisko RN13), najstarsza ryba (blisko RN28).
+Wstrzymane: „Czy sum czuje prąd?” – nie znalazłem badania pokazującego, że sum europejski tak znajduje ofiary.
