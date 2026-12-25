@@ -1,0 +1,40 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 16,
+ "tytul": "Po co rybie śluz?",
+ "zrodla": {
+  "rosen1970": "Rosen i Cornford 1970 – tarcie śluzu zwierząt wodnych, raport (streszczenie)",
+  "jfb1993": "1993, Journal of Fish Biology – śluz a sposób pływania i wielkość ryby (streszczenie)",
+  "indie2022": "2022, Egyptian Journal of Aquatic Biology and Fisheries – śluz trzech karpiowatych z Indii (streszczenie)",
+  "dao2000": "2000, Diseases of Aquatic Organisms – wnikanie Flavobacterium psychrophilum do pstrąga tęczowego (streszczenie)",
+  "dorada2020": "2020, Conservation Physiology – odnawianie śluzu u dorady (streszczenie)",
+  "paletki2010": "Buckley i in. 2010, Journal of Experimental Biology – karmienie młodych śluzem u paletek (streszczenie)",
+  "papugoryby2010": "2010, Biology Letters – kokony ze śluzu u papugoryb (streszczenie)",
+  "sluzica2014": "2014, Annual Review of Biochemistry – śluz śluzic (streszczenie)",
+  "siatki2008": "2008, North American Journal of Fisheries Management – dwa podbieraki a urazy barramundi (streszczenie)"
+ },
+ "linki": {
+  "rosen1970": "https://doi.org/10.21236/ad0715342",
+  "jfb1993": "https://doi.org/10.1111/j.1095-8649.1993.tb00385.x",
+  "indie2022": "https://doi.org/10.21608/ejabf.2022.256741",
+  "dao2000": "https://doi.org/10.3354/dao043027",
+  "dorada2020": "https://doi.org/10.1093/conphys/coaa095",
+  "paletki2010": "https://doi.org/10.1242/jeb.042929",
+  "papugoryby2010": "https://doi.org/10.1098/rsbl.2010.0916",
+  "sluzica2014": "https://doi.org/10.1146/annurev-biochem-060614-034048",
+  "siatki2008": "https://doi.org/10.1577/m07-171.1"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: śluz na rękach", "zrodla": ["rosen1970"], "lektor": "Nie lubisz śluzu na rękach? A on potrafi zmniejszyć tarcie wody prawie o dwie trzecie."},
+  {"typ": "tarcie", "nazwa": "Śluz do szybkiego zrywu", "zrodla": ["rosen1970", "jfb1993"], "lektor": "Tyle wyszło u najlepszego z badanych gatunków. Mocniej działał też śluz ryb, które pływają zrywami. A u dużych sztuk lepiej niż u małych."},
+  {"typ": "tarcza", "nazwa": "Śluz jako tarcza", "zrodla": ["indie2022"], "lektor": "Ale śluz to nie tylko poślizg. To też tarcza. Śluz trzech karpiowatych z Indii hamował w laboratorium groźne dla ryb bakterie."},
+  {"typ": "dziura", "nazwa": "Gdy śluzu zabraknie", "zrodla": ["dao2000"], "lektor": "A co, kiedy tarcza ma dziurę? Pstrągom tęczowym starto śluz i skórę. Bakterie wnikały wtedy dużo łatwiej."},
+  {"typ": "nowy", "nazwa": "Ryba robi nowy śluz", "zrodla": ["dorada2020"], "lektor": "Na szczęście ryba produkuje go cały czas. A gdy doradzie zebrano śluz, zaczęła robić nowy jeszcze szybciej."},
+  {"typ": "karmi", "nazwa": "Paletki karmią śluzem", "zrodla": ["paletki2010"], "lektor": "Są też ryby, które śluzem karmią młode. Małe paletki skubią go z boków mamy i taty. Czasem nawet przez miesiąc."},
+  {"typ": "kokon", "nazwa": "Papugoryba śpi w kokonie", "zrodla": ["papugoryby2010"], "lektor": "Niektóre papugoryby w śluzie śpią. Robią z niego kokon, który działa jak moskitiera. Bez kokonu pasożyty atakowały je częściej."},
+  {"typ": "sluzica", "nazwa": "Śluzica się broni", "zrodla": ["sluzica2014"], "lektor": "A śluzica nim walczy. Kiedy drapieżnik ją złapie, wypuszcza mu w pysk litry śluzu. I zapycha mu skrzela."},
+  {"typ": "siatka", "nazwa": "Podbierak ściera śluz", "zrodla": ["siatki2008"], "lektor": "Wróćmy jednak nad wodę, bo śluz ścierają też nasze podbieraki. W siatce z węzłami otarcia skóry były ponad pięć razy większe niż w gładkiej."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["siatki2008", "dao2000"], "lektor": "Dlatego wybieram siatkę bez węzłów. Moczę ręce, zanim dotknę ryby. I nie kładę jej na suchym piasku. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: czy ryby wydają dźwięki", "zrodla": [], "lektor": "Mówi się też, że ryby nie mają głosu. No właśnie, czy na pewno? Posłuchasz ich w następnym odcinku. Obserwuj."}
+ ]
+}

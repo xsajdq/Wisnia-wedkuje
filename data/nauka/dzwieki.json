@@ -1,0 +1,36 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 17,
+ "tytul": "Czy ryby wydają dźwięki?",
+ "zrodla": {
+  "sledz2004": "Wilson i in. 2004, Biology Letters – dźwięki śledzi (streszczenie)",
+  "glowacz1989": "1989, Journal of Fish Biology – dźwięki głowacza białopłetwego (streszczenie)",
+  "dorsz2019": "2019, Journal of the Acoustical Society of America – dźwięki ryb dorszowatych (streszczenie)",
+  "mietus2014": "Cott i in. 2014, Journal of Great Lakes Research – „Song of the burbot”, sygnały pod lodem (tytuł)",
+  "sumy2010": "2010, Journal of Experimental Biology – dźwięki z kolca płetwy u sumów Mochokidae (streszczenie)",
+  "czebaczek2006": "2006, Journal of Fish Biology – dźwięki żerowania czebaczka amurskiego (streszczenie)",
+  "danionella2024": "2024, PNAS – mechanizm dźwięku u Danionella cerebrum (streszczenie)"
+ },
+ "linki": {
+  "sledz2004": "https://doi.org/10.1098/rsbl.2003.0107",
+  "glowacz1989": "https://doi.org/10.1111/j.1095-8649.1989.tb03004.x",
+  "dorsz2019": "https://doi.org/10.1121/1.5134683",
+  "mietus2014": "https://doi.org/10.1016/j.jglr.2014.02.017",
+  "sumy2010": "https://doi.org/10.1242/jeb.039461",
+  "czebaczek2006": "https://doi.org/10.1111/j.1095-8649.2006.01168.x",
+  "danionella2024": "https://doi.org/10.1073/pnas.2314017121"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: śledź i bąbelki", "zrodla": ["sledz2004"], "lektor": "Śledź wypuszcza bąbelki od tyłu. I to słychać."},
+  {"typ": "sledzie", "nazwa": "Nocne tykanie śledzi", "zrodla": ["sledz2004"], "lektor": "Naprawdę to nagrano. Seria szybkich tyknięć trwała nawet ponad siedem sekund. Najczęściej w nocy. A im więcej śledzi było obok siebie, tym częściej tykał każdy z nich."},
+  {"typ": "glowacz", "nazwa": "Głowacz puka", "zrodla": ["glowacz1989"], "lektor": "W naszych rzekach też ktoś hałasuje. To głowacz białopłetwy. Kiwa głową i puka, kiedy obcy wchodzi na jego teren."},
+  {"typ": "seria", "nazwa": "Puk, puk, uciekaj", "zrodla": ["glowacz1989"], "lektor": "Czasem puknie raz, a czasem od czterech do sześciu razy pod rząd. To ostrzeżenie. I zwykle wystarcza, bo do gryzienia dochodzi rzadko."},
+  {"typ": "dorsz", "nazwa": "Dorsz bębni", "zrodla": ["dorsz2019"], "lektor": "Dorsz za to bębni. Do pęcherza pławnego ma przyczepione specjalne mięśnie. Kurczą się bardzo szybko i pęcherz działa jak bęben."},
+  {"typ": "mietus", "nazwa": "Miętus pod lodem", "zrodla": ["mietus2014"], "lektor": "Jego słodkowodny krewny to miętus. I on też się odzywa. Nagrano go pod lodem."},
+  {"typ": "sum", "nazwa": "Sum gra płetwą", "zrodla": ["sumy2010"], "lektor": "Niektóre afrykańskie sumy grają na płetwie. Pocierają karbowanym kolcem o staw i wychodzi z tego skrzypienie."},
+  {"typ": "czebaczek", "nazwa": "Hałas przy jedzeniu", "zrodla": ["czebaczek2006"], "lektor": "Słychać też samo jedzenie. Czebaczek amurski najgłośniej je przy powierzchni. Drugi czebaczek może to usłyszeć z czterdziestu centymetrów."},
+  {"typ": "maly", "nazwa": "Mała ryba, duży hałas", "zrodla": ["danionella2024"], "lektor": "A teraz ryba mniejsza niż paznokieć. Ma dwanaście milimetrów, a tuż przy niej zmierzono pod wodą ponad sto czterdzieści decybeli."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["czebaczek2006"], "lektor": "Co z tego dla nas? Pukania i bębnienia z brzegu nie usłyszysz. Ale cmoknięcia przy powierzchni już tak. Dlatego zanim zarzucę, chwilę stoję i słucham. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: czy ryby się bawią", "zrodla": [], "lektor": "A skoro ryby potrafią gadać, to może umieją też się bawić? Sprawdzam to w następnym odcinku. Obserwuj."}
+ ]
+}
