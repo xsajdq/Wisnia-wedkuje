@@ -1,14 +1,14 @@
 # Opis rolki IG / TikTok – Rybia Nauka 05: Czy ryby czują zapach twoich rąk? (Atlas 3D)
 
-Film: `wideo/zapach_film.mp4` (1080×1920, 167 s). Skopiuj tekst poniżej linii do opisu rolki.
+Film: `wideo/zapach_film.mp4` (1080×1920, 165 s). Skopiuj tekst poniżej linii do opisu rolki.
 
 ---
 
-Twoje ręce pachną zagrożeniem – przynajmniej dla łososia. A dla karpia i płoci? 👇
+Wystarczyła woda po opłukaniu dłoni, żeby łososie zawróciły. A karp i płoć? 👇
 
 RYBIA NAUKA 05 – CZY RYBY CZUJĄ ZAPACH TWOICH RĄK?
 
-W latach 50. badacze w Kanadzie wlewali do rzeki wodę, w której opłukali dłonie. Łososie przerywały wędrówkę co najmniej na 5 minut. Według ich szacunku wystarczała jedna część na 80 miliardów części wody.
+W latach 50. badacze w Kanadzie wlewali do przepławki wodę, w której opłukali dłonie. Łososie przerywały wędrówkę co najmniej na 5 minut. Według ich szacunku wystarczała jedna część na 80 miliardów części wody.
 
 • Winna była między innymi seryna, aminokwas z naszego potu
 • Karaś i okoń też mają czuły nos: reaguje na alaninę, aminokwas z jedzenia
@@ -18,7 +18,7 @@ W latach 50. badacze w Kanadzie wlewali do rzeki wodę, w której opłukali dło
 
 Czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znalazłem i mówię o tym wprost.
 
-🎣 Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. U łososi każde kolejne płukanie płoszyło słabiej.
+🎣 Zanim weźmiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. U łososi każde kolejne płukanie płoszyło słabiej.
 
 📩 Wyślij to koledze, który nigdy nie myje rąk nad wodą.
 
@@ -36,7 +36,7 @@ Pohlmann i in. 2001, PNAS 98: 7371; 2004, J. Exp. Biol. 207: 2971 · Kasumyan i 
 - **Przypięty komentarz:** „Płuczesz ręce przed założeniem przynęty? Tak czy nie?”
 - **Okładka (IG, TikTok, YouTube Shorts):** `wideo/zapach_film_okladka.jpg` (1080×1920). **Miniatura YouTube 16:9:** `wideo/zapach_film_miniatura_yt.jpg` (1920×1080).
 - **TikTok:** te same akapity i te same 5 hashtagów.
-- Film ma 167 s, mieści się w limicie 3 min.
+- Film ma 165 s, mieści się w limicie 3 min.
 - Koniec filmu zapowiada RN06: dlaczego zimą najcieplej jest na dnie jeziora.
 
 ---
@@ -49,7 +49,7 @@ Czy ryby czują zapach rąk na przynęcie? Co mówią badania | Rybia Nauka 05
 
 **Opis:**
 
-Czy zapach twoich rąk na przynęcie płoszy ryby? U łososi – tak. W latach 50. badacze w Kanadzie wlewali do rzeki wodę, w której opłukali dłonie, a łososie przerywały wędrówkę co najmniej na 5 minut.
+Czy zapach twoich rąk na przynęcie płoszy ryby? U łososi – tak. W latach 50. badacze w Kanadzie wlewali do przepławki wodę, w której opłukali dłonie, a łososie przerywały wędrówkę co najmniej na 5 minut.
 
 Co jest w filmie:
 • jak ryba wącha: dwie jamki nosowe, w każdej rozeta z blaszek węchowych
@@ -61,7 +61,7 @@ Co jest w filmie:
 
 Badania, czy płoć, karp albo okoń uciekają przed zapachem rąk, nie znalazłem.
 
-Co robić: opłucz dłonie kilka razy w wodzie z łowiska, zanim złapiesz przynętę.
+Co robić: opłucz dłonie kilka razy w wodzie z łowiska, zanim weźmiesz przynętę.
 
 🔔 Subskrybuj Wiśnia Wędkuje – animowane poradniki wędkarskie.
 

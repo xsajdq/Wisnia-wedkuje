@@ -3,37 +3,39 @@
 Film: `atlas3d/zapach_film.js` (do zbudowania po akceptacji tekstu). Lektor: `data/nauka/zapach.json`.
 
 ## Lektor (sceny)
-1. (hook) Twoje ręce pachną zagrożeniem. Ta ryba wyczuje je nawet w proporcji jeden do osiemdziesięciu miliardów.
-   Źródła: frb1954
-2. (losos) To łosoś. W latach pięćdziesiątych badacze w Kanadzie wlewali do rzeki wodę, w której opłukali dłonie. Łososie płynące w górę przepławki przerywały wędrówkę co najmniej na pięć minut, a czasem cofały się niżej.
-   Źródła: frb1956, frb1954
-3. (ile) I wystarczyło naprawdę niewiele. Badacze oszacowali, że ryby reagują już na jedną część na osiemdziesiąt miliardów części wody. To jak jedna kropla na ponad półtora basenu olimpijskiego.
-   Źródła: frb1954, wiki_basen
-4. (seryna) Co tak płoszy łososia? W wodzie z rąk badacze znaleźli serynę, aminokwas z naszego potu. Sama seryna też płoszyła ryby, choć słabiej niż woda z rąk. A podobnie działała skóra foki i lwa morskiego, czyli drapieżników łososia. Tyle łosoś. A co z rybami z naszych wód?
-   Źródła: frb1956, idler1956
-5. (nos) Zacznijmy od tego, jak ryba wącha. Ma dwie jamki nosowe, po jednej z każdej strony pyska, a każda ma dwa otworki. Woda wpływa przednim i wypływa tylnym, a po drodze opływa rozetę z cienkich blaszek węchowych. Pcha ją ruch ryby i drobne rzęski. Ten nos nie łączy się z oddychaniem, więc ryba nim tylko wącha.
-   Źródła: kermen2013, olivares2019
-6. (czulosc) Taki nos ma i karaś, i okoń. Badacze sprawdzili, że u obu reaguje na alaninę, jeden z aminokwasów. A aminokwasy to dla ryb przede wszystkim zapach jedzenia. Nos niektórych ryb reaguje na nie już wtedy, gdy jeden gram rozpuścisz w dziesięciu milionach litrów wody.
-   Źródła: bilberg2011, kermen2013, olivares2019
-7. (smak) Do tego dochodzi smak. Ryby mają kubki smakowe nie tylko w pysku. Karp i sum noszą je na wąsikach i szukają nimi jedzenia w mętnej wodzie. A wiele dużych sumów czuje smak całym ciałem.
-   Źródła: wiki_barbel, wiki_zmysly
-8. (sum) A sum poluje nawet w zupełnej ciemności. W doświadczeniu szedł dokładnie śladem małej rybki, która przepłynęła tamtędy nawet dziesięć sekund wcześniej. Tylko że tu smak pomaga mu niewiele. Najważniejsza jest linia boczna, którą czuje ruch wody.
-   Źródła: pohlmann2001, pohlmann2004
-9. (gust) Wróćmy do smaku, bo każdy gatunek ma swój gust. Młode leszcze zjadały ponad połowę granulek z alaniną, a tych bez dodatku mniej niż jedną dziesiątą. Karaś brał prawie wszystko, ale granulki z kwaskiem cytrynowym najczęściej wypluwał. A karp i lin? Im ten kwasek akurat smakuje.
-   Źródła: kasumyan2023
-10. (seryna_pl) No dobrze, a seryna, ta z naszych rąk? Leszcza, karasia i klenia jej smak nie zniechęcał. Granulki z seryną zjadały nie mniej chętnie niż zwykłe. Tylko że smak to nie zapach, a woda z rąk płoszyła łososie mocniej niż sama seryna.
-   Źródła: kasumyan2023, frb1956
-11. (drapieznik) Za to zapach drapieżnika niektóre nasze ryby potrafią rozpoznać. Gdy do wody trafiał zapach suma, płocie zbijały się w ciaśniejsze stado i częściej chowały w kryjówkach. Wzdręgi odwrotnie, korzystały z kryjówek rzadziej. A okonie? One nie zmieniły zachowania wcale.
-   Źródła: smejkal2018
-12. (polskie) To czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znalazłem. Wiadomo tylko, co zauważono u łososi: każde kolejne płukanie tej samej dłoni płoszyło je słabiej.
+Wersja 2 (12.2026, nagrana): użytkownik nie chciał odsłony gatunku jak w Atlasie („to łosoś”), tekst ma płynąć. Poprzednia wersja: `atlas3d/wzory/rn05_v1/zapach.json`.
+1. (hook) Wystarczyła woda po opłukaniu dłoni, żeby łososie zawróciły. A ty tymi samymi palcami zakładasz przynętę.
    Źródła: frb1956
-13. (rady) Co z tego wynika dla nas? Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. Nie zaszkodzi, a może pomóc.
-   Źródła: frb1956 (wniosek – patrz niżej)
-14. (cta) Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzę w następnym odcinku. Obserwuj, żeby go nie przegapić.
+2. (losos) Sprawdzono to w Kanadzie, w latach pięćdziesiątych. Badacze wlewali taką wodę do przepławki, którą łososie płynęły w górę rzeki. Ryby stawały co najmniej na pięć minut, a czasem cofały się niżej.
+   Źródła: frb1956, frb1954
+3. (ile) I nie trzeba było dużo. Według badaczy wystarczała jedna część substancji ze skóry na osiemdziesiąt miliardów części wody. To tak, jakby jedną kroplę rozpuścić w ponad półtora basenu olimpijskiego.
+   Źródła: frb1954, wiki_basen
+4. (seryna) Co jest w tej wodzie takiego strasznego? Między innymi seryna, aminokwas z naszego potu. Sama też płoszyła łososie, choć słabiej niż woda z rąk. A podobnie działała woda po opłukaniu skóry foki i lwa morskiego. Czyli dla łososia pachniesz trochę jak drapieżnik. No dobrze, ale my łowimy płocie, karpie i okonie.
+   Źródła: frb1956, idler1956
+5. (nos) One też mają czym wąchać. Po obu stronach pyska ryba ma jamkę nosową z dwoma otworkami. Przednim woda wpływa, tylnym wypływa, a po drodze opływa rozetę z cienkich blaszek. I to one łapią zapach. Ryba tym nosem nie oddycha. On służy tylko do wąchania.
+   Źródła: kermen2013, olivares2019
+6. (czulosc) A co nim czuje? Przede wszystkim jedzenie. Nos karasia i okonia reaguje na alaninę, jeden z aminokwasów, a aminokwasy to dla ryb zapach posiłku. Niektórym gatunkom wystarczy jeden gram takiej substancji na cztery baseny olimpijskie.
+   Źródła: bilberg2011, kermen2013, olivares2019, wiki_basen
+7. (smak) Ale zapach to dopiero początek, bo ryba smakuje nie tylko pyskiem. Karp i sum mają kubki smakowe na wąsikach i szukają nimi jedzenia w mętnej wodzie. A wiele dużych sumów czuje smak całym ciałem.
+   Źródła: wiki_barbel, wiki_zmysly
+8. (sum) Tylko że w pogoni za rybką sum polega na czymś innym. W zupełnej ciemności potrafił iść śladem, który zostawiła nawet dziesięć sekund wcześniej. Prowadziła go linia boczna, czyli czucie ruchu wody. Smak pomagał niewiele.
+   Źródła: pohlmann2001, pohlmann2004
+9. (gust) Za to przy spokojnym jedzeniu smak decyduje, a każdy gatunek ma swój gust. Młode leszcze zjadały ponad połowę granulek z alaniną, a zwykłych mniej niż jedną dziesiątą. Karaś brał prawie wszystko, ale te z kwaskiem cytrynowym najczęściej wypluwał. A karp i lin? Im kwasek akurat smakuje.
+   Źródła: kasumyan2023
+10. (seryna_pl) To może seryna z naszych rąk im nie smakuje? Nic z tych rzeczy. Leszcz, karaś i kleń jadły granulki z seryną nie mniej chętnie niż zwykłe. Ale uwaga: to był smak, a nie zapach. I sama seryna, a nie woda z rąk.
+   Źródła: kasumyan2023, frb1956
+11. (drapieznik) A czy nasze ryby w ogóle boją się jakiegoś zapachu? Płocie tak. Gdy w wodzie pojawiał się zapach suma, zbijały się w ciaśniejsze stado i częściej chowały. Wzdręgi odwrotnie, siedziały w kryjówkach rzadziej. A okonie nie zmieniły zachowania wcale.
+   Źródła: smejkal2018
+12. (polskie) Zostaje więc najważniejsze pytanie. Czy płoć, karp albo okoń uciekną od zapachu twoich rąk? Szukałem i takiego badania nie znalazłem. Wiem za to, że u łososi każde kolejne płukanie tej samej dłoni działało słabiej.
+   Źródła: frb1956
+13. (rady) Dlatego zanim weźmiesz przynętę, opłucz ręce kilka razy w wodzie z łowiska. Zajmie ci to chwilę, nie zaszkodzi, a może pomóc.
+   Źródła: frb1956
+14. (cta) A skoro już masz ręce w wodzie: dlaczego zimą najcieplej jest przy samym dnie jeziora? Sprawdzę to w następnym odcinku. Obserwuj, żeby go nie przegapić.
 
-Ok. 492 słów → szacunkowo ok. 3 min (179 s w podglądzie). Po uwadze użytkownika „w kontekście ryb polskich dużo powiedz” sceny 6–12 są o naszych gatunkach: karaś, okoń, karp, sum, leszcz, lin, kleń, płoć, wzdręga. Pętla: hook „Twoje ręce pachną” ↔ CTA „zapach twoich rąk”. Zapowiedź: RN06.
+Długość z lektorem: 165 s (tempo ×1,1). Zapowiedź: RN06.
 
 ## Hook – ranking (hookscore, wersja EN)
+Wersja 2 (wybrana przez użytkownika): „Wystarczyła woda po opłukaniu dłoni, żeby łososie zawróciły. A ty tymi samymi palcami zakładasz przynętę.” Podstawa: frb1956 („the fish retreated to a lower level”, „a hand rinse immediately scattered the salmon back downstream”). Ranking poprzedniej wersji:
 - 78,7 STRONG – „Stop touching your lure. This fish smells your hands at 1 in 80 billion.” – odrzucony: rada „nie dotykaj przynęty” nie wynika z badań (dotyczą łososi, nie naszych ryb i nie przynęt).
 - 59,8 OK – „Your hands smell like danger. This fish turns back from one drop in 80 billion.” → **wybrany** (wersja PL bez „kropli”: próg to „1 część na 80 mld”, nie kropla).
 - 51,4 OK – „Your hands smell like danger. At least to this fish, and scientists proved it in the 1950s.”
@@ -44,6 +46,8 @@ Ok. 492 słów → szacunkowo ok. 3 min (179 s w podglądzie). Po uwadze użytko
 - Próg: „The threshold dilution just producing an alarm reaction now appears to be approximately 1 part in 80,000,000,000” (frb1954, s. 12–13, rozdz. „Adult salmon repellent”, odpychacz ze skóry ssaków).
 - Kropla: 0,05 ml (Drop (unit), Wikipedia: „a drop being rounded to exactly 0.05 mL”) × 80·10⁹ = 4·10⁹ ml = **4000 m³**. Basen olimpijski 2500 m³ (50 × 25 × 2 m, Olympic-size swimming pool, Wikipedia) → 4000 / 2500 = **1,6 basenu** („ponad półtora basenu”). Porównanie jest ilustracją proporcji – nie wiadomo, czy „part” w raporcie to objętość czy masa (patrz Wnioski).
 - Aminokwasy: „responses to some amino acids at thresholds in the order of 10⁻⁹ M” (olivares2019, pomiary EOG). Dla seryny (masa molowa 105,09 g/mol): 10⁻⁹ mol/l × 105 g/mol = 1,05·10⁻⁷ g/l → 1 g w 9,5·10⁶ l ≈ **10 mln litrów** („jeden gram w dziesięciu milionach litrów”). Ogólniej: progi elektrofizjologiczne dla większości aminokwasów 10⁻⁶–10⁻⁸ M (ta sama praca) – lektor mówi „na niektóre”.
+
+- Sc. 6 (wersja 2): 1 g na ok. 10 mln litrów, basen olimpijski 2,5 mln litrów (wiki_basen) → 10 / 2,5 = **4 baseny**. To próg reakcji nosa (EOG), nie zachowania ryby.
 
 ## Fakty i źródła
 - **frb1954** – FRB Canada, Annual Report of the Pacific Biological Station for 1954 (PDF z biblioteki DFO, tekst odczytany): „Adult salmon repellent… present in the skin of some mammals… threshold dilution just producing an alarm reaction… approximately 1 part in 80,000,000,000”. Badania terenowe: Pacific Biological Station, ekstrakcja chemiczna: Pacific Fisheries Experimental Station.

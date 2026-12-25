@@ -35,24 +35,24 @@
  "sceny": [
   {
    "typ": "hook",
-   "lektor": "Twoje ręce pachną zagrożeniem. Ta ryba wyczuje je nawet w proporcji jeden do osiemdziesięciu miliardów.",
+   "lektor": "Wystarczyła woda po opłukaniu dłoni, żeby łososie zawróciły. A ty tymi samymi palcami zakładasz przynętę.",
    "zrodla": [
-    "frb1954"
+    "frb1956"
    ],
-   "nazwa": "Hook: ręce pachną zagrożeniem"
+   "nazwa": "Hook: łososie zawróciły"
   },
   {
    "typ": "losos",
-   "lektor": "To łosoś. W latach pięćdziesiątych badacze w Kanadzie wlewali do rzeki wodę, w której opłukali dłonie. Łososie płynące w górę przepławki przerywały wędrówkę co najmniej na pięć minut, a czasem cofały się niżej.",
+   "lektor": "Sprawdzono to w Kanadzie, w latach pięćdziesiątych. Badacze wlewali taką wodę do przepławki, którą łososie płynęły w górę rzeki. Ryby stawały co najmniej na pięć minut, a czasem cofały się niżej.",
    "zrodla": [
     "frb1956",
     "frb1954"
    ],
-   "nazwa": "Łosoś i przepławka"
+   "nazwa": "Kanada: przepławka"
   },
   {
    "typ": "ile",
-   "lektor": "I wystarczyło naprawdę niewiele. Badacze oszacowali, że ryby reagują już na jedną część na osiemdziesiąt miliardów części wody. To jak jedna kropla na ponad półtora basenu olimpijskiego.",
+   "lektor": "I nie trzeba było dużo. Według badaczy wystarczała jedna część substancji ze skóry na osiemdziesiąt miliardów części wody. To tak, jakby jedną kroplę rozpuścić w ponad półtora basenu olimpijskiego.",
    "zrodla": [
     "frb1954",
     "wiki_basen"
@@ -61,7 +61,7 @@
   },
   {
    "typ": "seryna",
-   "lektor": "Co tak płoszy łososia? W wodzie z rąk badacze znaleźli serynę, aminokwas z naszego potu. Sama seryna też płoszyła ryby, choć słabiej niż woda z rąk. A podobnie działała skóra foki i lwa morskiego, czyli drapieżników łososia. Tyle łosoś. A co z rybami z naszych wód?",
+   "lektor": "Co jest w tej wodzie takiego strasznego? Między innymi seryna, aminokwas z naszego potu. Sama też płoszyła łososie, choć słabiej niż woda z rąk. A podobnie działała woda po opłukaniu skóry foki i lwa morskiego. Czyli dla łososia pachniesz trochę jak drapieżnik. No dobrze, ale my łowimy płocie, karpie i okonie.",
    "zrodla": [
     "frb1956",
     "idler1956"
@@ -70,7 +70,7 @@
   },
   {
    "typ": "nos",
-   "lektor": "Zacznijmy od tego, jak ryba wącha. Ma dwie jamki nosowe, po jednej z każdej strony pyska, a każda ma dwa otworki. Woda wpływa przednim i wypływa tylnym, a po drodze opływa rozetę z cienkich blaszek węchowych. Pcha ją ruch ryby i drobne rzęski. Ten nos nie łączy się z oddychaniem, więc ryba nim tylko wącha.",
+   "lektor": "One też mają czym wąchać. Po obu stronach pyska ryba ma jamkę nosową z dwoma otworkami. Przednim woda wpływa, tylnym wypływa, a po drodze opływa rozetę z cienkich blaszek. I to one łapią zapach. Ryba tym nosem nie oddycha. On służy tylko do wąchania.",
    "zrodla": [
     "kermen2013",
     "olivares2019"
@@ -79,17 +79,18 @@
   },
   {
    "typ": "czulosc",
-   "lektor": "Taki nos ma i karaś, i okoń. Badacze sprawdzili, że u obu reaguje na alaninę, jeden z aminokwasów. A aminokwasy to dla ryb przede wszystkim zapach jedzenia. Nos niektórych ryb reaguje na nie już wtedy, gdy jeden gram rozpuścisz w dziesięciu milionach litrów wody.",
+   "lektor": "A co nim czuje? Przede wszystkim jedzenie. Nos karasia i okonia reaguje na alaninę, jeden z aminokwasów, a aminokwasy to dla ryb zapach posiłku. Niektórym gatunkom wystarczy jeden gram takiej substancji na cztery baseny olimpijskie.",
    "zrodla": [
     "bilberg2011",
     "kermen2013",
-    "olivares2019"
+    "olivares2019",
+    "wiki_basen"
    ],
    "nazwa": "Karaś i okoń: zapach jedzenia"
   },
   {
    "typ": "smak",
-   "lektor": "Do tego dochodzi smak. Ryby mają kubki smakowe nie tylko w pysku. Karp i sum noszą je na wąsikach i szukają nimi jedzenia w mętnej wodzie. A wiele dużych sumów czuje smak całym ciałem.",
+   "lektor": "Ale zapach to dopiero początek, bo ryba smakuje nie tylko pyskiem. Karp i sum mają kubki smakowe na wąsikach i szukają nimi jedzenia w mętnej wodzie. A wiele dużych sumów czuje smak całym ciałem.",
    "zrodla": [
     "wiki_barbel",
     "wiki_zmysly"
@@ -98,7 +99,7 @@
   },
   {
    "typ": "sum",
-   "lektor": "A sum poluje nawet w zupełnej ciemności. W doświadczeniu szedł dokładnie śladem małej rybki, która przepłynęła tamtędy nawet dziesięć sekund wcześniej. Tylko że tu smak pomaga mu niewiele. Najważniejsza jest linia boczna, którą czuje ruch wody.",
+   "lektor": "Tylko że w pogoni za rybką sum polega na czymś innym. W zupełnej ciemności potrafił iść śladem, który zostawiła nawet dziesięć sekund wcześniej. Prowadziła go linia boczna, czyli czucie ruchu wody. Smak pomagał niewiele.",
    "zrodla": [
     "pohlmann2001",
     "pohlmann2004"
@@ -107,7 +108,7 @@
   },
   {
    "typ": "gust",
-   "lektor": "Wróćmy do smaku, bo każdy gatunek ma swój gust. Młode leszcze zjadały ponad połowę granulek z alaniną, a tych bez dodatku mniej niż jedną dziesiątą. Karaś brał prawie wszystko, ale granulki z kwaskiem cytrynowym najczęściej wypluwał. A karp i lin? Im ten kwasek akurat smakuje.",
+   "lektor": "Za to przy spokojnym jedzeniu smak decyduje, a każdy gatunek ma swój gust. Młode leszcze zjadały ponad połowę granulek z alaniną, a zwykłych mniej niż jedną dziesiątą. Karaś brał prawie wszystko, ale te z kwaskiem cytrynowym najczęściej wypluwał. A karp i lin? Im kwasek akurat smakuje.",
    "zrodla": [
     "kasumyan2023"
    ],
@@ -115,7 +116,7 @@
   },
   {
    "typ": "seryna_pl",
-   "lektor": "No dobrze, a seryna, ta z naszych rąk? Leszcza, karasia i klenia jej smak nie zniechęcał. Granulki z seryną zjadały nie mniej chętnie niż zwykłe. Tylko że smak to nie zapach, a woda z rąk płoszyła łososie mocniej niż sama seryna.",
+   "lektor": "To może seryna z naszych rąk im nie smakuje? Nic z tych rzeczy. Leszcz, karaś i kleń jadły granulki z seryną nie mniej chętnie niż zwykłe. Ale uwaga: to był smak, a nie zapach. I sama seryna, a nie woda z rąk.",
    "zrodla": [
     "kasumyan2023",
     "frb1956"
@@ -124,7 +125,7 @@
   },
   {
    "typ": "drapieznik",
-   "lektor": "Za to zapach drapieżnika niektóre nasze ryby potrafią rozpoznać. Gdy do wody trafiał zapach suma, płocie zbijały się w ciaśniejsze stado i częściej chowały w kryjówkach. Wzdręgi odwrotnie, korzystały z kryjówek rzadziej. A okonie? One nie zmieniły zachowania wcale.",
+   "lektor": "A czy nasze ryby w ogóle boją się jakiegoś zapachu? Płocie tak. Gdy w wodzie pojawiał się zapach suma, zbijały się w ciaśniejsze stado i częściej chowały. Wzdręgi odwrotnie, siedziały w kryjówkach rzadziej. A okonie nie zmieniły zachowania wcale.",
    "zrodla": [
     "smejkal2018"
    ],
@@ -132,7 +133,7 @@
   },
   {
    "typ": "polskie",
-   "lektor": "To czy płoć, karp albo okoń uciekają przed zapachem rąk? Takiego badania nie znalazłem. Wiadomo tylko, co zauważono u łososi: każde kolejne płukanie tej samej dłoni płoszyło je słabiej.",
+   "lektor": "Zostaje więc najważniejsze pytanie. Czy płoć, karp albo okoń uciekną od zapachu twoich rąk? Szukałem i takiego badania nie znalazłem. Wiem za to, że u łososi każde kolejne płukanie tej samej dłoni działało słabiej.",
    "zrodla": [
     "frb1956"
    ],
@@ -140,7 +141,7 @@
   },
   {
    "typ": "rady",
-   "lektor": "Co z tego wynika dla nas? Zanim złapiesz przynętę, opłucz dłonie kilka razy w wodzie z łowiska. Nie zaszkodzi, a może pomóc.",
+   "lektor": "Dlatego zanim weźmiesz przynętę, opłucz ręce kilka razy w wodzie z łowiska. Zajmie ci to chwilę, nie zaszkodzi, a może pomóc.",
    "zrodla": [
     "frb1956"
    ],
@@ -148,7 +149,7 @@
   },
   {
    "typ": "cta",
-   "lektor": "Wiesz już, że zapach twoich rąk ryba może poczuć. A dlaczego zimą najcieplej jest na dnie jeziora? Sprawdzę w następnym odcinku. Obserwuj, żeby go nie przegapić.",
+   "lektor": "A skoro już masz ręce w wodzie: dlaczego zimą najcieplej jest przy samym dnie jeziora? Sprawdzę to w następnym odcinku. Obserwuj, żeby go nie przegapić.",
    "zrodla": [],
    "nazwa": "Zapowiedź następnego odcinka"
   }

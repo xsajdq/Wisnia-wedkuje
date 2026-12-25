@@ -52,8 +52,21 @@ def szac(n):   # ten sam wzór co w atlas3d/podglad_artefakt.mjs (--tekst)
     for w in TX[n]:
         o.append(round(t, 2)); t += .04 + .115 * max(1, len(re.findall('[aeiouyąęó]', w, re.I))) + (.35 if re.search('[.?!…]$', w) else .1 if re.search('[,:;–]$', w) else 0)
     return o
+# kotwice ręczne (tekst RN05 w. 2): (słowo, które wystąpienie, chwila projektu) – projekt scen zostaje, zmienia się tylko chwila nagrania
+RECZNE = [
+ 'zawróciły 2.6|a 3.4|przynętę 5.8', 'kanadzie .9|badacze 2.2|wlewali 3.2|ryby 6.9|stawały 7.6|czasem 10.2', 'jedna 4.4|osiemdziesiąt 5.1|jedną 7.8|półtora 8.7',
+ 'seryna 1.6|sama 5.3|foki 8.5|czyli 10.2|no 11.9|płocie 13.9|okonie 15.2', 'pyska 2.0|jamkę 3.2|dwoma 5.2|przednim 6.1|tylnym 7.4|opływa 8.6|łapią 10.8|ryba#2 12.4|nie 13.1|służy 14.6',
+ 'jedzenie .9|karasia 1.4|okonia 2.3|alaninę 3.7|zapach 6.4|niektórym 9.0|jeden#2 11.6|cztery 13.9', 'smakuje 1.0|pyskiem 2.2|karp 4.0|wąsikach 5.0|mętnej 6.9|wiele 7.9|smak 8.5',
+ 'iść 3.6|dziesięć 6.4|linia 8.6|smak 11.0', 'każdy 1.1|młode 2.5|leszcze 2.84|ponad 3.5|zwykłych 5.6|karaś 7.9|kwaskiem 9.8|wypluwał 11.1|karp 12.1|kwasek 13.2',
+ 'leszcz 2.6|karaś 3.0|kleń 3.6|jadły 5.3|seryną 5.9|smak 8.7|sama 9.9|woda 11.5', 'jakiegoś 2.4|płocie 3.3|zapach 4.3|suma 4.8|zbijały 5.6|chowały 7.7|wzdręgi 9.1|okonie 11.9',
+ 'płoć .6|karp 1.1|szukałem 2.8|nie 3.2|łososi 6.5|każde 7.4|płukanie 8.0|słabiej 9.6', 'opłucz 2.8|wodzie 4.3|nie 5.5|może 6.4', 'zimą 2.7|sprawdzę 5.4|obserwuj 7.0']
 KOTW = []
 for n in range(N):
+    st, A0 = {i: c for i, (_, c) in enumerate(seg[n]['slowa'])}, [nz(w) for w in TX[n]]; K = []
+    for q in RECZNE[n].split('|'):
+        w, p = q.rsplit(' ', 1); w, _, nr = w.partition('#'); i = [i for i, x in enumerate(A0) if x == w][int(nr or 1) - 1]; K.append([st[PARA[off[n] + i] - idx[n]], float(p)])
+    assert K == sorted(K); KOTW.append(K)
+for n in []:
     E, st = szac(n), {i: c for i, (_, c) in enumerate(seg[n]['slowa'])}
     KOTW.append([[st[PARA[off[n] + i] - idx[n]], e] for i, e in enumerate(E) if off[n] + i in PARA and i > 0])
 json.dump({'D': [s['dl'] for s in seg], 'ciecia': ciecia, 'slowa': [s['slowa'] for s in seg], 'kotwice': KOTW}, open(os.path.join(D, 'plan.json'), 'w'), ensure_ascii=False, indent=1)
