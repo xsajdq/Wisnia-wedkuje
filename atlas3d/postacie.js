@@ -1934,6 +1934,14 @@ GATUNKI_KARP.plocM = { ...GATUNKI_KARP.ploc, wysypka: true }; RYBY_V3.plocM = { 
       B: [[.56, Y(d, .56) + .006], [.545, Y(d, .55) - .02], [.5, Y(d, .5) - .062], [.49, Y(d, .49) - .06], [.515, Y(d, .515) - .015], [.52, Y(d, .52) + .006]],
       T: [[-.0067, .02], [-.05, .042], [-.1, .068], [-.145, .086], [-.162, .08], [-.168, .04], [-.17, 0], [-.168, -.04], [-.162, -.08], [-.145, -.086], [-.1, -.068], [-.05, -.042], [-.0067, -.02]] } };
   RYBY_V3.ciernik = { barwy: ton3('#5a6a44', '#c6cfb6', '#fbfaee'), oko: [.915, .4, .036], teczowka: '#dfe6c8', luskaR: .2, kolGrzb: ['#c4c6a4', '#a2a584'], czerwone: ['#d8d8b8', '#b4b694'], kolPiers: ['#e0dcb8', '#c0ba94'], kolOgon: ['#c8caa8', '#a4a884'] }; }
+// piskorz (RN12): walcowaty, prawie równej wysokości, krótka grzbietowa nad brzusznymi (za środkiem ciała), okrągły ogon, ciemne pasy wzdłuż boku; wąsiki dokłada PISKORZ w nauka_film.js (wg FishBase i Wikipedii)
+{ const k = GATUNKI_KARP.wegorz, g = [.034, .038, .041, .044, .047, .05, .053, .055, .057, .059, .06, .061, .061, .061, .06, .059, .057, .055, .051, .046, .038, .027, .009], d = [.034, .038, .041, .044, .048, .052, .056, .059, .062, .064, .066, .067, .067, .066, .064, .062, .06, .057, .053, .047, .039, .028, .011].map(v => -v);
+  const Y = (A, u) => { const q = u * 22, i = Math.min(21, Math.floor(q)); return A[i] + (A[i + 1] - A[i]) * (q - i); };
+  GATUNKI_KARP.piskorz = { ...k, dlWys: 7.6, szer: .8, glowa: .85, tusz: .0028, obrys: [g, d], grzbiet: '#5a4322', bok: '#b98a3e', brzuch: '#f0c878', oko: [.93, .34, .008], brzuszne: [.45, .05, .02], pletwyZ: {
+    G: [[.5, .0], [.49, .03], [.47, .058], [.445, .062], [.42, .05], [.4, .028], [.39, .0]].map(([u, y]) => [u, Y(g, u) - .006 + y]), O: [[.28, .0], [.27, .03], [.25, .052], [.228, .053], [.208, .04], [.195, .02], [.188, .0]].map(([u, y]) => [u, Y(d, u) + .006 - y]),
+    B: [[.46, Y(d, .46) + .006], [.45, Y(d, .45) - .02], [.42, Y(d, .42) - .045], [.4, Y(d, .4) - .045], [.41, Y(d, .41) - .015], [.425, Y(d, .425) + .006]],
+    T: [[-.0067, .034], [-.03, .044], [-.07, .052], [-.105, .048], [-.13, .033], [-.142, .012], [-.143, 0], [-.142, -.012], [-.13, -.033], [-.105, -.048], [-.07, -.052], [-.03, -.044], [-.0067, -.034]] } };
+  RYBY_V2.piskorz = { ...RYBY_V2.wegorz, wstega: undefined, barwy: [[0, '#5a4322'], [.2, '#7a5a2c'], [.38, '#c89a48'], [.6, '#e0b45c'], [.8, '#f2cc80'], [1, '#f8dc9c']], glowaTon: '#a87c3a', oko: [.93, .34, .0105], kolGrzb: ['#c09048', '#94682e'], czerwone: ['#d8a858', '#a87c3a'], kolPiers: ['#d0a050', '#9a7034'], kolOgon: ['#c09048', '#a87c3a', '#8a6230'], P: { L: .07, kat: .3, sz: 1.3, q: -.12 } }; }
 // pstrąg tęczowy (RN22): bryła i płetwy pstrąga (ta sama rodzina, obrys ręczny), barwy i plamki ze zdjęć assets/ryby/pstrt_*.png
 GATUNKI_KARP.teczowy = { ...GATUNKI_KARP.pstrag, wzor: 'teczowy', cetkiG: 0, cetkiPl: 46, cetkiOg: 95, kolCetki: 'rgba(34,32,30,.75)', luskaA: .3, grzbiet: '#4e5a48', bok: '#b9bfae', brzuch: '#eceade', polysk: 'rgba(240,246,250,.28)', teczowka: '#e2d08c',
   kolGrzb: ['#747a62', '#97987e'], kolTluszcz: '#6c7258', pletwy: ['#8a8570', '#a59c86'], czerwone: ['#b08d7c', '#c7a694'], kolPiers: ['#b99c80', '#98806a'], kolOgon: ['#a3a994', '#94977f', '#6c725c'] };
@@ -2195,5 +2203,5 @@ function stworzKarpiowata3D(gat, { wys = .5 } = {}) {
 export const stworzPlotke3D = o => stworzKarpiowata3D('ploc', o);
 export const stworzUkleje3D = o => stworzKarpiowata3D('ukleja', o);
 // kolejne gatunki: stworzRybe3D('leszcz' | 'karp' | 'lin' | 'karas' | 'klen' | 'wzdrega' | 'bolen' | 'brzana' | 'pstrag' | 'sum', { wys })
-export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz', 'czebaczek', 'ciernik', 'linM', 'plocM'];
+export const GATUNKI_3D = ['ploc', 'ukleja', 'leszcz', 'karp', 'lin', 'karas', 'klen', 'wzdrega', 'bolen', 'brzana', 'pstrag', 'sum', 'losos', 'sandacz', 'okon', 'szczupak', 'mietus', 'srebrzysty', 'teczowy', 'zrodlany', 'wegorz', 'czebaczek', 'ciernik', 'piskorz', 'linM', 'plocM'];
 export const stworzRybe3D = (gat, o) => stworzKarpiowata3D(gat, o);

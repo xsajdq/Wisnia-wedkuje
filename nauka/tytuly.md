@@ -61,7 +61,7 @@ RN06 zostaje szósty, bo zapowiada go opublikowany RN05. Potem nowe tematy ogól
 | 09 | 09 | ziewanie | Czy ryby ziewają? |
 | 10 | 10 | uzaleznienie | Czy ryba może się uzależnić? |
 | 11 | 11 | liczenie | Czy ryby umieją liczyć? |
-| 12 | – | do zrobienia | Czy ryba może oddychać skórą? |
+| 12 | 12 | skora | Czy ryba może oddychać skórą? |
 | 13 | – | do zrobienia | Co robi szczupak z zerwaną przynętą? |
 | 14 | – | do zrobienia | Czy szczupak zjada szczupaka? |
 | 15 | – | do zrobienia | Czy rybie odrośnie płetwa? |

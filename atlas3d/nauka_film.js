@@ -86,6 +86,10 @@ export const CIERNIK = w => { const r = ryba3d('ciernik', w);
   const A = r.userData.ryba.anat, W = r.userData.wnetrze; for (const [f, y, h] of [[-.3, .1, .085], [-.4, .118, .095], [-.52, .122, .045]]) { const k = new THREE.Mesh(new THREE.ConeGeometry(.013 * A.Lb, h * A.Lb * 1.25, 8), TWOR('#6f6a45')); k.position.set(A.pysk[0] + f * A.Lb, A.pysk[1] + (y + h * .3) * A.Lb, 0); k.rotation.z = .5 * Math.sign(A.pysk[0] || 1); otoczka(k, .12 * .013 * A.Lb); k.traverse(o => o.layers.set(POSTACIE)); W.add(k); } return r; };
 // pyszczak z jeziora Malawi: kształt karasia, niebieski z ciemnymi pręgami
 export const PYSZCZAK = w => PRZEMALUJ(ryba3d('karas', w), (x, W, Hh) => { x.globalCompositeOperation = 'color'; x.fillStyle = '#4f9fe8'; x.fillRect(0, 0, W, Hh); if (W >= 1024) { x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgba(28,40,96,.72)'; for (let i = 0; i < 6; i++) { const u = W * (.12 + i * .105); x.beginPath(); x.ellipse(u, Hh / 2, W * .02, Hh * .5, 0, 0, 7); x.fill(); } } });
+const losT = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };   // własna losowość, nie rusza R()
+// piskorz: ciemne pasy wzdłuż boku i wąsiki przy pysku (Wikipedia, FishBase)
+export const PISKORZ = w => { const r = PRZEMALUJ(ryba3d('piskorz', w), (x, W, Hh) => { if (W < 1024) return; x.strokeStyle = 'rgba(58,36,16,.85)'; x.lineCap = 'round'; for (const [v, g] of [[.25, .06], [.75, .06], [.36, .016], [.64, .016]]) { x.lineWidth = Hh * g; x.beginPath(); x.moveTo(0, v * Hh); x.lineTo(W * .9, v * Hh); x.stroke(); } });
+  const W = r.userData.wnetrze, A = r.userData.ryba.anat, k = Math.sign(A.pysk[0] || 1); for (const s of [-1, 1]) for (const [a, l, dx] of [[-.35, .05, 0], [-.8, .045, .012], [-1.2, .035, .024]]) { const m = new THREE.Mesh(new THREE.ConeGeometry(.0035 * A.Lb, l * A.Lb, 6), TWOR('#7a5426')); m.position.set(A.pysk[0] - (.008 + dx) * A.Lb * k, A.pysk[1] - .012 * A.Lb, s * .014 * A.Lb); m.rotation.z = -k * (Math.PI / 2 - a); m.translateY(l * .45 * A.Lb); m.layers.set(POSTACIE); W.add(m); } return r; };
 export const WIRUS = (x, y, s = 1, k = '#c0397a') => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#241726" stroke-width="5">${[...Array(8)].map((_, i) => `<g transform="rotate(${i * 45})"><path d="M0 -26V-42" /><circle cy="-46" r="6" fill="${k}"/></g>`).join('')}<circle r="28" fill="${k}"/><circle cx="-9" cy="-7" r="6" fill="#fff" stroke="none" opacity=".7"/></g>`;
 
 // zbiornik z jasną tylną ścianą, listwami i dnem; w, h, gl = szerokość, wysokość, głębokość (stoi na dnie jeziora)
@@ -117,6 +121,19 @@ export function nauka({ nr, D, DP = D, KOTW = null }) {
     postaw(wedkarz3d(1.9, { kierunek: Math.PI, st }), px + (noc ? .35 : .1), PMY, pz + .45);
     PLYNIE(ryba(), px + .55, -.56, pz - 4, g0, .06);
   }
+  // łąka przy brzegu (nad wodą): kamera od strony jeziora, patrzy na trawę; b = wysokość gruntu, h(x, z) = teren
+  function LAKA(n, { swiat = NOCNA, x = -13, wys = 1.0, dal = 2.3, cy = .22, y0 = .62, jazda = .12, pas = .32 } = {}) {
+    const noc = swiat === NOCNA; nowaScena({ ...swiat, ...(noc ? { trawa: '#6d9a62', hemiI: 2.1, slonceI: 1.7 } : {}), seed: 5 }); swiatJezioro({ polka: -1.6, bezKonarow: true }); ujecie(S0[n - 1]); let z = 12; while (z < 60 && TEREN(x, z) < wys) z += .1; const b = TEREN(x, z), g0 = S0[n - 1], g1 = S0[n];
+    if (swiat === NOCNA) { const ks = ksiezyc(x + 21, 33, z + 80, 3.6); const oko = new THREE.Vector3(x, b + y0, z - dal); anim.push(() => ks.lookAt(oko)); }
+    const K = (t, dx) => [t, [x + dx, Math.max(b + y0, TEREN(x + dx, z - dal) + .35), z - dal], [x + dx * .3, b + cy, z]]; KL = [K(g0, -jazda), K(g1, jazda)]; kamera(n); ustawObszar(x, z); bezRoslin(x - 3, x + 3, z - dal - .6, z + 2.4);
+    // równa darń na wierzchu tekstury terenu (z bliska kępki z tekstury wyglądały jak rozmazane plamy); brzeg płynnie zanika
+    { const g = new THREE.PlaneGeometry(9, 8, 36, 32), p = g.attributes.position, k = [], C1 = new THREE.Color(noc ? '#3f7d5c' : '#74b02e'), w = v => sm(Math.min(1, Math.max(0, v))); for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i); k.push(C1.r, C1.g, C1.b, w((4.5 - Math.abs(X)) / 1.5) * w((4 - Math.abs(Y)) / 1.5)); p.setXYZ(i, X + x, TEREN(X + x, Y + z + .8) + .006, Y + z + .8); }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(k, 4)); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.renderOrder = 1; m.layers.set(NOINK); scene.add(m); }
+    { const q = losT(77), N = 9000, geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([-.007, -.02, 0, .007, -.02, 0, -.005, .045, .008, .007, -.02, 0, .005, .045, .008, -.005, .045, .008, -.005, .045, .008, .005, .045, .008, 0, .1, .034], 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(Array(9).fill([0, 1, 0]).flat(), 3));
+      const m = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: '#fff', side: THREE.DoubleSide }), N), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), K1 = new THREE.Color(), P = new THREE.Vector3(), Sk = new THREE.Vector3(); let i = 0;
+      for (let k = 0; k < 14000 && i < N; k++) { const X = x + (q() - .5) * 4.6, dz = -dal + .75 + q() * (dal + 2.6), u = q(), v = q(), w = q(); if (Math.abs(dz) < .13 && u > .25) continue; const s = (dz < 0 ? .45 : .7) + .7 * u; m.setMatrixAt(i, M.compose(P.set(X, TEREN(X, z + dz), z + dz), Q.setFromEuler(E.set((v - .5) * .4, w * 6.28, 0)), Sk.set(s, s, s))); m.setColorAt(i++, K1.set(noc ? ['#3f7a4a', '#5a9a58', '#2f6440'][k % 3] : ['#6fb03a', '#8cc84a', '#559a34'][k % 3])); }
+      m.count = i; m.frustumCulled = false; m.layers.set(NOINK); scene.add(m); }
+    return { x, z, b, g0, g1, h: TEREN }; }
   // spokojne miejsce nad dnem jeziora; klucze = [[ułamek sceny, dx, cy, dal]…] daje ruch kamery
   function ZWIR(n, { swiat = CHLOD, cy = .5, dal = 2.55, x = XW, z = ZW, jazda = .09, y0 = .8, rosl = 1, klucze = null } = {}) {
     nowaScena({ ...swiat, seed: 5 }); swiatJezioro({ polka: -1.6, bezKonarow: true }); ujecie(S0[n - 1]); const b = TEREN(x, z), g0 = S0[n - 1], g1 = S0[n], K = (t, dx, c = cy, d = dal) => [t, [x + dx, b + y0 - cy + c, z + d], [x + dx * .3, b + c, z]];
@@ -127,5 +144,5 @@ export function nauka({ nr, D, DP = D, KOTW = null }) {
     const L = (r, dx, y, dz, o = {}) => STOI(r, x + dx, b + y, z + dz, o); return { x, z, b, g0, g1, L }; }
   const MIJA = (Z, w, y, dz, t0, v, gat = 'ploc') => { const r = ryba3d(gat, w), f = t0 * 3.1; return TOREM(r, g => Z.x + .95 - v * (g - t0) + .012 * Math.sin(1.4 * g + f), g => Z.b + y + .014 * Math.sin(.9 * g + f), Z.z + dz); };
   const start = (SC, kadry) => uruchom({ sceny: SC, liczba: D.length, tytul: `RYBIA NAUKA <b>#${String(nr).padStart(2, '0')}</b>`, ruchRzeczywisty: true, bezPrzenikania: true, ciagla: () => false, dlugosc: n => DP[n - 1], czas: n => ({ dl: D[n - 1], kotwice: KOTW?.[n - 1] || [] }), kadry });
-  return { S0, T, TOREM, POMOST, ZWIR, MIJA, start };
+  return { S0, T, TOREM, POMOST, LAKA, ZWIR, MIJA, start };
 }

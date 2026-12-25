@@ -1,0 +1,32 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 12,
+ "tytul": "Czy ryba może oddychać skórą?",
+ "zrodla": {
+  "wegorz1986": "1986, Respiration Physiology – skrzela i skóra węgorza europejskiego (streszczenie)",
+  "morskie1978": "1978, Respiration Physiology – oddychanie skórą u siedmiu gatunków (streszczenie)",
+  "powietrze2021": "2021, Turkish Journal of Fisheries and Aquatic Sciences – węgorz z Indonezji na powietrzu (streszczenie)",
+  "losos1996": "1996, Journal of Experimental Biology – młode łososie po wykluciu (streszczenie)",
+  "wiki": "Wikipedia PL: Węgorz europejski, Piskorz"
+ },
+ "linki": {
+  "wegorz1986": "https://doi.org/10.1016/0034-5687(86)90085-x",
+  "morskie1978": "https://doi.org/10.1016/0034-5687(78)90016-6",
+  "powietrze2021": "https://doi.org/10.4194/trjfas19989",
+  "losos1996": "https://doi.org/10.1242/jeb.199.12.2737",
+  "wiki": "https://pl.wikipedia.org/wiki/Węgorz_europejski"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: węgorz w trawie", "zrodla": ["wiki"], "lektor": "Węgorz na łące. Potrafi przepełznąć po mokrej trawie i się nie udusić. Jak to robi? Oddycha skórą."},
+  {"typ": "trzecia", "nazwa": "Prawie jedna trzecia", "zrodla": ["wegorz1986"], "lektor": "I nie tylko na lądzie. Nawet w zwykłej, dobrze natlenionej wodzie prawie jedna trzecia tlenu wchodzi do węgorza przez skórę. Reszta przez skrzela."},
+  {"typ": "malo", "nazwa": "Gdy brakuje tlenu", "zrodla": ["wegorz1986"], "lektor": "A gdy tlenu w wodzie robi się bardzo mało, role się odwracają. Wtedy skóra daje więcej niż skrzela."},
+  {"typ": "powietrze", "nazwa": "Trzy godziny na powietrzu", "zrodla": ["powietrze2021"], "lektor": "A na powietrzu? Sprawdzono to na jego krewnym z Indonezji. Na początku skóra dawała mu trzydzieści pięć procent tlenu, a po trzech godzinach już prawie czterdzieści sześć."},
+  {"typ": "mokra", "nazwa": "Musi być mokra", "zrodla": ["wiki"], "lektor": "Jest jeden warunek: skóra musi być mokra, bo tlen najpierw rozpuszcza się w wodzie, a dopiero potem przenika do środka. Dlatego węgorz wybiera wilgotną trawę, a nie suchy piach."},
+  {"typ": "dorsz", "nazwa": "Dorsz kontra stornia", "zrodla": ["morskie1978"], "lektor": "To może każda ryba tak umie? Nie do końca. Skóra dorsza też łapie tlen, ale sama go w całości zużywa. A płaska stornia z Bałtyku część oddaje dalej, do środka."},
+  {"typ": "larwa", "nazwa": "Każdy łosoś tak zaczyna", "zrodla": ["losos1996"], "lektor": "Za to na starcie życia bywa inaczej. Łosoś tuż po wykluciu ponad osiemdziesiąt procent tlenu bierze przez skórę, razem z woreczkiem żółtkowym na brzuchu."},
+  {"typ": "skrzela", "nazwa": "Skrzela przejmują pracę", "zrodla": ["losos1996"], "lektor": "Potem skóra grubieje, a skrzela rosną i przejmują robotę. U większości ryb tak już zostaje: oddychają głównie skrzelami."},
+  {"typ": "piskorz", "nazwa": "Piskorz i jelito", "zrodla": ["wiki"], "lektor": "A mamy w Polsce rybę z jeszcze dziwniejszym pomysłem. Piskorz łyka powietrze i oddycha jelitem. Tak, jelitem. Jest pod ochroną, więc jeśli go złowisz, od razu wypuść."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["losos1996"], "lektor": "Co z tego dla nas? Leszcz czy szczupak to nie węgorz. Bez wody ich skrzela się sklejają, więc liczy się każda sekunda. Mokre dłonie, mokra mata i szybko z powrotem. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: zerwana przynęta", "zrodla": [], "lektor": "A skoro o wypuszczaniu mowa. Szczupak zerwał Ci żyłkę i odpłynął z woblerem w pysku. Co z nim będzie dalej? Sprawdzono to nadajnikami. Opowiem w następnym odcinku. Obserwuj."}
+ ]
+}
