@@ -1,0 +1,36 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 14,
+ "tytul": "Czy szczupak zjada szczupaka?",
+ "zrodla": {
+  "larwy2020": "2020, Hydrobiologia – temperatura a kanibalizm larw szczupaka (streszczenie)",
+  "giles1986": "Giles i in. 1986, Journal of Fish Biology – kanibalizm narybku szczupaka (streszczenie)",
+  "skov2003": "Skov i in. 2003, Journal of Fish Biology – przeżywalność narybku w stawach (streszczenie)",
+  "serbia2014": "Mérő 2014, Natura Croatica – pokarm szczupaka w Serbii (pełny tekst)",
+  "persson2006": "Persson i in. 2006, Journal of Fish Biology – trzy populacje szczupaka (pełny tekst)",
+  "nilsson2006": "Nilsson 2006, Oikos – szczupaki omijają większych (streszczenie)",
+  "nilsson1999": "Nilsson i Brönmark 1999, Behavioral Ecology – wybór wielkości ofiary (streszczenie)"
+ },
+ "linki": {
+  "larwy2020": "https://doi.org/10.1007/s10750-020-04328-5",
+  "giles1986": "https://doi.org/10.1111/j.1095-8649.1986.tb04930.x",
+  "skov2003": "https://doi.org/10.1046/j.1095-8649.2003.00023.x",
+  "serbia2014": "https://hrcak.srce.hr/en/122571",
+  "persson2006": "https://doi.org/10.1111/j.1095-8649.2006.01113.x",
+  "nilsson2006": "https://doi.org/10.1111/j.2006.0030-1299.14555.x",
+  "nilsson1999": "https://doi.org/10.1093/beheco/10.5.557"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: 13 milimetrów", "zrodla": ["larwy2020"], "lektor": "Trzynaście milimetrów długości i już zjada swoich. Tak zaczyna szczupak."},
+  {"typ": "wielkosc", "nazwa": "Ofiara prawie tak samo duża", "zrodla": ["larwy2020"], "lektor": "I wcale nie szuka dużo mniejszych. Zjadany maluch miał średnio osiemdziesiąt siedem procent długości napastnika. Czyli prawie tyle samo co on."},
+  {"typ": "temperatura", "nazwa": "Ciepła i zimna woda", "zrodla": ["larwy2020"], "lektor": "Dużo zależało od wody. W dwudziestu dwóch stopniach atakowały częściej niż w piętnastu. A w dziesięciu nie zjadały się wcale."},
+  {"typ": "kilku", "nazwa": "Kilku na stu", "zrodla": ["giles1986"], "lektor": "Tylko że nie każdy maluch to kanibal. W innym doświadczeniu było ich najwyżej czterech na stu. Za to odpowiadali za ponad połowę dziennych strat."},
+  {"typ": "rosnie", "nazwa": "Kanibal szybko rośnie", "zrodla": ["giles1986", "skov2003"], "lektor": "Taki kanibal szybko rośnie, prawie dwa milimetry na dobę. A im bardziej maluchy różnią się wielkością, tym mniej ich przeżywa."},
+  {"typ": "dorosle", "nazwa": "Dorosłe: 3 na 100", "zrodla": ["serbia2014"], "lektor": "No dobrze, a dorosłe? W Serbii sprawdzono, co szczupaki mają w żołądkach. Inny szczupak trafiał się w około trzech przypadkach na sto. Najczęściej był to karaś srebrzysty."},
+  {"typ": "polowa", "nazwa": "Najwyżej połowa długości", "zrodla": ["persson2006"], "lektor": "Większy szczupak bierze też wyraźnie mniejszych. Ofiara miała najwyżej mniej więcej połowę jego długości."},
+  {"typ": "omija", "nazwa": "Omija większych", "zrodla": ["nilsson2006"], "lektor": "Nic dziwnego, że mniejszy woli zejść z drogi. W badaniu w terenie szczupaki wyraźnie trzymały się z dala od większych od siebie."},
+  {"typ": "polyka", "nazwa": "Ryzyko przy połykaniu", "zrodla": ["nilsson1999"], "lektor": "Uważają nawet przy jedzeniu. Im większa zdobycz, tym dłużej się ją połyka. A wtedy łatwiej samemu skończyć jako obiad."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["persson2006"], "lektor": "Co z tego dla nas? Duże szczupaki pilnują, żeby małych nie było za dużo. Dlatego dużą sztukę mierzę, robię zdjęcie i wypuszczam. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: czy płetwa odrośnie", "zrodla": [], "lektor": "A jeśli mała ryba ucieknie, ale bez kawałka ogona? Odrośnie jej? Sprawdzono to na karpiach. Opowiem w następnym odcinku. Obserwuj."}
+ ]
+}
