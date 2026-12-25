@@ -66,7 +66,7 @@ RN06 zostaje szósty, bo zapowiada go opublikowany RN05. Potem nowe tematy ogól
 | 14 | 14 | kanibal | Czy szczupak zjada szczupaka? |
 | 15 | 15 | pletwa | Czy rybie odrośnie płetwa? |
 | 16 | 16 | sluz | Po co rybie śluz? |
-| 17 | – | do zrobienia | Czy ryby wydają dźwięki? |
+| 17 | 17 | dzwieki | Czy ryby wydają dźwięki? |
 | 18 | – | do zrobienia | Czy ryby się bawią? |
 | 19 | – | do zrobienia | Czy ryba pozna się w lustrze? |
 | 20 | – | do zrobienia | Czy ryba wraca do domu? |
