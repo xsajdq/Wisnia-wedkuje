@@ -8,9 +8,9 @@ Tytuł = proste pytanie, jakie wpisałby wędkarz. Używaj go w pierwszej linii 
 | 06 | zima | Ile stopni ma woda pod lodem? | Dlaczego zimą na dnie jeziora jest najcieplej? |
 | 07 | karas | Jak karaś przeżywa zimę? | Która ryba przeżyje zimę bez tlenu? |
 | 08 | mietus | Kiedy miętus ma tarło? | Która ryba ma gody pod lodem? |
-| 09 | linia | Jak sum poluje w nocy? | Jak ryba trafia w przynętę po ciemku? |
+| 09 | linia | ODŁOŻONY (powtarza RN05) – Jak sum poluje w nocy? | Jak ryba trafia w przynętę po ciemku? |
 | 10 | atak | Jak szybko atakuje szczupak? | Jak szybko atakuje szczupak? |
-| 11 | wzrok | Czy sandacz widzi w ciemności? | Szczupak czy sandacz: kto lepiej widzi po ciemku? |
+| 11 | wzrok | ODŁOŻONY (powtarza RN03) – Czy sandacz widzi w ciemności? | Szczupak czy sandacz: kto lepiej widzi po ciemku? |
 | 12 | okno | Czy ryba widzi wędkarza? | Jak ryba widzi Cię na brzegu? |
 | 13 | alarm | Czy ryby ostrzegają się nawzajem? | Zapach, który ostrzega |
 | 14 | tlen | Dlaczego ryby łykają powietrze? | Jedna noc bez tlenu |
@@ -45,4 +45,20 @@ Tytuł = proste pytanie, jakie wpisałby wędkarz. Używaj go w pierwszej linii 
 | 43 | dzien | Co robi szczupak cały dzień? | Co szczupak robi cały dzień? |
 | 44 | zaneta | Jakie ryby zjadają zanętę? | Kto zjada Twoją zanętę? |
 | 45 | rozpozna | Czy ryba rozpoznaje człowieka? | Czy ryba potrafi Cię rozpoznać? |
-| 46 | muzyka | Czy ryby słyszą muzykę? | Czy karp odróżni bluesa od Bacha? |
+| 46 | muzyka | Czy karp rozróżnia muzykę? | Czy karp odróżni bluesa od Bacha? |
+
+RN08 i RN10 zapowiadają w końcówkach odłożone odcinki 09 i 11 – przed nagraniem lektora zmienić te zapowiedzi.
+
+## Nowe pomysły (bez powtórek, fakty do sprawdzenia w badaniach)
+
+- Czy ryba czuje prąd?
+- Czy ryby wydają dźwięki?
+- Czy ryba ma kompas?
+- Czy ryby umieją liczyć?
+- Czy ryba pozna się w lustrze?
+- Czy ryby się bawią?
+- Czy ryba wraca do domu?
+- Czy rybie odrośnie płetwa?
+- Czy węgorz chodzi po lądzie?
+
+Odrzucone jako powtórki: więcej kolorów niż człowiek (RN03), utopienie się ryby (RN07, RN14), język i smak (RN05).
