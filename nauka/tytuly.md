@@ -60,5 +60,7 @@ RN08 i RN10 zapowiadają w końcówkach odłożone odcinki 09 i 11 – przed nag
 - Czy ryba wraca do domu?
 - Czy rybie odrośnie płetwa?
 - Czy węgorz chodzi po lądzie?
+- Czy ryba może się utopić? (zostaje – decyzja użytkownika; skupić się na tym, jak działają skrzela, bez powtarzania karasia z RN07 i nocy bez tlenu z RN14)
+- Czy ryba ma język? (zostaje – decyzja użytkownika; skupić się na budowie pyska, bez powtarzania smaku z RN05)
 
-Odrzucone jako powtórki: więcej kolorów niż człowiek (RN03), utopienie się ryby (RN07, RN14), język i smak (RN05).
+Odrzucone jako powtórka: więcej kolorów niż człowiek (RN03).
