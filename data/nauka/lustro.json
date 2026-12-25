@@ -1,0 +1,34 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 19,
+ "tytul": "Czy ryba pozna się w lustrze?",
+ "zrodla": {
+  "test2019": "2019, PLoS Biology – wargacz czyściciel i test lustra",
+  "test2022": "2022, PLoS Biology – powtórka testu, 14 ryb",
+  "foto2023": "2023, PNAS – wargacz rozpoznaje swoją twarz na zdjęciu (streszczenie)",
+  "rozmiar2024": "2024, Scientific Reports – wargacz pamięta swój rozmiar (streszczenie)",
+  "pstrag2022": "2022, Scientific Reports – pstrąg tęczowy i potokowy, test lustra (streszczenie)",
+  "pielegnica2018": "2018, Animal Cognition – pielęgnica Neolamprologus pulcher nie przeszła testu (streszczenie)"
+ },
+ "linki": {
+  "test2019": "https://doi.org/10.1371/journal.pbio.3000021",
+  "test2022": "https://doi.org/10.1371/journal.pbio.3001529",
+  "foto2023": "https://doi.org/10.1073/pnas.2208420120",
+  "rozmiar2024": "https://doi.org/10.1038/s41598-024-70138-7",
+  "pstrag2022": "https://doi.org/10.1038/s41598-022-05484-5",
+  "pielegnica2018": "https://doi.org/10.1007/s10071-017-1146-y"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: bójka z lustrem", "zrodla": ["test2019", "pielegnica2018"], "lektor": "Pokaż rybie lustro, a często rzuci się na samą siebie."},
+  {"typ": "pstrag", "nazwa": "Pstrągi przy lustrze", "zrodla": ["pstrag2022"], "lektor": "Tak naukowcy sprawdzają, która ryba jest bardziej zaczepna. W takim teście pstrąg tęczowy wypadł ostrzej niż potokowy."},
+  {"typ": "wargacz", "nazwa": "Wargacz i odbicie", "zrodla": ["test2019"], "lektor": "Ale wargacz czyściciel, mała ryba z raf, bije się krótko. Najpierw atakuje, a po tygodniu już wcale."},
+  {"typ": "brzuch", "nazwa": "Do góry brzuchem", "zrodla": ["test2019"], "lektor": "Za to trzeciego dnia robi coś dziwnego. Podpływa do lustra do góry brzuchem. Jakby sprawdzał, czy ten drugi zrobi to samo."},
+  {"typ": "plamka", "nazwa": "Plamka na gardle", "zrodla": ["test2022"], "lektor": "Wtedy naukowcy zrobili mu na gardle ciemną plamkę, podobną do pasożyta. Sam jej nie zobaczy. Chyba że w lustrze."},
+  {"typ": "czternascie", "nazwa": "Czternaście na czternaście", "zrodla": ["test2022"], "lektor": "I co? Zobaczył i zaczął trzeć gardłem o dno. Zrobiło tak czternaście ryb na czternaście. A bez lustra żadna."},
+  {"typ": "zdjecie", "nazwa": "Własne zdjęcie", "zrodla": ["foto2023"], "lektor": "Potem dostał zdjęcia. Obcą rybę dalej atakował, a siebie zostawiał w spokoju. Poznawał się po twarzy."},
+  {"typ": "rozmiar", "nazwa": "Zna swój rozmiar", "zrodla": ["rozmiar2024"], "lektor": "Pamiętał nawet, jaki jest duży. Zdjęcia ryby o dziesięć procent większej już nie zaczepiał. Mniejszej owszem."},
+  {"typ": "pielegnica", "nazwa": "Nie każda ryba", "zrodla": ["pielegnica2018"], "lektor": "Czyli każda ryba tak umie? Nie. Pielęgnica z jeziora Tanganika tego testu nie przeszła. A na karpiu czy szczupaku takiego testu nie znalazłem."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["pstrag2022"], "lektor": "Co z tego dla nas? Zaczepna ryba potrafi ruszyć nawet na odbicie. Dlatego przy kryjówce pstrąga prowadzę przynętę kilka razy, zanim pójdę dalej. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: powrót do domu", "zrodla": [], "lektor": "Skoro ryba wie, jak wygląda, to może wie też, gdzie mieszka? Czy wróci do domu, sprawdzam w następnym odcinku. Obserwuj."}
+ ]
+}

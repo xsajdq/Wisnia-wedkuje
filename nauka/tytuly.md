@@ -68,7 +68,7 @@ RN06 zostaje szósty, bo zapowiada go opublikowany RN05. Potem nowe tematy ogól
 | 16 | 16 | sluz | Po co rybie śluz? |
 | 17 | 17 | dzwieki | Czy ryby wydają dźwięki? |
 | 18 | 18 | zabawa | Czy ryby się bawią? |
-| 19 | – | do zrobienia | Czy ryba pozna się w lustrze? |
+| 19 | 19 | lustro | Czy ryba pozna się w lustrze? |
 | 20 | – | do zrobienia | Czy ryba wraca do domu? |
 | 21 | – | do zrobienia | Czy ryba może się utopić? |
 | 22 | – | do zrobienia | Czy ryba ma język? |
