@@ -1,0 +1,36 @@
+{
+ "seria": "RYBIA NAUKA",
+ "nr": 22,
+ "tytul": "Czy ryba ma język?",
+ "zrodla": {
+  "szczupak2015": "2015, Anatomical Science International – język szczupaka pod mikroskopem (streszczenie)",
+  "pstrag2001": "2001, Journal of Experimental Biology – pstrąg źródlany rozdziera zdobycz językiem (streszczenie)",
+  "losos2020": "2020, Anatomia Histologia Embryologia – język łososia (streszczenie)",
+  "labraks2011": "2011, Microscopy Research and Technique – język labraksa (streszczenie)",
+  "kopalna2025": "2025, Biology Letters – ryba sprzed 310 milionów lat (streszczenie)",
+  "poskoczek2015": "2015, Proceedings of the Royal Society B – wodny język poskoczka (streszczenie)",
+  "pasozyt1983": "1983, Copeia – pasożyt zamiast języka u ryby Lutjanus guttatus (praca pierwotna; opis przebiegu za Wikipedią: Cymothoa exigua)"
+ },
+ "linki": {
+  "szczupak2015": "https://doi.org/10.1007/s12565-014-0254-x",
+  "pstrag2001": "https://doi.org/10.1242/jeb.204.22.3905",
+  "losos2020": "https://doi.org/10.1111/ahe.12563",
+  "labraks2011": "https://doi.org/10.1002/jemt.21105",
+  "kopalna2025": "https://doi.org/10.1098/rsbl.2025.0270",
+  "poskoczek2015": "https://doi.org/10.1098/rspb.2015.0057",
+  "pasozyt1983": "https://doi.org/10.2307/1444352"
+ },
+ "sceny": [
+  {"typ": "hook", "nazwa": "Hook: zęby na języku", "zrodla": ["szczupak2015"], "lektor": "Szczupak ma zęby nawet na języku. I to sporo."},
+  {"typ": "miesnie", "nazwa": "Język bez mięśni", "zrodla": ["szczupak2015"], "lektor": "Czyli język ma. Tylko całkiem inny niż twój. Pod mikroskopem nie było w nim widać żadnych mięśni. To kość z chrząstką, pokryta śluzówką i zębami."},
+  {"typ": "smak", "nazwa": "Czym nie jest", "zrodla": ["szczupak2015"], "lektor": "Dlatego szczupak nie pomacha językiem i nie obliże sobie pyska. Ma na nim za to kubki smakowe, choć rozrzucone rzadko."},
+  {"typ": "scisk", "nazwa": "Po co zęby na języku", "zrodla": ["pstrag2001"], "lektor": "To po co mu te zęby? U pstrąga źródlanego nagrano to szybką kamerą. Na podniebieniu też ma zęby, więc język działa jak druga szczęka."},
+  {"typ": "szarp", "nazwa": "Szarpnięcie głową", "zrodla": ["pstrag2001"], "lektor": "Pstrąg zaciska zdobycz i szarpie głową do góry, średnio o trzydzieści sześć stopni. Język cofa się w tym czasie do tyłu i rozrywa ją jak grabie."},
+  {"typ": "losos", "nazwa": "Kto jeszcze", "zrodla": ["losos2020", "labraks2011"], "lektor": "Zęby na języku ma też łosoś. I labraks, czyli morski okoń. U niego są zakrzywione i celują prosto w gardło."},
+  {"typ": "kopalna", "nazwa": "Pomysł sprzed 310 milionów lat", "zrodla": ["kopalna2025"], "lektor": "To bardzo stary pomysł. Już trzysta dziesięć milionów lat temu żyła ryba, która miażdżyła jedzenie między dnem pyska a podniebieniem."},
+  {"typ": "poskoczek", "nazwa": "Język z wody", "zrodla": ["poskoczek2015"], "lektor": "A poskoczek robi sobie język z wody. Wychodzi na ląd z pełnym pyskiem, wypycha wodę na jedzenie i wciąga ją z powrotem razem z kąskiem."},
+  {"typ": "pasozyt", "nazwa": "Pasożyt zamiast języka", "zrodla": ["pasozyt1983"], "lektor": "Najgorzej trafia pewna ryba z Pacyfiku. Mały skorupiak odcina krew do jej języka. Język obumiera i odpada, a pasożyt siada na jego miejscu."},
+  {"typ": "rady", "nazwa": "Co z tego dla nas", "zrodla": ["szczupak2015"], "lektor": "Co z tego dla nas? U szczupaka zęby są nie tylko na brzegach szczęk. Dlatego palców do pyska mu nie wkładam. Hak wyjmuję długimi szczypcami. Zawsze sprawdź swoje zezwolenie."},
+  {"typ": "cta", "nazwa": "Co dalej: czy ryba czuje ból", "zrodla": [], "lektor": "A skoro mowa o haku: czy rybę to boli? Sprawdzam w następnym odcinku. Obserwuj."}
+ ]
+}
