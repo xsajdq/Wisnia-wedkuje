@@ -925,10 +925,10 @@ function atak(w, ryba, tor, o = {}) {
 let ZYLKA_PX = 2.4, LOD_ZW = -.12;   /* LOD_ZW: wyjście żyłki spod lodu */   /* grubość żyłki w px przy pełnej wysokości kadru (w 480p ok. 1,4 px) */
 export function ustawZylke(px) { ZYLKA_PX = px; }
 // KIWANIE mormyszką: ruch zaczyna się w nadgarstku (wędka kiwa się o ok. 1°), kiwok ugina się pod oporem, żyłka przenosi ruch, a przynęta tylko za nią idzie.
-// Wywołaj po ustawieniu wędkarza: const kiw = kiwanie(postac.userData.postac); potem zylka(…, { typ: 'mormyszka', kiw }). Domyślnie delikatnie (skok ok. 1 cm). f – ruchy na sekundę, seria/pauza w sekundach.
-export function kiwanie(po, { f = 3, kat = .01, ugiecie = .055, seria = 2.4, pauza = 1.4, od = 0 } = {}) {
+// Wywołaj po ustawieniu wędkarza: const kiw = kiwanie(postac.userData.postac); potem zylka(…, { typ: 'mormyszka', kiw }). Domyślnie delikatnie (skok ok. 1 cm). f – ruchy na sekundę, seria/pauza w sekundach; waga(g) 0..1 – wygaszenie (np. przy zwijaniu żyłki).
+export function kiwanie(po, { f = 3, kat = .01, ugiecie = .055, seria = 2.4, pauza = 1.4, od = 0, waga = null } = {}) {
   const st = po.st, k0 = [...(st.kierWedki ?? [0, 0, 1])], b0 = st.kiwok ?? .65, tip0 = po.czubek().y, C = seria + pauza;
-  const moc = g => { const u = (((g - od) % C) + C) % C; return sm(u / .6) * (1 - sm((u - seria) / .6)) * (.85 + .15 * Math.sin(1.7 * g)); }, faza = g => 2 * Math.PI * f * g;
+  const moc = g => { const u = (((g - od) % C) + C) % C; return sm(u / .6) * (1 - sm((u - seria) / .6)) * (.85 + .15 * Math.sin(1.7 * g)) * (waga ? waga(g) : 1); }, faza = g => 2 * Math.PI * f * g;
   anim.unshift(g => { const m = moc(g), q = faza(g); st.kierWedki = [k0[0], k0[1] + kat * m * Math.sin(q), k0[2]]; st.kiwok = b0 + ugiecie * m * Math.cos(q + .4); });   // przed postacią: ta sama klatka
   return { moc, faza, tip0 };
 }

@@ -142,7 +142,7 @@ function ZIMA(n) {
   // mormyszka: przy dnie; w sc. 12 wędkarz podnosi ją do 1,5 m pod lodem (kręci korbką)
   const yM = g => OKL ? OKL.przyneta : lerp(b + .32, -1.6, sm((g - T(12, 2.6)) / 3.4)) ;
   const kr = g => { st.obrotyKorby = n === 12 && g > T(12, 2.6) && g < T(12, 5.9) ? 1.6 : 0; }; anim.push(kr);
-  zylka(w, g => [px, yM(g), pz], false, { typ: 'mormyszka', dl: .1, ochotka: 3, otwor: P, kiw: kiwanie(w.userData.postac) });
+  zylka(w, g => [px, yM(g), pz], false, { typ: 'mormyszka', dl: .1, ochotka: 3, otwor: P, kiw: kiwanie(w.userData.postac, { waga: g => 1 - sm((g - T(12, 1.9)) / .6) * (1 - sm((g - T(12, 6.1)) / .6)) }) });
   // łańcuch termometrów w drugiej przerębli
   if (n < 12 && !OKL) { const linka = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6), toon('#33363d')); linka.scale.y = -b - .3; add(linka, tx, (b + .3) / 2, tz - .02);
   TERM().forEach(([y, t, txt], i) => { add(termometr(t), tx, y, tz); if (n === 2) { const od = [2.0, 3.9, 4.7, 5.3, 6.0][i]; wskaz(txt, tx - .07, y, tz, -230, 0, i < 1 ? 'n' : 'z', od, [4.1, 5.5, 6.1, 6.9, 99][i]); } }); }
