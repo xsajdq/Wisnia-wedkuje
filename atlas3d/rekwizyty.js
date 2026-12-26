@@ -633,7 +633,7 @@ export function swider({ kolor = '#2f6fb3', lezy = true } = {}) {
   { const u = tocz([[RS, 0], [.021, .004], [.0195, .07], [.021, .136], [RS, .14]], guma); u.position.set(.17, 1.27, 0); g.add(u); }   // boczny uchwyt (guma)
   const gal = tocz([[RS, -.012], [.02, -.004], [.031, .024], [.03, .042], [.017, .058], [0, .061]], toon('#2a2d32')); gal.position.copy(P4); g.add(gal);   // górna gałka
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  if (lezy) { const w = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.y = RR * 1.08; w.add(g); w.userData = { kolysz: [], kolizja: [] }; return w; }   // leży na boku (oparty na głowicy i spirali)
+  if (lezy) { const w = new THREE.Group(); g.rotation.order = 'ZYX'; g.rotation.y = 1.45; g.rotation.z = -Math.PI / 2;   /* korba płasko na śniegu, nie zakopana */ g.position.y = RR * 1.08; w.add(g); w.userData = { kolysz: [], kolizja: [] }; return w; }   // leży na boku (oparty na głowicy i spirali)
   g.userData = { kolysz: [], kolizja: [] }; return g;
 }
 // ======================================================= SPRZĘT BEZPIECZEŃSTWA NA LODZIE ==========================================

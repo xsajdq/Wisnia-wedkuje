@@ -67,7 +67,7 @@ const TERM = () => { const b = YB(); return [[-.42, 0, '0 °C'], [-1.7, 2, '2 °
 // =====================================================================================================
 // ZIMA
 // =====================================================================================================
-const KIER = -Math.PI / 2;   // wędkarz siedzi bokiem do kamery (twarz w lewo), kamera od południa (patrzy na −z)
+const KIER = -Math.PI / 2 + .62;   // wędkarz siedzi ZA linią przekroju lodu (skos do kamery), żeby krawędź lodu nie przechodziła przez skrzynkę ani buty
 const stado = g => { const w = Math.max(0, g - T(9, 0)); return [KH[0] - .3 * w * w / (w + 3), KH[1] + .05 * Math.sin(.5 * g), KH[2] + .25 * Math.sin(.21 * g)]; };
 function kluczeZima() {
   const b = YB(), [px, pz] = P, [tx, tz] = TH, [cx, , cz] = stado(T(8, 9)), e9 = stado(T(9, 11)), q = QT();
@@ -83,8 +83,8 @@ function kluczeZima() {
     [T(2, 12), [tx - .15, b + .95, tz + 2.25], [tx - .22, b + .24, tz]],
     [T(3, 1.5), [q[0], b + .95, q[2] + 2.5], [q[0], b + .3, q[2]]],                    // 3: tablica – ryby nad nią
     [T(3, 15.2), [q[0] + .3, b + .95, q[2] + 2.4], [q[0] + .25, b + .3, q[2]]],
-    [T(5, 0), [px - .5, .1, pz + 2.3], [px - .1, .05, pz]],                          // 5: przekrój lodu (pół na pół)
-    [T(5, 4.6), [px - .4, .02, pz + 2.1], [px - .05, -.02, pz]],
+    [T(5, 0), [px - .75, .1, pz + 2.3], [px - .35, .05, pz]],                          // 5: przekrój lodu (pół na pół)
+    [T(5, 4.6), [px - .65, .02, pz + 2.1], [px - .3, -.02, pz]],
     [T(5, 7.4), [q[0] - .2, b + .75, q[2] + 2.3], [q[0], b + .42, q[2]]],
     [T(5, 12.2), [q[0], b + .8, q[2] + 2.2], [q[0] + .1, b + .42, q[2]]],
     [T(6, 1.5), [q[0], b + .95, q[2] + 2.5], [q[0], b + .3, q[2]]],                    // 6: tablica
@@ -115,10 +115,17 @@ function kluczeZima() {
 const ciecie = g => { for (const [[x, z], a, b, c, d] of [[P, -1, 0, T(1, 2.1), T(1, 2.9)], [TH, T(2, .5), T(2, 1.2), T(2, 3.8), T(2, 4.8)], [P, T(4, 14), T(5, 0) - .2, T(5, 5.6), T(5, 6.6)], [P, T(12, 5.9), T(12, 6.6), T(12, 7.6), T(12, 8.2)], [TH, T(12, 11.7), T(12, 12.4), T(13, .6), T(13, 1.4)]])
   if (g >= a && g <= d) return { x, z, kier: 0, gl: przekrojGl(g, a, b, c, d) }; return null; };
 
+// OKŁADKA (?okladka=pion | poziom): wędkarz na lodzie, pod nim okoń podpływa do mormyszki (prawdziwe modele w scenie)
+const OKL = { pion: { kam: [[P[0] + .25, .75, P[1] + 5.9], [P[0] + .42, .75, P[1]]], przyneta: -.62, okon: [.72, -.45, 1.3, .72] },
+  poziom: { kam: [[P[0] - .15, .4, P[1] + 5.5], [P[0] - .15, .3, P[1]]], przyneta: -.95, okon: [1.22, -.52, 1.6, .8] } }[new URLSearchParams(location.search).get('okladka')];
+function okladkaRyby() { const [px, pz] = P, [x, y, z, h] = OKL.okon, st = (r, x, y, z) => { r.userData.ruch = () => ({ x, y, z, patrzNa: [x - 20, z + .5] }); };
+  st(postaw(okon3d(h), px + x, y, pz + z), px + x, y, pz + z);
+  [[1.5, -1.3, -.9, .13], [.9, -1.5, -1.2, .12], [-.9, -1.25, -1.1, .12], [-.4, -1.55, -.8, .13]].forEach(([a, b, c, k]) => st(postaw(plotka3d(k), px + a, b, pz + c), px + a, b, pz + c)); }
+
 function ZIMA(n) {
   const [px, pz] = P, [tx, tz] = TH;
   ZIMOWE_JEZIORO(PORA, { przereble: [[px, pz, .075, { czysta: true, kier: .6 }], [tx, tz, .075, { czysta: true, kier: 2.4 }], [px - 2.7, pz - 1.4, .075], [px + 2.3, pz - 2.2, .075], [px - .6, pz - 2.7, .075], [px + 3.6, pz - .3, .075]] });
-  ujecie(S0[n - 1]); KL = kluczeZima(); const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 50, sciezka: CAM });
+  ujecie(S0[n - 1]); KL = kluczeZima(); const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 50, sciezka: OKL ? () => OKL.kam : CAM });
   anim.push(g => przekrojLodu(ciecie(g))); ustawSufit(LOD_D);
   const b = YB(), q = QT();
   ustawObszar(px, pz); babelki(18, LOD_D); mul(150); snieg();
@@ -129,16 +136,17 @@ function ZIMA(n) {
   const w = postaw(wedkarz3d(1.9, { zima: true, siedzi: true, dlWedki: .3, kiwok: true, kierunek: KIER, st }), px + 1.6, LOD_G, pz);
   w.rotation.set(0, KIER, 0); { const po = w.userData.postac; for (let t = 0; t <= 4; t += .05) po.anim(t, po.st); w.updateMatrixWorld(true); const tip = po.czubek(); w.position.x += px - tip.x; w.position.z += pz - tip.z; }
   const sk = skrzynka(); sk.rotation.y = KIER; wstaw(sk, w.position.x + .08, w.position.z, { y: LOD_G, cienie: false });
-  wstaw(tnijZLodem(swider()), w.position.x + .2, w.position.z - .75, { y: LOD_G, rot: .25, cienie: false });
+  const sw = tnijZLodem(swider()); for (const o of [sk, sw]) o.traverse(m => { if (m.isMesh) m.layers.set(POSTACIE); });   // bez tuszu świata – cienkie części nie robią się czarne
+  if (OKL) wstaw(sw, px - 1.05, pz - 1.9, { y: LOD_G, rot: .25, cienie: false });
   // mormyszka: przy dnie; w sc. 12 wędkarz podnosi ją do 1,5 m pod lodem (kręci korbką)
-  const yM = g => lerp(b + .32, -1.6, sm((g - T(12, 2.6)) / 3.4)) + .025 * Math.sin(g * 6) * sm(Math.sin(g * .9) * 2);
+  const yM = g => OKL ? OKL.przyneta : lerp(b + .32, -1.6, sm((g - T(12, 2.6)) / 3.4)) + .025 * Math.sin(g * 6) * sm(Math.sin(g * .9) * 2);
   const kr = g => { st.obrotyKorby = n === 12 && g > T(12, 2.6) && g < T(12, 5.9) ? 1.6 : 0; }; anim.push(kr);
   zylka(w, g => [px, yM(g), pz], false, { typ: 'mormyszka', dl: .1, ochotka: 3, otwor: P });
   // łańcuch termometrów w drugiej przerębli
-  if (n < 12) { const linka = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6), toon('#33363d')); linka.scale.y = -b - .3; add(linka, tx, (b + .3) / 2, tz - .02);
+  if (n < 12 && !OKL) { const linka = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6), toon('#33363d')); linka.scale.y = -b - .3; add(linka, tx, (b + .3) / 2, tz - .02);
   TERM().forEach(([y, t, txt], i) => { add(termometr(t), tx, y, tz); if (n === 2) { const od = [2.0, 3.9, 4.7, 5.3, 6.0][i]; wskaz(txt, tx - .07, y, tz, -230, 0, i < 1 ? 'n' : 'z', od, [4.1, 5.5, 6.1, 6.9, 99][i]); } }); }
   if (n === 12 || n === 13) { const mi = miarka({ hak: 'bok' }); mi.traverse(m => { if (m.isMesh) m.layers.set(POSTACIE); }); wstaw(mi, tx + .055, tz + .02, { y: LOD_D - .005, rot: 0, cienie: false }); }
-  RYBY(n);
+  if (OKL) okladkaRyby(); else RYBY(n);
 }
 
 const wejscie = t => { const v = Math.max(0, t / 3.3); return 1 - Math.pow(1 - Math.min(1, v - .13 * (1 - Math.exp(-v / .13))), 2.2); };
