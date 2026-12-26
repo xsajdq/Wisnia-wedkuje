@@ -1,6 +1,6 @@
 # Rybia Nauka 06 – Dlaczego zimą na dnie jeziora jest najcieplej?
 
-Status: podgląd 3D z tekstem, czeka na OK. Lektor (ElevenLabs) i MP4 dopiero po akceptacji.
+Status: zaakceptowany 26.12.2026, lektor nagrany (`audio/zima/`), film `wideo/zima_film.mp4`. Tytuł do publikacji: „Ile stopni ma woda pod lodem?”.
 Film: `atlas3d/zima_film.html`, dane: `data/nauka/zima.json`.
 
 ## Lektor (sceny)
@@ -18,7 +18,7 @@ Film: `atlas3d/zima_film.html`, dane: `data/nauka/zima.json`.
 | 10 | Tlen ucieka przy dnie | Za to przy dnie czai się inny problem. Zimna woda mieści dużo tlenu, w zerze ponad czternaście miligramów w litrze, a w dwudziestu pięciu stopniach tylko osiem. Tylko że pod lodem dopływ z powietrza jest odcięty, a muł na dnie cały czas zużywa tlen. Dlatego przez większą część zimy ubywa go przy dnie, czasem prawie do końca. |
 | 11 | Okoń zimą | A okoń z początku filmu? W niemieckim jeziorze szesnaście dużych okoni śledzono przez cały rok. Im cieplejsza woda i im więcej światła, tym więcej pływały. A w dzień pokonywały dłuższą drogę niż w nocy. |
 | 12 | Co z tego wynika pod lodem | Co z tego wynika dla nas? Nie trzymaj się uparcie najgłębszego dna. Sprawdź też wodę wyżej, nawet półtora metra pod lodem. Wierć w kilku miejscach, bo stada się przenoszą. Na okonia idź w dzień. I najpierw zmierz lód: minimum dziesięć centymetrów. |
-| 13 | Zapowiedź następnego odcinka | Wiesz już, czemu zimą najcieplej jest na dnie, i czemu bywa tam duszno. A co, jeśli tlen skończy się całkiem? Jedna z naszych ryb przeżyje nawet to, a pomaga jej alkohol. Opowiem w następnym odcinku. Obserwuj, żeby go nie przegapić. |
+| 13 | Zapowiedź następnego odcinka | Wiesz już, czemu zimą najcieplej jest na dnie, i czemu bywa tam duszno. A co robi ryba, kiedy zachoruje? Czy może mieć gorączkę, jak my? Opowiem w następnym odcinku. Obserwuj, żeby go nie przegapić. |
 
 ## Hook – ranking (hookscore, wersje angielskie)
 | punkty | hook |
