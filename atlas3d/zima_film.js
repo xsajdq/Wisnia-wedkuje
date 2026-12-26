@@ -3,7 +3,7 @@
 // Ujęcia: zamarznięte jezioro (wędkarz przy przerębli, −20 °C) → nurek do okonia przy dnie → łańcuch termometrów od lodu do dna → tablica „ile waży litr wody”
 // → JESIEŃ: zimna woda opada, wiatr miesza, na końcu powierzchnia zamarza → znów zima: przekrój lodu, dno oddaje ciepło → tablica: głębokie i płytkie jezioro
 // → tempo organizmu (lin, karaś) → stado karpi 1,5 m pod lodem → tlen przy dnie → okonie w dzień i w nocy → rady → zapowiedź.
-import { THREE, POSTACIE, add, kam, postaw, wedkarz3d, okon3d, plotka3d, karp3d, leszcz3d, karas3d, lin3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro, JESIEN, zylka,
+import { THREE, kiwanie, POSTACIE, add, kam, postaw, wedkarz3d, okon3d, plotka3d, karp3d, leszcz3d, karas3d, lin3d, uruchom, TEREN, anim, sm, lerp, ujecie, wstaw, nowaScena, swiatJezioro, JESIEN, zylka,
   wskaz, przypnij, etykieta, babelki, mul, promienie, snieg, ustawObszar, ustawSufit, przekrojLodu, przekrojGl, tnijZLodem, toon, otoczka, NOINK, scene, camera, kamien, drobiazgiDna } from './silnik.js';
 import { skrzynka, swider, miarka } from './rekwizyty.js';
 import { ZIMOWE_JEZIORO, ZIMA_LOD, LOD_D, LOD_G } from './swiat_lod.js';
@@ -117,6 +117,7 @@ const ciecie = g => { for (const [[x, z], a, b, c, d] of [[P, -1, 0, T(1, 2.1), 
 
 // OKŁADKA (?okladka=pion | poziom): wędkarz na lodzie, pod nim okoń podpływa do mormyszki (prawdziwe modele w scenie)
 const OKL = { pion: { kam: [[P[0] + .25, .75, P[1] + 5.9], [P[0] + .42, .75, P[1]]], przyneta: -.62, okon: [.72, -.45, 1.3, .72] },
+  kiwanie: { kam: [[P[0] + .12, .3, P[1] + 1.75], [P[0] + .12, .13, P[1]]], przyneta: -.45 },   // próba prowadzenia mormyszki: kiwok, żyłka i przynęta w jednym kadrze
   poziom: { kam: [[P[0] - .15, .4, P[1] + 5.5], [P[0] - .15, .3, P[1]]], przyneta: -.95, okon: [1.22, -.52, 1.6, .8] } }[new URLSearchParams(location.search).get('okladka')];
 function okladkaRyby() { const [px, pz] = P, [x, y, z, h] = OKL.okon, st = (r, x, y, z) => { r.userData.ruch = () => ({ x, y, z, patrzNa: [x - 20, z + .5] }); };
   st(postaw(okon3d(h), px + x, y, pz + z), px + x, y, pz + z);
@@ -126,7 +127,7 @@ function ZIMA(n) {
   const [px, pz] = P, [tx, tz] = TH;
   ZIMOWE_JEZIORO(PORA, { przereble: [[px, pz, .075, { czysta: true, kier: .6 }], [tx, tz, .075, { czysta: true, kier: 2.4 }], [px - 2.7, pz - 1.4, .075], [px + 2.3, pz - 2.2, .075], [px - .6, pz - 2.7, .075], [px + 3.6, pz - .3, .075]] });
   ujecie(S0[n - 1]); KL = kluczeZima(); const p0 = CAM(S0[n - 1]); kam(p0[0], p0[1], { fov: 50, sciezka: OKL ? () => OKL.kam : CAM });
-  anim.push(g => przekrojLodu(ciecie(g))); ustawSufit(LOD_D);
+  anim.push(g => przekrojLodu(OKL ? { x: px, z: pz, kier: 0, gl: 9 } : ciecie(g))); ustawSufit(LOD_D);
   const b = YB(), q = QT();
   ustawObszar(px, pz); babelki(18, LOD_D); mul(150); snieg();
   drobiazgiDna(TEREN, m => { m.layers.set(NOINK); scene.add(m); }, q[0], q[2] - .3, { promien: 3, ziarno: 41 });
@@ -137,16 +138,16 @@ function ZIMA(n) {
   w.rotation.set(0, KIER, 0); { const po = w.userData.postac; for (let t = 0; t <= 4; t += .05) po.anim(t, po.st); w.updateMatrixWorld(true); const tip = po.czubek(); w.position.x += px - tip.x; w.position.z += pz - tip.z; }
   const sk = skrzynka(); sk.rotation.y = KIER; wstaw(sk, w.position.x + .08, w.position.z, { y: LOD_G, cienie: false });
   const sw = tnijZLodem(swider()); for (const o of [sk, sw]) o.traverse(m => { if (m.isMesh) m.layers.set(POSTACIE); });   // bez tuszu świata – cienkie części nie robią się czarne
-  if (OKL) wstaw(sw, px - 1.05, pz - 1.9, { y: LOD_G, rot: .25, cienie: false });
+  if (OKL?.okon) wstaw(sw, px - 1.05, pz - 1.9, { y: LOD_G, rot: .25, cienie: false });
   // mormyszka: przy dnie; w sc. 12 wędkarz podnosi ją do 1,5 m pod lodem (kręci korbką)
-  const yM = g => OKL ? OKL.przyneta : lerp(b + .32, -1.6, sm((g - T(12, 2.6)) / 3.4)) + .025 * Math.sin(g * 6) * sm(Math.sin(g * .9) * 2);
+  const yM = g => OKL ? OKL.przyneta : lerp(b + .32, -1.6, sm((g - T(12, 2.6)) / 3.4)) ;
   const kr = g => { st.obrotyKorby = n === 12 && g > T(12, 2.6) && g < T(12, 5.9) ? 1.6 : 0; }; anim.push(kr);
-  zylka(w, g => [px, yM(g), pz], false, { typ: 'mormyszka', dl: .1, ochotka: 3, otwor: P });
+  zylka(w, g => [px, yM(g), pz], false, { typ: 'mormyszka', dl: .1, ochotka: 3, otwor: P, kiw: kiwanie(w.userData.postac) });
   // łańcuch termometrów w drugiej przerębli
   if (n < 12 && !OKL) { const linka = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 6), toon('#33363d')); linka.scale.y = -b - .3; add(linka, tx, (b + .3) / 2, tz - .02);
   TERM().forEach(([y, t, txt], i) => { add(termometr(t), tx, y, tz); if (n === 2) { const od = [2.0, 3.9, 4.7, 5.3, 6.0][i]; wskaz(txt, tx - .07, y, tz, -230, 0, i < 1 ? 'n' : 'z', od, [4.1, 5.5, 6.1, 6.9, 99][i]); } }); }
   if (n === 12 || n === 13) { const mi = miarka({ hak: 'bok' }); mi.traverse(m => { if (m.isMesh) m.layers.set(POSTACIE); }); wstaw(mi, tx + .055, tz + .02, { y: LOD_D - .005, rot: 0, cienie: false }); }
-  if (OKL) okladkaRyby(); else RYBY(n);
+  if (OKL) { if (OKL.okon) okladkaRyby(); } else RYBY(n);
 }
 
 const wejscie = t => { const v = Math.max(0, t / 3.3); return 1 - Math.pow(1 - Math.min(1, v - .13 * (1 - Math.exp(-v / .13))), 2.2); };

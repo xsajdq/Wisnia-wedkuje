@@ -231,7 +231,8 @@ export function stworzMormyszke({ dl = .025, kolor = '#d9a43a', ochotka = 0 } = 
   { const o = bryla3(new THREE.CylinderGeometry(.026 * s, .026 * s, .02 * s, 14), '#2a2024', 0, { tusz: false }); o.position.set(NOS[0] * s, .158 * s, 0); w.add(o); }   // otwór na żyłkę
   w.add(stal(s, drut(s, [[-.24, 0, 0], [-.4, 0, 0], [-.52, .02, 0], [-.565, .11, 0], [-.51, .2, 0], [-.36, .205, 0]], .016, true), TUSZ * 1.5)); const kr = kulka(s, .046, '#e2452a', TUSZ * 1.6); kr.position.set(-.3 * s, 0, 0); w.add(kr);
   const L = ochotka ? ochotki(s, w, [-.55, .07], ochotka, .03, .48) : [];
-  return gotowe(g, dl, NOS, (t, st = {}) => { const A = zamach(st), d = drzenie(t, f0); os.rotation.z = .16 * A * d; os.rotation.y = .1 * A * sin(1.3 * t + f0); os.rotation.x = .08 * A * sin(29 * t + f0) * Math.abs(d); wijOchotki(L, t + .012 * d, Math.max(.35, A)); });
+  return gotowe(g, dl, NOS, (t, st = {}) => { if (st.pochyl !== undefined) { os.rotation.z = st.pochyl; os.rotation.y = .1 * sin(1.3 * t + f0); os.rotation.x = 0; wijOchotki(L, t + .05 * st.pochyl, .6); return; }   /* kiwanie(): przechył tylko od szarpnięć żyłki, bez własnego drżenia */
+    const A = zamach(st), d = drzenie(t, f0); os.rotation.z = .16 * A * d; os.rotation.y = .1 * A * sin(1.3 * t + f0); os.rotation.x = .08 * A * sin(29 * t + f0) * Math.abs(d); wijOchotki(L, t + .012 * d, Math.max(.35, A)); });
 }
 // ZESTAW SPŁAWIKOWY: spławik z antenką, żyłka, śruciny, haczyk z ochotkami; dolna część lekko waha się pod spławikiem
 export function stworzZestawSplawikowy({ dl = .12, ochotka = 3, kolor = '#ff5a2a' } = {}) {
