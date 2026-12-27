@@ -117,15 +117,15 @@ export function nauka({ nr, D, DP = D, KOTW = null }) {
   // ryba po torze x(g), y(g); kier -1 = głową w lewo, 1 = w prawo
   const TOREM = (r, x, y, z, kier = -1) => { r.userData.bezKolizji = true; postaw(r, x(S0[0]), y(S0[0]), z); r.userData.ruch = g => ({ x: x(g), y: y(g) + .008 * Math.sin(1.1 * g), z, patrzNa: [x(g) + 20 * kier, z] }); return r; };
   // wędkarz na pomoście, pod nim ryba (gat: funkcja tworząca)
-  function POMOST(n, { swiat = LATO, ryba = () => OK(.15), noc = false, ry = -.56 } = {}) {
+  function POMOST(n, { swiat = LATO, ryba = () => OK(.15), noc = false, ry = -.56, rx = .55, v = .06, od = n, klucze = null, dodaj = null } = {}) {
     nowaScena({ ...(noc ? NOCNA : swiat), seed: 5 }); swiatJezioro({ polka: -1.5, bezKonarow: true }); ujecie(S0[n - 1]);
     if (noc) { const ks = ksiezyc(-28.5, 29.5, 90, 3.6), oko = new THREE.Vector3(PM[0] - .35, .07, PM[1] - 6.2); anim.push(() => ks.lookAt(oko)); }
-    pomost(PM[0], 21.5, PM[1]); const [px, pz] = PM, g0 = S0[n - 1];
-    KL = [[g0, [px - .5, .07, pz - 6.4], [px + .1, .12, pz]], [g0 + 15, [px - .2, .06, pz - 6.1], [px + .1, .1, pz]]];
+    pomost(PM[0], 21.5, PM[1]); const [px, pz] = PM, g0 = S0[od - 1];   // od = pierwsza scena ujęcia ciągłego
+    KL = klucze ? klucze(px, pz) : [[g0, [px - .5, .07, pz - 6.4], [px + .1, .12, pz]], [g0 + 15, [px - .2, .06, pz - 6.1], [px + .1, .1, pz]]];
     kamera(n); ustawObszar(px, pz - 2.7); babelki(5); mul(100); drobiazgi(px, pz - 2.8, 21); kamien(px + 1.3, pz - 2.0, .3);
     const st = { mina: 'zadowolony', korba: true, wzdluzP: true, glowaX: .15, kierWedki: [-.1, .5, 1], chwytWedki: [-.035, .59, .14] };
     postaw(wedkarz3d(1.9, { kierunek: Math.PI, st }), px + (noc ? .35 : .1), PMY, pz + .45);
-    PLYNIE(ryba(), px + .55, ry, pz - 4, g0, .06);
+    PLYNIE(ryba(), px + rx, ry, pz - 4, g0, v); if (dodaj) dodaj(px, pz);
   }
   // łąka przy brzegu (nad wodą): kamera od strony jeziora, patrzy na trawę; b = wysokość gruntu, h(x, z) = teren
   function LAKA(n, { swiat = NOCNA, x = -13, wys = 1.0, dal = 2.3, cy = .22, y0 = .62, jazda = .12, pas = .32 } = {}) {
@@ -148,7 +148,15 @@ export function nauka({ nr, D, DP = D, KOTW = null }) {
     if (rosl) rdestnice(x - .9, z - 1.0, .3, 5, .5, .8); else { kamien(x - .8, z - 1.1, .22); kamien(x - .35, z - 1.5, .12); }
     if (rosl > 1) { rdestnice(x - .35, z - 1.1, .3, 5, .6, .95); rdestnice(x + .35, z - 1.5, .3, 5, .6, 1.0); } kamien(x + .95, z - 1.1, .3);
     const L = (r, dx, y, dz, o = {}) => STOI(r, x + dx, b + y, z + dz, o); return { x, z, b, g0, g1, L }; }
+  // jedno ujęcie przez kilka scen: ten sam świat w każdej z nich, kamera płynie po kluczach [czas globalny, x, wysokość kamery nad dnem, wysokość celu, odległość, przesunięcie kamery w bok]
+  // x = środki stanowisk (rekwizyty stawia scena), czas we wszystkich torach = czas całego filmu (S0, T)
+  function CIAG(n, { swiat = CHLOD, klucze, x0 = XW, x1 = XW, z = ZW }) {
+    nowaScena({ ...swiat, seed: 5 }); swiatJezioro({ polka: -1.6, bezKonarow: true }); ujecie(S0[n - 1]);
+    KL = klucze.map(([t, x, yk, yc, d, dx = 0]) => { const b = TEREN(x, z); return [t, [x + dx, Math.max(b + yk, TEREN(x + dx, z + d) + .4), z + d], [x + dx * .4, b + yc, z]]; });
+    kamera(n); ustawObszar((x0 + x1) / 2, z); babelki(6); mul(40); promienie(6, .2); bezRoslin(x0 - 1.9, x1 + 1.9, z - 1.4, z + 3.2);
+    { const M = new THREE.Matrix4(), O = new THREE.Matrix4().makeScale(0, 0, 0); scene.traverse(o => { if (!o.isInstancedMesh) return; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const X = M.elements[12], Y = M.elements[13], Zz = M.elements[14]; if (Y < -.2 && X > x0 - .9 && X < x1 + .9 && Zz > z - .6 && Zz < z + 3) o.setMatrixAt(i, O); } o.instanceMatrix.needsUpdate = true; }); }   // trawa denna nie rośnie przez akwaria ani przed obiektywem
+    return { x: x0, z, b: TEREN(x0, z), st: x => ({ x, z, b: TEREN(x, z) }) }; }
   const MIJA = (Z, w, y, dz, t0, v, gat = 'ploc') => { const r = ryba3d(gat, w), f = t0 * 3.1; return TOREM(r, g => Z.x + .95 - v * (g - t0) + .012 * Math.sin(1.4 * g + f), g => Z.b + y + .014 * Math.sin(.9 * g + f), Z.z + dz); };
-  const start = (SC, kadry) => uruchom({ sceny: SC, liczba: D.length, tytul: `RYBIA NAUKA <b>#${String(nr).padStart(2, '0')}</b>`, ruchRzeczywisty: true, bezPrzenikania: true, ciagla: () => false, dlugosc: n => DP[n - 1], czas: n => ({ dl: D[n - 1], kotwice: KOTW?.[n - 1] || [] }), kadry });
-  return { S0, T, TOREM, POMOST, LAKA, ZWIR, MIJA, start };
+  const start = (SC, kadry, ciagla = () => false) => uruchom({ sceny: SC, liczba: D.length, tytul: `RYBIA NAUKA <b>#${String(nr).padStart(2, '0')}</b>`, ruchRzeczywisty: true, bezPrzenikania: true, ciagla, dlugosc: n => DP[n - 1], czas: n => ({ dl: D[n - 1], kotwice: KOTW?.[n - 1] || [] }), kadry });
+  return { S0, T, TOREM, POMOST, LAKA, ZWIR, CIAG, MIJA, start };
 }
