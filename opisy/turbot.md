@@ -4,7 +4,7 @@ Skopiuj tekst poniżej linii do opisu rolki.
 
 ---
 
-Ta ryba była tak wielka, że cesarz Rzymu zwołał naradę 😳 Opisał to rzymski poeta w swojej satyrze.
+Ta ryba może ważyć 25 kg 😳 Twoja patelnia nie ma szans!
 
 🌊 RYBY BAŁTYKU 05 – TURBOT (Scophthalmus maximus)
 

@@ -13,14 +13,15 @@
  "cta_slowo": "serię",
  "cta_pytanie": "Złowiłeś kiedyś turbota?",
  "hook": {
-  "tekst": "Ta ryba była tak wielka, że cesarz Rzymu",
-  "wyroznienie": "zwołał naradę!",
+  "tekst": "Ta ryba może ważyć 25 kg!",
+  "wyroznienie": "Twoja patelnia nie ma szans!",
   "zrodla": [
+   "fishbase",
    "juv"
   ],
-  "napisy_od": "opisał",
+  "napisy_od": "w",
   "pokaz_zrodlo": true,
-  "rozmiar": 92
+  "rozmiar": 80
  },
  "rozpoznanie": [
   {
@@ -212,7 +213,7 @@
   "rozp_morskie": "Rozporządzenie MRiRW z 27.12.2023 w sprawie wymiarów i okresów ochronnych organizmów morskich (Dz.U. 2023 poz. 2816)"
  },
  "lektor": [
-  "Ta ryba była tak wielka, że cesarz Rzymu zwołał naradę! Opisał to rzymski poeta w swojej satyrze.",
+  "Ta ryba może ważyć dwadzieścia pięć kilogramów! Twoja patelnia nie ma szans! W rzymskiej satyrze naradzał się nad nią sam cesarz.",
   "To turbot, nazywany też skarpiem. Duża ryba płaska, którą spotkasz także w Bałtyku.",
   "Poznasz go po ciele, które jest prawie okrągłe. Oboje oczu ma po lewej stronie. Zamiast łusek ma twarde guzki kostne. Kolor dopasowuje do dna, więc bardzo trudno go zauważyć.",
   "W Bałtyku dorasta do około pięćdziesięciu centymetrów. W Morzu Północnym nawet do metra. Dożywa dwudziestu pięciu lat.",

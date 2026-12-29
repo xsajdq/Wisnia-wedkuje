@@ -1,7 +1,7 @@
 # Turbot – RYBY BAŁTYKU 05
 
 ## Lektor
-1. Ta ryba była tak wielka, że cesarz Rzymu zwołał naradę! Opisał to rzymski poeta w swojej satyrze.
+1. Ta ryba może ważyć dwadzieścia pięć kilogramów! Twoja patelnia nie ma szans! W rzymskiej satyrze naradzał się nad nią sam cesarz.
 2. To turbot, nazywany też skarpiem. Duża ryba płaska, którą spotkasz także w Bałtyku.
 3. Poznasz go po ciele, które jest prawie okrągłe. Oboje oczu ma po lewej stronie. Zamiast łusek ma twarde guzki kostne. Kolor dopasowuje do dna, więc bardzo trudno go zauważyć.
 4. W Bałtyku dorasta do około pięćdziesięciu centymetrów. W Morzu Północnym nawet do metra. Dożywa dwudziestu pięciu lat.
