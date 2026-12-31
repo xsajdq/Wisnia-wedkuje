@@ -7,6 +7,10 @@ import { spawn, execSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os'; import { createHash } from 'node:crypto';
+// llvmpipe zapisuje skompilowany kod shaderów na dysku; po przeniesieniu serwera na inny procesor stary kod wywala WebGL (biały obraz), więc każdy procesor ma własny katalog
+if (process.platform === 'linux' && !process.env.MESA_SHADER_CACHE_DIR) { let f = ''; try { f = fs.readFileSync('/proc/cpuinfo', 'utf8').split('\n').filter(l => /^(model|cpu family|stepping|flags)/.test(l)).slice(0, 5).join(); } catch {}
+  process.env.MESA_SHADER_CACHE_DIR = path.join(os.homedir(), '.cache', 'mesa_wisnia_' + createHash('md5').update(f).digest('hex').slice(0, 8)); fs.mkdirSync(process.env.MESA_SHADER_CACHE_DIR, { recursive: true }); }
 
 export const ROOT = path.resolve(path.dirname((await import('node:url')).fileURLToPath(import.meta.url)), '..');
 const CHROMIUM = fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {};
