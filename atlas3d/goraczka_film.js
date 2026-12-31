@@ -43,7 +43,12 @@ const PRZY = [[-.02, .6], [.1, .46], [.12, .68], [-.08, .4], [.13, .33], [-.16, 
 const STADO = [[-.34, .19, .08, 0], [-.27, .46, -.05, 2], [-.3, .32, .12, 4], [-.02, .5, .02, 5.3], [-.24, .22, -.1, 1.2]], DX5 = [-.03, .03, 0, -.035, .035];
 const wK = (i, k) => (k - 1) * (PK + .035) + DX5[i];
 const CIEPLE = (Z, [gx, gy], od, doT, kol, N = 26, sz = .3) => chmura(N, (g, i, [a, b, c, d]) => { const w = sm((g - od - .6 * d) / .7) * (1 - sm((g - doT - .5 * a) / .8)); return w > .01 ? [Z.x + gx + (a - .5) * sz + .03 * Math.sin(.9 * g + 7 * b), Z.b + gy + (b - .5) * sz + .03 * Math.sin(.7 * g + 5 * c), Z.z + .02 + (c - .3) * .3, (.6 + .7 * d) * w] : null; }, { kolor: kol, r: .0085, op: .95 });
-const CIAGLE = n => {
+// OKŁADKA (?okladka=pion | poziom): duży karp przy rozgrzanej grzałce, prawdziwe modele w akwarium
+const OKL = { pion: { kam: [.06, .7, .5, 2.15, 0], karp: [-.05, .5, .16, .275], gr: .44, tlo: [[-.34, .2], [.1, .17]] },
+  poziom: { kam: [-.1, .66, .56, 1.2, 0], karp: [.08, .37, .16, .24], gr: .5, tlo: [[-.42, .4], [-.36, .2]] } }[new URLSearchParams(location.search).get('okladka')];
+const OKLADKA = () => { const [dx, ky, cy, od] = OKL.kam, k = [XA + dx, ky, cy, od, 0], Z = CIAG(1, { swiat: DZIEN9, klucze: [[S0[0], ...k], [S0[1], ...k]], x0: XA, x1: XC }), A = Z.st(XA); AKWA(A, { w: DW, h: 1.0, gl: .5 }); GRZALKA(A, OKL.gr, .02, S0[0] - 5);
+  const [x, y, dz, h] = OKL.karp; JEDZIE(KA(h), A, [x, y, dz, .4, 1], [], { buja: 0 }); OKL.tlo.forEach(([x, y], i) => JEDZIE(KA(.075), A, [x, y, -.14, i * 1.7 + 1, 1], [], { buja: 0 })); };
+const CIAGLE = n => { if (OKL) return OKLADKA();
   const KAM = [[S0[0], XA, .66, .53, 2.95, -.1], [T(1, 5.2), XA, .66, .53, 2.8, .02], [T(2, 2.6), XA - .16, .66, .57, 2.2, -.02], [T(2, 12.6), XA - .1, .66, .57, 2.15, .06], [T(3, 2.2), XA + .04, .66, .53, 2.6, -.04], [T(3, 9.7), XA + .06, .66, .53, 2.55, .06],
     [T(4, 2.9), XB, .62, .3, 2.45, -.08], [S0[6], XB, .62, .3, 2.4, .1], [T(7, 2.0), XB, 1.2, .87, 2.95, .02], [S0[9], XB, 1.2, .87, 2.9, .1], [T(10, 2.2), XC, .62, .32, 2.45, -.06], [S0[10], XC, .62, .32, 2.4, .08]];
   const Z = CIAG(n, { swiat: DZIEN9, klucze: KAM, x0: XA, x1: XC }), A = Z.st(XA), B = Z.st(XB), C = Z.st(XC);
